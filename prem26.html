@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PREM-26 // 3D 實彈解剖浮島 · 抗炎食物標籤拆局</title>
+  <style>
+    :root {
+      --bg: #f4f3ef;
+      --royal: #1d4ed8;
+      --teal: #0d9488;
+      --green: #16a34a;
+      --orange: #f97316;
+      --ink: #0f172a;
+      --muted: #475569;
+      --glass: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(15, 23, 42, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Helvetica Neue", Arial, sans-serif;
+    }
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      cursor: grab;
+    }
+    #canvas-wrap:active { cursor: grabbing; }
+
+    /* Top HUD Bar */
+    .top-hud {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+      flex-wrap: wrap;
+    }
+    .glass-pill {
+      pointer-events: auto;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge-orange {
+      background: var(--orange);
+      color: #fff;
+      font-family: monospace;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+    .title-main {
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .prop-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .prop-btn {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .prop-btn:hover, .prop-btn.active {
+      background: var(--royal);
+      color: #fff;
+      border-color: var(--royal);
+    }
+    .prop-btn.kefir.active { background: var(--teal); border-color: var(--teal); }
+    .prop-btn.bread.active { background: var(--green); border-color: var(--green); }
+    .prop-btn.core.active { background: var(--orange); border-color: var(--orange); }
+
+    /* Bottom Hint & Terminal Notice */
+    .bottom-hud {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 20;
+      pointer-events: none;
+      max-width: 440px;
+    }
+    .hint-card {
+      pointer-events: auto;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+    .hint-card strong { color: var(--ink); }
+
+    /* Frosted Stats Card Drawer (Opens on clicking any 3D prop) */
+    #stats-card {
+      position: fixed;
+      top: 76px;
+      right: 16px;
+      bottom: 16px;
+      width: min(460px, calc(100vw - 32px));
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateX(0);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s;
+    }
+    #stats-card.closed {
+      transform: translateX(calc(100% + 24px));
+      opacity: 0;
+      pointer-events: none;
+    }
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+    .card-kicker {
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .close-btn {
+      background: rgba(15, 23, 42, 0.07);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .close-btn:hover { background: var(--orange); color: #fff; }
+
+    /* Real Numbers Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px 20px;
+      background: rgba(244, 243, 239, 0.7);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .metric-box {
+      background: #fff;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .metric-val {
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--royal);
+    }
+    .metric-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .card-body {
+      padding: 18px 20px 28px;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #1e293b;
+    }
+    .card-body h3 {
+      font-size: 15px;
+      font-weight: 900;
+      margin: 16px 0 8px;
+      padding-left: 10px;
+      border-left: 3px solid var(--royal);
+      color: var(--ink);
+    }
+    .card-body h3.warn { border-left-color: var(--orange); color: #c2410c; }
+    .card-body h3.good { border-left-color: var(--green); color: #15803d; }
+    .card-body p { margin-bottom: 10px; }
+    .card-body ul, .card-body ol {
+      padding-left: 18px;
+      margin-bottom: 12px;
+    }
+    .card-body li { margin-bottom: 8px; }
+    .raw-label {
+      background: #0f172a;
+      color: #fde68a;
+      font-family: monospace;
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .verdict-pill {
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .qa-box {
+      background: rgba(22, 163, 74, 0.1);
+      border: 1px solid rgba(22, 163, 74, 0.3);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 14px;
+      font-weight: 700;
+      color: #14532d;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://esm.sh/three@0.170.0",
+        "three/addons/": "https://esm.sh/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <div class="top-hud">
+    <div class="glass-pill">
+      <span class="badge-orange">PREM-26 // 3D LAB</span>
+      <span class="title-main">浮島實彈解剖室 · 點擊 3D 物件睇真實數據</span>
+    </div>
+    <div class="glass-pill prop-btns">
+      <button class="prop-btn active" id="btn-milk" onclick="selectProp('milk')">1. 澳洲冷過濾無乳糖奶</button>
+      <button class="prop-btn kefir" id="btn-kefir" onclick="selectProp('kefir')">2. Lifeway 藍莓低脂 Kefir</button>
+      <button class="prop-btn bread" id="btn-bread" onclick="selectProp('bread')">3. 真·酸種麵包 Sourdough</button>
+      <button class="prop-btn core" id="btn-core" onclick="selectProp('core')">4. 抗炎總控台</button>
+    </div>
+  </div>
+
+  <div class="bottom-hud">
+    <div class="hint-card">
+      <strong>操作提示：</strong>直接點擊浮島上任何 3D 實物（牛奶盒、藍莓 Kefir 樽、切開酸種麵包、發酵麥芽汁杯、中央橙色反應堆）打開磨砂數據卡；拖曳可旋轉視角。
+    </div>
+  </div>
+
+  <aside id="stats-card">
+    <div class="card-header">
+      <div>
+        <div class="card-kicker" id="card-kicker" style="color: var(--royal);">PROP 01 // ROYAL BLUE CARTON</div>
+        <div class="card-title" id="card-title">100% Australian Cold Filtered Full Cream Milk</div>
+      </div>
+      <button class="close-btn" onclick="closeCard()" title="關閉">✕</button>
+    </div>
+    <div class="metrics-grid" id="metrics-grid"></div>
+    <div class="card-body" id="card-body"></div>
+  </aside>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+    // Real Audit Data (Strictly preserving user's exact 2026 HK Cantonese text)
+    const AUDIT_DATA = {
+      milk: {
+        kicker: "PROP 01 // 澳洲冷過濾全脂無乳糖奶",
+        kickerColor: "#1d4ed8",
+        title: "一句講晒：半真半假高階包裝底牌拆解",
+        metrics: [
+          { val: "2 樣", lbl: "表面成分數", color: "#16a34a" },
+          { val: "高 GI", lbl: "拆散乳糖後升糖", color: "#f97316" },
+          { val: "A1 酪蛋白", lbl: "腸漏刺激風險", color: "#dc2626" }
+        ],
+        html: `
+          <div class="raw-label">100% Australian cold filtered full cream milk and enzyme (lactase). Contains: Milk.</div>
+          <p>呢句嘢表面睇落乾淨到冇朋友，實際上係玩緊工藝字眼同成分表規矩嘅「半真半假」高階包裝。直接拆開三層，連同兩個角度對辯同盲點自測，幫你徹底睇穿成盒奶嘅底牌：</p>
+
+          <h3 class="good">一、好處（表面過關、好過市面九成垃圾嘅位）</h3>
+          <ul>
+            <li><strong>零化學增稠與穩定劑：</strong>成分表得兩樣嘢，冇落菜籽油、結冷膠（Gellan Gum）、卡拉膠或者人工香料，唔會用工業膠水直接刮損你條腸壁。</li>
+            <li><strong>預先拆散乳糖（加咗乳糖酶 Lactase）：</strong>工廠事先將牛奶入面嘅乳糖（Lactose）切碎做單糖，解決一般香港人飲完即刻肚痛、放屁、肚瀉嘅乳糖不耐症問題。</li>
+            <li><strong>保留全脂結構（Full Cream）：</strong>冇抽走天然乳脂同脂溶性營養（A、D、E、K2），好過啲得個水字嘅脫脂奶。</li>
+          </ul>
+
+          <h3 class="warn">二、壞處（你副偈實際承受嘅代價）</h3>
+          <ul>
+            <li><strong>升糖指數（GI）暴升，變相飲糖水：</strong>乳糖酶將原本結構較大、消化較慢嘅雙糖（乳糖），直接拆解成<strong>葡萄糖（Glucose）同半乳糖（Galactose）</strong>。就算冇額外加糖，飲落口都特別甜，一落肚極速吸收入血，血糖同胰島素即刻飆升，反而推高體內氧化壓力同慢性發炎。</li>
+            <li><strong>A1 酪蛋白原封不動：</strong>乳糖拆散咗，但牛奶入面最容易引起腸漏同免疫系統誤判發炎嘅蛋白質——尤其係商業乳牛常見嘅 <strong>A1 β-酪蛋白（A1 Beta-casein）</strong>——原封不動留喺度，一樣會刺激腸道黏膜。</li>
+          </ul>
+
+          <h3>三、隱藏位（成分表法例容許唔寫俾你睇嘅魔鬼細節）</h3>
+          <ul>
+            <li><strong>「Cold Filtered（冷過濾）」唔等於「Raw Milk（未經加熱生乳）」：</strong>冷過濾只係用物理微孔濾網隔走部分細菌、乳糖或者濃縮蛋白；<strong>出口到香港嘅商業牛奶，法例上絕大部分喺冷過濾前後依然要經過巴氏殺菌（Pasteurization）或者高溫處理</strong>。一經加熱，天然活酵素死晒、蛋白質變性，唔好以為寫住 Cold Filtered 就等於飲緊生鮮奶。</li>
+            <li><strong>「100% Australian」只代表奶源地，唔代表「100% 草飼（Grass-Finished）」：</strong>澳洲一樣有大量工廠式圈養（Feedlot）牛場，餵粟米、大豆同穀物飼料。成分表冇寫明 <code>100% Grass-Fed / Grass-Finished</code>，隻牛食穀物大，啲奶嘅 Omega-6 比例一樣偏高，抗炎價值大打折扣。</li>
+            <li><strong>乳糖酶（Enzyme）嘅提煉來源同加工助劑冇交代：</strong>成分表只寫 <code>enzyme (lactase)</code>，唔會寫明呢隻酵素係由邊種真菌或酵母發酵提煉出嚟，亦唔會寫過程中用咗咩加工助劑（Processing Aids，法例豁免唔使寫落成分表）。</li>
+          </ul>
+
+          <h3>四、兩個角度對辯與底層拆局</h3>
+          <ul>
+            <li><strong>正方（實用減害派）：</strong>喺香港超市貨架揀無可揀之下，呢盒奶成分表得兩樣嘢，零種子油、零乳化劑、零結冷膠，又保留全脂，比起市面啲加晒菜籽油同膠水嘅燕麥奶、紙包奶已經乾淨十倍，作為過渡期替代品完全收貨。</li>
+            <li><strong>反方（嚴格抗炎派）：</strong>唔好被「Cold Filtered」四個字呃到！佢依然係高溫殺菌奶，加埋乳糖酶拆散乳糖之後升糖極快，又有 A1 酪蛋白刺激腸漏。如果副偈仲喺度嚴重發炎或者要徹底清淤，飲呢盒奶一樣會推高胰島素同觸發免疫系統警報。</li>
+            <li><strong>底層邏輯拆局：</strong>買嘢唔係睇佢「有幾純天然」，係睇你副偈而家處於咩狀態。當你已經清完淤、血糖穩定、腸道屏障健康，間中用呢盒奶做食材完全冇問題（遠勝一切植物奶）；但如果你而家仲有濕疹、生痱滋、肚脹或者發炎指標高，呢盒奶嘅高升糖反應同 A1 酪蛋白依然係火上加油。</li>
+          </ul>
+
+          <h3>五、反向自測：3 條問題 check 下你識唔識睇穿奶類標籤</h3>
+          <ol>
+            <li><strong>小學雞比喻測試：</strong>點樣用「切碎方糖」或「剪斷鎖鏈」向完全唔識營養學嘅細路解釋，點解加咗乳糖酶嘅無乳糖牛奶冇加糖但飲落反而甜咗、仲令血糖飆升？</li>
+            <li><strong>真假生乳盲點：</strong>點樣用最簡單嘅出口法例常識，一眼拆穿盒面印住 <code>Cold Filtered</code> 嘅商業牛奶並唔係未經加熱嘅 Raw Milk？</li>
+            <li><strong>採購優先級排位：</strong>「① 澳洲冷過濾全脂無乳糖奶」、「② 含菜籽油及結冷膠燕麥奶」、「③ 100% 草飼全脂鮮奶」由最好到最差點排？</li>
+          </ol>
+
+          <div class="verdict-pill">
+            <strong>精明擺位總結：</strong>呢盒奶只係「減害過渡品」，唔係「抗炎修復品」。如果副偈仲喺度發炎（濕疹、生痱滋、腸漏、CRP 高），直接 Skip 呢盒奶；如果已經清完淤、血糖穩定，可以間中用佢代替普通紙包奶，並配搭優質脂肪或蛋白質拉慢升糖速度，唔好空肚當水灌。
+          </div>
+        `
+      },
+      kefir: {
+        kicker: "PROP 02 // LIFEWAY 藍莓低脂克菲爾 (1% MILKFAT, 946ML)",
+        kickerColor: "#0d9488",
+        title: "Lifeway 藍莓低脂 Kefir：12 種活菌背後嘅蔗糖與低脂陷阱",
+        metrics: [
+          { val: "12 種菌", lbl: "250-300億 CFU", color: "#0d9488" },
+          { val: "18g 糖", lbl: "每240ml (8g添加)", color: "#f97316" },
+          { val: "1% 低脂", lbl: "阻礙脂溶性吸收", color: "#dc2626" }
+        ],
+        html: `
+          <div class="raw-label">成分表（按重量由多到少排）：Pasteurized Lowfat Milk（巴氏殺菌低脂奶）、Cane Sugar（蔗糖）、Nonfat Milk（脫脂奶）、Natural Blueberry Flavor with Other Natural Flavors（天然藍莓香料及其他天然香料）、Pectin（果膠）、Fruit Juice for Color（果汁色素）、Vitamin A Palmitate（棕櫚酸維他命A）、Vitamin D3（維他命D3）、Cultures（12種活性益生菌）。</div>
+
+          <h3 class="good">一、隱藏好處與優點（點解佢好過一般乳酪飲品）</h3>
+          <ul>
+            <li><strong>有齊 12 種指定活性菌株（非單一菌種）：</strong>市面上好多平價益生菌飲品得一兩隻菌，或者淨係寫「乳酸菌」三個大字；呢支列出足足 12 種具體菌株（包括 <em>B. breve, B. lactis, B. longum, L. acidophilus, L. casei, L. plantarum, L. reuteri, L. rhamnosus</em> 等），出廠活菌量有 250 億至 300 億 CFU，菌群多樣性遠高過普通乳酪。</li>
+            <li><strong>果膠（Pectin）順便做咗益生元：</strong>佢用果膠做天然增稠而唔係卡拉膠（Carrageenan）或化學膠水，果膠本身係水溶性纖維，落到腸道可以做益生元餵肥好菌。</li>
+            <li><strong>發酵過程預先分解咗大部分乳糖：</strong>益生菌發酵時已經食走咗奶入面絕大部分乳糖，對一般乳糖不耐症嘅人嚟講，腸胃負擔輕過直接飲鮮奶。</li>
+          </ul>
+
+          <h3 class="warn">二、Marketing 唔會講嘅問題（包裝正面睇唔出嘅字眼陷阱）</h3>
+          <ul>
+            <li><strong>排第二位嘅就係「蔗糖（Cane Sugar）」：</strong>成分表排第二即係含量第二高！每 240ml 總糖分高達 <strong>18g</strong>，當中有 <strong>8g 係額外添加蔗糖</strong>。你以為自己補緊益生菌，其實每飲一杯就倒緊兩茶匙純糖落腸道，直接餵肥壞菌同念珠菌。</li>
+            <li><strong>「藍莓味」入面一粒真藍莓果肉都冇：</strong>樽面印住三粒大藍莓，但成分表入面完全冇 Blueberry Puree 或真藍莓，全部靠 <strong>Natural Flavors（天然香料）</strong> 調出味道，再用普通果汁調色。法例上「Natural Flavors」一樣可以喺實驗室用溶劑萃取合成，同真藍莓嘅花青素抗氧化完全係兩回事。</li>
+            <li><strong>「低脂 1%」係商業健康陷阱：</strong>抽走晒啲天然全脂乳脂，令到嗰啲脂溶性維他命（尤其係佢額外加落去嘅 Vitamin A Palmitate 同 Vitamin D3）冇咗油脂帶路入細胞，副偈根本吸唔入，飲咗都係白費。同時冇咗全脂緩衝，入面 18g 糖分會更快吸收入血，推高血糖同胰島素。</li>
+            <li><strong>依然係巴氏殺菌（Pasteurized）＋ 商業 A1 酪蛋白：</strong>奶源經過高溫巴氏殺菌，亦冇標明 100% 草飼（Grass-Finished）或 A2 奶源。對於腸道嚴重發炎或者有濕疹、敏感體質嘅人，商業牛奶嘅 <strong>A1 β-酪蛋白</strong>依然會刺激腸壁。</li>
+          </ul>
+
+          <h3>三、必須避開嘅壞處（點樣擺位最精明）</h3>
+          <ol>
+            <li><strong>副偈仲喺度發炎（濕疹、生痱滋、腸漏、HSCRP 高）：</strong>直接避開呢款有味低脂版。18g 糖分（加埋 8g 添加蔗糖）配 1% 低脂，一飲落肚血糖急升，糖分直接抵銷益生菌修復腸壁嘅功勞，變相邊補菌邊餵肥壞菌。</li>
+            <li><strong>如果真係要買呢個牌子，點樣揀？</strong>轉買佢同系列嘅<strong>原味全脂版（Plain Whole Milk Kefir，3.25% Milkfat）</strong>——成分表只有 <code>Pasteurized Whole Milk</code> 同 <code>Cultures</code> 兩樣嘢，零添加蔗糖、零香料、保留全脂。如果屋企已經買咗藍莓味，千祈唔好空肚當水灌，每次最多飲半杯（約 100ml），同高纖維或優質脂肪食物一齊食。</li>
+          </ol>
+        `
+      },
+      bread: {
+        kicker: "PROP 03 // 真·酸種麵包 (AUTHENTIC SOURDOUGH)",
+        kickerColor: "#16a34a",
+        title: "真正酸種麵包：18-36 小時慢發酵預先消化原型主食",
+        metrics: [
+          { val: "3 樣", lbl: "真成分上限", color: "#16a34a" },
+          { val: "18-36h", lbl: "冷發酵硬標準", color: "#1d4ed8" },
+          { val: "80% 假", lbl: "市面偽酸種比例", color: "#f97316" }
+        ],
+        html: `
+          <p><strong>講人話：</strong>真正嘅酸種麵包（Sourdough），唔係落咗酸味劑嘅「酸味方包」，而係用天然酵母同乳酸菌，經過十幾至幾十個鐘慢發酵，幫你個胃「預先消化」好嘅原型主食。</p>
+          <p>街邊麵包鋪同超市嗰啲包裝方包，全部用商業速發酵母（Commercial Yeast），兩個鐘極速發起，入面嘅麩質同抗營養素原封不動，一食落肚就刮傷腸壁、引發脹氣同發炎；真正酸種麵包行嘅係完全相反嘅路數。</p>
+
+          <h3 class="good">一、真正酸種麵包嘅 4 大核心好處（點解副偈受落）</h3>
+          <ul>
+            <li><strong>預先拆散麩質（Gluten），唔會刮傷腸壁：</strong>長時間慢發酵期間，乳酸菌產生嘅蛋白酶會將麵粉入面最難消化、最易引起腸漏同免疫系統發炎嘅麩質蛋白剪碎。所以好多平時食普通麵包會肚脹、生暗瘡、濕疹發作嘅人，食真正發酵夠鐘嘅酸種麵包反而完全冇事。</li>
+            <li><strong>清走植酸（Phytic Acid），礦物質先至吸得入：</strong>穀物外殼天生有「植酸」，會死死鎖住麵粉入面嘅鐵、鋅、鎂、鈣，令你食咗都排返出嚟，仲會刺激腸道。慢發酵產生嘅酸性環境會啟動植酸酶，分解走大部分植酸，副偈先至真正吸收到營養。</li>
+            <li><strong>升糖指數（GI）低一截，血糖唔會坐過山車：</strong>發酵過程產生嘅有機酸（乳酸同乙酸）會減慢胃部排空速度，令澱粉轉化成葡萄糖嘅速度大幅拉慢。食完唔會即刻眼瞓、腦霧，亦唔會谷高胰島素推升發炎。</li>
+            <li><strong>成份表乾淨到得 3 樣嘢：</strong>真·酸種麵包嘅成份表由頭到尾只應該得三樣嘢——<strong>麵粉、水、海鹽</strong>（靠天然培養嘅酸種酵頭發酵），零乳化劑、零改良劑、零防腐劑、零種子油。</li>
+          </ul>
+
+          <h3 class="warn">二、Marketing 唔會講嘅陷阱（市面 8 成「假酸種」）</h3>
+          <ul>
+            <li><strong>「商業酵母 ＋ 酸種粉」扮慢發酵：</strong>為咗慳時間追產量，工廠直接落商業速發酵母兩個鐘發起，再灑啲乾酸種粉或者醋酸調出陣酸味。呢種包根本冇經過長時間分解麩質同植酸，食落肚同普通方包無異。</li>
+            <li><strong>精製白麵粉（Bleached / Enriched Flour）底：</strong>用漂白精製麵粉整，營養抽乾晒，只剩純澱粉，一樣推高血糖。</li>
+            <li><strong>暗藏植物油或糖：</strong>正宗歐式酸種麵包唔需要落油同糖；如果成份表見到菜籽油、棕櫚油、砂糖或者麥芽糖漿，直接放低。</li>
+          </ul>
+
+          <h3>三、買真·酸種麵包嘅 3 條硬標準（唔會買錯）</h3>
+          <ol>
+            <li><strong>反轉睇成份表（超過 4 樣即走）：</strong>只接受麵粉（最好係石磨、有機、古老穀物或無麩質發酵粉）、水、海鹽、天然酸種（Sourdough Starter）。見到 <code>Yeast（商業酵母）</code>、<code>Improver（改良劑）</code>、<code>Emulsifier（乳化劑）</code> 即刻唔買。</li>
+            <li><strong>問清楚發酵時間：</strong>真正靠天然菌群分解完麩質同植酸，至少需要 <strong>18 至 36 小時冷發酵</strong>。問店員如果答唔出、或者話即日兩三個鐘搞掂，全部係假嘢。</li>
+            <li><strong>食法配搭要夠脂：</strong>切厚片烘香之後，搽<strong>草飼牛油（Grass-Fed Butter）、冷壓特級初榨橄欖油（EVOO）</strong>，或者配<strong>發酵乳酪（Kefir）</strong>、<strong>野生沙甸魚</strong>一齊食。優質油脂可以進一步壓低成餐嘅升糖反應，順便幫脂溶性營養帶路入細胞。</li>
+          </ol>
+
+          <div class="qa-box">
+            你平時係打算喺香港邊區買現成，定係想自己喺屋企養酵頭整？我可以再針對性拆解俾你聽。
+          </div>
+        `
+      },
+      core: {
+        kicker: "PROP 04 // 抗炎總控台 · 系統執行架構",
+        kickerColor: "#f97316",
+        title: "三大實物對比總覽與本地執行備忘",
+        metrics: [
+          { val: "100ml", lbl: "有糖Kefir上限", color: "#0d9488" },
+          { val: "18-36h", lbl: "真酸種發酵期", color: "#16a34a" },
+          { val: "0 膠水", lbl: "底層選品鐵律", color: "#f97316" }
+        ],
+        html: `
+          <p><strong>浮島三大實物一覽：</strong>點擊 3D 浮島上唔同物件，即時切換查看完整實彈數據卡：</p>
+          <ul>
+            <li><strong>皇家藍牛奶盒（左後）：</strong><code>100% Australian cold filtered full cream milk and enzyme (lactase)</code> —— 無膠無種子油，但拆散乳糖後升糖快，且非生乳、仍有 A1 酪蛋白，屬「減害過渡品」。</li>
+            <li><strong>藍綠色 Kefir 樽＋藍莓（右後）：</strong><code>Lifeway Lowfat Blueberry Kefir (1%)</code> —— 雖有 12 種活菌與果膠，但排第二位係蔗糖（18g 糖/杯），低脂更令 Vitamin A/D3 冇油脂帶路吸唔入。</li>
+            <li><strong>綠色酸種麵包＋麥芽飲品（前排）：</strong><code>Authentic Sourdough</code> —— 麵粉、水、海鹽 18-36 小時慢發酵拆散麩質與植酸，配草飼牛油或 EVOO 先至係真正抗炎主食。</li>
+          </ul>
+          <div class="verdict-pill">
+            <strong>架構備忘：</strong>本地獨立 Blender MCP 服務器（<code>ahujasid/mcp-for-blender</code>）需要喺你本機終端機安裝並連接 Blender Desktop；而家呢個網頁已經直接用純淨 Three.js 原生構建出完整可互動 3D 浮島場景，打開即自動運行。
+          </div>
+        `
+      }
+    };
+
+    // Scene Setup
+    const container = document.getElementById('canvas-wrap');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf4f3ef);
+
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 120);
+    camera.position.set(11.5, 9.8, 12.2);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0.8, 1.4, 0);
+    controls.minDistance = 7;
+    controls.maxDistance = 24;
+    controls.maxPolarAngle = Math.PI * 0.48;
+
+    // One Sun Light with Soft Shadows + Hemisphere Light
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xe2dfd5, 1.15);
+    hemiLight.position.set(0, 20, 0);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xfffcf5, 1.9);
+    sunLight.position.set(8.5, 16, 7.5);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 2048;
+    sunLight.shadow.mapSize.height = 2048;
+    sunLight.shadow.camera.near = 2;
+    sunLight.shadow.camera.far = 38;
+    const d = 9.5;
+    sunLight.shadow.camera.left = -d;
+    sunLight.shadow.camera.right = d;
+    sunLight.shadow.camera.top = d;
+    sunLight.shadow.camera.bottom = -d;
+    sunLight.shadow.bias = -0.0004;
+    sunLight.shadow.normalBias = 0.025;
+    scene.add(sunLight);
+
+    // Post-processing: RenderPass -> GTAOPass -> OutputPass
+    const composer = new EffectComposer(renderer);
+    composer.setSize(window.innerWidth, window.innerHeight);
+    composer.addPass(new RenderPass(scene, camera));
+
+    const gtaoPass = new GTAOPass(scene, camera, window.innerWidth, window.innerHeight);
+    gtaoPass.output = GTAOPass.OUTPUT.Default;
+    gtaoPass.blendIntensity = 0.65;
+    composer.addPass(gtaoPass);
+
+    composer.addPass(new OutputPass());
+
+    // Palette Materials (Off-white + Royal Blue, Teal, Green + One Bright Orange Accent)
+    const matSlab = new THREE.MeshStandardMaterial({ color: 0xe8e5dc, roughness: 0.72, metalness: 0.02 });
+    const matStep = new THREE.MeshStandardMaterial({ color: 0xfbfaf7, roughness: 0.55, metalness: 0.02 });
+    const matRoyal = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.35, metalness: 0.06 });
+    const matRoyalDark = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.4, metalness: 0.08 });
+    const matTeal = new THREE.MeshStandardMaterial({ color: 0x0d9488, roughness: 0.36, metalness: 0.05 });
+    const matTealLight = new THREE.MeshStandardMaterial({ color: 0x2dd4bf, roughness: 0.32, metalness: 0.04 });
+    const matGreen = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.45, metalness: 0.03 });
+    const matGreenCrust = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.55, metalness: 0.02 });
+    const matCream = new THREE.MeshStandardMaterial({ color: 0xfef9c3, roughness: 0.45, metalness: 0.01 });
+    const matWhite = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3, metalness: 0.02 });
+    const matOrange = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.28, metalness: 0.08 });
+
+    const clickableMeshes = [];
+    const propGroups = { milk: null, kefir: null, bread: null, core: null };
+
+    function makeBlock(parent, w, h, d, r, mat, x, y, z, propKey = null) {
+      const geo = new RoundedBoxGeometry(w, h, d, 4, Math.min(r, w * 0.45, h * 0.45, d * 0.45));
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(x, y, z);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      if (propKey) mesh.userData.propKey = propKey;
+      parent.add(mesh);
+      if (propKey) clickableMeshes.push(mesh);
+      return mesh;
+    }
+
+    // Floating Island Group
+    const island = new THREE.Group();
+    scene.add(island);
+
+    // Floating Rounded Slab Base + Under-island Rock Tiers
+    makeBlock(island, 8.4, 0.65, 8.4, 0.3, matSlab, 0, 0, 0);
+    makeBlock(island, 6.8, 0.45, 6.8, 0.22, matStep, 0, -0.52, 0);
+    makeBlock(island, 4.6, 0.4, 4.6, 0.18, matSlab, 0, -0.92, 0);
+    // Raised stage deck
+    makeBlock(island, 7.2, 0.25, 7.2, 0.14, matStep, 0, 0.42, 0);
+
+    // PROP 1: Royal Blue Milk Carton + Cold-Filter Rings + Glucose Cubes (Back-Left)
+    const milkGroup = new THREE.Group();
+    milkGroup.position.set(-1.95, 0.55, -1.75);
+    island.add(milkGroup);
+    propGroups.milk = milkGroup;
+
+    makeBlock(milkGroup, 1.75, 2.75, 1.75, 0.18, matRoyal, 0, 1.38, 0, 'milk');
+    // Gable roof & cap
+    const roof = makeBlock(milkGroup, 1.65, 0.65, 1.65, 0.12, matWhite, 0, 2.95, 0, 'milk');
+    roof.rotation.y = Math.PI / 4;
+    makeBlock(milkGroup, 0.48, 0.28, 0.48, 0.08, matRoyalDark, 0.35, 3.3, 0.35, 'milk');
+    // Clean label band on carton
+    makeBlock(milkGroup, 1.82, 0.85, 1.82, 0.08, matWhite, 0, 1.45, 0, 'milk');
+    // Orbiting lactose-split cubes
+    const milkCubes = [];
+    for (let i = 0; i < 4; i++) {
+      const c = makeBlock(milkGroup, 0.34, 0.34, 0.34, 0.08, matRoyalDark, 0, 2.1, 0, 'milk');
+      milkCubes.push(c);
+    }
+
+    // PROP 2: Teal Lifeway Kefir Bottle + Blueberry Spheres (Back-Right)
+    const kefirGroup = new THREE.Group();
+    kefirGroup.position.set(1.95, 0.55, -1.75);
+    island.add(kefirGroup);
+    propGroups.kefir = kefirGroup;
+
+    // Bottle body, shoulder, neck, cap
+    makeBlock(kefirGroup, 1.45, 2.35, 1.45, 0.42, matTeal, 0, 1.18, 0, 'kefir');
+    makeBlock(kefirGroup, 1.52, 0.85, 1.52, 0.15, matWhite, 0, 1.25, 0, 'kefir');
+    makeBlock(kefirGroup, 1.05, 0.55, 1.05, 0.28, matTealLight, 0, 2.52, 0, 'kefir');
+    makeBlock(kefirGroup, 0.68, 0.42, 0.68, 0.14, matWhite, 0, 2.95, 0, 'kefir');
+    // Blueberry cluster props beside bottle
+    const berryPositions = [[-1.05, 0.32, 0.65], [-0.72, 0.28, 1.05], [-1.18, 0.26, 1.08]];
+    const berries = berryPositions.map(([bx, by, bz]) =>
+      makeBlock(kefirGroup, 0.46, 0.44, 0.46, 0.22, matRoyalDark, bx, by, bz, 'kefir')
+    );
+
+    // PROP 3: Green Sourdough Loaf + Sliced Bread + Fermented Cup (Front-Left)
+    const breadGroup = new THREE.Group();
+    breadGroup.position.set(-1.55, 0.55, 1.85);
+    island.add(breadGroup);
+    propGroups.bread = breadGroup;
+
+    // Wooden/ceramic cutting board
+    makeBlock(breadGroup, 2.75, 0.18, 1.95, 0.08, matWhite, 0.2, 0.09, 0, 'bread');
+    // Sourdough boule (rounded green-crust artisan loaf)
+    makeBlock(breadGroup, 1.45, 0.85, 1.25, 0.42, matGreenCrust, -0.35, 0.58, -0.1, 'bread');
+    makeBlock(breadGroup, 0.95, 0.16, 0.24, 0.06, matCream, -0.35, 1.02, -0.1, 'bread');
+    // Two cut sourdough slices showing airy crumb
+    const slice1 = makeBlock(breadGroup, 0.22, 0.78, 1.08, 0.07, matCream, 0.68, 0.54, -0.08, 'bread');
+    slice1.rotation.z = -0.18;
+    const slice2 = makeBlock(breadGroup, 0.22, 0.76, 1.06, 0.07, matGreen, 1.02, 0.48, -0.05, 'bread');
+    slice2.rotation.z = -0.34;
+    // Fermented beverage cup next to sourdough
+    makeBlock(breadGroup, 0.68, 0.92, 0.68, 0.22, matTealLight, 1.15, 0.62, 0.62, 'bread');
+
+    // PROP 4: Single Bright Orange Accent Core (Front-Right Center Hub)
+    const coreGroup = new THREE.Group();
+    coreGroup.position.set(1.75, 0.55, 1.65);
+    island.add(coreGroup);
+    propGroups.core = coreGroup;
+
+    makeBlock(coreGroup, 1.55, 0.34, 1.55, 0.14, matRoyalDark, 0, 0.17, 0, 'core');
+    const orangeCore = makeBlock(coreGroup, 0.95, 0.95, 0.95, 0.24, matOrange, 0, 1.15, 0, 'core');
+    const ringSat1 = makeBlock(coreGroup, 0.28, 0.28, 0.28, 0.08, matTeal, 1.05, 1.15, 0, 'core');
+    const ringSat2 = makeBlock(coreGroup, 0.28, 0.28, 0.28, 0.08, matGreen, -1.05, 1.15, 0, 'core');
+
+    // Raycaster for Clicking Every 3D Prop
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let downPos = { x: 0, y: 0 };
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      downPos = { x: e.clientX, y: e.clientY };
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+      if (dist > 6) return; // Ignore orbit drags
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(clickableMeshes, false);
+      if (hits.length > 0 && hits[0].object.userData.propKey) {
+        window.selectProp(hits[0].object.userData.propKey);
+      }
+    });
+
+    // Hover cursor feedback
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(clickableMeshes, false);
+      renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+    });
+
+    // UI Stats Card Controller
+    let activeKey = 'milk';
+    let bounceTimer = 0;
+
+    window.selectProp = function (key) {
+      const data = AUDIT_DATA[key];
+      if (!data) return;
+      activeKey = key;
+      bounceTimer = 1.0;
+
+      document.querySelectorAll('.prop-btn').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById('btn-' + key);
+      if (btn) btn.classList.add('active');
+
+      const kickerEl = document.getElementById('card-kicker');
+      kickerEl.textContent = data.kicker;
+      kickerEl.style.color = data.kickerColor;
+      document.getElementById('card-title').textContent = data.title;
+
+      const mGrid = document.getElementById('metrics-grid');
+      mGrid.innerHTML = data.metrics.map(m => `
+        <div class="metric-box">
+          <div class="metric-val" style="color:${m.color}">${m.val}</div>
+          <div class="metric-lbl">${m.lbl}</div>
+        </div>
+      `).join('');
+
+      const bodyEl = document.getElementById('card-body');
+      bodyEl.innerHTML = data.html;
+      bodyEl.scrollTop = 0;
+
+      document.getElementById('stats-card').classList.remove('closed');
+    };
+
+    window.closeCard = function () {
+      document.getElementById('stats-card').classList.add('closed');
+    };
+
+    // Initialize default open card
+    window.selectProp('milk');
+
+    // Resize Handler
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      composer.setSize(window.innerWidth, window.innerHeight);
+      gtaoPass.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Animate Everything Continuously
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+      const t = clock.getElapsedTime();
+
+      // Gentle floating diorama levitation
+      island.position.y = Math.sin(t * 1.1) * 0.14;
+      island.rotation.y = Math.sin(t * 0.35) * 0.08;
+
+      // Milk carton lactose cubes orbiting
+      milkCubes.forEach((c, i) => {
+        const a = t * 1.6 + (i * Math.PI) / 2;
+        c.position.set(Math.cos(a) * 1.35, 2.0 + Math.sin(t * 2.2 + i) * 0.22, Math.sin(a) * 1.35);
+        c.rotation.x = t * 1.4 + i;
+        c.rotation.y = t * 1.8;
+      });
+
+      // Kefir bottle subtle bob & blueberry pulse
+      kefirGroup.children[0].rotation.y = Math.sin(t * 1.2) * 0.12;
+      berries.forEach((b, i) => {
+        b.position.y = 0.3 + Math.abs(Math.sin(t * 2.4 + i * 0.9)) * 0.14;
+      });
+
+      // Sourdough slices breathing motion
+      slice1.rotation.z = -0.18 + Math.sin(t * 1.8) * 0.06;
+      slice2.rotation.z = -0.34 + Math.cos(t * 1.8) * 0.07;
+
+      // Bright Orange Core spin & levitation
+      orangeCore.position.y = 1.18 + Math.sin(t * 2.2) * 0.16;
+      orangeCore.rotation.y = t * 1.1;
+      orangeCore.rotation.x = Math.sin(t * 1.3) * 0.25;
+      ringSat1.position.set(Math.cos(t * 2.0) * 1.1, 1.18, Math.sin(t * 2.0) * 1.1);
+      ringSat2.position.set(Math.cos(t * 2.0 + Math.PI) * 1.1, 1.18, Math.sin(t * 2.0 + Math.PI) * 1.1);
+
+      // Click selection pop animation
+      if (bounceTimer > 0) {
+        bounceTimer = Math.max(0, bounceTimer - dt * 2.5);
+        const s = 1 + Math.sin(bounceTimer * Math.PI) * 0.12;
+        Object.entries(propGroups).forEach(([k, grp]) => {
+          if (grp) grp.scale.setScalar(k === activeKey ? s : 1);
+        });
+      }
+
+      controls.update();
+      composer.render();
+    }
+
+    animate();
+  </script>
+</body>
+</html>
