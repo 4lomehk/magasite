@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15秒 3D 解剖：超加工食物（UPF）如何影響腸道與全身發炎</title>
+  <meta name="description" content="Three.js 15 秒 3D 互動動畫拆解：超加工食品（NOVA 第四級乳化劑、修飾澱粉、精製糖）如何在 24 至 48 小時改寫 38 兆腸道菌群、衝穿單細胞腸壁並引發慢性低度發炎，對比原型食物減法修復。" />
+
+  <!-- Safe WebSocket & HMR Sandbox Guard -->
+  <script>
+    (function () {
+      var OriginalWebSocket = window.WebSocket;
+      if (OriginalWebSocket) {
+        function SafeWebSocket(url, protocols) {
+          var isViteHmr =
+            (typeof protocols === 'string' && protocols.indexOf('vite-hmr') !== -1) ||
+            (Array.isArray(protocols) && protocols.indexOf('vite-hmr') !== -1) ||
+            (typeof url === 'string' && (url.indexOf('vite-hmr') !== -1 || url.indexOf(':3000') !== -1));
+          if (isViteHmr) {
+            var listeners = {};
+            var mockSocket = {
+              binaryType: 'blob', bufferedAmount: 0, extensions: '', protocol: 'vite-hmr',
+              readyState: 1, url: String(url), CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3,
+              send: function () {},
+              close: function () { mockSocket.readyState = 3; },
+              addEventListener: function (type, fn) {
+                listeners[type] = listeners[type] || [];
+                listeners[type].push(fn);
+                if (type === 'open') setTimeout(function () { try { fn({ type: 'open', target: mockSocket }); } catch (e) {} }, 0);
+              },
+              removeEventListener: function (type, fn) {
+                if (listeners[type]) listeners[type] = listeners[type].filter(function (f) { return f !== fn; });
+              },
+              dispatchEvent: function () { return true; },
+              onopen: null, onclose: null, onerror: null, onmessage: null
+            };
+            setTimeout(function () {
+              if (typeof mockSocket.onopen === 'function') { try { mockSocket.onopen({ type: 'open', target: mockSocket }); } catch (e) {} }
+            }, 0);
+            return mockSocket;
+          }
+          return new OriginalWebSocket(url, protocols);
+        }
+        SafeWebSocket.prototype = OriginalWebSocket.prototype;
+        SafeWebSocket.CONNECTING = 0; SafeWebSocket.OPEN = 1; SafeWebSocket.CLOSING = 2; SafeWebSocket.CLOSED = 3;
+        window.WebSocket = SafeWebSocket;
+      }
+      window.addEventListener('unhandledrejection', function (event) {
+        if (event && event.reason && /WebSocket/i.test(String(event.reason.message || event.reason))) {
+          event.preventDefault();
+        }
+      }, true);
+    })();
+  </script>
+
+  <!-- Three.js r170 Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', '"PingFang HK"', 'sans-serif'],
+            serif: ['"Playfair Display"', '"Noto Sans TC"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@500;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #111419;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', 'PingFang HK', sans-serif;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    #upf-dock {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #upf-dock.dock-collapsed {
+      transform: translate(-50%, calc(100% - 34px));
+    }
+    input[type="range"] {
+      accent-color: #f59e0b;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #upf-dock { transition: none; }
+    }
+  </style>
+</head>
+<body class="relative w-screen h-screen overflow-hidden select-none">
+
+  <!-- Full-Viewport Empty WebGL Mount (Zero backdrop-filter over canvas) -->
+  <div id="upf-canvas-mount" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+  <!-- WebGL Fallback -->
+  <div id="upf-webgl-fallback" class="hidden absolute inset-0 flex items-center justify-center p-6 bg-[#111419]">
+    <div class="max-w-md bg-[#1B2029] border border-amber-500/40 rounded-2xl p-6 space-y-3 text-center">
+      <div class="text-xs font-mono font-bold text-amber-400">3D UPF EXPLAINER · STATIC FALLBACK</div>
+      <h1 class="font-serif text-xl font-black text-white">超加工食品（NOVA 4）15 秒體內機制</h1>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        0–3.5s 包裝陷阱 ➔ 3.5–7.5s 24–48小時改寫38兆菌群 ➔ 7.5–11.5s 單細胞腸壁出現缺口 ➔ 11.5–15s 慢性低度發炎總掣啟動。
+      </p>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Return Strip (Clean 3-Zone) -->
+  <header class="pointer-events-none absolute top-0 left-0 right-0 z-20 px-4 sm:px-7 pt-4 flex items-start justify-between gap-4">
+    <!-- Top-Left Solid Editorial Story HUD -->
+    <div class="pointer-events-auto max-w-md bg-[#141820]/95 border border-white/15 rounded-2xl p-4 shadow-xl space-y-2">
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-mono font-bold text-amber-400">
+        <span>ULTRA-PROCESSED FOOD · 15S 3D EXPLAINER</span>
+        <span aria-hidden="true">·</span>
+        <span id="hud-act-tag" class="text-rose-400">01 · 包裝化學陷阱</span>
+      </div>
+      <h1 id="hud-title" class="font-serif text-lg sm:text-xl font-black text-white leading-snug">
+        睇落似健康嘢，成分表其實滿佈廚房唔會擺嘅化學物
+      </h1>
+      <p id="hud-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        乳化劑、修飾澱粉、人工香料、膠類屬於 NOVA 第四級超加工食物。跟住 15 秒鏡頭睇清佢點樣逐層衝擊你條腸！
+      </p>
+      <!-- 15s Visual Progress Bar -->
+      <div class="pt-1 space-y-1">
+        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 tabular-nums">
+          <span id="hud-mode-status">模式：NOVA 4 超加工食品衝擊</span>
+          <span id="hud-clock">00.0s / 15.0s</span>
+        </div>
+        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+          <div id="hud-progress-fill" class="h-full bg-amber-500 rounded-full" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top-Right Compact Back Action -->
+    <div class="pointer-events-auto flex items-center gap-2 shrink-0">
+      <a href="./prem-25.html" class="px-3.5 py-2 rounded-xl bg-[#181E28] hover:bg-[#8B0000] border border-white/15 text-xs font-bold text-slate-100 transition-colors whitespace-nowrap">
+        返回 PREM 25
+      </a>
+    </div>
+  </header>
+
+  <!-- Collapsible Bottom Control Dock (Zero Viewport Occlusion) -->
+  <div id="upf-dock" class="z-20 fixed bottom-3 left-1/2 -translate-x-1/2 w-[95vw] max-w-[920px]">
+    <div class="flex justify-center mb-1">
+      <button type="button" id="btn-toggle-dock" class="px-4 py-1 rounded-t-lg bg-[#1A202B] border border-b-0 border-amber-500/35 text-[11px] font-mono font-bold text-slate-200 hover:text-amber-300 cursor-pointer">
+        ▾ 收合 15 秒控制台 (H)
+      </button>
+    </div>
+
+    <div class="bg-[#0E1218]/95 border border-amber-500/35 rounded-2xl p-3 sm:p-3.5 shadow-2xl space-y-2.5">
+      <!-- Row 1: Scrubber + Playback Controls + Mode Toggle -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button type="button" id="btn-play-pause" class="px-3.5 py-1.5 rounded-lg bg-[#D97706] hover:bg-amber-500 text-[#111419] text-xs font-black cursor-pointer whitespace-nowrap">
+          暫停 ❚❚
+        </button>
+        <button type="button" id="btn-replay" class="px-3 py-1.5 rounded-lg bg-[#1E2532] hover:bg-[#2A3344] text-slate-100 text-xs font-bold cursor-pointer whitespace-nowrap">
+          重播 15s ↺
+        </button>
+
+        <div class="flex-1 min-w-[160px] flex items-center gap-2">
+          <input id="timeline-scrubber" type="range" min="0" max="15" step="0.05" value="0" aria-label="15 秒動畫時間軸" class="w-full cursor-pointer" />
+        </div>
+
+        <button type="button" id="btn-diet-toggle" class="px-3 py-1.5 rounded-lg bg-[#8B0000] hover:bg-red-700 text-white text-xs font-black cursor-pointer whitespace-nowrap">
+          切換：清潔原型食物（行減法）⇄
+        </button>
+      </div>
+
+      <!-- Row 2: 4 Story Acts + Reset Camera -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 font-mono text-[11px]">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-act="0" class="act-btn px-2.5 py-1 rounded-lg bg-amber-500 text-[#111419] font-black cursor-pointer">01 · UPF 陷阱 (0s)</button>
+          <button type="button" data-act="1" class="act-btn px-2.5 py-1 rounded-lg bg-[#1C222E] hover:bg-[#283142] text-slate-200 font-bold cursor-pointer">02 · 38兆菌群失衡 (4s)</button>
+          <button type="button" data-act="2" class="act-btn px-2.5 py-1 rounded-lg bg-[#1C222E] hover:bg-[#283142] text-slate-200 font-bold cursor-pointer">03 · 單細胞腸壁缺口 (8s)</button>
+          <button type="button" data-act="3" class="act-btn px-2.5 py-1 rounded-lg bg-[#1C222E] hover:bg-[#283142] text-slate-200 font-bold cursor-pointer">04 · 發炎總掣啟動 (12s)</button>
+        </div>
+        <button type="button" id="btn-reset-cam" class="px-2.5 py-1 rounded-lg bg-[#1C222E] hover:bg-[#283142] text-slate-200 font-bold cursor-pointer whitespace-nowrap">
+          跟隨鏡頭
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+    const DURATION = 15.0;
+
+    function detectSoftwareGl() {
+      try {
+        const probe = document.createElement('canvas');
+        const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+        if (!gl) return true;
+        const ext = gl.getExtension('WEBGL_debug_renderer_info');
+        const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '');
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+      } catch {
+        return true;
+      }
+    }
+
+    const mount = document.getElementById('upf-canvas-mount');
+    const fallbackEl = document.getElementById('upf-webgl-fallback');
+    const isSoftwareGl = detectSoftwareGl();
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, powerPreference: 'high-performance' });
+    } catch {
+      fallbackEl?.classList.remove('hidden');
+      throw new Error('WebGL unavailable');
+    }
+
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.shadowMap.enabled = !isSoftwareGl;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    mount.appendChild(renderer.domElement);
+
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#111419');
+    scene.fog = new THREE.FogExp2('#111419', 0.024);
+
+    // Zero-dependency RoomEnvironment reflections
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 120);
+    camera.position.set(0.5, 4.6, 11.2);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = !isSoftwareGl;
+    controls.dampingFactor = 0.06;
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.minPolarAngle = 0.35;
+    controls.maxPolarAngle = 1.42;
+    controls.target.set(0, 1.4, 0);
+
+    // Three-Point Studio Lighting Rig (Warm Key + Cool Sky Fill + Rim)
+    scene.add(new THREE.HemisphereLight(0xcbd5e1, 0x1c1917, 0.92));
+
+    const keyLight = new THREE.DirectionalLight(0xffedd5, 2.2);
+    keyLight.position.set(7, 11, 7);
+    keyLight.castShadow = !isSoftwareGl;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 32;
+    const sb = 10;
+    keyLight.shadow.camera.left = -sb;
+    keyLight.shadow.camera.right = sb;
+    keyLight.shadow.camera.top = sb;
+    keyLight.shadow.camera.bottom = -sb;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.normalBias = 0.02;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.15);
+    rimLight.position.set(-8, 6, -7);
+    scene.add(rimLight);
+
+    const gutCoreLight = new THREE.PointLight(0xf59e0b, 2.4, 14, 1.5);
+    gutCoreLight.position.set(0, 2.8, 1.2);
+    scene.add(gutCoreLight);
+
+    // Procedural Textures (SRGBColorSpace + maxAnisotropy, Zero 404s)
+    function makeCartonLabelTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#065F46';
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.fillStyle = '#ECFDF5';
+      ctx.fillRect(28, 28, 456, 456);
+      ctx.fillStyle = '#15803D';
+      ctx.fillRect(28, 28, 456, 105);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 44px "PingFang HK", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('「健康」飲品包裝', 256, 94);
+
+      ctx.fillStyle = '#991B1B';
+      ctx.font = '800 28px "JetBrains Mono", monospace';
+      ctx.fillText('NOVA 4 · ULTRA-PROCESSED', 256, 190);
+
+      ctx.fillStyle = '#1E293B';
+      ctx.font = '700 26px "PingFang HK", "Noto Sans TC", sans-serif';
+      ctx.fillText('乳化劑 · 穩定劑 · 膠體', 256, 255);
+      ctx.fillText('修飾澱粉 · 12g 游離糖', 256, 305);
+      ctx.fillText('人工香料 · 精製種子油', 256, 355);
+
+      ctx.fillStyle = '#D97706';
+      ctx.fillRect(68, 398, 376, 54);
+      ctx.fillStyle = '#111419';
+      ctx.font = '900 26px "PingFang HK", "Noto Sans TC", sans-serif';
+      ctx.fillText('屋企廚房唔會出現嘅化學物', 256, 434);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = maxAniso;
+      return tex;
+    }
+
+    function makeContactShadowTex() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(256, 256, 20, 256, 256, 240);
+      g.addColorStop(0, 'rgba(0,0,0,0.75)');
+      g.addColorStop(0.65, 'rgba(0,0,0,0.28)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 512, 512);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // Ground Stage & Contact Shadow
+    const stageGround = new THREE.Mesh(
+      new THREE.CylinderGeometry(11.5, 11.8, 0.24, 64),
+      new THREE.MeshStandardMaterial({ color: 0x161b23, roughness: 0.88, metalness: 0.08 })
+    );
+    stageGround.position.y = -0.12;
+    stageGround.receiveShadow = !isSoftwareGl;
+    scene.add(stageGround);
+
+    const contactShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(16, 12),
+      new THREE.MeshBasicMaterial({ map: makeContactShadowTex(), transparent: true, opacity: 0.65, depthWrite: false })
+    );
+    contactShadow.rotation.x = -Math.PI / 2;
+    contactShadow.position.y = 0.015;
+    scene.add(contactShadow);
+
+    // =====================================================================
+    // STAGE 1 (LEFT · -4.8): UPF PACKAGED TRAP vs WHOLE REAL FOOD (Composite Groups)
+    // =====================================================================
+    const foodOriginGroup = new THREE.Group();
+    foodOriginGroup.position.set(-4.8, 0, 0.2);
+    scene.add(foodOriginGroup);
+
+    // Pedestal
+    const foodPlinth = new THREE.Mesh(
+      new RoundedBoxGeometry(3.2, 0.36, 2.8, 3, 0.08),
+      new THREE.MeshStandardMaterial({ color: 0x1f2633, roughness: 0.72, metalness: 0.2 })
+    );
+    foodPlinth.position.y = 0.18;
+    foodPlinth.castShadow = !isSoftwareGl;
+    foodPlinth.receiveShadow = !isSoftwareGl;
+    foodOriginGroup.add(foodPlinth);
+
+    // A. Composite NOVA 4 Carton + Foil Pouch + Floating Additive Cubes
+    const upfPackGroup = new THREE.Group();
+    upfPackGroup.position.set(0, 0.36, 0);
+    foodOriginGroup.add(upfPackGroup);
+
+    const cartonBody = new THREE.Mesh(
+      new RoundedBoxGeometry(1.15, 1.85, 0.85, 3, 0.06),
+      new THREE.MeshPhysicalMaterial({ color: 0xf8fafc, roughness: 0.24, clearcoat: 0.9, metalness: 0.04 })
+    );
+    cartonBody.position.set(-0.35, 0.92, 0);
+    cartonBody.castShadow = !isSoftwareGl;
+
+    const cartonFace = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.04, 1.66),
+      new THREE.MeshStandardMaterial({ map: makeCartonLabelTexture(), roughness: 0.35, polygonOffset: true, polygonOffsetFactor: -1 })
+    );
+    cartonFace.position.set(-0.35, 0.94, 0.43);
+
+    const cartonTop = new THREE.Mesh(
+      new RoundedBoxGeometry(1.12, 0.28, 0.72, 2, 0.04),
+      new THREE.MeshStandardMaterial({ color: 0x065f46, roughness: 0.42 })
+    );
+    cartonTop.position.set(-0.35, 1.94, 0);
+
+    const capSpout = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.14, 0.16, 0.18, 16),
+      new THREE.MeshPhysicalMaterial({ color: 0xef4444, roughness: 0.2, clearcoat: 1 })
+    );
+    capSpout.position.set(-0.2, 2.14, 0.12);
+
+    // Glossy Snack Foil Pouch alongside carton
+    const foilPouch = new THREE.Mesh(
+      new RoundedBoxGeometry(0.82, 1.32, 0.32, 4, 0.09),
+      new THREE.MeshPhysicalMaterial({ color: 0xd97706, metalness: 0.78, roughness: 0.22, clearcoat: 0.9 })
+    );
+    foilPouch.position.set(0.68, 0.68, 0.22);
+    foilPouch.rotation.y = -0.3;
+    foilPouch.castShadow = !isSoftwareGl;
+
+    // 4 Floating Chemical Additive Molecules (Emulsifier, Modified Starch, Sugar Crystal, Gum)
+    const additiveNodes = [];
+    const addColors = [0xf43f5e, 0xf59e0b, 0xa855f7, 0xec4899];
+    for (let i = 0; i < 4; i++) {
+      const m = new THREE.Mesh(
+        i % 2 === 0 ? new THREE.OctahedronGeometry(0.18, 0) : new THREE.TorusGeometry(0.14, 0.05, 8, 18),
+        new THREE.MeshStandardMaterial({
+          color: addColors[i],
+          emissive: addColors[i],
+          emissiveIntensity: 0.45,
+          roughness: 0.25,
+          metalness: 0.5,
+        })
+      );
+      m.position.set(-0.6 + i * 0.42, 2.55 + (i % 2) * 0.25, 0.2);
+      upfPackGroup.add(m);
+      additiveNodes.push(m);
+    }
+    upfPackGroup.add(cartonBody, cartonFace, cartonTop, capSpout, foilPouch);
+
+    // B. Whole Real Food Alternative (Shown when Diet Mode switches to Clean Whole Food)
+    const wholeFoodGroup = new THREE.Group();
+    wholeFoodGroup.position.set(0, 0.36, 0);
+    wholeFoodGroup.visible = false;
+    foodOriginGroup.add(wholeFoodGroup);
+
+    const ceramicBowl = new THREE.Mesh(
+      new THREE.LatheGeometry([
+        new THREE.Vector2(0.01, 0), new THREE.Vector2(0.42, 0.04),
+        new THREE.Vector2(0.88, 0.48), new THREE.Vector2(0.92, 0.82), new THREE.Vector2(0.84, 0.82)
+      ], 28),
+      new THREE.MeshPhysicalMaterial({ color: 0xfaf8f2, roughness: 0.35, clearcoat: 0.7 })
+    );
+    ceramicBowl.castShadow = !isSoftwareGl;
+    const greensA = new THREE.Mesh(new THREE.DodecahedronGeometry(0.36, 1), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.72 }));
+    greensA.position.set(-0.24, 0.72, 0.08);
+    const greensB = new THREE.Mesh(new THREE.DodecahedronGeometry(0.3, 1), new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.65 }));
+    greensB.position.set(0.28, 0.68, -0.06);
+    const oilCruet = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.14, 0.22, 1.05, 18),
+      new THREE.MeshPhysicalMaterial({ color: 0xeab308, roughness: 0.14, clearcoat: 1 })
+    );
+    oilCruet.position.set(0.86, 0.54, -0.2);
+    wholeFoodGroup.add(ceramicBowl, greensA, greensB, oilCruet);
+
+    // =====================================================================
+    // STAGE 2 & 3 (CENTER · 0): 38-TRILLION MICROBIOME + 1-CELL TIGHT-JUNCTION WALL
+    // =====================================================================
+    const gutWallGroup = new THREE.Group();
+    gutWallGroup.position.set(0.2, 0, 0);
+    scene.add(gutWallGroup);
+
+    // Submucosal Bloodstream Vessel Bed (Bottom Layer, Y = 0.02..0.55)
+    const bloodBed = new THREE.Mesh(
+      new RoundedBoxGeometry(6.8, 0.42, 3.0, 3, 0.08),
+      new THREE.MeshStandardMaterial({ color: 0x450a0a, roughness: 0.6, metalness: 0.15 })
+    );
+    bloodBed.position.y = 0.22;
+    bloodBed.receiveShadow = !isSoftwareGl;
+    gutWallGroup.add(bloodBed);
+
+    const bloodChannelMat = new THREE.MeshStandardMaterial({
+      color: 0x991b1b,
+      emissive: 0x7f1d1d,
+      emissiveIntensity: 0.35,
+      roughness: 0.3,
+    });
+    const bloodChannel = new THREE.Mesh(new RoundedBoxGeometry(6.5, 0.18, 2.3, 2, 0.05), bloodChannelMat);
+    bloodChannel.position.y = 0.44;
+    gutWallGroup.add(bloodChannel);
+
+    // Single-Cell Epithelial Tight-Junction Wall (10 Composite Mucosal Cells + Junction Bridges)
+    const numCells = 9;
+    const epiCells = [];
+    const tightJunctions = [];
+    const cellMatBase = new THREE.MeshPhysicalMaterial({
+      color: 0xfda4af,
+      roughness: 0.28,
+      metalness: 0.04,
+      clearcoat: 0.65,
+    });
+
+    for (let i = 0; i < numCells; i++) {
+      const cx = -2.8 + i * 0.7;
+      const cellGrp = new THREE.Group();
+
+      // Columnar Epithelial Cell Body (1 cell thick!)
+      const cellGeo = new RoundedBoxGeometry(0.6, 1.18, 1.35, 3, 0.12);
+      const cellMesh = new THREE.Mesh(cellGeo, cellMatBase.clone());
+      cellMesh.position.y = 1.15;
+      cellMesh.castShadow = !isSoftwareGl;
+      cellMesh.receiveShadow = !isSoftwareGl;
+
+      // Apical Microvilli Tufts on top of each cell
+      for (let v = -1; v <= 1; v++) {
+        const villus = new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.065, 0.24, 4, 8),
+          new THREE.MeshStandardMaterial({ color: 0xfb7185, roughness: 0.42 })
+        );
+        villus.position.set(v * 0.16, 1.84, (i % 2 === 0 ? 0.18 : -0.18));
+        cellGrp.add(villus);
+      }
+
+      // Cell Nucleus visible inside
+      const nucleus = new THREE.Mesh(
+        new THREE.SphereGeometry(0.16, 12, 12),
+        new THREE.MeshStandardMaterial({ color: 0x9d174d, roughness: 0.5 })
+      );
+      nucleus.position.set(0, 1.05, 0.52);
+
+      cellGrp.add(cellMesh, nucleus);
+      cellGrp.position.x = cx;
+      gutWallGroup.add(cellGrp);
+      epiCells.push({ grp: cellGrp, baseX: cx, cellMesh, idx: i });
+
+      // Tight-Junction Protein Seal Bridge between adjacent cells
+      if (i < numCells - 1) {
+        const jMat = new THREE.MeshStandardMaterial({
+          color: 0x2dd4bf,
+          emissive: 0x14b8a6,
+          emissiveIntensity: 0.6,
+          roughness: 0.25,
+        });
+        const bridge = new THREE.Mesh(new RoundedBoxGeometry(0.18, 0.18, 1.15, 2, 0.04), jMat);
+        bridge.position.set(cx + 0.35, 1.56, 0);
+        gutWallGroup.add(bridge);
+        tightJunctions.push({ mesh: bridge, mat: jMat, idx: i });
+      }
+    }
+
+    // InstancedMesh 1: 38-Trillion Microbiome Swarm Floating Above Villi (60 instances, Zero GC!)
+    const microbeCount = 64;
+    const microbeGeo = new THREE.CapsuleGeometry(0.075, 0.18, 4, 8);
+    const microbeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.32, metalness: 0.12 });
+    const microbeInst = new THREE.InstancedMesh(microbeGeo, microbeMat, microbeCount);
+    microbeInst.frustumCulled = false;
+    gutWallGroup.add(microbeInst);
+
+    const microbeSeeds = Array.from({ length: microbeCount }, (_, i) => ({
+      x: -3.0 + (i / microbeCount) * 6.0 + Math.sin(i * 1.9) * 0.35,
+      y: 2.35 + (i % 5) * 0.26,
+      z: Math.cos(i * 2.3) * 0.85,
+      phase: i * 0.61,
+      scale: 0.78 + (i % 4) * 0.14,
+      isBeneficial: i % 3 !== 0,
+    }));
+
+    // =====================================================================
+    // PATH & FLOW PARTICLES: DIGESTIVE STREAM + LPS LEAKAGE TO SYSTEMIC FLAME
+    // =====================================================================
+    // Curve from UPF Carton (-4.8, 2.1, 0) -> Over Gut Barrier (0.2, 2.4, 0) -> Breach Gap (0.35, 0.55, 0) -> Immune Sentinel (+5.2, 1.6, 0)
+    const breachCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-4.2, 2.0, 0.2),
+      new THREE.Vector3(-2.1, 2.65, 0.1),
+      new THREE.Vector3(0.25, 2.35, 0.0),
+      new THREE.Vector3(0.35, 0.55, 0.0),
+      new THREE.Vector3(2.8, 0.52, 0.0),
+      new THREE.Vector3(5.2, 1.45, 0.0),
+    ]);
+    const pathTubeMat = new THREE.MeshStandardMaterial({
+      color: 0xf59e0b,
+      emissive: 0xb45309,
+      emissiveIntensity: 0.35,
+      transparent: true,
+      opacity: 0.42,
+      roughness: 0.3,
+    });
+    const pathTube = new THREE.Mesh(new THREE.TubeGeometry(breachCurve, 64, 0.055, 8, false), pathTubeMat);
+    scene.add(pathTube);
+
+    // InstancedMesh 2: Streaming Additive / LPS Fragments along Curve (40 instances)
+    const flowCount = 40;
+    const flowGeo = new THREE.IcosahedronGeometry(0.095, 0);
+    const flowMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.28, metalness: 0.2 });
+    const flowInst = new THREE.InstancedMesh(flowGeo, flowMat, flowCount);
+    flowInst.frustumCulled = false;
+    scene.add(flowInst);
+
+    // =====================================================================
+    // STAGE 4 (RIGHT · +5.4): IMMUNE SENTINEL & CHRONIC INFLAMMATION BEACON
+    // =====================================================================
+    const immuneGroup = new THREE.Group();
+    immuneGroup.position.set(5.4, 0, 0);
+    scene.add(immuneGroup);
+
+    const immuneBase = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.35, 1.5, 0.32, 24),
+      new THREE.MeshStandardMaterial({ color: 0x1f2633, roughness: 0.65, metalness: 0.3 })
+    );
+    immuneBase.position.y = 0.16;
+    immuneGroup.add(immuneBase);
+
+    const sentinelCoreMat = new THREE.MeshStandardMaterial({
+      color: 0x10b981,
+      emissive: 0x059669,
+      emissiveIntensity: 0.5,
+      roughness: 0.22,
+      metalness: 0.4,
+    });
+    const sentinelCore = new THREE.Mesh(new THREE.IcosahedronGeometry(0.68, 1), sentinelCoreMat);
+    sentinelCore.position.y = 1.65;
+    sentinelCore.castShadow = !isSoftwareGl;
+    immuneGroup.add(sentinelCore);
+
+    const shieldRingMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      emissive: 0x0284c7,
+      emissiveIntensity: 0.45,
+      metalness: 0.85,
+      roughness: 0.2,
+    });
+    const shieldRingA = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.055, 10, 32), shieldRingMat);
+    shieldRingA.position.y = 1.65;
+    const shieldRingB = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.04, 10, 32), shieldRingMat);
+    shieldRingB.position.y = 1.65;
+    shieldRingB.rotation.x = Math.PI / 3;
+    immuneGroup.add(shieldRingA, shieldRingB);
+
+    // =====================================================================
+    // 15-SECOND STORYBOARD STATE & CONTROLS
+    // =====================================================================
+    const ACTS = [
+      {
+        time: 0.0,
+        tag: '01 · 包裝化學陷阱 (0–3.5s)',
+        title: '你以為好健康？NOVA 4 超加工食品滿佈廚房唔會擺嘅化學物',
+        desc: '乳化劑、修飾澱粉、人工香料、膠類同精製糖，令紙包飲品擺幾個禮拜都唔壞，同時準備衝擊你條腸！',
+        camPos: new THREE.Vector3(-4.2, 3.8, 7.2),
+        lookAt: new THREE.Vector3(-4.6, 1.45, 0.1),
+      },
+      {
+        time: 4.0,
+        tag: '02 · 24–48 小時菌群失衡 (3.5–7.5s)',
+        title: '只要 24 至 48 小時，超加工食物就夠膽改寫 38 兆腸道菌群',
+        desc: '唔使食幾個月爛嘢！有害細菌同乳化劑迅速吞噬有益菌群空間，腸道微生態開始失守。',
+        camPos: new THREE.Vector3(-0.3, 4.2, 6.8),
+        lookAt: new THREE.Vector3(0.2, 2.2, 0),
+      },
+      {
+        time: 8.0,
+        tag: '03 · 單細胞腸壁穿窿 (7.5–11.5s)',
+        title: '得一個細胞咁薄嘅腸壁出現缺口，死菌碎片 LPS 漏晒入血',
+        desc: '緊密連接（Tight Junction）被乳化劑拆開，本來隔住毒素嘅單細胞防線即時開出裂縫。',
+        camPos: new THREE.Vector3(0.4, 2.2, 4.9),
+        lookAt: new THREE.Vector3(0.35, 1.2, 0),
+      },
+      {
+        time: 12.0,
+        tag: '04 · 發炎總掣長開 vs 行減法修復 (11.5–15s)',
+        title: '免疫系統以為著火拉響警報，順手拖垮睡眠與專注力',
+        desc: '熄唔到嘅慢性低度發炎 24 小時暗燒！唯一出路：即刻行減法，反轉成分表踢走超加工食物。',
+        camPos: new THREE.Vector3(1.6, 4.8, 11.4),
+        lookAt: new THREE.Vector3(0.8, 1.45, 0),
+      },
+    ];
+
+    const state = {
+      currentTime: 0,
+      playing: true,
+      wholeFoodMode: false,
+      userOrbit: false,
+      activeAct: 0,
+      contextLost: false,
+    };
+
+    const hudActTag = document.getElementById('hud-act-tag');
+    const hudTitle = document.getElementById('hud-title');
+    const hudDesc = document.getElementById('hud-desc');
+    const hudClock = document.getElementById('hud-clock');
+    const hudModeStatus = document.getElementById('hud-mode-status');
+    const hudProgressFill = document.getElementById('hud-progress-fill');
+    const scrubber = document.getElementById('timeline-scrubber');
+    const btnPlayPause = document.getElementById('btn-play-pause');
+    const btnDietToggle = document.getElementById('btn-diet-toggle');
+    const dock = document.getElementById('upf-dock');
+    const btnToggleDock = document.getElementById('btn-toggle-dock');
+
+    function getActIndex(t) {
+      if (t < 3.5) return 0;
+      if (t < 7.5) return 1;
+      if (t < 11.5) return 2;
+      return 3;
+    }
+
+    function syncUI(forceAct = false) {
+      const actIdx = getActIndex(state.currentTime);
+      if (forceAct || actIdx !== state.activeAct) {
+        state.activeAct = actIdx;
+        const a = ACTS[actIdx];
+        if (hudActTag) {
+          hudActTag.textContent = state.wholeFoodMode ? '行減法模式 · 原型食物修復腸壁' : a.tag;
+          hudActTag.className = state.wholeFoodMode ? 'text-emerald-400' : (actIdx >= 2 ? 'text-rose-400' : 'text-amber-300');
+        }
+        if (hudTitle) {
+          hudTitle.textContent = state.wholeFoodMode
+            ? '反轉成分表踢走 NOVA 4！原型食物重新鎖緊單細胞腸壁'
+            : a.title;
+        }
+        if (hudDesc) {
+          hudDesc.textContent = state.wholeFoodMode
+            ? '戒精製種子油、乳化劑與游離糖後，益生菌回升，緊密連接重新閉合，血液 LPS 漏電與免疫警報即時降溫！'
+            : a.desc;
+        }
+        document.querySelectorAll('.act-btn').forEach((btn) => {
+          const bIdx = Number(btn.getAttribute('data-act'));
+          btn.className = bIdx === actIdx
+            ? 'act-btn px-2.5 py-1 rounded-lg bg-amber-500 text-[#111419] font-black cursor-pointer'
+            : 'act-btn px-2.5 py-1 rounded-lg bg-[#1C222E] hover:bg-[#283142] text-slate-200 font-bold cursor-pointer';
+        });
+      }
+
+      if (hudClock) hudClock.textContent = `${state.currentTime.toFixed(1).padStart(4, '0')}s / 15.0s`;
+      if (hudProgressFill) {
+        hudProgressFill.style.width = `${(state.currentTime / DURATION) * 100}%`;
+        hudProgressFill.className = state.wholeFoodMode ? 'h-full bg-emerald-400 rounded-full' : 'h-full bg-amber-500 rounded-full';
+      }
+      if (scrubber && document.activeElement !== scrubber) {
+        scrubber.value = state.currentTime.toFixed(2);
+      }
+    }
+
+    btnPlayPause?.addEventListener('click', () => {
+      state.playing = !state.playing;
+      btnPlayPause.textContent = state.playing ? '暫停 ❚❚' : '繼續播放 ▶';
+    });
+
+    document.getElementById('btn-replay')?.addEventListener('click', () => {
+      state.currentTime = 0;
+      state.playing = true;
+      state.userOrbit = false;
+      if (btnPlayPause) btnPlayPause.textContent = '暫停 ❚❚';
+      syncUI(true);
+    });
+
+    scrubber?.addEventListener('input', (e) => {
+      state.currentTime = Number(e.target.value);
+      state.playing = false;
+      if (btnPlayPause) btnPlayPause.textContent = '繼續播放 ▶';
+      syncUI(true);
+    });
+
+    btnDietToggle?.addEventListener('click', () => {
+      state.wholeFoodMode = !state.wholeFoodMode;
+      upfPackGroup.visible = !state.wholeFoodMode;
+      wholeFoodGroup.visible = state.wholeFoodMode;
+      btnDietToggle.textContent = state.wholeFoodMode
+        ? '切回：NOVA 4 超加工衝擊 ⇄'
+        : '切換：清潔原型食物（行減法）⇄';
+      btnDietToggle.className = state.wholeFoodMode
+        ? 'px-3 py-1.5 rounded-lg bg-[#15803D] hover:bg-emerald-700 text-white text-xs font-black cursor-pointer whitespace-nowrap'
+        : 'px-3 py-1.5 rounded-lg bg-[#8B0000] hover:bg-red-700 text-white text-xs font-black cursor-pointer whitespace-nowrap';
+      if (hudModeStatus) {
+        hudModeStatus.textContent = state.wholeFoodMode ? '模式：清潔原型食物（行減法修復）' : '模式：NOVA 4 超加工食品衝擊';
+      }
+      syncUI(true);
+    });
+
+    document.querySelectorAll('.act-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-act'));
+        state.currentTime = ACTS[idx].time;
+        state.userOrbit = false;
+        syncUI(true);
+      });
+    });
+
+    document.getElementById('btn-reset-cam')?.addEventListener('click', () => {
+      state.userOrbit = false;
+    });
+
+    btnToggleDock?.addEventListener('click', () => {
+      const collapsed = dock?.classList.toggle('dock-collapsed');
+      btnToggleDock.textContent = collapsed ? '▴ 展開 15 秒控制台 (H)' : '▾ 收合 15 秒控制台 (H)';
+    });
+    window.addEventListener('keydown', (e) => {
+      if ((e.key === 'h' || e.key === 'H') && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')) {
+        btnToggleDock?.click();
+      }
+    });
+
+    controls.addEventListener('start', () => { state.userOrbit = true; });
+    renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); state.contextLost = true; });
+    renderer.domElement.addEventListener('webglcontextrestored', () => { state.contextLost = false; });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    });
+
+    // Zero-GC Math Helpers
+    const _dummy = new THREE.Object3D();
+    const _ptPos = new THREE.Vector3();
+    const _col = new THREE.Color();
+    const _camGoal = new THREE.Vector3();
+    const _lookGoal = new THREE.Vector3();
+
+    function smoothStep01(x) {
+      const c = Math.min(1, Math.max(0, x));
+      return c * c * (3 - 2 * c);
+    }
+
+    let lastTime = performance.now();
+    let frameId = 0;
+
+    function afterDraw(cb) {
+      const gl = renderer.getContext();
+      if (!gl || typeof gl.fenceSync !== 'function') {
+        frameId = window.setTimeout(cb, 80);
+        return;
+      }
+      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
+      const poll = () => {
+        const st = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+        if (st === gl.UNSIGNALED) frameId = window.setTimeout(poll, 5);
+        else {
+          if (sync) gl.deleteSync(sync);
+          frameId = window.setTimeout(cb, 80);
+        }
+      };
+      frameId = window.setTimeout(poll, 5);
+    }
+
+    function tick() {
+      const now = performance.now();
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (state.playing && !prefersReducedMotion) {
+        state.currentTime = (state.currentTime + dt) % DURATION;
+        syncUI(false);
+      }
+
+      if (!state.contextLost) {
+        const tSec = state.currentTime;
+        const heal = state.wholeFoodMode;
+
+        // Normalized stage intensities (0..1)
+        const dysbiosisP = heal ? 0.0 : smoothStep01((tSec - 3.5) / 3.5);
+        const breachP = heal ? 0.0 : smoothStep01((tSec - 7.5) / 2.5);
+        const flameP = heal ? 0.0 : smoothStep01((tSec - 11.2) / 2.5);
+
+        // 1. Animate Food Pedestal & Additive Molecules
+        if (!prefersReducedMotion) {
+          upfPackGroup.rotation.y = Math.sin(tSec * 0.7) * 0.18;
+          wholeFoodGroup.rotation.y = Math.sin(tSec * 0.6) * 0.22;
+          additiveNodes.forEach((n, idx) => {
+            n.rotation.y += dt * 1.4;
+            n.rotation.x += dt * 0.8;
+            n.position.y = 2.55 + Math.sin(tSec * 2.4 + idx) * 0.12;
+          });
+        }
+
+        // 2. Animate 38-Trillion Microbiome Swarm (Teal/Emerald beneficial vs Red/Amber dysbiosis)
+        for (let i = 0; i < microbeCount; i++) {
+          const m = microbeSeeds[i];
+          const jitter = prefersReducedMotion ? 0 : Math.sin(tSec * 2.2 + m.phase) * 0.12;
+          _dummy.position.set(m.x + jitter * 0.6, m.y + jitter, m.z);
+          _dummy.rotation.set(tSec * 0.5 + m.phase, m.phase, 0);
+          const dieOff = (!heal && m.isBeneficial) ? (1 - dysbiosisP * 0.72) : 1.0;
+          _dummy.scale.setScalar(m.scale * dieOff);
+          _dummy.updateMatrix();
+          microbeInst.setMatrixAt(i, _dummy.matrix);
+
+          if (heal || (m.isBeneficial && dysbiosisP < 0.45)) {
+            _col.setHex(i % 2 === 0 ? 0x10b981 : 0x2dd4bf);
+          } else {
+            _col.setHex(i % 2 === 0 ? 0xf59e0b : 0xf43f5e);
+          }
+          microbeInst.setColorAt(i, _col);
+        }
+        microbeInst.instanceMatrix.needsUpdate = true;
+        if (microbeInst.instanceColor) microbeInst.instanceColor.needsUpdate = true;
+
+        // 3. Animate Single-Cell Tight-Junction Wall Breach (cells #3, #4, #5 separate to let LPS leak)
+        epiCells.forEach((cell) => {
+          const gapShift = cell.idx <= 3 ? -breachP * 0.36 : cell.idx >= 5 ? breachP * 0.36 : 0;
+          cell.grp.position.x = THREE.MathUtils.damp(cell.grp.position.x, cell.baseX + gapShift, 6, dt);
+          cell.cellMesh.material.color.setHex(heal ? 0xfda4af : (breachP > 0.35 ? 0xfb7185 : 0xfda4af));
+        });
+
+        tightJunctions.forEach((tj) => {
+          const isBreachZone = tj.idx === 3 || tj.idx === 4;
+          const targetScale = (isBreachZone && !heal) ? Math.max(0.02, 1 - breachP) : 1.0;
+          tj.mesh.scale.setScalar(THREE.MathUtils.damp(tj.mesh.scale.x, targetScale, 7, dt));
+          tj.mat.color.setHex(heal ? 0x2dd4bf : (breachP > 0.35 ? 0xef4444 : 0x2dd4bf));
+          tj.mat.emissive.setHex(heal ? 0x14b8a6 : (breachP > 0.35 ? 0xb91c1c : 0x14b8a6));
+        });
+
+        // 4. Streaming Particle Flow along Digestive -> Bloodstream -> Immune Sentinel Curve
+        pathTubeMat.color.setHex(heal ? 0x10b981 : 0xf59e0b);
+        pathTubeMat.emissive.setHex(heal ? 0x059669 : 0xb45309);
+        for (let i = 0; i < flowCount; i++) {
+          const u = ((i / flowCount) + tSec * 0.085) % 1;
+          const maxReach = heal ? 0.44 : (tSec < 3.5 ? 0.38 : tSec < 7.5 ? 0.56 : 1.0);
+          const visible = u <= maxReach;
+          breachCurve.getPointAt(u, _ptPos);
+          _dummy.position.copy(_ptPos);
+          _dummy.rotation.set(tSec + i, tSec * 0.7, 0);
+          _dummy.scale.setScalar(visible ? (u > 0.52 ? 1.18 : 0.9) : 0.0001);
+          _dummy.updateMatrix();
+          flowInst.setMatrixAt(i, _dummy.matrix);
+          _col.setHex(heal ? 0x34d399 : (u > 0.5 ? 0xef4444 : 0xfbbf24));
+          flowInst.setColorAt(i, _col);
+        }
+        flowInst.instanceMatrix.needsUpdate = true;
+        if (flowInst.instanceColor) flowInst.instanceColor.needsUpdate = true;
+
+        // 5. Immune Sentinel Beacon (Calm Teal vs Inflamed Crimson Alarm)
+        const alarm = !heal && flameP > 0.25;
+        sentinelCoreMat.color.setHex(alarm ? 0xef4444 : 0x10b981);
+        sentinelCoreMat.emissive.setHex(alarm ? 0xdc2626 : 0x059669);
+        sentinelCoreMat.emissiveIntensity = alarm ? 0.6 + flameP * 0.7 : 0.4;
+        shieldRingMat.color.setHex(alarm ? 0xf97316 : 0x38bdf8);
+        gutCoreLight.color.setHex(alarm ? 0xef4444 : 0xf59e0b);
+
+        if (!prefersReducedMotion) {
+          sentinelCore.rotation.y += dt * (alarm ? 2.1 : 0.65);
+          sentinelCore.scale.setScalar(alarm ? 1.0 + Math.sin(tSec * 8) * 0.1 * flameP : 1.0);
+          shieldRingA.rotation.y += dt * (alarm ? 2.4 : 0.7);
+          shieldRingB.rotation.z -= dt * (alarm ? 2.0 : 0.6);
+        }
+
+        // 6. Smooth Camera Choreography Across 4 Acts (Unless User Manually Orbits)
+        if (!state.userOrbit) {
+          const act = ACTS[getActIndex(tSec)];
+          _camGoal.copy(act.camPos);
+          if (!prefersReducedMotion) {
+            _camGoal.x += Math.sin(tSec * 0.55) * 0.45;
+          }
+          _lookGoal.copy(act.lookAt);
+
+          camera.position.x = THREE.MathUtils.damp(camera.position.x, _camGoal.x, 3.2, dt);
+          camera.position.y = THREE.MathUtils.damp(camera.position.y, _camGoal.y, 3.2, dt);
+          camera.position.z = THREE.MathUtils.damp(camera.position.z, _camGoal.z, 3.2, dt);
+          controls.target.x = THREE.MathUtils.damp(controls.target.x, _lookGoal.x, 3.5, dt);
+          controls.target.y = THREE.MathUtils.damp(controls.target.y, _lookGoal.y, 3.5, dt);
+          controls.target.z = THREE.MathUtils.damp(controls.target.z, _lookGoal.z, 3.5, dt);
+        }
+
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      if (isSoftwareGl) afterDraw(tick);
+      else frameId = requestAnimationFrame(tick);
+    }
+
+    syncUI(true);
+    tick();
+  </script>
+</body>
+</html>
