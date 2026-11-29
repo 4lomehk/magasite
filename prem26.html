@@ -1,9 +1,22 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
+  <!-- thumbnail --> 
+  <head>
+  <meta property="og:title" content="PREM 26 · 慢性低度發炎 × 四大元兇實彈拆局">
+  <meta property="og:description" content="由脾虛寒濕塞到慢性低度發炎：講人話拆解 NOVA 超加工、久坐、內臟脂肪與熬夜四大元兇。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magasite.pages.dev/prem-26">
+  <meta property="og:image" content="https://magasite.pages.dev/images/prem26.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="慢性低度發炎 × 四大元兇實彈拆局">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://magasite.pages.dev/images/prem26.png">
+  </head>    
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PREM-26 // 3D 實彈解剖浮島 · 抗炎食物標籤拆局</title>
+  <title>PREM-26 // 實彈解剖浮島 · 抗炎食物標籤拆局</title>
   <style>
     :root {
       --bg: #f4f3ef;
@@ -281,12 +294,12 @@
 
   <div class="top-hud">
     <div class="glass-pill">
-      <span class="badge-orange">PREM-26 // 3D LAB</span>
-      <span class="title-main">浮島實彈解剖室 · 點擊 3D 物件睇真實數據</span>
+      <span class="badge-orange">PREM-26 // LAB</span>
+      <span class="title-main">浮島實彈解剖室 · 點擊物件睇真實數據</span>
     </div>
     <div class="glass-pill prop-btns">
       <button class="prop-btn active" id="btn-milk" onclick="selectProp('milk')">1. 澳洲冷過濾無乳糖奶</button>
-      <button class="prop-btn kefir" id="btn-kefir" onclick="selectProp('kefir')">2. Lifeway 藍莓低脂 Kefir</button>
+      <button class="prop-btn kefir" id="btn-kefir" onclick="selectProp('kefir')">2. xxx 藍莓低脂 Kefir</button>
       <button class="prop-btn bread" id="btn-bread" onclick="selectProp('bread')">3. 真·酸種麵包 Sourdough</button>
       <button class="prop-btn core" id="btn-core" onclick="selectProp('core')">4. 抗炎總控台</button>
     </div>
@@ -294,7 +307,7 @@
 
   <div class="bottom-hud">
     <div class="hint-card">
-      <strong>操作提示：</strong>直接點擊浮島上任何 3D 實物（牛奶盒、藍莓 Kefir 樽、切開酸種麵包、發酵麥芽汁杯、中央橙色反應堆）打開磨砂數據卡；拖曳可旋轉視角。
+      <strong>操作提示：</strong>直接點擊浮島上任何  . 實物（牛奶盒、藍莓 Kefir 樽、切開酸種麵包、發酵麥芽汁杯、中央橙色反應堆）打開磨砂數據卡；拖曳可旋轉視角。
     </div>
   </div>
 
@@ -457,14 +470,14 @@
           { val: "0 膠水", lbl: "底層選品鐵律", color: "#f97316" }
         ],
         html: `
-          <p><strong>浮島三大實物一覽：</strong>點擊 3D 浮島上唔同物件，即時切換查看完整實彈數據卡：</p>
+          <p><strong>浮島三大實物一覽：</strong>點擊 浮島上唔同物件，即時切換查看完整實彈數據卡：</p>
           <ul>
             <li><strong>皇家藍牛奶盒（左後）：</strong><code>100% Australian cold filtered full cream milk and enzyme (lactase)</code> —— 無膠無種子油，但拆散乳糖後升糖快，且非生乳、仍有 A1 酪蛋白，屬「減害過渡品」。</li>
             <li><strong>藍綠色 Kefir 樽＋藍莓（右後）：</strong><code>Lifeway Lowfat Blueberry Kefir (1%)</code> —— 雖有 12 種活菌與果膠，但排第二位係蔗糖（18g 糖/杯），低脂更令 Vitamin A/D3 冇油脂帶路吸唔入。</li>
             <li><strong>綠色酸種麵包＋麥芽飲品（前排）：</strong><code>Authentic Sourdough</code> —— 麵粉、水、海鹽 18-36 小時慢發酵拆散麩質與植酸，配草飼牛油或 EVOO 先至係真正抗炎主食。</li>
           </ul>
           <div class="verdict-pill">
-            <strong>架構備忘：</strong>本地獨立 Blender MCP 服務器（<code>ahujasid/mcp-for-blender</code>）需要喺你本機終端機安裝並連接 Blender Desktop；而家呢個網頁已經直接用純淨 Three.js 原生構建出完整可互動 3D 浮島場景，打開即自動運行。
+            <strong>架構備忘：</strong>本地獨立 Blender MCP 服務器（<code>ahujasid/mcp-for-blender</code>）需要喺你本機終端機安裝並連接 Blender Desktop；而家呢個網頁已經直接用純淨 Three.js 原生構建出完整可互動  . 浮島場景，打開即自動運行。
           </div>
         `
       }
