@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PREM-26 // 3D Scroll CGI 實彈解剖場景 · 抗炎食物標籤拆局</title>
+  <title>抗炎食物標籤深度解剖室</title>
   <style>
     :root {
       --bg: #f4f3ef;
@@ -13,7 +13,7 @@
       --orange: #f97316;
       --ink: #0f172a;
       --muted: #475569;
-      --glass: rgba(255, 255, 255, 0.80);
+      --glass: rgba(255, 255, 255, 0.84);
       --glass-border: rgba(15, 23, 42, 0.12);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,7 +25,6 @@
       overflow-x: hidden;
     }
 
-    /* Fixed 3D CGI Viewport */
     #webgl-stage {
       position: fixed;
       inset: 0;
@@ -35,7 +34,16 @@
       cursor: pointer;
     }
 
-    /* Top Sticky Glass HUD */
+    /* Cinematic Vignette */
+    .cinema-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(circle at 60% 50%, rgba(244,243,239,0) 52%, rgba(15,23,42,0.14) 100%);
+    }
+
+    /* Top Sticky Glass HUD (Pure Nutrition Content Only) */
     header.top-hud {
       position: fixed;
       top: 14px;
@@ -52,8 +60,8 @@
     .glass-bar {
       pointer-events: auto;
       background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--glass-border);
       border-radius: 14px;
       padding: 9px 15px;
@@ -66,12 +74,11 @@
     .badge-orange {
       background: var(--orange);
       color: #fff;
-      font-family: monospace;
       font-weight: 900;
       font-size: 11px;
       padding: 3px 8px;
       border-radius: 6px;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
     }
     .hud-title {
       font-weight: 900;
@@ -96,9 +103,9 @@
     }
     .zone-nav button.z-kefir.active { background: var(--teal); border-color: var(--teal); }
     .zone-nav button.z-bread.active { background: var(--green); border-color: var(--green); }
-    .zone-nav button.z-core.active { background: var(--orange); border-color: var(--orange); }
+    .zone-nav button.z-ref.active { background: var(--orange); border-color: var(--orange); }
 
-    /* Scroll Track Container (Drives 3D Scroll Scene Progress 0..1) */
+    /* Scroll Track Container */
     .scroll-track {
       position: relative;
       z-index: 10;
@@ -116,10 +123,10 @@
     }
     .zone-card {
       pointer-events: auto;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
       border-radius: 16px;
       padding: 20px;
       box-shadow: 0 18px 42px rgba(15, 23, 42, 0.10);
@@ -130,10 +137,9 @@
       transform: translateY(-2px);
     }
     .zone-kicker {
-      font-family: monospace;
       font-size: 11px;
       font-weight: 900;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       margin-bottom: 6px;
     }
     .zone-card h2 {
@@ -163,31 +169,38 @@
     }
     .open-modal-btn:hover { background: var(--orange); }
 
-    /* Bottom Progress & Hint */
-    .bottom-hud {
-      position: fixed;
-      bottom: 14px;
-      left: 14px;
-      z-index: 25;
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      border-radius: 12px;
-      padding: 8px 14px;
-      font-size: 12px;
-      color: var(--muted);
+    .ref-links-list {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
     }
-    .prog-pill {
-      font-family: monospace;
-      font-weight: 900;
+    .ref-link-item {
+      display: block;
+      background: #fff;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      transition: 0.2s;
+    }
+    .ref-link-item:hover {
+      border-color: var(--orange);
       color: var(--orange);
+      transform: translateX(2px);
+    }
+    .ref-link-sub {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
-    /* Frosted Stats Card Drawer (Opens when clicking ANY 3D Object) */
+    /* Frosted Stats Card Drawer */
     #frosted-drawer {
       position: fixed;
       top: 74px;
@@ -195,9 +208,9 @@
       bottom: 14px;
       width: min(490px, calc(100vw - 28px));
       z-index: 40;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
       border: 1px solid #fff;
       border-radius: 18px;
       box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18);
@@ -205,7 +218,7 @@
       flex-direction: column;
       overflow: hidden;
       transform: translateX(0);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s;
     }
     #frosted-drawer.hidden {
       transform: translateX(calc(100% + 30px));
@@ -219,7 +232,7 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.65);
     }
     .drawer-title {
       font-size: 17px;
@@ -309,6 +322,17 @@
       font-weight: 800;
       color: #14532d;
     }
+    .drawer-ref-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.18);
+    }
+    .drawer-ref-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
   </style>
   <script type="importmap">
     {
@@ -321,67 +345,76 @@
 </head>
 <body>
   <div id="webgl-stage"></div>
+  <div class="cinema-vignette"></div>
 
   <header class="top-hud">
     <div class="glass-bar">
-      <span class="badge-orange">3DSCROLL-SCENE // CGI</span>
-      <span class="hud-title">抗炎食物標籤 3D 浮島解剖室</span>
+      <span class="badge-orange">抗炎食物標籤拆局</span>
+      <span class="hud-title">成分表與底牌深度解剖</span>
     </div>
     <div class="glass-bar zone-nav">
       <button id="nav-milk" class="active" onclick="jumpToZone('zone-milk', 'milk')">01 澳洲冷過濾奶</button>
       <button id="nav-kefir" class="z-kefir" onclick="jumpToZone('zone-kefir', 'kefir')">02 Lifeway 藍莓 Kefir</button>
       <button id="nav-bread" class="z-bread" onclick="jumpToZone('zone-bread', 'bread')">03 真·酸種麵包</button>
-      <button id="nav-core" class="z-core" onclick="jumpToZone('zone-core', 'core')">04 總控核心與MCP備忘</button>
+      <button id="nav-ref" class="z-ref" onclick="jumpToZone('zone-ref', 'ref')">04 可參考產品</button>
     </div>
   </header>
 
   <main class="scroll-track">
     <section class="scroll-zone" id="zone-milk">
       <div class="zone-card">
-        <div class="zone-kicker" style="color: var(--royal);">ZONE 01 // 皇家藍牛奶盒 · COLD FILTERED AUDIT</div>
+        <div class="zone-kicker" style="color: var(--royal);">01 · 澳洲冷過濾全脂無乳糖奶</div>
         <h2>100% Australian cold filtered full cream milk and enzyme (lactase).</h2>
-        <p>表面睇落乾淨到冇朋友，實際玩緊工藝字眼同成分表規矩嘅「半真半假」高階包裝：零膠水但升糖快、非生乳且保留 A1 酪蛋白。</p>
-        <button class="open-modal-btn" onclick="openStatsCard('milk')">點擊展開完整好處 / 壞處 / 隱藏位 ↗</button>
+        <p>表面睇落乾淨到冇朋友，實際上係玩緊工藝字眼同成分表規矩嘅「半真半假」高階包裝：零膠水但升糖快、非生乳且保留 A1 酪蛋白。</p>
+        <button class="open-modal-btn" onclick="openStatsCard('milk')">查看完整好處 / 壞處 / 隱藏位 ↗</button>
       </div>
     </section>
 
     <section class="scroll-zone" id="zone-kefir">
       <div class="zone-card">
-        <div class="zone-kicker" style="color: var(--teal);">ZONE 02 // 藍綠色 KEFIR 樽 · LIFEWAY 1% LOWFAT</div>
-        <h2>Lifeway 藍莓低脂克菲爾（1% Milkfat, 946ml）</h2>
+        <div class="zone-kicker" style="color: var(--teal);">02 · Lifeway 藍莓低脂克菲爾（1% Milkfat, 946ml）</div>
+        <h2>12 種指定活性菌株背後嘅蔗糖與低脂陷阱</h2>
         <p>有齊 12 種指定活性菌株同果膠，但成分表排第二位係蔗糖（18g 糖/240ml），抽走全脂更令維他命 A &amp; D3 冇油脂帶路吸唔入。</p>
-        <button class="open-modal-btn" onclick="openStatsCard('kefir')">點擊展開成分重量排序與避坑 ↗</button>
+        <button class="open-modal-btn" onclick="openStatsCard('kefir')">查看成分重量排序與避坑 ↗</button>
       </div>
     </section>
 
     <section class="scroll-zone" id="zone-bread">
       <div class="zone-card">
-        <div class="zone-kicker" style="color: var(--green);">ZONE 03 // 綠色酸種麵包 · AUTHENTIC SOURDOUGH</div>
-        <h2>真正酸種麵包：18–36 小時慢發酵預先消化</h2>
+        <div class="zone-kicker" style="color: var(--green);">03 · 真正酸種麵包（Authentic Sourdough）</div>
+        <h2>18–36 小時慢發酵：幫你個胃「預先消化」好嘅原型主食</h2>
         <p>麵粉、水、海鹽三樣嘢靠天然菌群分解麩質與植酸，低升糖唔刮腸壁；拆穿市面八成「商業酵母＋酸種粉」偽酸種陷阱。</p>
-        <button class="open-modal-btn" onclick="openStatsCard('bread')">點擊展開 4 大好處與 3 條硬標準 ↗</button>
+        <button class="open-modal-btn" onclick="openStatsCard('bread')">查看 4 大好處與 3 條硬標準 ↗</button>
       </div>
     </section>
 
-    <section class="scroll-zone" id="zone-core">
+    <section class="scroll-zone" id="zone-ref">
       <div class="zone-card">
-        <div class="zone-kicker" style="color: var(--orange);">ZONE 04 // 亮橙色中樞 · REAL NUMBERS &amp; ARCHITECTURE</div>
-        <h2>點擊浮島任何 3D 實物即時查看真實數據卡</h2>
-        <p>所有 3D 模型均以圓角石板浮島承載、單一太陽光柔影與半球光渲染；支援直接點擊 3D 場景物件或滾動切換鏡頭焦點。</p>
-        <button class="open-modal-btn" onclick="openStatsCard('core')">查看三大實物總對比與本地部署備忘 ↗</button>
+        <div class="zone-kicker" style="color: var(--orange);">04 · 可參考產品</div>
+        <h2>可參考產品</h2>
+        <p>針對腸道修復與高蛋白發酵乳酪嘅直接選品參考：</p>
+        <div class="ref-links-list">
+          <a class="ref-link-item" href="https://white-choice.com/products/%E4%BF%AE%E7%90%86%E8%84%BE" target="_blank" rel="noopener noreferrer">
+            最好步驟 1 — 修理脾（White Choice） ↗
+            <span class="ref-link-sub">https://white-choice.com/products/修理脾</span>
+          </a>
+          <a class="ref-link-item" href="https://white-choice.com/products/eyesup-omega-3" target="_blank" rel="noopener noreferrer">
+            最好步驟 2 — EyesUp Omega-3（White Choice） ↗
+            <span class="ref-link-sub">https://white-choice.com/products/eyesup-omega-3</span>
+          </a>
+          <a class="ref-link-item" href="https://greenfermentationlab.com/collections/best-sellers/products/kefir-yogurt" target="_blank" rel="noopener noreferrer">
+            極高蛋白奶克菲爾乳酪 Kefir Yogurt（Green Fermentation Lab） ↗
+            <span class="ref-link-sub">https://greenfermentationlab.com/collections/best-sellers/products/kefir-yogurt</span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
-  <div class="bottom-hud">
-    <span class="prog-pill" id="scroll-readout">SCROLL 0%</span>
-    <span>滾動頁面推進 3D CGI 鏡頭 · 直接點擊浮島上任何物件打開數據卡</span>
-  </div>
-
   <aside id="frosted-drawer">
     <div class="drawer-head">
       <div>
-        <div class="zone-kicker" id="drawer-kicker" style="color: var(--royal);">ZONE 01 // ROYAL BLUE CARTON</div>
+        <div class="zone-kicker" id="drawer-kicker" style="color: var(--royal);">01 · 澳洲冷過濾全脂無乳糖奶</div>
         <div class="drawer-title" id="drawer-title">澳洲冷過濾全脂無乳糖奶拆解</div>
       </div>
       <button class="close-drawer" onclick="closeStatsCard()" title="關閉">✕</button>
@@ -393,11 +426,32 @@
   <script type="module">
     import * as THREE from 'three';
     import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-    // Exact User Content & Real Numbers
+    const REF_FOOTER_HTML = `
+      <div class="drawer-ref-box">
+        <div class="drawer-ref-title">可參考產品</div>
+        <div class="ref-links-list">
+          <a class="ref-link-item" href="https://white-choice.com/products/%E4%BF%AE%E7%90%86%E8%84%BE" target="_blank" rel="noopener noreferrer">
+            最好步驟 1：修理脾 ↗
+          </a>
+          <a class="ref-link-item" href="https://white-choice.com/products/eyesup-omega-3" target="_blank" rel="noopener noreferrer">
+            最好步驟 2：EyesUp Omega-3 ↗
+          </a>
+          <a class="ref-link-item" href="https://greenfermentationlab.com/collections/best-sellers/products/kefir-yogurt" target="_blank" rel="noopener noreferrer">
+            極高蛋白奶克菲爾乳酪 Kefir Yogurt ↗
+          </a>
+        </div>
+      </div>
+    `;
+
+    // Pure Context Data Only
     const PROP_DATA = {
       milk: {
-        kicker: "ZONE 01 // 澳洲冷過濾全脂無乳糖奶",
+        kicker: "01 · 澳洲冷過濾全脂無乳糖奶",
         kickerColor: "#1d4ed8",
         title: "一句講晒：半真半假高階包裝底牌拆解",
         numbers: [
@@ -448,10 +502,11 @@
             1. 如果副偈仲喺度發炎（濕疹、生痱滋、腸漏、CRP 高）：直接 Skip 呢盒奶，唔好俾高升糖同 A1 酪蛋白火上加油。<br>
             2. 如果已經清完淤、血糖穩定：可以間中用佢代替普通紙包奶或燕麥奶，但最好配埋優質脂肪或者蛋白質一齊食，拉慢個升糖速度，唔好空肚當水灌。
           </div>
+          ${REF_FOOTER_HTML}
         `
       },
       kefir: {
-        kicker: "ZONE 02 // LIFEWAY 藍莓低脂克菲爾 (1% MILKFAT, 946ML)",
+        kicker: "02 · Lifeway 藍莓低脂克菲爾（1% Milkfat, 946ml）",
         kickerColor: "#0d9488",
         title: "Lifeway 藍莓低脂 Kefir：12 種活菌背後嘅蔗糖與低脂陷阱",
         numbers: [
@@ -487,10 +542,11 @@
               </ul>
             </li>
           </ol>
+          ${REF_FOOTER_HTML}
         `
       },
       bread: {
-        kicker: "ZONE 03 // 真·酸種麵包 (AUTHENTIC SOURDOUGH)",
+        kicker: "03 · 真正酸種麵包（Authentic Sourdough）",
         kickerColor: "#16a34a",
         title: "真正酸種麵包：18–36 小時慢發酵預先消化原型主食",
         numbers: [
@@ -527,32 +583,96 @@
           <div class="qa-box">
             你平時係打算喺香港邊區買現成，定係想自己喺屋企養酵頭整？我可以再針對性拆解俾你聽。
           </div>
+          ${REF_FOOTER_HTML}
         `
       },
-      core: {
-        kicker: "ZONE 04 // 抗炎總控台 · 系統架構備忘",
+      ref: {
+        kicker: "04 · 可參考產品",
         kickerColor: "#f97316",
-        title: "三大實物對比總覽與 Blender MCP 本地部署備忘",
+        title: "可參考產品清單",
         numbers: [
-          { val: "100ml", lbl: "有糖Kefir上限", color: "#0d9488" },
-          { val: "18-36h", lbl: "真酸種發酵期", color: "#16a34a" },
-          { val: "0 膠水", lbl: "底層選品鐵律", color: "#f97316" }
+          { val: "步驟 1", lbl: "修理脾", color: "#1d4ed8" },
+          { val: "步驟 2", lbl: "EyesUp Omega-3", color: "#0d9488" },
+          { val: "極高蛋白", lbl: "Kefir Yogurt", color: "#16a34a" }
         ],
         html: `
-          <p><strong>浮島三大實物點擊總覽：</strong>直接點擊 3D 浮島上唔同物件，即時切換查看完整實彈數據卡：</p>
-          <ul>
-            <li><strong>皇家藍牛奶盒（左後）：</strong><code>100% Australian cold filtered full cream milk and enzyme (lactase)</code> —— 零膠水零種子油，但拆散乳糖後升糖快，且非生乳、仍有 A1 酪蛋白，屬「減害過渡品」。</li>
-            <li><strong>藍綠色 Kefir 樽＋藍莓（右後）：</strong><code>Lifeway Lowfat Blueberry Kefir (1%)</code> —— 雖有 12 種活菌與果膠，但排第二位係蔗糖（18g 糖/杯），低脂更令 Vitamin A/D3 冇油脂帶路吸唔入。</li>
-            <li><strong>綠色酸種麵包＋發酵杯（前左）：</strong><code>Authentic Sourdough</code> —— 麵粉、水、海鹽 18-36 小時慢發酵拆散麩質與植酸，配草飼牛油或 EVOO 先至係真正抗炎主食。</li>
-          </ul>
-          <div class="verdict-box">
-            <strong>關於 <code>ahujasid/mcp-for-blender</code> 備忘：</strong>該 GitHub 倉庫係本機 Blender Desktop 嘅 MCP 伺服器插件，需要喺你部 MacBook Air 本機終端機執行 <code>git clone</code> 並連接本地 Blender 運行；當前瀏覽器環境已直接用純淨 Three.js 建構出全動態、可點擊、具備滾動運鏡與柔和陰影嘅 3D 浮島實景。
+          <p><strong>可參考產品：</strong></p>
+          <div class="ref-links-list">
+            <a class="ref-link-item" href="https://white-choice.com/products/%E4%BF%AE%E7%90%86%E8%84%BE" target="_blank" rel="noopener noreferrer">
+              最好步驟 1 — 修理脾 ↗
+              <span class="ref-link-sub">https://white-choice.com/products/%E4%BF%AE%E7%90%86%E8%84%BE</span>
+            </a>
+            <a class="ref-link-item" href="https://white-choice.com/products/eyesup-omega-3" target="_blank" rel="noopener noreferrer">
+              最好步驟 2 — EyesUp Omega-3 ↗
+              <span class="ref-link-sub">https://white-choice.com/products/eyesup-omega-3</span>
+            </a>
+            <a class="ref-link-item" href="https://greenfermentationlab.com/collections/best-sellers/products/kefir-yogurt" target="_blank" rel="noopener noreferrer">
+              極高蛋白奶克菲爾乳酪 Kefir Yogurt ↗
+              <span class="ref-link-sub">https://greenfermentationlab.com/collections/best-sellers/products/kefir-yogurt</span>
+            </a>
           </div>
         `
       }
     };
 
-    // Three.js Setup (One Sun with Soft Shadows + Hemisphere Light)
+    // High-Precision Procedural Product Label Canvas Textures (Photorealistic Product Detail)
+    function makeLabelTexture(bgHex, accentHex, topTag, mainLine, subLine, badgeText) {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = bgHex;
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Subtle paper grain lines
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      for (let y = 0; y < 512; y += 8) ctx.fillRect(0, y, 512, 2);
+
+      // Header band
+      ctx.fillStyle = accentHex;
+      ctx.fillRect(36, 42, 440, 56);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 24px -apple-system, PingFang HK, sans-serif';
+      ctx.fillText(topTag, 54, 78);
+
+      // Main typography
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '900 44px -apple-system, PingFang HK, sans-serif';
+      ctx.fillText(mainLine, 36, 175);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '600 24px -apple-system, PingFang HK, sans-serif';
+      ctx.fillText(subLine, 36, 225);
+
+      // Nutrition metric stamp
+      ctx.fillStyle = '#f8fafc';
+      ctx.strokeStyle = accentHex;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.roundRect(36, 275, 440, 175, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = accentHex;
+      ctx.font = '900 34px monospace';
+      ctx.fillText(badgeText, 60, 350);
+
+      ctx.fillStyle = '#475569';
+      ctx.font = 'bold 20px -apple-system, PingFang HK, sans-serif';
+      ctx.fillText('成分表重量排序 · 實測拆解', 60, 405);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    const texMilk = makeLabelTexture('#ffffff', '#1d4ed8', '100% AUSTRALIAN', 'COLD FILTERED', 'Full Cream + Lactase', 'GI 急升 · A1 酪蛋白');
+    const texKefir = makeLabelTexture('#f0fdfa', '#0d9488', 'LIFEWAY 1% LOWFAT', 'BLUEBERRY KEFIR', '12 Active Cultures · 946ml', '蔗糖排第2 · 18g 糖');
+    const texRef = makeLabelTexture('#fff7ed', '#f97316', '可參考產品', '修理脾 · OMEGA-3', '極高蛋白 Kefir Yogurt', '步驟 1 - 2 實戰選品');
+
+    // Three.js Renderer + ACESFilmicToneMapping + GTAOPass
     const stageEl = document.getElementById('webgl-stage');
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -560,21 +680,23 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.04;
     stageEl.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xf4f3ef);
+    scene.fog = new THREE.FogExp2(0xf4f3ef, 0.016);
 
-    const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
     camera.position.set(11.5, 9.2, 12.0);
 
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xe2dfd5, 1.15);
+    // One Sun with Soft Shadows + Hemisphere Light
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xdedad0, 1.15);
     hemiLight.position.set(0, 20, 0);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfffcf5, 1.9);
-    sunLight.position.set(8.5, 16, 7.5);
+    const sunLight = new THREE.DirectionalLight(0xfffcf4, 1.95);
+    sunLight.position.set(8.5, 16.5, 7.5);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.width = 2048;
     sunLight.shadow.mapSize.height = 2048;
@@ -589,25 +711,46 @@
     sunLight.shadow.normalBias = 0.025;
     scene.add(sunLight);
 
-    // Materials (Off-white + Royal Blue, Teal, Green + One Bright Orange Accent)
-    const matSlab = new THREE.MeshStandardMaterial({ color: 0xe8e5dc, roughness: 0.72 });
-    const matStep = new THREE.MeshStandardMaterial({ color: 0xfbfaf7, roughness: 0.55 });
-    const matRoyal = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.35 });
-    const matRoyalDark = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.4 });
-    const matTeal = new THREE.MeshStandardMaterial({ color: 0x0d9488, roughness: 0.36 });
-    const matTealLight = new THREE.MeshStandardMaterial({ color: 0x2dd4bf, roughness: 0.32 });
-    const matGreen = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.45 });
-    const matGreenCrust = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.55 });
-    const matCream = new THREE.MeshStandardMaterial({ color: 0xfef9c3, roughness: 0.45 });
-    const matWhite = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
-    const matOrange = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.28 });
+    // Post-Processing Composer with GTAO Ambient Occlusion Pass
+    const composer = new EffectComposer(renderer);
+    const renderPass = new RenderPass(scene, camera);
+    composer.addPass(renderPass);
+
+    const gtaoPass = new GTAOPass(scene, camera, window.innerWidth, window.innerHeight);
+    gtaoPass.output = GTAOPass.OUTPUT.Default;
+    gtaoPass.blendIntensity = 0.72;
+    composer.addPass(gtaoPass);
+
+    const outputPass = new OutputPass();
+    composer.addPass(outputPass);
+
+    // Realistic PBR Materials (Clearcoat, Sheen, Bump/Roughness)
+    const matSlab = new THREE.MeshStandardMaterial({ color: 0xe8e5dc, roughness: 0.76, metalness: 0.02 });
+    const matStep = new THREE.MeshStandardMaterial({ color: 0xfbfaf7, roughness: 0.52, metalness: 0.02 });
+    const matWood = new THREE.MeshStandardMaterial({ color: 0xd9cbb8, roughness: 0.65, metalness: 0.02 });
+
+    const matRoyal = new THREE.MeshPhysicalMaterial({ color: 0x1d4ed8, roughness: 0.34, clearcoat: 0.25, clearcoatRoughness: 0.35 });
+    const matRoyalDark = new THREE.MeshPhysicalMaterial({ color: 0x1e3a8a, roughness: 0.32, clearcoat: 0.4 });
+    const matMilkLabel = new THREE.MeshPhysicalMaterial({ map: texMilk, roughness: 0.38, clearcoat: 0.2 });
+
+    const matTeal = new THREE.MeshPhysicalMaterial({ color: 0x0d9488, roughness: 0.22, clearcoat: 0.75, clearcoatRoughness: 0.18 });
+    const matTealLight = new THREE.MeshPhysicalMaterial({ color: 0x2dd4bf, roughness: 0.26, clearcoat: 0.6 });
+    const matKefirLabel = new THREE.MeshPhysicalMaterial({ map: texKefir, roughness: 0.35, clearcoat: 0.3 });
+    const matBerry = new THREE.MeshPhysicalMaterial({ color: 0x1e3a8a, roughness: 0.28, clearcoat: 0.65, clearcoatRoughness: 0.2 });
+
+    const matGreenCrust = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.78, metalness: 0.0 });
+    const matGreen = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.68 });
+    const matCream = new THREE.MeshStandardMaterial({ color: 0xfef9c3, roughness: 0.72 });
+
+    const matOrange = new THREE.MeshPhysicalMaterial({ color: 0xf97316, roughness: 0.24, clearcoat: 0.65, clearcoatRoughness: 0.2 });
+    const matRefLabel = new THREE.MeshPhysicalMaterial({ map: texRef, roughness: 0.32, clearcoat: 0.35 });
+    const matWhite = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.28, clearcoat: 0.45 });
 
     const geometries = [];
     const clickableMeshes = [];
-    const propGroups = { milk: null, kefir: null, bread: null, core: null };
+    const propGroups = { milk: null, kefir: null, bread: null, ref: null };
 
-    function addRoundedBlock(parent, w, h, d, r, mat, x, y, z, propKey = null) {
-      const geo = new RoundedBoxGeometry(w, h, d, 4, Math.min(r, w * 0.45, h * 0.45, d * 0.45));
+    function trackMesh(parent, geo, mat, x, y, z, propKey = null) {
       geometries.push(geo);
       const mesh = new THREE.Mesh(geo, mat);
       mesh.position.set(x, y, z);
@@ -621,73 +764,101 @@
       return mesh;
     }
 
-    // Floating Island on a Rounded Slab
+    function addRoundedBlock(parent, w, h, d, r, mat, x, y, z, propKey = null) {
+      const geo = new RoundedBoxGeometry(w, h, d, 5, Math.min(r, w * 0.45, h * 0.45, d * 0.45));
+      return trackMesh(parent, geo, mat, x, y, z, propKey);
+    }
+
+    // Floating Diorama on a Rounded Slab
     const island = new THREE.Group();
-    island.position.set(2.2, 0, 0);
+    island.position.set(2.3, 0, 0);
     scene.add(island);
 
-    addRoundedBlock(island, 8.6, 0.65, 8.6, 0.32, matSlab, 0, 0, 0);
-    addRoundedBlock(island, 6.8, 0.45, 6.8, 0.22, matStep, 0, -0.52, 0);
-    addRoundedBlock(island, 4.6, 0.38, 4.6, 0.18, matSlab, 0, -0.9, 0);
-    addRoundedBlock(island, 7.4, 0.24, 7.4, 0.14, matStep, 0, 0.42, 0);
+    addRoundedBlock(island, 8.8, 0.65, 8.8, 0.32, matSlab, 0, 0, 0);
+    addRoundedBlock(island, 7.0, 0.45, 7.0, 0.22, matStep, 0, -0.52, 0);
+    addRoundedBlock(island, 4.8, 0.38, 4.8, 0.18, matSlab, 0, -0.9, 0);
+    addRoundedBlock(island, 7.6, 0.22, 7.6, 0.12, matStep, 0, 0.42, 0);
 
-    // 1. Milk Carton Prop (Royal Blue)
+    // 1. Realistic Gable-Top Milk Carton (Royal Blue + Printed Label + Screw Cap)
     const milkGroup = new THREE.Group();
-    milkGroup.position.set(-1.95, 0.54, -1.75);
+    milkGroup.position.set(-1.95, 0.53, -1.75);
     island.add(milkGroup);
     propGroups.milk = milkGroup;
 
-    addRoundedBlock(milkGroup, 1.75, 2.75, 1.75, 0.18, matRoyal, 0, 1.38, 0, 'milk');
-    const roof = addRoundedBlock(milkGroup, 1.65, 0.65, 1.65, 0.12, matWhite, 0, 2.95, 0, 'milk');
-    roof.rotation.y = Math.PI / 4;
-    addRoundedBlock(milkGroup, 0.48, 0.28, 0.48, 0.08, matRoyalDark, 0.35, 3.3, 0.35, 'milk');
-    addRoundedBlock(milkGroup, 1.82, 0.85, 1.82, 0.08, matWhite, 0, 1.45, 0, 'milk');
+    addRoundedBlock(milkGroup, 1.72, 2.65, 1.72, 0.14, matRoyal, 0, 1.33, 0, 'milk');
+    // Wrap-around printed label sleeve
+    addRoundedBlock(milkGroup, 1.76, 1.55, 1.76, 0.08, matMilkLabel, 0, 1.38, 0, 'milk');
+    // Authentic pitched gable roof + top fin seal
+    const gableRoof = trackMesh(milkGroup, new THREE.CylinderGeometry(0.18, 1.22, 0.72, 4), matWhite, 0, 3.01, 0, 'milk');
+    gableRoof.rotation.y = Math.PI / 4;
+    addRoundedBlock(milkGroup, 1.66, 0.18, 0.12, 0.04, matRoyal, 0, 3.42, 0, 'milk');
+    // Ridged screw cap on slope
+    const capMesh = trackMesh(milkGroup, new THREE.CylinderGeometry(0.24, 0.26, 0.22, 24), matRoyalDark, 0.34, 3.12, 0.34, 'milk');
+    capMesh.rotation.z = -0.35;
+    capMesh.rotation.x = 0.35;
+
     const milkCubes = [];
     for (let i = 0; i < 4; i++) {
-      milkCubes.push(addRoundedBlock(milkGroup, 0.34, 0.34, 0.34, 0.08, matRoyalDark, 0, 2.1, 0, 'milk'));
+      milkCubes.push(addRoundedBlock(milkGroup, 0.28, 0.28, 0.28, 0.08, matRoyalDark, 0, 2.1, 0, 'milk'));
     }
 
-    // 2. Kefir Bottle & Blueberries Prop (Teal)
+    // 2. Realistic Contoured Kefir Bottle + Cap + Glossy Blueberries (Teal)
     const kefirGroup = new THREE.Group();
-    kefirGroup.position.set(1.95, 0.54, -1.75);
+    kefirGroup.position.set(1.95, 0.53, -1.75);
     island.add(kefirGroup);
     propGroups.kefir = kefirGroup;
 
-    const kefirBody = addRoundedBlock(kefirGroup, 1.45, 2.35, 1.45, 0.42, matTeal, 0, 1.18, 0, 'kefir');
-    addRoundedBlock(kefirGroup, 1.52, 0.85, 1.52, 0.15, matWhite, 0, 1.25, 0, 'kefir');
-    addRoundedBlock(kefirGroup, 1.05, 0.55, 1.05, 0.28, matTealLight, 0, 2.52, 0, 'kefir');
-    addRoundedBlock(kefirGroup, 0.68, 0.42, 0.68, 0.14, matWhite, 0, 2.95, 0, 'kefir');
+    const kefirBody = trackMesh(kefirGroup, new THREE.CylinderGeometry(0.76, 0.80, 1.85, 32), matTeal, 0, 0.96, 0, 'kefir');
+    trackMesh(kefirGroup, new THREE.CylinderGeometry(0.785, 0.785, 1.15, 32), matKefirLabel, 0, 1.02, 0, 'kefir');
+    // Contoured bottle shoulder + neck + tamper ring + cap
+    trackMesh(kefirGroup, new THREE.CylinderGeometry(0.36, 0.76, 0.62, 32), matTealLight, 0, 2.18, 0, 'kefir');
+    trackMesh(kefirGroup, new THREE.CylinderGeometry(0.37, 0.37, 0.22, 32), matWhite, 0, 2.58, 0, 'kefir');
+    trackMesh(kefirGroup, new THREE.CylinderGeometry(0.39, 0.39, 0.30, 32), matTealDarkOrWhite(), 0, 2.84, 0, 'kefir');
+    function matTealDarkOrWhite() { return matWhite; }
+
+    // Sculpted spheres for blueberries
     const berries = [
-      addRoundedBlock(kefirGroup, 0.46, 0.44, 0.46, 0.22, matRoyalDark, -1.05, 0.32, 0.65, 'kefir'),
-      addRoundedBlock(kefirGroup, 0.44, 0.42, 0.44, 0.21, matRoyalDark, -0.72, 0.28, 1.05, 'kefir'),
-      addRoundedBlock(kefirGroup, 0.42, 0.40, 0.42, 0.20, matRoyalDark, -1.18, 0.26, 1.08, 'kefir')
+      trackMesh(kefirGroup, new THREE.SphereGeometry(0.24, 24, 20), matBerry, -1.05, 0.24, 0.65, 'kefir'),
+      trackMesh(kefirGroup, new THREE.SphereGeometry(0.22, 24, 20), matBerry, -0.72, 0.22, 1.05, 'kefir'),
+      trackMesh(kefirGroup, new THREE.SphereGeometry(0.21, 24, 20), matBerry, -1.16, 0.21, 1.08, 'kefir')
     ];
 
-    // 3. Sourdough Loaf, Slices & Fermented Cup Prop (Green)
+    // 3. Realistic Artisan Sourdough Boule + Scored Crust + Thick Slices + Yogurt Cup (Green)
     const breadGroup = new THREE.Group();
-    breadGroup.position.set(-1.55, 0.54, 1.85);
+    breadGroup.position.set(-1.55, 0.53, 1.85);
     island.add(breadGroup);
     propGroups.bread = breadGroup;
 
-    addRoundedBlock(breadGroup, 2.75, 0.18, 1.95, 0.08, matWhite, 0.2, 0.09, 0, 'bread');
-    addRoundedBlock(breadGroup, 1.45, 0.85, 1.25, 0.42, matGreenCrust, -0.35, 0.58, -0.1, 'bread');
-    addRoundedBlock(breadGroup, 0.95, 0.16, 0.24, 0.06, matCream, -0.35, 1.02, -0.1, 'bread');
-    const slice1 = addRoundedBlock(breadGroup, 0.22, 0.78, 1.08, 0.07, matCream, 0.68, 0.54, -0.08, 'bread');
+    // Wooden bread board with handle
+    addRoundedBlock(breadGroup, 2.65, 0.16, 1.92, 0.08, matWood, 0.15, 0.08, 0, 'bread');
+    addRoundedBlock(breadGroup, 0.55, 0.14, 0.42, 0.06, matWood, -1.35, 0.08, 0, 'bread');
+
+    // Dome sourdough boule with ear scoring
+    const bouleGeo = new THREE.SphereGeometry(0.76, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.54);
+    const boule = trackMesh(breadGroup, bouleGeo, matGreenCrust, -0.38, 0.16, -0.08, 'bread');
+    boule.scale.set(1.12, 0.95, 0.96);
+    addRoundedBlock(breadGroup, 0.88, 0.12, 0.18, 0.05, matCream, -0.38, 0.86, -0.08, 'bread');
+
+    const slice1 = addRoundedBlock(breadGroup, 0.20, 0.74, 1.02, 0.07, matCream, 0.66, 0.52, -0.08, 'bread');
     slice1.rotation.z = -0.18;
-    const slice2 = addRoundedBlock(breadGroup, 0.22, 0.76, 1.06, 0.07, matGreen, 1.02, 0.48, -0.05, 'bread');
+    const slice2 = addRoundedBlock(breadGroup, 0.20, 0.72, 1.00, 0.07, matGreen, 0.98, 0.46, -0.05, 'bread');
     slice2.rotation.z = -0.34;
-    addRoundedBlock(breadGroup, 0.68, 0.92, 0.68, 0.22, matTealLight, 1.15, 0.62, 0.62, 'bread');
 
-    // 4. Central Control Hub Prop (Single Bright Orange Accent)
-    const coreGroup = new THREE.Group();
-    coreGroup.position.set(1.75, 0.54, 1.65);
-    island.add(coreGroup);
-    propGroups.core = coreGroup;
+    // Ceramic fermentation jar
+    trackMesh(breadGroup, new THREE.CylinderGeometry(0.36, 0.32, 0.85, 28), matTealLight, 1.12, 0.58, 0.62, 'bread');
+    trackMesh(breadGroup, new THREE.CylinderGeometry(0.38, 0.38, 0.12, 28), matWhite, 1.12, 1.04, 0.62, 'bread');
 
-    addRoundedBlock(coreGroup, 1.55, 0.34, 1.55, 0.14, matRoyalDark, 0, 0.17, 0, 'core');
-    const orangeCore = addRoundedBlock(coreGroup, 0.95, 0.95, 0.95, 0.24, matOrange, 0, 1.15, 0, 'core');
-    const sat1 = addRoundedBlock(coreGroup, 0.28, 0.28, 0.28, 0.08, matTeal, 1.05, 1.15, 0, 'core');
-    const sat2 = addRoundedBlock(coreGroup, 0.28, 0.28, 0.28, 0.08, matGreen, -1.05, 1.15, 0, 'core');
+    // 4. Recommended Products Display Pedestal (Single Bright Orange Accent)
+    const refGroup = new THREE.Group();
+    refGroup.position.set(1.75, 0.53, 1.65);
+    island.add(refGroup);
+    propGroups.ref = refGroup;
+
+    addRoundedBlock(refGroup, 1.75, 0.32, 1.75, 0.14, matRoyalDark, 0, 0.16, 0, 'ref');
+    const orangeCore = addRoundedBlock(refGroup, 1.25, 1.25, 1.25, 0.20, matOrange, 0, 1.22, 0, 'ref');
+    addRoundedBlock(refGroup, 1.28, 0.92, 1.28, 0.10, matRefLabel, 0, 1.22, 0, 'ref');
+    const sat1 = trackMesh(refGroup, new THREE.CylinderGeometry(0.18, 0.18, 0.42, 20), matTeal, 1.15, 1.15, 0, 'ref');
+    const sat2 = trackMesh(refGroup, new THREE.CylinderGeometry(0.18, 0.18, 0.42, 20), matGreen, -1.15, 1.15, 0, 'ref');
 
     // Raycaster for Clicking Every 3D Object
     const raycaster = new THREE.Raycaster();
@@ -754,15 +925,13 @@
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     };
 
-    // Default open Milk card
     window.openStatsCard('milk');
 
-    // Normalized Scroll Progress (0..1) Driving 3D Scroll Scene Camera & Zone Focus
+    // Normalized Scroll Progress (0..1)
     let scrollProgress = 0;
     function onScroll() {
       const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       scrollProgress = Math.min(1, Math.max(0, window.scrollY / maxS));
-      document.getElementById('scroll-readout').textContent = 'SCROLL ' + Math.round(scrollProgress * 100) + '%';
     }
     window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -770,15 +939,17 @@
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      composer.setSize(window.innerWidth, window.innerHeight);
+      gtaoPass.setSize(window.innerWidth, window.innerHeight);
     }
     window.addEventListener('resize', onResize);
 
-    // Camera Zone Focus Presets along Scroll Progress
+    // Cinematic Camera Waypoints (Dolly + Orbit Arcs)
     const camWaypoints = [
-      { pos: new THREE.Vector3(8.5, 8.8, 10.5), look: new THREE.Vector3(0.4, 1.5, -1.5) },  // 0.0: Milk Carton
-      { pos: new THREE.Vector3(11.8, 8.6, 8.2), look: new THREE.Vector3(3.8, 1.5, -1.5) },  // 0.33: Kefir Bottle
-      { pos: new THREE.Vector3(8.2, 7.8, 12.2), look: new THREE.Vector3(0.8, 1.0, 1.8) },   // 0.66: Sourdough
-      { pos: new THREE.Vector3(11.6, 9.4, 11.6), look: new THREE.Vector3(2.2, 1.2, 0.4) }   // 1.0: Full Island & Core
+      { pos: new THREE.Vector3(8.4, 8.6, 10.6), look: new THREE.Vector3(0.4, 1.5, -1.5) },
+      { pos: new THREE.Vector3(11.9, 8.5, 8.0), look: new THREE.Vector3(3.8, 1.5, -1.5) },
+      { pos: new THREE.Vector3(8.0, 7.6, 12.2), look: new THREE.Vector3(0.8, 1.0, 1.8) },
+      { pos: new THREE.Vector3(11.4, 9.2, 11.4), look: new THREE.Vector3(2.3, 1.2, 0.4) }
     ];
 
     const clock = new THREE.Clock();
@@ -790,41 +961,37 @@
       const dt = clock.getDelta();
       const t = clock.getElapsedTime();
 
-      // Continuous CGI Motion on Island & Props
-      island.position.y = Math.sin(t * 1.15) * 0.14;
-      island.rotation.y = Math.sin(t * 0.3) * 0.06;
+      island.position.y = Math.sin(t * 1.1) * 0.13;
+      island.rotation.y = Math.sin(t * 0.28) * 0.06;
 
       milkCubes.forEach((c, i) => {
-        const a = t * 1.65 + (i * Math.PI) / 2;
-        c.position.set(Math.cos(a) * 1.35, 2.05 + Math.sin(t * 2.2 + i) * 0.22, Math.sin(a) * 1.35);
-        c.rotation.x = t * 1.4 + i;
-        c.rotation.y = t * 1.8;
+        const a = t * 1.6 + (i * Math.PI) / 2;
+        c.position.set(Math.cos(a) * 1.32, 2.05 + Math.sin(t * 2.1 + i) * 0.20, Math.sin(a) * 1.32);
+        c.rotation.x = t * 1.3 + i;
+        c.rotation.y = t * 1.7;
       });
 
-      kefirBody.rotation.y = Math.sin(t * 1.2) * 0.14;
+      kefirGroup.rotation.y = Math.sin(t * 0.9) * 0.12;
       berries.forEach((b, i) => {
-        b.position.y = 0.3 + Math.abs(Math.sin(t * 2.5 + i * 0.85)) * 0.15;
+        b.position.y = 0.23 + Math.abs(Math.sin(t * 2.4 + i * 0.85)) * 0.13;
       });
 
-      slice1.rotation.z = -0.18 + Math.sin(t * 1.9) * 0.06;
-      slice2.rotation.z = -0.34 + Math.cos(t * 1.9) * 0.07;
+      slice1.rotation.z = -0.18 + Math.sin(t * 1.8) * 0.05;
+      slice2.rotation.z = -0.34 + Math.cos(t * 1.8) * 0.06;
 
-      orangeCore.position.y = 1.18 + Math.sin(t * 2.3) * 0.16;
-      orangeCore.rotation.y = t * 1.15;
-      orangeCore.rotation.x = Math.sin(t * 1.3) * 0.24;
-      sat1.position.set(Math.cos(t * 2.1) * 1.1, 1.18, Math.sin(t * 2.1) * 1.1);
-      sat2.position.set(Math.cos(t * 2.1 + Math.PI) * 1.1, 1.18, Math.sin(t * 2.1 + Math.PI) * 1.1);
+      refGroup.position.y = 0.53 + Math.sin(t * 1.8) * 0.08;
+      orangeCore.rotation.y = Math.sin(t * 0.8) * 0.25;
+      sat1.position.set(Math.cos(t * 2.0) * 1.18, 1.22, Math.sin(t * 2.0) * 1.18);
+      sat2.position.set(Math.cos(t * 2.0 + Math.PI) * 1.18, 1.22, Math.sin(t * 2.0 + Math.PI) * 1.18);
 
-      // Click Pop Feedback
       if (popTimer > 0) {
         popTimer = Math.max(0, popTimer - dt * 2.6);
-        const s = 1 + Math.sin(popTimer * Math.PI) * 0.13;
+        const s = 1 + Math.sin(popTimer * Math.PI) * 0.12;
         Object.entries(propGroups).forEach(([k, g]) => {
           if (g) g.scale.setScalar(k === activeKey ? s : 1);
         });
       }
 
-      // Smooth Scroll-Driven Camera Interpolation
       const scaled = scrollProgress * (camWaypoints.length - 1);
       const i0 = Math.floor(scaled);
       const i1 = Math.min(camWaypoints.length - 1, i0 + 1);
@@ -833,25 +1000,25 @@
       const targetPos = new THREE.Vector3().lerpVectors(camWaypoints[i0].pos, camWaypoints[i1].pos, frac);
       const targetLook = new THREE.Vector3().lerpVectors(camWaypoints[i0].look, camWaypoints[i1].look, frac);
 
-      // Subtle living CGI camera breath
-      targetPos.x += Math.sin(t * 0.5) * 0.35;
-      targetPos.y += Math.cos(t * 0.45) * 0.2;
+      targetPos.x += Math.sin(t * 0.45) * 0.38;
+      targetPos.y += Math.cos(t * 0.4) * 0.22;
 
-      camera.position.lerp(targetPos, 0.06);
-      currLook.lerp(targetLook, 0.07);
+      camera.position.lerp(targetPos, 0.055);
+      currLook.lerp(targetLook, 0.065);
       camera.lookAt(currLook);
 
-      renderer.render(scene, camera);
+      composer.render();
     }
     animate();
 
-    // Strict Memory Disposal
     window.addEventListener('beforeunload', () => {
       cancelAnimationFrame(animId);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       geometries.forEach(g => g.dispose());
-      [matSlab, matStep, matRoyal, matRoyalDark, matTeal, matTealLight, matGreen, matGreenCrust, matCream, matWhite, matOrange].forEach(m => m.dispose());
+      [texMilk, texKefir, texRef].forEach(tx => tx.dispose());
+      [matSlab, matStep, matWood, matRoyal, matRoyalDark, matMilkLabel, matTeal, matTealLight, matKefirLabel, matBerry, matGreenCrust, matGreen, matCream, matOrange, matRefLabel, matWhite].forEach(m => m.dispose());
+      composer.dispose();
       renderer.dispose();
     });
   </script>
