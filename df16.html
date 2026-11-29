@@ -342,6 +342,12 @@
             background: rgba(255, 253, 249, 0.94);
             border: 1px solid rgba(18, 18, 18, 0.15);
         }
+        html {
+            scroll-behavior: smooth;
+        }
+        section[id], #b1-feature-card-1, #b1-feature-card-2 {
+            scroll-margin-top: 16px;
+        }
     </style>    
 </head>    
 <body class="min-h-screen antialiased m-0 p-0">
@@ -497,27 +503,49 @@
                 </h1>     
                 <div class="text-base sm:text-sm md:text-2xl font-lemon font-black text-news-ink tracking-wider uppercase">    
                     DAILY FLOW: YOUR DAILY STEP ON THE ANTI-INFLAMMATORY JOURNEY    
-                </div>       
-    
+                </div>
+            </div>
+
             <!-- TOP SLOGANS STRIP (核心標語條文) + Medical Disclaimer Strip -->    
             <div class="border-y-2 border-news-ink bg-[#FFFDF8] py-2.5 px-2 my-1 text-center">    
                 <div class="font-serif text-base sm:text-sm font-black text-news-winered mb-1">    
                     「抗炎日報」以抗癌 2 次生存者視角，提醒抗炎嘅人點樣圓夢 · 徹底 Slay 咗發炎地圖 ⚠️ 個人參考，請諮詢講人話醫生或中醫師 ↗ 拒絕被建制掠水
                 </div>    
-            </div>      
+            </div>
+        </header>      
     
         <!-- NEWSPAPER SECTION TABS / NAVIGATION -->    
-        <nav class="no-print my-4 border-b border-news-ink pb-2">    
+        <nav class="no-print my-4 border-b border-news-ink pb-2.5" aria-label="報紙欄目快速跳轉">    
             <div class="flex flex-wrap items-center gap-2 font-mono text-xs sm:text-sm font-bold">    
-                <button onclick="scrollToSection('sec-a1-d16')" class="bg-news-winered text-white px-3 py-1.5 hover:bg-black transition">🔥 A1 (第16日): 藍莓克菲爾四大陷阱 × 擺位</button>    
-                <button onclick="scrollToSection('sec-tongue-game')" class="bg-[#9A3412] text-white px-3 py-1.5 hover:bg-amber-900 transition">👅 舌診「漏電」儀（2款檢測）</button>    
-                <button onclick="scrollToSection('sec-b1')" class="bg-black text-white px-3 py-1.5 hover:bg-news-red transition">B1: 舊 A1 實彈檔案 (1-13) &amp; 12大戰術</button>    
-                <button onclick="scrollToSection('sec-b2')" class="bg-black text-white px-3 py-1.5 hover:bg-news-red transition">B2: 逆轉食物金字塔</button>    
-                <button onclick="scrollToSection('sec-c1')" class="bg-slate-600 text-white px-3 py-1.5 hover:bg-slate-700 transition">資源庫 MAGASite 首頁</button>    
-                <a href="./prem-26.html" class="bg-[#FACC15] text-slate-950 px-3 py-1.5 hover:bg-yellow-300 transition">🧴 PREM_26 ↗</a>    
-                <a href="/prem-25.html" class="bg-amber-500 text-slate-950 px-3 py-1.5 hover:bg-amber-400 transition">🔬 PREM_25 ↗</a>    
+                <a href="#sec-a1-d16" onclick="return navigateToSection(event, 'sec-a1-d16')" class="inline-flex items-center bg-news-winered text-white px-3 py-1.5 hover:bg-black transition cursor-pointer">🔥 A1 (第16日): 藍莓克菲爾 3D 實物</a>    
+                <a href="#sec-a1-traps" onclick="return navigateToSection(event, 'sec-a1-traps')" class="inline-flex items-center bg-[#991B1B] text-white px-3 py-1.5 hover:bg-black transition cursor-pointer">⚠️ 二、Marketing 四大陷阱</a>    
+                <a href="#sec-a1-avoid" onclick="return navigateToSection(event, 'sec-a1-avoid')" class="inline-flex items-center bg-[#047857] text-white px-3 py-1.5 hover:bg-black transition cursor-pointer">🛡️ 三、必須避開嘅壞處與擺位</a>    
+                <a href="#sec-tongue-game" onclick="return navigateToSection(event, 'sec-tongue-game')" class="inline-flex items-center bg-[#9A3412] text-white px-3 py-1.5 hover:bg-amber-900 transition cursor-pointer">👅 舌診「漏電」儀（2款檢測）</a>    
+                <a href="#b1-feature-card-2" onclick="return navigateToSection(event, 'b1-feature-card-2', { b1Tab: 2, oldA1Topic: 13 })" class="inline-flex items-center bg-black text-white px-3 py-1.5 hover:bg-news-red transition cursor-pointer">📁 B1: 舊 A1 實彈檔案 (1-13)</a>    
+                <a href="#b1-feature-card-1" onclick="return navigateToSection(event, 'b1-feature-card-1', { b1Tab: 1 })" class="inline-flex items-center bg-slate-800 text-white px-3 py-1.5 hover:bg-news-red transition cursor-pointer">⚔️ B1: 12 大戰術輪播</a>    
+                <a href="#sec-b2" onclick="return navigateToSection(event, 'sec-b2')" class="inline-flex items-center bg-black text-white px-3 py-1.5 hover:bg-news-red transition cursor-pointer">B2: 逆轉食物金字塔</a>    
+                <a href="#sec-c1" onclick="return navigateToSection(event, 'sec-c1')" class="inline-flex items-center bg-slate-600 text-white px-3 py-1.5 hover:bg-slate-700 transition cursor-pointer">資源庫 MAGASite 首頁</a>    
+                <a href="./prem-26.html" class="inline-flex items-center bg-[#FACC15] text-slate-950 px-3 py-1.5 hover:bg-yellow-300 transition cursor-pointer">🧴 PREM_26 ↗</a>    
+                <a href="/prem-25.html" class="inline-flex items-center bg-amber-500 text-slate-950 px-3 py-1.5 hover:bg-amber-400 transition cursor-pointer">🔬 PREM_25 ↗</a>    
             </div>    
-        </nav>    
+        </nav>
+        <script>
+            window.navigateToSection = function (ev, id, opts) {
+                if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+                if (opts && typeof opts.b1Tab === 'number' && typeof window.showB1FeatureCard === 'function') {
+                    window.showB1FeatureCard(opts.b1Tab);
+                }
+                if (opts && typeof opts.oldA1Topic === 'number' && typeof window.switchOldA1SubTopic === 'function') {
+                    window.switchOldA1SubTopic(opts.oldA1Topic);
+                }
+                const target = document.getElementById(id);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    try { history.replaceState(null, '', '#' + id); } catch (_) {}
+                }
+                return false;
+            };
+        </script>    
 
         <!-- SECTION A1 (第15日 · 20% 濃縮原聲實彈)：脾虛寒濕塞 × 慢性低度發炎四大元兇 -->
         <section id="sec-a1-d16" class="my-6 border-2 border-news-ink p-4 sm:p-6 bg-white shadow-sm font-serif space-y-6">
@@ -572,7 +600,7 @@
     </section>
 
     <!-- SECTION 二: Marketing 唔會講嘅問題（包裝正面睇唔出嘅字眼陷阱） -->
-    <section class="bg-[#FAF7F0] border-2 border-[#121212] rounded-2xl p-5 sm:p-7 shadow-[4px_4px_0px_#121212] space-y-5">
+    <section id="sec-a1-traps" class="bg-[#FAF7F0] border-2 border-[#121212] rounded-2xl p-5 sm:p-7 shadow-[4px_4px_0px_#121212] space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-[#121212]">
         <div>
           <span class="font-mono text-[11px] font-black text-[#8B0000] uppercase">SECTION 02 · LABEL TRAPS</span>
@@ -629,7 +657,7 @@
     </section>
 
     <!-- SECTION 三: 必須避開嘅壞處（點樣擺位最精明） -->
-    <section class="bg-[#FAF7F0] border-2 border-[#121212] rounded-2xl p-5 sm:p-7 shadow-[4px_4px_0px_#121212] space-y-5">
+    <section id="sec-a1-avoid" class="bg-[#FAF7F0] border-2 border-[#121212] rounded-2xl p-5 sm:p-7 shadow-[4px_4px_0px_#121212] space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-[#121212]">
         <div>
           <span class="font-mono text-[11px] font-black text-[#047857] uppercase">SECTION 03 · SMART POSITIONING</span>
