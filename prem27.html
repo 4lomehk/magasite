@@ -65,12 +65,19 @@
         justify-content: space-between;
         gap: 20px;
         padding: 16px 24px;
+        flex-wrap: wrap;
       }
       .brand {
         font-size: 18px;
         font-weight: 700;
         letter-spacing: -0.02em;
         white-space: nowrap;
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
       }
       .tabs {
         display: inline-flex;
@@ -113,6 +120,33 @@
         border-bottom: 1px solid var(--border);
         padding-bottom: 22px;
         margin-bottom: 22px;
+        display: grid;
+        grid-template-columns: 1fr 220px;
+        gap: 24px;
+        align-items: center;
+      }
+      .poster-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .poster-img {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 24px rgba(18, 18, 18, 0.14);
+        display: block;
+      }
+      @media (max-width: 760px) {
+        .header-block {
+          grid-template-columns: 1fr;
+        }
+        .poster-wrap {
+          max-width: 260px;
+        }
       }
       .banner-tag {
         font-size: 12px;
@@ -291,13 +325,17 @@
     <header>
       <div class="container header-inner">
         <a href="#top" class="brand font-display">Daily Flow · Day 17 Full Edition</a>
-        <div class="tabs" role="tablist" aria-label="PREM27 language editions">
-          <button type="button" class="tab-btn active" id="btn-prem27" onclick="setLang('zh')">
-            prem27 · 廣東話足本
-          </button>
-          <button type="button" class="tab-btn" id="btn-prem27en" onclick="setLang('en')">
-            prem27en · US English Full
-          </button>
+        <div class="header-actions">
+          <div class="tabs" role="tablist" aria-label="PREM27 language editions">
+            <button type="button" class="tab-btn active" id="btn-prem27" onclick="setLang('zh')">
+              prem27 · 廣東話足本
+            </button>
+            <button type="button" class="tab-btn" id="btn-prem27en" onclick="setLang('en')">
+              prem27en · US English Full
+            </button>
+          </div>
+          <a href="/df17.html" class="cta-link" id="link-df17">← 第17日日報 (DF17)</a>
+          <a href="/index.html" class="cta-link" id="link-hub">MAGASite 主頁</a>
         </div>
       </div>
     </header>
@@ -305,9 +343,20 @@
     <main id="top" class="container">
       <section class="card">
         <div class="header-block">
-          <div class="banner-tag font-mono" id="banner-tag"></div>
-          <h1 class="font-display" id="main-title"></h1>
-          <p class="subline" id="main-subtitle"></p>
+          <div>
+            <div class="banner-tag font-mono" id="banner-tag"></div>
+            <h1 class="font-display" id="main-title"></h1>
+            <p class="subline" id="main-subtitle"></p>
+          </div>
+          <div class="poster-wrap">
+            <img
+              src="/assets/images/prem27-bioava-poster.jpg"
+              alt="PREM27 BIOAVA — 存在 ≠ 可用 / HEAT ≠ ABSORBED"
+              class="poster-img"
+              referrerpolicy="no-referrer"
+            />
+            <a href="/assets/images/prem27-bioava-poster.jpg" download="prem27-bioava-poster.jpg" class="cta-link">下載 4:5 3D 海報</a>
+          </div>
         </div>
 
         <div class="tabs" id="chapter-tabs" style="margin-bottom: 22px">
@@ -336,7 +385,8 @@
     </footer>
 
     <script>
-      var LANG = 'zh';
+      var params = new URLSearchParams(window.location.search);
+      var LANG = params.get('lang') === 'en' ? 'en' : 'zh';
       var TAB = 'pyramid';
       var CHECKED = {};
 
@@ -346,6 +396,10 @@
           title: 'BIOAVA 熱力生物可用性 × MAHA 倒轉金字塔全套作戰圖紙',
           subtitle:
             '由切斷第四級超加工毒素、精準協同 Cofactors 時間表，到五行砂鍋「關火入鹽」同 24 小時清場執行細節。',
+          df17Text: '← 第17日日報 (DF17)',
+          df17Href: '/df17.html',
+          hubText: 'MAGASite 主頁',
+          hubHref: '/index.html',
           tabs: {
             pyramid: '01. MAHA 倒轉金字塔',
             matrices: '02. 認知進化與熱力表',
@@ -549,6 +603,10 @@
           title: 'BIOAVA Thermal Bioavailability × Full MAHA Inverted Pyramid Playbook',
           subtitle:
             'Complete breakdown of UPF gut-barrier defense, D3 + K2 + Magnesium timing, 5 shopping rules, the Clay-Pot Salt-After-Flame ritual, and the 24-hour execution reset.',
+          df17Text: '← Day 17 Reader (DF17)',
+          df17Href: '/df17-en.html',
+          hubText: 'MAGASite Hub',
+          hubHref: '/index-en.html',
           tabs: {
             pyramid: '01. MAHA Pyramid',
             matrices: '02. IQ & Thermal Tables',
@@ -910,6 +968,8 @@
       function render() {
         var d = DATA[LANG];
         document.documentElement.lang = LANG === 'zh' ? 'zh-HK' : 'en';
+        document.getElementById('btn-prem27').className = 'tab-btn' + (LANG === 'zh' ? ' active' : '');
+        document.getElementById('btn-prem27en').className = 'tab-btn' + (LANG === 'en' ? ' active' : '');
         document.getElementById('banner-tag').textContent = d.bannerTag;
         document.getElementById('main-title').textContent = d.title;
         document.getElementById('main-subtitle').textContent = d.subtitle;
@@ -918,6 +978,12 @@
         document.getElementById('tab-ritual').textContent = d.tabs.ritual;
         document.getElementById('tab-blueprint').textContent = d.tabs.blueprint;
         document.getElementById('footer-note').textContent = d.footerNote;
+        var df17El = document.getElementById('link-df17');
+        df17El.textContent = d.df17Text;
+        df17El.setAttribute('href', d.df17Href);
+        var hubEl = document.getElementById('link-hub');
+        hubEl.textContent = d.hubText;
+        hubEl.setAttribute('href', d.hubHref);
         renderBody();
       }
 
