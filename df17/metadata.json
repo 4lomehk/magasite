@@ -1,0 +1,6 @@
+{
+  "name": "DF16V2 — Warehouse to Doorstep & Mind-Set",
+  "description": "A 15-second Three.js animated logistics explainer from cold-chain warehouse to doorstep and mind-set, centered on the Daily Flow Day 16 (df16v2) MAGASite hyperlink ecosystem with Google Maps grounding.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

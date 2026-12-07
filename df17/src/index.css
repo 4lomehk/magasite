@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #F7F5F0;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #EFECE6;
+    --ink-primary: #121212;
+    --ink-muted: #4A4A4A;
+    --accent-wine: #8B0000;
+    --accent-amber: #D97706;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Outfit", "PingFang HK", "Noto Sans TC", sans-serif;
+  }
+
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom thin scrollbar for timeline & lists */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
