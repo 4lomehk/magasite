@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Flow · 第 18 日抗炎日報 | 體制壓制與完整身體主權</title>
+    <meta
+      name="description"
+      content="抗炎日報第 18 日：拆解「有科學根據」的盲點、醫療利益體系閉環與時間差幻覺，保留完整身體自癒機能。"
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/maga-nemui-icon.svg" />
+    <meta property="og:title" content="抗炎日報 DAILY FLOW 第 18 日 · 體制壓制與體質崩潰" />
+    <meta property="og:description" content="拆解「科學根據」盲點與利益閉環，保留完整身體實現真正康復。" />
+    <meta property="og:type" content="article" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --surface-soft: #f3f3f0;
+        --ink: #111111;
+        --ink-muted: #575754;
+        --line: #d4d4cf;
+        --line-strong: #1c1c1c;
+        --radius: 10px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.75;
+        font-size: 15px;
+      }
+
+      .font-editorial {
+        font-family: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+      }
+
+      .font-mono-num {
+        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* 3-zone top bar following nemuiasa minimalist grid */
+      header {
+        border-bottom: 1px solid var(--line-strong);
+        background: var(--bg);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        padding: 16px 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .brand img {
+        width: 24px;
+        height: 24px;
+        display: block;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-size: 13px;
+        color: var(--ink-muted);
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 4px 0;
+        border-bottom: 1px solid transparent;
+        transition: color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .nav-links a:hover {
+        color: var(--ink);
+        border-bottom-color: var(--line-strong);
+      }
+
+      .top-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        color: var(--ink);
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .top-cta:hover {
+        background: var(--ink);
+        color: var(--surface);
+      }
+
+      main {
+        padding: 44px 24px 80px;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 36px;
+      }
+
+      .meta-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        color: var(--ink-muted);
+      }
+
+      .meta-strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .segmented {
+        display: inline-flex;
+        border: 1px solid var(--line-strong);
+        border-radius: 6px;
+        background: var(--surface);
+        padding: 2px;
+      }
+
+      .seg-btn {
+        border: 0;
+        background: transparent;
+        color: var(--ink-muted);
+        padding: 6px 14px;
+        font-size: 12px;
+        font-weight: 500;
+        border-radius: 4px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .seg-btn.active {
+        background: var(--ink);
+        color: var(--surface);
+        font-weight: 600;
+      }
+
+      /* Poster-like minimal essay layout */
+      .issue-hero {
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        padding: 40px;
+      }
+
+      .kicker {
+        font-size: 12px;
+        color: var(--ink-muted);
+        letter-spacing: 0.04em;
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        margin: 0 0 18px;
+        font-size: clamp(2rem, 3.8vw, 3.1rem);
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+        font-weight: 700;
+        text-wrap: balance;
+        max-width: 24ch;
+      }
+
+      .lead-prose {
+        margin: 0;
+        max-width: 68ch;
+        font-size: 16px;
+        color: var(--ink);
+        line-height: 1.8;
+      }
+
+      .thesis-quote {
+        margin: 30px 0 0;
+        padding: 22px 0;
+        border-top: 1px solid var(--line-strong);
+        border-bottom: 1px solid var(--line-strong);
+        max-width: 68ch;
+      }
+
+      .thesis-label {
+        font-size: 11px;
+        color: var(--ink-muted);
+        margin-bottom: 6px;
+        letter-spacing: 0.06em;
+      }
+
+      .thesis-quote p {
+        margin: 0;
+        font-size: clamp(1.15rem, 2vw, 1.4rem);
+        line-height: 1.55;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      /* 3-column architectural hairline matrix */
+      .matrix-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        background: var(--surface);
+        margin-top: 28px;
+        overflow: hidden;
+      }
+
+      .matrix-cell {
+        padding: 26px;
+        border-right: 1px solid var(--line);
+      }
+
+      .matrix-cell:last-child {
+        border-right: 0;
+      }
+
+      .cell-index {
+        font-size: 12px;
+        color: var(--ink-muted);
+        margin-bottom: 10px;
+      }
+
+      .matrix-cell h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+        line-height: 1.35;
+        font-weight: 700;
+      }
+
+      .matrix-cell p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--ink-muted);
+        line-height: 1.75;
+      }
+
+      /* Handoff Strip to PREM 28 */
+      .handoff-box {
+        margin-top: 28px;
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        padding: 28px 32px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .handoff-copy {
+        max-width: 60ch;
+      }
+
+      .handoff-copy h3 {
+        margin: 0 0 6px;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .handoff-copy p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--ink-muted);
+      }
+
+      .btn-solid {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--ink);
+        color: var(--surface);
+        border: 1px solid var(--ink);
+        border-radius: 6px;
+        padding: 11px 20px;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .btn-solid:hover {
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      /* Directory Section */
+      .section-block {
+        margin-top: 56px;
+        padding-top: 36px;
+        border-top: 1px solid var(--line-strong);
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .section-head h2 {
+        margin: 4px 0 0;
+        font-size: 24px;
+        line-height: 1.25;
+      }
+
+      .search-box {
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        color: var(--ink);
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 13px;
+        min-width: 240px;
+      }
+
+      .search-box:focus {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+
+      .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .filter-btn {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink-muted);
+        padding: 7px 14px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 150ms ease;
+      }
+
+      .filter-btn:hover {
+        border-color: var(--line-strong);
+        color: var(--ink);
+      }
+
+      .filter-btn.active {
+        border-color: var(--line-strong);
+        background: var(--ink);
+        color: var(--surface);
+        font-weight: 600;
+      }
+
+      .directory-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .dir-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+        transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .dir-card:hover {
+        border-color: var(--line-strong);
+      }
+
+      .dir-meta {
+        font-size: 11px;
+        color: var(--ink-muted);
+        margin-bottom: 6px;
+      }
+
+      .dir-card h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+        line-height: 1.35;
+        font-weight: 700;
+      }
+
+      .dir-card p {
+        margin: 0;
+        font-size: 13px;
+        color: var(--ink-muted);
+        line-height: 1.6;
+      }
+
+      .dir-link {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink);
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      footer {
+        border-top: 1px solid var(--line-strong);
+        background: var(--bg);
+        padding: 32px 24px;
+        font-size: 12px;
+        color: var(--ink-muted);
+      }
+
+      .footer-inner {
+        max-width: 1040px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      @media (max-width: 860px) {
+        .nav-links {
+          display: none;
+        }
+        .issue-hero {
+          padding: 24px;
+        }
+        .matrix-grid,
+        .directory-grid {
+          grid-template-columns: 1fr;
+        }
+        .matrix-cell {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .matrix-cell:last-child {
+          border-bottom: 0;
+        }
+        .handoff-box {
+          padding: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap topbar">
+        <a href="/index.html" class="brand">
+          <img src="/assets/images/maga-nemui-icon.svg" alt="Daily Flow Minimal Mark" referrerpolicy="no-referrer" />
+          <span id="brand-text">Daily Flow</span>
+        </a>
+        <nav class="nav-links" aria-label="主要導覽">
+          <a href="#core" id="nav-core">第 18 日核心</a>
+          <a href="#system-trap" id="nav-trap">體制三盲點</a>
+          <a href="#directory" id="nav-dir">選品與往期</a>
+          <a href="/df17.html" id="nav-prev">第 17 日日報</a>
+        </nav>
+        <a href="/index.html" class="top-cta" id="hub-cta">MAGASite 主頁</a>
+      </div>
+    </header>
+
+    <main id="core" class="wrap">
+      <div class="toolbar">
+        <div class="meta-line font-mono-num">
+          <span class="meta-strong" id="issue-label">抗炎日報 · 第十八期</span>
+          <span aria-hidden="true">/</span>
+          <span id="edition-label">香港廣東話精簡實戰版</span>
+          <span aria-hidden="true">·</span>
+          <span id="date-label">每日都做</span>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="語言切換">
+          <button type="button" class="seg-btn active" id="btn-zh" onclick="setLang('zh')">廣東話</button>
+          <button type="button" class="seg-btn" id="btn-en" onclick="setLang('en')">English</button>
+        </div>
+      </div>
+
+      <article class="issue-hero">
+        <div class="kicker font-mono-num" id="hero-kicker">ISSUE 18 · 體制壓制與體質崩潰</div>
+        <h1 class="font-editorial" id="hero-title"></h1>
+        <p class="lead-prose" id="hero-lead"></p>
+
+        <div class="thesis-quote">
+          <div class="thesis-label font-mono-num" id="thesis-label"></div>
+          <p class="font-editorial" id="thesis-text"></p>
+        </div>
+      </article>
+
+      <section id="system-trap" aria-labelledby="trap-heading" style="margin-top: 32px">
+        <div class="meta-line font-mono-num" style="margin-bottom: 10px">
+          <span class="meta-strong" id="trap-heading">01. 醫療體制的商業底層：為何大眾集體盲從？</span>
+        </div>
+        <div class="matrix-grid" id="matrix-grid"></div>
+      </section>
+
+      <aside class="handoff-box">
+        <div class="handoff-copy">
+          <h3 id="handoff-title"></h3>
+          <p id="handoff-desc"></p>
+        </div>
+        <a href="/prem28.html" class="btn-solid" id="handoff-btn"></a>
+      </aside>
+
+      <section id="directory" class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="meta-line font-mono-num" id="dir-kicker">ARCHIVES &amp; REAL FOOD PROVISIONS</div>
+            <h2 class="font-editorial" id="dir-title">日報往期 · 真食物選品 · 實測資源</h2>
+          </div>
+          <input
+            type="search"
+            id="search-input"
+            class="search-box"
+            placeholder="搜尋選品、往期日報或關鍵字..."
+            oninput="renderCatalog()"
+          />
+        </div>
+
+        <div class="filter-row" id="cat-tabs">
+          <button type="button" class="filter-btn active" data-cat="all" onclick="setCat('all')" id="cat-all">全部</button>
+          <button type="button" class="filter-btn" data-cat="dailyflow" onclick="setCat('dailyflow')" id="cat-df">往期日報</button>
+          <button type="button" class="filter-btn" data-cat="provisions" onclick="setCat('provisions')" id="cat-prov">真食物選品</button>
+          <button type="button" class="filter-btn" data-cat="guides" onclick="setCat('guides')" id="cat-guides">實測指南</button>
+          <button type="button" class="filter-btn" data-cat="community" onclick="setCat('community')" id="cat-comm">社群支持</button>
+        </div>
+
+        <div class="directory-grid" id="catalog-grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <strong style="color: var(--ink)" id="footer-brand">Daily Flow · 抗炎日報 · Issue 18</strong>
+          <div style="margin-top: 4px" id="footer-note">
+            抗炎之路，每日都做 · 以下內容僅供個人營養與生活參考，並非醫療診斷。如有疑問，請諮詢專業或肯講人話之醫師。
+          </div>
+        </div>
+        <div class="font-mono-num">df18 / df18en</div>
+      </div>
+    </footer>
+
+    <script>
+      var params = new URLSearchParams(window.location.search);
+      var LANG = params.get('lang') === 'en' ? 'en' : 'zh';
+      var CAT = 'all';
+
+      var DATA = {
+        zh: {
+          brandText: 'Daily Flow',
+          navCore: '第 18 日核心',
+          navTrap: '體制三盲點',
+          navDir: '選品與往期',
+          navPrev: '第 17 日日報',
+          hubCta: 'MAGASite 主頁',
+          hubHref: '/index.html',
+          prevHref: '/df17.html',
+          premHref: '/prem28.html',
+          issueLabel: '抗炎日報 · 第十八期',
+          editionLabel: '香港廣東話精簡實戰版',
+          dateLabel: '每日都做',
+          heroKicker: 'ISSUE 18 · 體制壓制與體質崩潰的現實拆解',
+          heroTitle: '點解求「科學根據」反而求到失去翻盤本錢？',
+          heroLead:
+            '睇埋近期現實個案，講到底就係「體制壓制」同「體質崩潰」嘅真實寫照。真正高勝率、唔傷本體嘅修復方法，因為背後無龐大財團利潤推動，一早被邊緣化同打壓；反而破壞性最大、最貴嘅標準流水線，卻包裝成唯一「有科學根據」嘅正途。',
+          thesisLabel: '核心判斷',
+          thesisText:
+            '「踏入開刀、化療、放療流水線之前，無人敢問一句真實勝率。一旦切除器官、打殘骨髓同腸道機能，冬至轉冷就係最後一道考驗——唯有保留完整身體，先有本錢等半年後見真章。」',
+          trapHeading: '01. 醫療體制的商業底層：為何大眾集體盲從？',
+          cards: [
+            {
+              idx: '01 / BLIND SPOT',
+              title: '「有科學根據」嘅盲點',
+              body: '大眾被長期洗腦到只認單一標準流程，結果求「科學根據」求到送命。凡是無法為龐大財團帶來持續專利利潤的高勝率方案，都會被直接邊緣化同消音。',
+            },
+            {
+              idx: '02 / PIPELINE',
+              title: '利益體系閉環流水線',
+              body: '開刀、化療、放療、標靶、免疫治療砌成完整商業閉環。踏入呢條流水線之後，病人同家屬只會被「抗戰」情緒綁架，根本無人敢冷靜核對實際存活率。',
+            },
+            {
+              idx: '03 / ILLUSION',
+              title: '「抗癌成功」嘅時間差幻覺',
+              body: '喊「Cancer Free」嘅大部份只係時限未到。一旦切走器官、破壞微生態與免疫監視，半年、一年、兩年內復發轉移幾乎係結構必然；離去嘅人發唔到聲，體制便只宣傳極少數倖存個案。',
+            },
+          ],
+          handoffTitle: '完整戰略武器庫（PREM 28）：生理代價、冬至關卡與保命藍圖',
+          handoffDesc:
+            '深入拆解開刀腸沾黏、放療纖維化瘻管、冬至低溫代謝崩潰連鎖反應，以及「保留完整身體、半年後恢復正常旅行」的實戰路線與張忠謀結語。',
+          handoffBtn: '進入 PREM 28 完整武器庫 →',
+          dirTitle: '日報往期 · 真食物選品 · 實測資源',
+          searchPh: '搜尋選品、往期日報或關鍵字...',
+          catAll: '全部',
+          catDf: '往期日報',
+          catProv: '真食物選品',
+          catGuides: '實測指南',
+          catComm: '社群支持',
+          openText: '開啟閱讀 →',
+          footerBrand: 'Daily Flow · 抗炎日報 · Issue 18',
+          footerNote: '抗炎之路，每日都做 · 以下內容僅供個人營養與生活參考，並非醫療診斷。如有疑問，請諮詢專業或肯講人話之醫師。',
+        },
+        en: {
+          brandText: 'Daily Flow',
+          navCore: 'Issue 18 Core',
+          navTrap: '3 System Traps',
+          navDir: 'Archive & Shops',
+          navPrev: 'Day 17 Edition',
+          hubCta: 'MAGASite Hub',
+          hubHref: '/index-en.html',
+          prevHref: '/df17-en.html',
+          premHref: '/prem28-en.html',
+          issueLabel: 'DAILY FLOW · ISSUE 18',
+          editionLabel: 'Minimalist English Edition',
+          dateLabel: 'Daily Practice',
+          heroKicker: 'ISSUE 18 · INSTITUTIONAL SUPPRESSION & PHYSIOLOGICAL COLLAPSE',
+          heroTitle: 'Why Chasing "Standard Protocol" Can Cost Your Recovery Margin',
+          heroLead:
+            'Looking squarely at real outcomes comes down to two forces: institutional suppression and physiological collapse. High-leverage, low-harm recovery paths lack corporate patent profit and get sidelined, while the costliest destructive conveyor belt is framed as the only evidence-backed option.',
+          thesisLabel: 'CORE AUDIT',
+          thesisText:
+            '"Once inside the surgery-chemo-radiation pipeline, emotional war rhetoric silences any question about real odds. Preserving an intact body is the prerequisite before winter cold stresses circulation and metabolism."',
+          trapHeading: '01. Commercial Architecture: Why the Public Follows Blindly',
+          cards: [
+            {
+              idx: '01 / BLIND SPOT',
+              title: 'The "Evidence-Only" Blind Spot',
+              body: 'Conditioned to trust only standardized hospital funnels, families overlook practical, high-win strategies simply because unpatentable lifestyle and biological preservation generate zero conglomerate margin.',
+            },
+            {
+              idx: '02 / PIPELINE',
+              title: 'The Closed-Loop Profit Conveyor',
+              body: 'Surgery, chemotherapy, radiation, targeted drugs, and immunotherapy form an airtight revenue loop. Fear-driven battle metaphors keep patients from auditing long-term organ survival odds.',
+            },
+            {
+              idx: '03 / ILLUSION',
+              title: 'The "Cancer Free" Timing Illusion',
+              body: 'Many early "Cancer Free" cheers merely precede the recurrence window. Removing organs and eroding immune surveillance sets up 6-to-24-month relapse patterns—while silent casualties leave only rare wins on billboards.',
+            },
+          ],
+          handoffTitle: 'PREM 28 Full Strategic Arsenal: Tissue Cost, Winter Stress & Preservation Plan',
+          handoffDesc:
+            'Full breakdown of surgical adhesions, radiation fibrosis, winter solstice metabolic slowdown, the body-intact recovery blueprint, and the Morris Chang commitment.',
+          handoffBtn: 'Open PREM 28 Full Arsenal →',
+          dirTitle: 'Daily Flow Archive & Real Food Provisions',
+          searchPh: 'Search shops, editions, or topics...',
+          catAll: 'All',
+          catDf: 'Daily Flow',
+          catProv: 'Real Food',
+          catGuides: 'Field Guides',
+          catComm: 'Community',
+          openText: 'Open Resource →',
+          footerBrand: 'Daily Flow · Issue 18 · Minimalist Edition',
+          footerNote: 'Educational wellness reference only, not medical diagnosis. Consult trusted practitioners before clinical decisions.',
+        },
+      };
+
+      var CATALOG = [
+        {
+          cat: 'dailyflow',
+          ref: 'ISSUE 17',
+          zh: '抗炎日報 第 17 日 · 熱力吸收真相',
+          en: 'Daily Flow Day 17 · Thermal Bioavailability',
+          descZh: '拆解「貨物喺度，司機炒晒魷魚」高溫營養流失與 48 小時 UPF 腸漏預警。',
+          descEn: 'Why pasteurization strips live nutrient drivers and how UPF gums stress gut lining.',
+          url: '/df17.html',
+          enUrl: '/df17-en.html',
+        },
+        {
+          cat: 'dailyflow',
+          ref: 'ISSUE 16',
+          zh: '抗炎日報 第 16 日 · 克菲爾標籤拆局',
+          en: 'Daily Flow Day 16 · Kefir Label Audit',
+          descZh: '946ml 藍莓低脂克菲爾 18g 糖份與 1% 低脂吸收陷阱實戰拆解。',
+          descEn: 'Auditing cane sugar rank #2 and 1% milkfat traps inside commercial blueberry kefir.',
+          url: '/df16.html',
+          enUrl: '/df16-en.html',
+        },
+        {
+          cat: 'provisions',
+          ref: 'KWUN TONG · HK',
+          zh: 'White Choice 天然選品辦館',
+          en: 'White Choice Natural Provisions',
+          descZh: '特級初榨橄欖油、冷榨豬油、維他命 D、蠔湯鋅與高硒茶日常支援。',
+          descEn: 'Curated EVOO, cold-pressed lard, Vitamin D3, oyster zinc, and high-selenium tea.',
+          url: 'https://white-choice.com',
+        },
+        {
+          cat: 'provisions',
+          ref: 'FERMENTATION',
+          zh: 'Green Fermentation Lab 發酵乳酪',
+          en: 'Green Fermentation Lab Kefir',
+          descZh: '無添加蔗糖與增稠膠體的活性益生菌發酵乳酪，日常重建腸道微生態。',
+          descEn: 'Unflavored live-culture kefir crafted without cane sugar or synthetic stabilizers.',
+          url: 'https://greenfermentationlab.com/',
+        },
+        {
+          cat: 'provisions',
+          ref: 'HIGH STREET · HK',
+          zh: '高街凍肉 · One Stop Food Supply',
+          en: 'One Stop Food Supply (High Street)',
+          descZh: '100% 草飼完熟牛肉、葡萄牙橄欖油浸沙甸魚及天然動物脂肪供應點。',
+          descEn: '100% grass-finished beef, Portuguese sardines in olive oil, and clean animal fats.',
+          url: 'https://instagram.com/onestop_foodsupply',
+        },
+        {
+          cat: 'guides',
+          ref: 'SELF AUDIT',
+          zh: '身體很誠實 · 舌診與體溫循環觀察',
+          en: 'Tongue & Circulation Self-Audit Guide',
+          descZh: '透過每日晨起舌苔厚膩、瘀點與末梢溫度變化，及早修正身體排毒與飲食方向。',
+          descEn: 'Track morning tongue coating, vascular signs, and peripheral warmth daily.',
+          url: 'https://sites.google.com/view/magamap/%E8%BA%AB%E9%AB%94%E5%BE%88%E8%AA%A0%E5%AF%A6%E6%AA%A2%E6%9F%A5',
+        },
+        {
+          cat: 'guides',
+          ref: 'REAL FOOD MAP',
+          zh: 'EVOO 特級初榨橄欖油認證索引',
+          en: 'EVOO Tasting & Verification Index',
+          descZh: '避開精煉溝油與陳舊種子油，直接鎖定高多酚冷壓初榨橄欖油。',
+          descEn: 'Identify authentic cold-extracted polyphenol-rich extra virgin olive oils.',
+          url: 'https://sites.google.com/view/magamap/realfoodmap/v2ericwong',
+        },
+        {
+          cat: 'community',
+          ref: 'HELP THE NEXT ONE',
+          zh: '幫助下一位 · 一齊抗炎每日都做',
+          en: 'Help The Next One · Daily Action',
+          descZh: '支持「抗炎之路，每日都做」公開計劃，令更多同路人獲得完整自救資源。',
+          descEn: 'Support open anti-inflammatory journalism and real-food recovery resources.',
+          url: 'https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=Less20',
+        },
+      ];
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function setLang(lang) {
+        LANG = lang;
+        renderAll();
+      }
+
+      function setCat(cat) {
+        CAT = cat;
+        document.querySelectorAll('#cat-tabs .filter-btn').forEach(function (b) {
+          b.className = 'filter-btn' + (b.getAttribute('data-cat') === cat ? ' active' : '');
+        });
+        renderCatalog();
+      }
+
+      function renderCatalog() {
+        var q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+        var grid = document.getElementById('catalog-grid');
+        var d = DATA[LANG];
+        var list = CATALOG.filter(function (item) {
+          if (CAT !== 'all' && item.cat !== CAT) return false;
+          if (!q) return true;
+          return (
+            item.zh.toLowerCase().indexOf(q) !== -1 ||
+            item.en.toLowerCase().indexOf(q) !== -1 ||
+            item.descZh.toLowerCase().indexOf(q) !== -1 ||
+            item.descEn.toLowerCase().indexOf(q) !== -1 ||
+            item.ref.toLowerCase().indexOf(q) !== -1
+          );
+        });
+
+        grid.innerHTML = list
+          .map(function (item) {
+            var title = LANG === 'zh' ? item.zh : item.en;
+            var desc = LANG === 'zh' ? item.descZh : item.descEn;
+            var href = LANG === 'en' && item.enUrl ? item.enUrl : item.url;
+            var isExternal = href.indexOf('http') === 0;
+            return (
+              '<article class="dir-card">' +
+              '<div>' +
+              '<div class="dir-meta font-mono-num">' + esc(item.ref) + '</div>' +
+              '<h3>' + esc(title) + '</h3>' +
+              '<p>' + esc(desc) + '</p>' +
+              '</div>' +
+              '<a class="dir-link" href="' + esc(href) + '"' + (isExternal ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
+              '<span>' + esc(d.openText) + '</span>' +
+              '</a>' +
+              '</article>'
+            );
+          })
+          .join('');
+      }
+
+      function renderAll() {
+        var d = DATA[LANG];
+        document.documentElement.lang = LANG === 'zh' ? 'zh-HK' : 'en';
+        document.getElementById('btn-zh').className = 'seg-btn' + (LANG === 'zh' ? ' active' : '');
+        document.getElementById('btn-en').className = 'seg-btn' + (LANG === 'en' ? ' active' : '');
+
+        document.getElementById('brand-text').textContent = d.brandText;
+        document.getElementById('nav-core').textContent = d.navCore;
+        document.getElementById('nav-trap').textContent = d.navTrap;
+        document.getElementById('nav-dir').textContent = d.navDir;
+        var prevEl = document.getElementById('nav-prev');
+        prevEl.textContent = d.navPrev;
+        prevEl.setAttribute('href', d.prevHref);
+
+        var hubEl = document.getElementById('hub-cta');
+        hubEl.textContent = d.hubCta;
+        hubEl.setAttribute('href', d.hubHref);
+
+        document.getElementById('issue-label').textContent = d.issueLabel;
+        document.getElementById('edition-label').textContent = d.editionLabel;
+        document.getElementById('date-label').textContent = d.dateLabel;
+        document.getElementById('hero-kicker').textContent = d.heroKicker;
+        document.getElementById('hero-title').textContent = d.heroTitle;
+        document.getElementById('hero-lead').textContent = d.heroLead;
+        document.getElementById('thesis-label').textContent = d.thesisLabel;
+        document.getElementById('thesis-text').textContent = d.thesisText;
+        document.getElementById('trap-heading').textContent = d.trapHeading;
+
+        document.getElementById('matrix-grid').innerHTML = d.cards
+          .map(function (c) {
+            return (
+              '<article class="matrix-cell">' +
+              '<div class="cell-index font-mono-num">' + esc(c.idx) + '</div>' +
+              '<h2>' + esc(c.title) + '</h2>' +
+              '<p>' + esc(c.body) + '</p>' +
+              '</article>'
+            );
+          })
+          .join('');
+
+        document.getElementById('handoff-title').textContent = d.handoffTitle;
+        document.getElementById('handoff-desc').textContent = d.handoffDesc;
+        var handoffBtn = document.getElementById('handoff-btn');
+        handoffBtn.textContent = d.handoffBtn;
+        handoffBtn.setAttribute('href', d.premHref);
+
+        document.getElementById('dir-title').textContent = d.dirTitle;
+        document.getElementById('search-input').placeholder = d.searchPh;
+        document.getElementById('cat-all').textContent = d.catAll;
+        document.getElementById('cat-df').textContent = d.catDf;
+        document.getElementById('cat-prov').textContent = d.catProv;
+        document.getElementById('cat-guides').textContent = d.catGuides;
+        document.getElementById('cat-comm').textContent = d.catComm;
+
+        document.getElementById('footer-brand').textContent = d.footerBrand;
+        document.getElementById('footer-note').textContent = d.footerNote;
+
+        renderCatalog();
+      }
+
+      renderAll();
+    </script>
+  </body>
+</html>
