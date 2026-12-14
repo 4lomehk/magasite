@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daily Flow · 第 18 日抗炎日報 | 體制壓制與完整身體主權</title>
+    <title>抗炎日報 Daily Flow · 第 18 日 | 體制壓制與完整身體主權</title>
     <meta
       name="description"
-      content="抗炎日報第 18 日：拆解「有科學根據」的盲點、醫療利益體系閉環與時間差幻覺，保留完整身體自癒機能。"
+      content="抗炎日報 Daily Flow 第 18 日極簡版：拆解體制壓制與「有科學根據」盲點、舌診漏電檢測、12大戰術輪播、歷代 A1 實彈檔案 #1–#15、真食物索引與 Pay-Per-Click 權限。"
     />
-    <link rel="icon" type="image/svg+xml" href="/assets/images/maga-nemui-icon.svg" />
-    <meta property="og:title" content="抗炎日報 DAILY FLOW 第 18 日 · 體制壓制與體質崩潰" />
-    <meta property="og:description" content="拆解「科學根據」盲點與利益閉環，保留完整身體實現真正康復。" />
+    <link rel="icon" type="image/jpeg" href="/assets/aistudio/IMG_0050_1c339223.jpeg" />
+    <meta property="og:title" content="抗炎日報 DAILY FLOW 第 18 日 · 體制壓制與完整身體主權" />
+    <meta property="og:description" content="保留完整身體與自癒本錢，匯集第1–18日實戰檔案、舌診自檢、小店採購地圖與真食物索引。" />
     <meta property="og:type" content="article" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -62,13 +62,17 @@
         text-decoration: none;
       }
 
+      button {
+        font-family: inherit;
+      }
+
       .wrap {
-        max-width: 1040px;
+        max-width: 1120px;
         margin: 0 auto;
         padding: 0 24px;
       }
 
-      /* 3-zone top bar following nemuiasa minimalist grid */
+      /* 3-Zone Minimalist Topbar */
       header {
         border-bottom: 1px solid var(--line-strong);
         background: var(--bg);
@@ -94,15 +98,20 @@
       }
 
       .brand img {
-        width: 24px;
-        height: 24px;
+        width: 28px;
+        height: 28px;
         display: block;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: #ffffff;
+        object-fit: cover;
+        mix-blend-mode: multiply;
       }
 
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 28px;
+        gap: 24px;
         font-size: 13px;
         color: var(--ink-muted);
       }
@@ -142,9 +151,10 @@
       }
 
       main {
-        padding: 44px 24px 80px;
+        padding: 36px 24px 80px;
       }
 
+      /* Utility Toolbar */
       .toolbar {
         display: flex;
         flex-wrap: wrap;
@@ -153,7 +163,14 @@
         gap: 16px;
         padding-bottom: 18px;
         border-bottom: 1px solid var(--line);
-        margin-bottom: 36px;
+        margin-bottom: 32px;
+      }
+
+      .toolbar-actions {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
       }
 
       .meta-line {
@@ -197,25 +214,132 @@
         font-weight: 600;
       }
 
-      /* Poster-like minimal essay layout */
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        color: var(--ink);
+        padding: 7px 14px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .btn-outline:hover {
+        background: var(--ink);
+        color: var(--surface);
+      }
+
+      .btn-solid {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--ink);
+        color: var(--surface);
+        border: 1px solid var(--ink);
+        border-radius: 6px;
+        padding: 10px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .btn-solid:hover {
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      /* Section Blocks */
+      .section-block {
+        margin-top: 52px;
+        padding-top: 34px;
+        border-top: 1px solid var(--line-strong);
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+
+      .section-head h2 {
+        margin: 4px 0 0;
+        font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+        line-height: 1.25;
+      }
+
+      .section-sub {
+        margin: 6px 0 0;
+        font-size: 14px;
+        color: var(--ink-muted);
+        max-width: 68ch;
+      }
+
+      /* A1 Hero */
       .issue-hero {
         background: var(--surface);
         border: 1px solid var(--line-strong);
         border-radius: var(--radius);
-        padding: 40px;
+        padding: 36px;
+      }
+
+      .hero-header-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .mascot-pair {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .mascot-tile {
+        width: 48px;
+        height: 48px;
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 4px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .mascot-tile img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
       }
 
       .kicker {
         font-size: 12px;
         color: var(--ink-muted);
         letter-spacing: 0.04em;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
       }
 
       h1 {
-        margin: 0 0 18px;
-        font-size: clamp(2rem, 3.8vw, 3.1rem);
-        line-height: 1.18;
+        margin: 0 0 16px;
+        font-size: clamp(1.9rem, 3.6vw, 2.95rem);
+        line-height: 1.2;
         letter-spacing: -0.02em;
         font-weight: 700;
         text-wrap: balance;
@@ -225,14 +349,14 @@
       .lead-prose {
         margin: 0;
         max-width: 68ch;
-        font-size: 16px;
+        font-size: 15.5px;
         color: var(--ink);
         line-height: 1.8;
       }
 
       .thesis-quote {
-        margin: 30px 0 0;
-        padding: 22px 0;
+        margin: 26px 0 0;
+        padding: 20px 0;
         border-top: 1px solid var(--line-strong);
         border-bottom: 1px solid var(--line-strong);
         max-width: 68ch;
@@ -247,25 +371,24 @@
 
       .thesis-quote p {
         margin: 0;
-        font-size: clamp(1.15rem, 2vw, 1.4rem);
+        font-size: clamp(1.1rem, 1.8vw, 1.35rem);
         line-height: 1.55;
         font-weight: 600;
         color: var(--ink);
       }
 
-      /* 3-column architectural hairline matrix */
       .matrix-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         border: 1px solid var(--line-strong);
         border-radius: var(--radius);
         background: var(--surface);
-        margin-top: 28px;
+        margin-top: 24px;
         overflow: hidden;
       }
 
       .matrix-cell {
-        padding: 26px;
+        padding: 24px;
         border-right: 1px solid var(--line);
       }
 
@@ -279,27 +402,26 @@
         margin-bottom: 10px;
       }
 
-      .matrix-cell h2 {
+      .matrix-cell h3 {
         margin: 0 0 10px;
-        font-size: 18px;
+        font-size: 17px;
         line-height: 1.35;
         font-weight: 700;
       }
 
       .matrix-cell p {
         margin: 0;
-        font-size: 14px;
+        font-size: 13.5px;
         color: var(--ink-muted);
         line-height: 1.75;
       }
 
-      /* Handoff Strip to PREM 28 */
       .handoff-box {
-        margin-top: 28px;
+        margin-top: 24px;
         background: var(--surface);
         border: 1px solid var(--line-strong);
         border-radius: var(--radius);
-        padding: 28px 32px;
+        padding: 24px 28px;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -308,64 +430,395 @@
       }
 
       .handoff-copy {
-        max-width: 60ch;
+        max-width: 62ch;
       }
 
       .handoff-copy h3 {
         margin: 0 0 6px;
-        font-size: 18px;
+        font-size: 17px;
         font-weight: 700;
       }
 
       .handoff-copy p {
         margin: 0;
-        font-size: 14px;
+        font-size: 13.5px;
         color: var(--ink-muted);
       }
 
-      .btn-solid {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: var(--ink);
-        color: var(--surface);
-        border: 1px solid var(--ink);
-        border-radius: 6px;
-        padding: 11px 20px;
-        font-size: 13px;
-        font-weight: 600;
-        white-space: nowrap;
-        flex-shrink: 0;
-        transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      /* df1-df17 Concise Digest */
+      .digest-table {
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        background: var(--surface);
+        overflow: hidden;
       }
 
-      .btn-solid:hover {
-        background: var(--surface);
+      .digest-row {
+        display: grid;
+        grid-template-columns: 120px 1fr auto;
+        gap: 16px;
+        align-items: center;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .digest-row:last-child {
+        border-bottom: 0;
+      }
+
+      .digest-day {
+        font-size: 12px;
+        font-weight: 600;
         color: var(--ink);
       }
 
-      /* Directory Section */
-      .section-block {
-        margin-top: 56px;
-        padding-top: 36px;
-        border-top: 1px solid var(--line-strong);
+      .digest-summary strong {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 2px;
       }
 
-      .section-head {
+      .digest-summary span {
+        font-size: 13px;
+        color: var(--ink-muted);
+      }
+
+      .digest-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .link-quiet {
+        font-size: 12px;
+        font-weight: 600;
+        border-bottom: 1px solid var(--line-strong);
+        padding-bottom: 1px;
+        white-space: nowrap;
+      }
+
+      .link-quiet:hover {
+        opacity: 0.7;
+      }
+
+      /* Tongue Diagnosis */
+      .tongue-box {
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        padding: 28px;
+      }
+
+      .check-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 20px 0;
+      }
+
+      .check-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px;
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        background: var(--bg);
+        cursor: pointer;
+        user-select: none;
+        transition: background-color 150ms ease;
+      }
+
+      .check-card:hover {
+        background: var(--surface-soft);
+      }
+
+      .check-card input {
+        width: 18px;
+        height: 18px;
+        margin-top: 3px;
+        accent-color: #111111;
+        flex-shrink: 0;
+      }
+
+      .diag-panel {
+        border-top: 1px solid var(--line-strong);
+        padding-top: 20px;
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .diag-status {
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      .diag-footer {
         display: flex;
         flex-wrap: wrap;
-        align-items: flex-end;
+        align-items: center;
         justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 24px;
+        gap: 12px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        font-size: 12px;
+        color: var(--ink-muted);
       }
 
-      .section-head h2 {
-        margin: 4px 0 0;
-        font-size: 24px;
-        line-height: 1.25;
+      /* Section B1 2-Col Split */
+      .b1-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+        gap: 28px;
+        align-items: start;
       }
 
+      .quick-archive-list {
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        background: var(--surface);
+        overflow: hidden;
+        margin-bottom: 20px;
+      }
+
+      .quick-archive-item {
+        width: 100%;
+        text-align: left;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+        padding: 16px 20px;
+        cursor: pointer;
+        display: block;
+        transition: background-color 150ms ease;
+      }
+
+      .quick-archive-item:last-child {
+        border-bottom: 0;
+      }
+
+      .quick-archive-item:hover {
+        background: var(--surface-soft);
+      }
+
+      .b1-deck-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      .deck-tab {
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        color: var(--ink);
+        padding: 9px 16px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 150ms ease;
+      }
+
+      .deck-tab.active {
+        background: var(--ink);
+        color: var(--surface);
+      }
+
+      .surface-box {
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        padding: 24px;
+      }
+
+      .carousel-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 16px;
+        margin-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .carousel-dots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding-top: 16px;
+        margin-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+
+      .dot-btn {
+        min-width: 34px;
+        height: 32px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 4px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+
+      .dot-btn.active {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: var(--surface);
+        font-weight: 600;
+      }
+
+      .subtopic-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .subtopic-btn {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--ink-muted);
+        padding: 6px 11px;
+        border-radius: 5px;
+        font-size: 12px;
+        cursor: pointer;
+        text-align: left;
+        transition: all 150ms ease;
+      }
+
+      .subtopic-btn:hover {
+        border-color: var(--line-strong);
+        color: var(--ink);
+      }
+
+      .subtopic-btn.active {
+        border-color: var(--line-strong);
+        background: var(--ink);
+        color: var(--surface);
+        font-weight: 600;
+      }
+
+      .subtopic-panel {
+        display: none;
+      }
+
+      .subtopic-panel.active {
+        display: block;
+      }
+
+      .subtopic-panel h3 {
+        margin: 8px 0 10px;
+        font-size: 20px;
+        line-height: 1.35;
+      }
+
+      .subtopic-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .subtopic-cell {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 14px;
+        background: var(--bg);
+        font-size: 13px;
+      }
+
+      .formula-band {
+        margin-top: 20px;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        background: var(--surface);
+        padding: 20px;
+        text-align: center;
+      }
+
+      .formula-math {
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px 0;
+        margin: 8px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      /* Sidebar */
+      .sidebar-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .shop-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .shop-list li {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .shop-list li:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .shop-kicker {
+        font-size: 11px;
+        color: var(--ink-muted);
+      }
+
+      .shop-name {
+        font-size: 14px;
+        font-weight: 700;
+        margin: 2px 0 4px;
+      }
+
+      .shop-desc {
+        font-size: 12.5px;
+        color: var(--ink-muted);
+        line-height: 1.6;
+      }
+
+      .rule-card {
+        background: var(--ink);
+        color: var(--surface);
+        border-radius: var(--radius);
+        padding: 22px;
+      }
+
+      .rule-card p {
+        margin: 8px 0 0;
+        font-size: 13px;
+        color: #d4d4cf;
+        line-height: 1.65;
+      }
+
+      /* B2 Food Pyramid */
+      .b2-box {
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        padding: 28px;
+      }
+
+      /* Catalog Search & Filters */
       .search-box {
         border: 1px solid var(--line-strong);
         background: var(--surface);
@@ -374,11 +827,6 @@
         border-radius: 6px;
         font-size: 13px;
         min-width: 240px;
-      }
-
-      .search-box:focus {
-        outline: 2px solid var(--ink);
-        outline-offset: 2px;
       }
 
       .filter-row {
@@ -466,24 +914,215 @@
         justify-content: space-between;
       }
 
+      /* Help Next One Buy 1 Give 1 */
+      .b1g1-box {
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        background: var(--surface);
+        overflow: hidden;
+      }
+
+      .b1g1-head {
+        border-bottom: 1px solid var(--line-strong);
+        padding: 22px 28px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .b1g1-grid {
+        display: grid;
+        grid-template-columns: 1fr 80px 1fr;
+        border-bottom: 1px solid var(--line-strong);
+      }
+
+      .b1g1-col {
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+      }
+
+      .b1g1-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-left: 1px solid var(--line);
+        border-right: 1px solid var(--line);
+        font-size: 18px;
+        font-weight: 600;
+        background: var(--bg);
+      }
+
+      .b1g1-dark {
+        background: var(--ink);
+        color: var(--surface);
+      }
+
+      .b1g1-foot {
+        padding: 22px 28px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        background: var(--bg);
+      }
+
+      /* PREM Passkey vs Pay-Per-Click */
+      .passkey-panel {
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        padding: 24px;
+        margin-bottom: 24px;
+      }
+
+      .passkey-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .passkey-input {
+        flex: 1;
+        min-width: 220px;
+        border: 1px solid var(--line-strong);
+        background: var(--bg);
+        color: var(--ink);
+        padding: 10px 14px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+
+      .prem-split-title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 26px 0 14px;
+      }
+
+      .prem-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .prem-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+        transition: border-color 150ms ease;
+      }
+
+      .prem-card.unlocked {
+        border-color: var(--line-strong);
+      }
+
+      .prem-card-foot {
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12px;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* Table styling */
+      .table-scroll {
+        overflow-x: auto;
+        border: 1px solid var(--line-strong);
+        border-radius: 6px;
+        margin: 14px 0;
+      }
+
+      table.min-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+      }
+
+      table.min-table th,
+      table.min-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        border-right: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      table.min-table th:last-child,
+      table.min-table td:last-child {
+        border-right: 0;
+      }
+
+      table.min-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      table.min-table thead th {
+        background: var(--surface-soft);
+        font-weight: 700;
+      }
+
+      .video-frame {
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        overflow: hidden;
+        margin: 14px 0;
+      }
+
+      .video-ratio {
+        position: relative;
+        width: 100%;
+        padding-top: 56.25%;
+        background: #111111;
+      }
+
+      .video-ratio iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
       footer {
         border-top: 1px solid var(--line-strong);
         background: var(--bg);
-        padding: 32px 24px;
+        padding: 36px 24px;
         font-size: 12px;
         color: var(--ink-muted);
       }
 
       .footer-inner {
-        max-width: 1040px;
+        max-width: 1120px;
         margin: 0 auto;
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
         justify-content: space-between;
         gap: 16px;
       }
 
-      @media (max-width: 860px) {
+      @media (max-width: 900px) {
         .nav-links {
           display: none;
         }
@@ -491,7 +1130,12 @@
           padding: 24px;
         }
         .matrix-grid,
-        .directory-grid {
+        .directory-grid,
+        .b1-layout,
+        .check-grid,
+        .subtopic-grid,
+        .prem-grid,
+        .b1g1-grid {
           grid-template-columns: 1fr;
         }
         .matrix-cell {
@@ -501,104 +1145,816 @@
         .matrix-cell:last-child {
           border-bottom: 0;
         }
-        .handoff-box {
-          padding: 22px;
+        .b1g1-arrow {
+          border-left: 0;
+          border-right: 0;
+          border-top: 1px solid var(--line);
+          border-bottom: 1px solid var(--line);
+          padding: 10px 0;
+        }
+        .digest-row {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+      }
+
+      @media print {
+        .no-print {
+          display: none !important;
         }
       }
     </style>
   </head>
   <body>
-    <header>
+    <!-- Top Bar: Strictly 3 Zones -->
+    <header class="no-print">
       <div class="wrap topbar">
-        <a href="/index.html" class="brand">
-          <img src="/assets/images/maga-nemui-icon.svg" alt="Daily Flow Minimal Mark" referrerpolicy="no-referrer" />
-          <span id="brand-text">Daily Flow</span>
+        <a href="/index.html" class="brand" id="brand-link">
+          <img src="/assets/aistudio/IMG_0050_1c339223.jpeg" alt="Daily Flow Cloud Mark" referrerpolicy="no-referrer" />
+          <span id="brand-text">抗炎日報 Daily Flow</span>
         </a>
-        <nav class="nav-links" aria-label="主要導覽">
-          <a href="#core" id="nav-core">第 18 日核心</a>
-          <a href="#system-trap" id="nav-trap">體制三盲點</a>
-          <a href="#directory" id="nav-dir">選品與往期</a>
-          <a href="/df17.html" id="nav-prev">第 17 日日報</a>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#sec-a1" id="nav-a1">第18日 A1</a>
+          <a href="#sec-tongue-game" id="nav-tongue">舌診漏電檢測</a>
+          <a href="#sec-b1" id="nav-b1">B1 戰術與舊A1</a>
+          <a href="#sec-resources" id="nav-catalog">日報與選品索引</a>
+          <a href="#sec-prem" id="nav-prem">PREM 權限區</a>
         </nav>
-        <a href="/index.html" class="top-cta" id="hub-cta">MAGASite 主頁</a>
+        <a href="/index.html" class="top-cta" id="hub-cta">返回 MAGASite 主頁</a>
       </div>
     </header>
 
-    <main id="core" class="wrap">
-      <div class="toolbar">
+    <main class="wrap">
+      <!-- Utility Toolbar -->
+      <div class="toolbar no-print">
         <div class="meta-line font-mono-num">
-          <span class="meta-strong" id="issue-label">抗炎日報 · 第十八期</span>
+          <span class="meta-strong" id="issue-label">DAILY FLOW · 第 18 日</span>
           <span aria-hidden="true">/</span>
-          <span id="edition-label">香港廣東話精簡實戰版</span>
+          <span id="edition-label">極簡實戰存檔版</span>
           <span aria-hidden="true">·</span>
-          <span id="date-label">每日都做</span>
+          <span id="date-label">抗炎之路，每日都做</span>
         </div>
 
-        <div class="segmented" role="tablist" aria-label="語言切換">
-          <button type="button" class="seg-btn active" id="btn-zh" onclick="setLang('zh')">廣東話</button>
-          <button type="button" class="seg-btn" id="btn-en" onclick="setLang('en')">English</button>
+        <div class="toolbar-actions">
+          <div class="segmented" role="tablist" aria-label="Language Switcher">
+            <button type="button" class="seg-btn active" id="btn-zh" onclick="setLang('zh')">廣東話</button>
+            <button type="button" class="seg-btn" id="btn-en" onclick="setLang('en')">English</button>
+          </div>
+          <button type="button" class="btn-outline" id="btn-print" onclick="window.print()">列印 / 存檔</button>
         </div>
       </div>
 
-      <article class="issue-hero">
-        <div class="kicker font-mono-num" id="hero-kicker">ISSUE 18 · 體制壓制與體質崩潰</div>
-        <h1 class="font-editorial" id="hero-title"></h1>
-        <p class="lead-prose" id="hero-lead"></p>
+      <!-- SECTION A1: DAY 18 HEADLINER (No 20%/80% ratio text) -->
+      <section id="sec-a1">
+        <article class="issue-hero">
+          <div class="hero-header-row">
+            <div>
+              <div class="kicker font-mono-num" id="hero-kicker">ISSUE 18 · 體制壓制與體質崩潰的現實拆解</div>
+              <h1 class="font-editorial" id="hero-title">點解求「科學根據」反而求到失去翻盤本錢？</h1>
+            </div>
+            <div class="mascot-pair" aria-label="Daily Flow Mascot Marks">
+              <span class="mascot-tile">
+                <img src="/assets/aistudio/IMG_0050_1c339223.jpeg" alt="Daily Flow Outlined Mascot" referrerpolicy="no-referrer" />
+              </span>
+              <span class="mascot-tile">
+                <img src="/assets/aistudio/IMG_0052_39e13000.JPG" alt="Daily Flow Solid Mascot" referrerpolicy="no-referrer" />
+              </span>
+            </div>
+          </div>
 
-        <div class="thesis-quote">
-          <div class="thesis-label font-mono-num" id="thesis-label"></div>
-          <p class="font-editorial" id="thesis-text"></p>
-        </div>
-      </article>
+          <p class="lead-prose" id="hero-lead">
+            睇埋今次實戰筆記，講到底就係「體制壓制」同「體質崩潰」嘅真實現狀。真正有高勝率、唔傷元氣嘅修復方向，因為無龐大財團專利利潤推動，一早被邊緣化同打壓；反而破壞性最大、收費最貴嘅標準流水線，先會日日被包裝成唯一「有科學根據」嘅正途。
+          </p>
 
-      <section id="system-trap" aria-labelledby="trap-heading" style="margin-top: 32px">
-        <div class="meta-line font-mono-num" style="margin-bottom: 10px">
-          <span class="meta-strong" id="trap-heading">01. 醫療體制的商業底層：為何大眾集體盲從？</span>
-        </div>
+          <div class="thesis-quote">
+            <div class="thesis-label font-mono-num" id="thesis-label">CORE AUDIT</div>
+            <p class="font-editorial" id="thesis-text">
+              「踏入開刀、化療、放療流水線之前，好少人敢冷靜問一句真實勝率。一旦切走器官、打殘骨髓同腸道機能，冬至轉冷就係最後關口——唯有保留完整身體，先有本錢等半年後見真章。」
+            </p>
+          </div>
+        </article>
+
         <div class="matrix-grid" id="matrix-grid"></div>
+
+        <aside class="handoff-box">
+          <div class="handoff-copy">
+            <h3 id="handoff-title">PREM 28 高密度戰略武器庫：生理代價、冬至防線與保命承諾</h3>
+            <p id="handoff-desc">
+              深入拆解開刀腸沾黏與胃腸失能、放療纖維化瘻管、冬至氣溫下降後微循環及修復失靈三大死亡連鎖，與「保留完整身體、半年後繼續正常生活旅行」實踐路線及張忠謀結語。
+            </p>
+          </div>
+          <a href="/prem28.html" class="btn-solid" id="handoff-btn">開啟 PREM 28 完整武器庫 →</a>
+        </aside>
       </section>
 
-      <aside class="handoff-box">
-        <div class="handoff-copy">
-          <h3 id="handoff-title"></h3>
-          <p id="handoff-desc"></p>
-        </div>
-        <a href="/prem28.html" class="btn-solid" id="handoff-btn"></a>
-      </aside>
-
-      <section id="directory" class="section-block">
+      <!-- CONCISE DF1-DF17 DIGEST -->
+      <section id="sec-digest" class="section-block">
         <div class="section-head">
           <div>
-            <div class="meta-line font-mono-num" id="dir-kicker">ARCHIVES &amp; REAL FOOD PROVISIONS</div>
-            <h2 class="font-editorial" id="dir-title">日報往期 · 真食物選品 · 實測資源</h2>
+            <div class="meta-line font-mono-num" id="digest-kicker">ARCHIVE DIGEST · DAY 01 – DAY 17</div>
+            <h2 class="font-editorial" id="digest-title">第 1 至 17 日精簡精華總覽</h2>
+            <p class="section-sub" id="digest-sub">保留前 17 日核心重點脈絡，點選即可開啟對應專頁或展開下方完整檔案。</p>
+          </div>
+        </div>
+        <div class="digest-table" id="digest-list"></div>
+      </section>
+
+      <!-- FREE 5: 👅 舌診「漏電」自我檢測儀 -->
+      <section id="sec-tongue-game" class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="meta-line font-mono-num" id="tongue-kicker">FREE RESOURCE 05 · 身體很誠實自檢儀</div>
+            <h2 class="font-editorial" id="tongue-title">👅 舌診「漏電」自我檢測儀（對應 PREM 21 舌頭儀表板 2）</h2>
+            <p class="section-sub" id="tongue-sub">
+              朝早起身照鏡睇下自己脷苔：鉤選符合今朝狀況嘅特徵，即時計算代謝「漏電」警報，並配合 9 種常見脷苔指南對照存檔。
+            </p>
+          </div>
+          <a
+            href="https://sites.google.com/view/magamap/%E8%BA%AB%E9%AB%94%E5%BE%88%E8%AA%A0%E5%AF%A6%E6%AA%A2%E6%9F%A5"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline no-print"
+            id="tongue-guide-btn"
+          >
+            前往檢查 9 種脷苔指南 ↗
+          </a>
+        </div>
+
+        <div class="tongue-box">
+          <div class="check-grid">
+            <label class="check-card" for="chk-1">
+              <input type="checkbox" id="chk-1" onchange="calculateLeakScore()" />
+              <div>
+                <div style="font-weight: 700; font-size: 16px" id="chk-1-title">① 舌邊明顯齒痕</div>
+                <div style="font-size: 13px; color: var(--ink-muted); margin-top: 4px" id="chk-1-desc">
+                  Teeth Marks：脾胃濕重、細胞膜流體性受損，代謝與排濕效能偏低。
+                </div>
+              </div>
+            </label>
+
+            <label class="check-card" for="chk-2">
+              <input type="checkbox" id="chk-2" onchange="calculateLeakScore()" />
+              <div>
+                <div style="font-weight: 700; font-size: 16px" id="chk-2-title">② 舌根厚苔</div>
+                <div style="font-size: 13px; color: var(--ink-muted); margin-top: 4px" id="chk-2-desc">
+                  Thick Coating：腸道積滯、食物消化停頓與小腸菌群失衡訊號。
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <div class="diag-panel" id="diagnosticResult">
+            <div class="meta-line font-mono-num" id="diag-label">當前評估結果</div>
+            <div class="diag-status font-editorial" id="diagStatus">請鉤選上方特徵開始自檢</div>
+            <p style="margin: 0; font-size: 14px; color: var(--ink-muted)" id="diagDesc">
+              鉤選後會即時呈現「副偈漏電」提示與修復方向，刷新頁面後結果不會保留。
+            </p>
+            <div class="diag-footer no-print">
+              <span id="diag-warn">提醒：個人診斷結果重新整理頁面後將會重置，請及時列印或存為 PDF。</span>
+              <button type="button" class="btn-outline" onclick="window.print()" id="diag-save-btn">列印存檔</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION B1: B1-1 (12大戰術輪播) & B1-2 (早前 A1 實彈完整檔案 #1-#15) + SIDEBAR -->
+      <section id="sec-b1" class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="meta-line font-mono-num" id="b1-kicker">SECTION B1 · 戰術輪播 × 早前 A1 實彈完整檔案 (#1–#15)</div>
+            <h2 class="font-editorial" id="b1-title">B1：12 大抗炎戰術與歷代 A1 完整檔案</h2>
+            <p class="section-sub" id="b1-sub">每日輪換執行減法修復，切斷細胞「漏電」，並收錄第 1 至第 17 日早前 A1 實彈存檔。</p>
+          </div>
+        </div>
+
+        <div class="b1-layout">
+          <!-- Left 2/3 Column -->
+          <div>
+            <!-- Quick Jump Archive Preview (#15, #14, #13, #12) -->
+            <div class="quick-archive-list" id="quick-archive-list"></div>
+
+            <!-- Deck Switcher Tabs -->
+            <div class="b1-deck-tabs no-print">
+              <button type="button" class="deck-tab active" id="btn-b1-deck-1" onclick="showB1FeatureCard(1)">
+                B1-1 · 12 大戰術輪播（含戰術 01 / 06）
+              </button>
+              <button type="button" class="deck-tab" id="btn-b1-deck-2" onclick="showB1FeatureCard(2)">
+                B1-2 · 早前 A1 實彈完整檔案 (#1–#15)
+              </button>
+            </div>
+
+            <!-- TAB 1: B1-1 12 大戰術輪播 -->
+            <div id="b1-feature-card-1" class="surface-box">
+              <div class="carousel-bar no-print">
+                <button type="button" class="btn-outline" onclick="prevSlide()" id="btn-prev-slide">← 上一項</button>
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+                  <span class="font-mono-num" style="font-size: 12px; color: var(--ink-muted)" id="carouselCounter">01 / 12</span>
+                  <button type="button" class="btn-outline" onclick="goToSlide(5)" id="btn-tactic-06">
+                    鎖定檢視：戰術 06 舊傷瘢痕
+                  </button>
+                </div>
+                <button type="button" class="btn-outline" onclick="nextSlide()" id="btn-next-slide">下一項 →</button>
+              </div>
+
+              <div id="carouselSlideContent" style="min-height: 200px"></div>
+
+              <div class="carousel-dots no-print" id="carouselDots"></div>
+            </div>
+
+            <!-- TAB 2: B1-2 早前 A1 實彈完整檔案 (#1-#15) -->
+            <div id="b1-feature-card-2" class="surface-box hidden">
+              <div class="meta-line font-mono-num" style="justify-content: space-between; margin-bottom: 14px">
+                <span class="meta-strong" id="b1-archive-label">早前 A1 實彈完整檔案 · 最新排序 #15 ➔ #1</span>
+                <span id="b1-archive-hint">點選編號切換閱讀完整存檔</span>
+              </div>
+
+              <!-- 15 Unique Subtopic Selector Buttons (#15 -> #1) -->
+              <div class="subtopic-nav no-print" id="subtopic-nav">
+                <button type="button" class="subtopic-btn active" id="sub-a1-btn-15" onclick="switchOldA1SubTopic(15)">15. 熱力吸收真相 (第17日 A1)</button>
+                <button type="button" class="subtopic-btn" id="sub-a1-btn-14" onclick="switchOldA1SubTopic(14)">14. 藍莓克菲爾標籤 (第16日 A1)</button>
+                <button type="button" class="subtopic-btn" id="sub-a1-btn-13" onclick="switchOldA1SubTopic(13)">13. 脾虛寒濕 × 發炎元兇 (第15日 A1)</button>
+                <button type="button" class="subtopic-btn" id="sub-a1-btn-12" onclick="switchOldA1SubTopic(12)">12. 純羅漢果減糖 (第14日 A1)</button>
+                <button type="button" class="subtopic-btn" id="sub-a1-btn-11" onclick="switchOldA1SubTopic(11)">11. 「健康嘢」營銷陷阱 (第12日 A1)</button>
+                <button type="button" class="subtopic-btn" id="sub-a1-btn-10" onclick="switchOldA1SubTopic(10)">10. 2.5萬Views × 補劑Timing</button>
+                <button type="button" class="subtopic-btn" id="sub-a1-btn-9" onclick="switchOldA1SubTopic(9)">9. 多系統病徵對照表 (第10日)</button>
+                <button type="button" class="subtopic-btn" id="sub-a1-btn-8" onclick="switchOldA1SubTopic(8)">8. 切斷 6 大化學入口</button>
+                <button type="button" class="subtopic-btn" id="sub-a1-btn-7" onclick="switchOldA1SubTopic(7)">7. Kefir 60秒腸道清淤</button>
+                <button type="button" class="subtopic-btn" id="sub-a1-btn-6" onclick="switchOldA1SubTopic(6)">6. 水毒破局＋紅銅 Hack</button>
+                <button type="button" class="subtopic-btn" id="sub-a1-btn-5" onclick="switchOldA1SubTopic(5)">5. 切斷基改與微塑膠</button>
+                <button type="button" class="subtopic-btn" id="sub-a1-btn-4" onclick="switchOldA1SubTopic(4)">4. PREM 20 唔飲奶真相</button>
+                <button type="button" class="subtopic-btn" id="sub-a1-btn-3" onclick="switchOldA1SubTopic(3)">3. 踢爆咖啡假能量</button>
+                <button type="button" class="subtopic-btn" id="sub-a1-btn-2" onclick="switchOldA1SubTopic(2)">2. 6 大生物數據分子</button>
+                <button type="button" class="subtopic-btn" id="sub-a1-btn-1" onclick="switchOldA1SubTopic(1)">1. 古法發酵轉化</button>
+              </div>
+
+              <!-- Sub #15: Day 17 A1 Thermal Bioavailability & 48h UPF -->
+              <article id="sub-a1-topic-15" class="subtopic-panel active">
+                <div class="meta-line font-mono-num">
+                  <span class="meta-strong">#15 · DAY 17 A1 ARCHIVE</span>
+                  <span>/</span>
+                  <span>BIOAVA 熱力生物可用性 × UPF 腸漏</span>
+                </div>
+                <h3>點解你食極補劑都無效？「貨物喺度，司機炒晒魷魚」熱力吸收真相</h3>
+                <p>
+                  單一無機礦物質（鈣、鎂、鋅、硒）原子就算經過 140°C 超高溫滅菌（UHT）依然留喺樽奶入面，包裝照樣印大隻字「高鈣」。但真正幫礦物質穿透腸壁搬入骨骼牙齒嘅「活菌司機」與天然酵素，一過 60–70°C 即全數失活，B 群與維 C 亦流失 10–20%，結果變成「存在 ≠ 可用」嘅肝腎負擔。
+                </p>
+                <div class="subtopic-grid">
+                  <div class="subtopic-cell">
+                    <strong>① 貨物 vs 司機規則</strong><br />
+                    超過 60–70°C 活菌司機失活；砂鍋關火前最後 5 分鐘先入鹽保留酵素活性（詳見 PREM 27）。
+                  </div>
+                  <div class="subtopic-cell">
+                    <strong>② 24–48 小時 UPF 腸漏警號</strong><br />
+                    成分表見到乳化劑、CMC 膠體、修飾澱粉、人工香料，48 小時內足以剪破單層腸壁，引發 LPS 內毒素入血。
+                  </div>
+                </div>
+                <p style="margin-top: 12px; font-size: 13px">
+                  <a href="/df17.html" target="_blank" class="link-quiet">開啟第 17 日專頁 →</a>
+                </p>
+              </article>
+
+              <!-- Sub #14: Day 16 A1 Blueberry Kefir 4 Traps -->
+              <article id="sub-a1-topic-14" class="subtopic-panel">
+                <div class="meta-line font-mono-num">
+                  <span class="meta-strong">#14 · DAY 16 A1 ARCHIVE</span>
+                  <span>/</span>
+                  <span>946ML 藍莓低脂克菲爾字眼審計</span>
+                </div>
+                <h3>藍莓低脂克菲爾 946ml：包裝正面睇唔出嘅四大字眼陷阱</h3>
+                <p>
+                  買之前先反轉成分表核對四個商用字眼盲點，避免飲用「益生菌包裝」底下嘅精製糖分與工業乳化邏輯。
+                </p>
+                <div class="subtopic-grid">
+                  <div class="subtopic-cell">
+                    <strong>TRAP 01 · 蔗糖排第 2 位</strong><br />
+                    每 240ml 總糖 18g（8g 額外添加蔗糖），變相餵肥壞菌。
+                  </div>
+                  <div class="subtopic-cell">
+                    <strong>TRAP 02 · 0% 真藍莓果肉</strong><br />
+                    包裝印滿藍莓圖案，實際依靠天然香料與紫甘荀汁調色。
+                  </div>
+                  <div class="subtopic-cell">
+                    <strong>TRAP 03 · 1% 低脂陷阱</strong><br />
+                    抽走乳脂會截斷維他命 A 與 D3 吸收效率，同時推高升糖速度。
+                  </div>
+                  <div class="subtopic-cell">
+                    <strong>TRAP 04 · 巴氏 A1 酪蛋白</strong><br />
+                    若已有呢類藍莓克菲爾，每日配餐上限嚴控 100ml；日常首選無糖原味全脂發酵乳酪。
+                  </div>
+                </div>
+                <p style="margin-top: 12px; font-size: 13px">
+                  <a href="/df16.html" target="_blank" class="link-quiet">開啟第 16 日專頁 →</a>
+                </p>
+              </article>
+
+              <!-- Sub #13: Day 15 A1 Spleen Deficiency & 4 Inflammation Drivers -->
+              <article id="sub-a1-topic-13" class="subtopic-panel">
+                <div class="meta-line font-mono-num">
+                  <span class="meta-strong">#13 · DAY 15 A1 ARCHIVE</span>
+                  <span>/</span>
+                  <span>脾虛寒濕塞 × 慢性低度發炎四大元兇</span>
+                </div>
+                <h3>病係你自己親手養成！由「脾虛寒濕塞」燒成 24 小時暗火：慢性低度發炎</h3>
+                <p>
+                  身體由好變壞 8 步鏈：<strong>脾虛 ➔ 寒弱 ➔ 濕 ➔ 凝結 ➔ 塞 ➔ 毒素困死 ➔ 免疫與好菌下跌 ➔ 腫瘤適應環境改變</strong>。副偈暗中燒咗好幾年，普通驗血照唔出，下次體檢要主動加驗 <strong>HSCRP</strong>（高於 1 mg/L 已入低度發炎區）。
+                </p>
+                <div class="subtopic-grid">
+                  <div class="subtopic-cell">
+                    <strong>四大元兇</strong><br />
+                    ① NOVA 4 偽健康超加工（24–48h 腸漏）；② 久坐 8 小時清脂酶 LPL 停工；③ 瘦胖子內臟脂肪狂噴 IL-6；④ 睡眠不足 6h 破壞腸道 400 倍褪黑激素維修。
+                  </div>
+                  <div class="subtopic-cell">
+                    <strong>「只補唔清」與「吸收錯配」</strong><br />
+                    四條發炎死路同時漏電，靠吞補劑只擋一條；必先實行減法戒種子油與加工糖。
+                  </div>
+                </div>
+                <p style="margin-top: 12px; font-size: 13px">
+                  <a href="https://magasite.pages.dev/df15" target="_blank" rel="noopener noreferrer" class="link-quiet">閱讀抗炎日報 DailyFlow 第 15 日存檔 ↗</a>
+                </p>
+              </article>
+
+              <!-- Sub #12: Day 14 A1 Monk Fruit -->
+              <article id="sub-a1-topic-12" class="subtopic-panel">
+                <div class="meta-line font-mono-num">
+                  <span class="meta-strong">#12 · DAY 14 A1 ARCHIVE</span>
+                  <span>/</span>
+                  <span>純羅漢果萃取甜味劑真相</span>
+                </div>
+                <h3>純羅漢果萃取甜味劑係「減糖工具」，唔係腸道補品</h3>
+                <p>
+                  天然甜味來自羅漢果甜苷（Mogroside V），人體小腸酵素拆唔開其三萜大分子，唔會直接轉化血糖。但市面上 95–99% 混充赤藻糖醇（Erythritol）或麥芽糊精，喺腸道形成高滲透壓拉水引起脹氣腹瀉。咖啡減糖可先用原本甜度四分一純羅漢果粉，脾虛易瀉者忌空腹狂飲。
+                </p>
+              </article>
+
+              <!-- Sub #11: Day 12 A1 Marketing Traps + YouTube Embed -->
+              <article id="sub-a1-topic-11" class="subtopic-panel">
+                <div class="meta-line font-mono-num">
+                  <span class="meta-strong">#11 · DAY 12 A1 ARCHIVE</span>
+                  <span>/</span>
+                  <span>點解而家嘅人更易病？</span>
+                </div>
+                <h3>點解而家嘅人比以前更容易病？答案就喺你以為食緊嘅「健康嘢」</h3>
+                <p>
+                  寫住「天然」「Organic」「低脂」「植物奶」唔代表無害——反轉包裝成分表，多數係精製種子油、增稠膠體與防腐化學物。Control the Controllables：先清走雪櫃化學加工品。
+                </p>
+                <div class="video-frame">
+                  <div class="video-ratio">
+                    <iframe
+                      src="https://www.youtube-nocookie.com/embed/jysZFc35daE"
+                      title="40歲前遠離癌症？咪再食呢啲「健康」營銷陷阱"
+                      loading="lazy"
+                      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allowfullscreen
+                    ></iframe>
+                  </div>
+                </div>
+                <div class="subtopic-grid">
+                  <button type="button" class="subtopic-cell" style="text-align: left; cursor: pointer" onclick="switchOldA1SubTopic(4)">
+                    <strong>① 燕麥奶／植物奶陷阱 → #4</strong><br />芥花籽油＋結冷膠，應簡化為「堅果＋水＋海鹽」。
+                  </button>
+                  <button type="button" class="subtopic-cell" style="text-align: left; cursor: pointer" onclick="switchOldA1SubTopic(3)">
+                    <strong>② 咖啡假能量迷思 → #3</strong><br />阻斷腺苷與透支皮質醇，非線粒體真實 ATP。
+                  </button>
+                </div>
+              </article>
+
+              <!-- Sub #10: Day 22 A1 Creator Economy & Supplement Timing -->
+              <article id="sub-a1-topic-10" class="subtopic-panel">
+                <div class="meta-line font-mono-num">
+                  <span class="meta-strong">#10 · DAY 22 A1 ARCHIVE</span>
+                  <span>/</span>
+                  <span>2.5 萬 Views 專家技能變現 × 補劑 Timing</span>
+                </div>
+                <h3>每條片 2.5 萬 Views 賺百萬美金？配合補劑吸收時機 Timing</h3>
+                <p>
+                  經營專頁唔需要盲目追幾百萬空泛流量，聚焦 2.5 萬高精準觀眾與「專家級解決問題技能」，內容只係注意力放大載體。同時將營養補劑配合生理時機（D3/魚油配油脂、鐵質隔離咖啡、鎂分次補充）發揮真實吸收率。
+                </p>
+              </article>
+
+              <!-- Sub #9: Day 10 A1 Multisystem Symptoms -->
+              <article id="sub-a1-topic-9" class="subtopic-panel">
+                <div class="meta-line font-mono-num">
+                  <span class="meta-strong">#9 · DAY 10 A1 ARCHIVE</span>
+                  <span>/</span>
+                  <span>多系統病徵病理學與臨床對照表</span>
+                </div>
+                <h3>皮膚出疹、風癩、生痱滋唔係單純「熱氣」，而係腸黏膜 LPS 漏電警報</h3>
+                <div class="table-scroll">
+                  <table class="min-table">
+                    <thead>
+                      <tr>
+                        <th>病徵類別</th>
+                        <th>臨床表現</th>
+                        <th>核心失衡機制</th>
+                        <th>實證與介入重點</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>01 · 濕疹（特應性皮炎）</strong></td>
+                        <td>紅斑、劇癢、滲出、苔蘚化</td>
+                        <td>產丁酸菌缺失；金黃葡萄球菌定殖 60–100%；Th2 免疫偏向</td>
+                        <td>熱滅活乳桿菌配合短鏈脂肪酸 SCFA 修復 Filaggrin 皮膚屏障</td>
+                      </tr>
+                      <tr>
+                        <td><strong>02 · 急性風癩（蕁麻疹）</strong></td>
+                        <td>風團、水腫、陣發性劇癢</td>
+                        <td>腸道多樣性下降；腸漏致 LPS 入血觸發肥大細胞脫顆粒</td>
+                        <td>L. rhamnosus + FOS 有助降低 UAS7 嚴重評分並穩定 IL-10</td>
+                      </tr>
+                      <tr>
+                        <td><strong>03 · 生痱滋（復發性口瘡）</strong></td>
+                        <td>口腔潰瘍、紅暈、刺痛</td>
+                        <td>口腔與腸道菌群失衡；局部 TNF-α 高表達與黏膜破損</td>
+                        <td>活性益生元／後生元與天然多酚加速黏膜屏障重建</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+
+              <!-- Sub #8: Cut 6 Chemical Junk Entrances -->
+              <article id="sub-a1-topic-8" class="subtopic-panel">
+                <div class="meta-line font-mono-num">
+                  <span class="meta-strong">#8 · A1 ARCHIVE</span>
+                  <span>/</span>
+                  <span>CONTROL THE CONTROLLABLES</span>
+                </div>
+                <h3>切斷 6 大化學毒素垃圾入口 · 嚴守「4 種天然成分法則」</h3>
+                <p>
+                  24 小時內清除雪櫃與零食櫃 6 大高危入口：微波爐爆谷（PFAS）、極速烘乾即食麵粉、超過 4 種化學成分嘅包裝方包、加工硝酸鹽冷切肉、高丙烯醯胺袋裝薯片與精製糖甜點；改換原型草飼肉、冷壓 EVOO 與古法發酵食物。
+                </p>
+              </article>
+
+              <!-- Sub #7: Kefir 60s -->
+              <article id="sub-a1-topic-7" class="subtopic-panel">
+                <div class="meta-line font-mono-num">
+                  <span class="meta-strong">#7 · A1 ARCHIVE</span>
+                  <span>/</span>
+                  <span>KEFIR 腸道大清淤</span>
+                </div>
+                <h3>Kefir 克菲爾 60 秒腸道大清淤 · 破除乳糖不耐迷思</h3>
+                <p>
+                  飲普通奶就肚脹痛唔一定等同無法沾染好菌——天然無糖活性 Kefir 含有多元嗜熱鏈球菌與乳桿菌群，能產生短鏈脂肪酸修補緊密連接（Tight Junctions）。第 1 週可由 60ml（1/4 杯）循序漸進；全素或戒奶人士可選用零乳糖椰子水 Kefir。
+                </p>
+              </article>
+
+              <!-- Sub #6: Water & Copper Hack -->
+              <article id="sub-a1-topic-6" class="subtopic-panel">
+                <div class="meta-line font-mono-num">
+                  <span class="meta-strong">#6 · A1 ARCHIVE</span>
+                  <span>/</span>
+                  <span>飲水與微塑膠防線</span>
+                </div>
+                <h3>水毒破局？自家物理濾水＋純紅銅容器 Hack</h3>
+                <p>
+                  切斷膠樽飲水同塑膠內膽電熱水壺微塑膠來源。基礎裝備：物理微孔濾水、純紅銅杯（無內化學漆塗層）靜置活水，以及全玻璃或 316 不鏽鋼熱水壺。
+                </p>
+              </article>
+
+              <!-- Sub #5: GMO & Microplastics Life Swap -->
+              <article id="sub-a1-topic-5" class="subtopic-panel">
+                <div class="meta-line font-mono-num">
+                  <span class="meta-strong">#5 · A1 ARCHIVE</span>
+                  <span>/</span>
+                  <span>全生活 SWAP 自癒大綱</span>
+                </div>
+                <h3>切斷基因改造與微塑膠毒素：三大戰術 × 四大生活替換</h3>
+                <div class="subtopic-grid">
+                  <div class="subtopic-cell">
+                    <strong>食材與主食替換</strong><br />
+                    無核青檸 ➔ 有核原生 Key Lime；養殖魚 ➔ 野生小沙甸魚；包裝麵包 ➔ 長時間發酵真酸種麵包；精製白米 ➔ 糙米與紅米。
+                  </div>
+                  <div class="subtopic-cell">
+                    <strong>廚具與材質防線</strong><br />
+                    不黏塗層鑊 ➔ 不鏽鋼／鑄鐵鑊；塑膠砧板鑊鏟 ➔ 原木與竹器；粉紅岩鹽 ➔ 純天然海鹽；化纖貼身衣物 ➔ 100% 純棉與麻。
+                  </div>
+                </div>
+              </article>
+
+              <!-- Sub #4: Milk Truth / PREM 20 -->
+              <article id="sub-a1-topic-4" class="subtopic-panel">
+                <div class="meta-line font-mono-num">
+                  <span class="meta-strong">#4 · A1 ARCHIVE</span>
+                  <span>/</span>
+                  <span>PREM 20 唔飲奶真相</span>
+                </div>
+                <h3>揭開腫瘤期唔飲商業奶真相：別再當燕麥奶與低脂奶 NPC</h3>
+                <p>
+                  市售燕麥奶往往加入菜籽油（Canola Oil）作乳化劑與結冷膠，變相將工業種子油直接倒入腸道；而常溫 UHT 及脫脂奶抽走天然抗炎脂溶性養分。選擇植物奶只應包含「堅果＋水＋海鹽」；動物乳製品首選 100% 草飼全脂或低溫微濾規格。
+                </p>
+              </article>
+
+              <!-- Sub #3: Fake Coffee Energy -->
+              <article id="sub-a1-topic-3" class="subtopic-panel">
+                <div class="meta-line font-mono-num">
+                  <span class="meta-strong">#3 · A1 ARCHIVE</span>
+                  <span>/</span>
+                  <span>能量來源真相</span>
+                </div>
+                <h3>踢爆咖啡因假能量：你唔係缺能量，係行錯燃料</h3>
+                <p>
+                  咖啡本身製造唔到細胞 ATP，佢只係暫時阻斷大腦疲勞訊號「腺苷（Adenosine）」並刺激皮質醇強制透支（PMID: 16631247）。真實能量重建五部曲：① 高蛋白優質脂肪早餐；② 晨間自然日光照射；③ 負重力量訓練；④ 7–9 小時規律深睡；⑤ 每日減壓。
+                </p>
+              </article>
+
+              <!-- Sub #2: 6 Bio-Data Molecules -->
+              <article id="sub-a1-topic-2" class="subtopic-panel">
+                <div class="meta-line font-mono-num">
+                  <span class="meta-strong">#2 · A1 ARCHIVE</span>
+                  <span>/</span>
+                  <span>BIOLOGICAL INFORMATION</span>
+                </div>
+                <h3>食物唔止係卡路里，佢係每日傳送畀細胞嘅 6 大生物數據</h3>
+                <div class="subtopic-grid">
+                  <div class="subtopic-cell"><strong>葉酸 Folate：</strong>支援 DNA 修復與甲基化。</div>
+                  <div class="subtopic-cell"><strong>槲皮素 Quercetin：</strong>協助免疫抑炎平衡。</div>
+                  <div class="subtopic-cell"><strong>甜菜紅素 Betalains：</strong>對抗細胞氧化壓力。</div>
+                  <div class="subtopic-cell"><strong>β-胡蘿蔔素：</strong>強化黏膜免疫防線。</div>
+                  <div class="subtopic-cell"><strong>D-檸檬烯：</strong>支援肝臟解毒代謝路徑。</div>
+                  <div class="subtopic-cell"><strong>芹菜素 Apigenin：</strong>維持精準細胞訊號傳遞。</div>
+                </div>
+              </article>
+
+              <!-- Sub #1: Fermentation -->
+              <article id="sub-a1-topic-1" class="subtopic-panel">
+                <div class="meta-line font-mono-num">
+                  <span class="meta-strong">#1 · A1 ARCHIVE</span>
+                  <span>/</span>
+                  <span>古法發酵轉化</span>
+                </div>
+                <h3>古法發酵轉化 · 解鎖食材極致生物效益</h3>
+                <p>
+                  發酵係人類最古老嘅生物轉化科技——透過時間孕育出活性益生菌、短鏈脂肪酸與有機酸。每日適量攝取天然發酵泡菜（Sauerkraut）或活性發酵乳酪，直接填補腸道緊密連接漏洞，由源頭壓制內毒素 LPS 入血。
+                </p>
+              </article>
+            </div>
+
+            <!-- Cellular Energy Formula Band -->
+            <div class="formula-band">
+              <div class="meta-line font-mono-num" style="justify-content: center" id="formula-label">
+                MAGA 生物戰術核心公式
+              </div>
+              <div class="formula-math font-mono-num">
+                Cellular Energy = (1st Grass-Finished &gt; 2nd Grass-Fed Beef × Mitochondria) - Seed Oil Toxicity
+              </div>
+              <div style="font-size: 13px; color: var(--ink-muted)" id="formula-zh">
+                細胞能量 = (草飼完熟牛肉頂級燃料 × 線粒體活性) - 工業種子油毒性
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 1/3 Sidebar -->
+          <aside class="sidebar-stack">
+            <div class="surface-box">
+              <div class="meta-line font-mono-num" style="margin-bottom: 6px" id="shop-kicker">LOCAL PROVISIONS</div>
+              <h3 style="margin: 0 0 12px; font-size: 17px; border-bottom: 1px solid var(--line-strong); padding-bottom: 8px" id="shop-title">
+                小店抗炎採購地圖（非利益關係及自行聯絡）
+              </h3>
+              <ul class="shop-list">
+                <li>
+                  <div class="shop-kicker font-mono-num">Kefir · 活性發酵</div>
+                  <div class="shop-name"><a href="https://greenfermentationlab.com/" target="_blank" rel="noopener noreferrer" class="link-quiet">Green Fermentation Lab 發酵乳酪 ↗</a></div>
+                  <div class="shop-desc">每日 2 茶匙配天然真酸種麵包 Sourdough，補充活性腸道好菌。</div>
+                </li>
+                <li>
+                  <div class="shop-kicker font-mono-num">Kwun Tong · 觀塘</div>
+                  <div class="shop-name"><a href="https://white-choice.com" target="_blank" rel="noopener noreferrer" class="link-quiet">White Choice 天然選品辦館 ↗</a></div>
+                  <div class="shop-desc">特級初榨橄欖油 / 冷榨豬油 / 維他命 D / 蠔湯鋅 / 阿里山高硒烏龍 / 乳清蛋白益生菌（150 日減一半 CEA 實踐參考）。</div>
+                </li>
+                <li>
+                  <div class="shop-kicker font-mono-num">High Street · 西營盤高街</div>
+                  <div class="shop-name"><a href="https://instagram.com/onestop_foodsupply" target="_blank" rel="noopener noreferrer" class="link-quiet">One Stop Food Supply 凍肉 ↗</a></div>
+                  <div class="shop-desc">葡萄牙急凍沙甸魚 / 橄欖油浸罐頭沙甸魚 / 豬臉頰 Guanciale / 100% Grass-Finished 草飼完熟牛。</div>
+                </li>
+                <li>
+                  <div class="shop-kicker font-mono-num">EVOO Notes · 1–7 款筆記</div>
+                  <div class="shop-name">
+                    <a href="https://threads.com/ericwongkhk" target="_blank" rel="noopener noreferrer" class="link-quiet">@ericwongkhk ↗</a>
+                    <span style="color: var(--ink-muted)"> · </span>
+                    <a href="https://sites.google.com/view/magamap/realfoodmap/v2ericwong" target="_blank" rel="noopener noreferrer" class="link-quiet">EVOO 品油指南 ↗</a>
+                  </div>
+                  <div class="shop-desc">特級初榨橄欖油實戰拆解，涵蓋加達湖 Casaliva 與普利亞 PDO 等認證產區。</div>
+                </li>
+                <li>
+                  <div class="shop-kicker font-mono-num">Respect Spirit · 精品咖啡</div>
+                  <div class="shop-name">
+                    <a href="https://instagram.com/zita-barista" target="_blank" rel="noopener noreferrer" class="link-quiet">DEAFBrew @zita-barista ↗</a>
+                    <span style="color: var(--ink-muted)"> · </span>
+                    <a href="https://forbrew.magasite.workers.dev/c/team-1" target="_blank" rel="noopener noreferrer" class="link-quiet">非真實 ORDER ↗</a>
+                  </div>
+                  <div class="shop-desc">連結客人與聽障咖啡師 Brewer 嘅共融點單互動體驗。</div>
+                </li>
+                <li>
+                  <div class="shop-kicker font-mono-num">台灣自然農法 · 油甘果</div>
+                  <div class="shop-name">
+                    <a href="https://www.threads.com/@xushengfu" target="_blank" rel="noopener noreferrer" class="link-quiet">阿富的油甘日記 ↗</a>
+                    <span style="color: var(--ink-muted)"> · </span>
+                    <a href="https://everydayamla.com.tw/page/blog" target="_blank" rel="noopener noreferrer" class="link-quiet">油甘粉選購 4 要點 ↗</a>
+                  </div>
+                  <div class="shop-desc">台灣自然農法種植油甘果與天然發酵油甘酵素紀錄。</div>
+                </li>
+                <li>
+                  <div class="shop-kicker font-mono-num">本地街市 · 原型食材</div>
+                  <div class="shop-name">有機原材常備清單</div>
+                  <div class="shop-desc">生薑與老薑、連根芫茜、白蘿蔔、西蘭花／椰菜花、西芹、藍莓、紅石榴與無鹽南瓜籽（Pumpkin Seeds）。</div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="rule-card">
+              <div class="font-mono-num" style="font-size: 11px; letter-spacing: 0.08em; color: #a3a39e" id="rule-kicker">NINE-MINUTE PROTOCOL</div>
+              <h3 style="margin: 4px 0 10px; font-size: 17px" id="rule-title">九分鐘法則</h3>
+              <p id="rule-1"><strong>1. Audit：</strong>每日抽時間核實入口食物成分與環境毒素接觸，切斷多餘社交消耗與加工誘惑。</p>
+              <p id="rule-2"><strong>2. Focus：</strong>深呼吸加簡單伸展與站立微循環，令身體重返自主修復節奏。</p>
+            </div>
+
+            <div class="surface-box">
+              <div class="meta-line font-mono-num" style="margin-bottom: 6px" id="reminder-kicker">DAILY REMINDER</div>
+              <h4 style="margin: 0 0 6px; font-size: 15px" id="reminder-title">今日提醒</h4>
+              <p style="margin: 0; font-size: 13.5px; font-style: italic" id="reminder-body">
+                「唔好只問人食乜補品好，先問自己：我放入口嘅呢樣食物，我身體個免疫系統同腸壁會點承擔？」
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SECTION B2: RFK JR. INVERTED FOOD PYRAMID -->
+      <section id="sec-b2" class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="meta-line font-mono-num" id="b2-kicker">SECTION B2 · RFK JR. INVERTED PYRAMID</div>
+            <h2 class="font-editorial" id="b2-title">B2：逆轉食物金字塔 · Layer 02 腸道屏障修復核心</h2>
+          </div>
+          <span class="font-mono-num" style="font-size: 12px; color: var(--ink-muted)">LAYER 02 / 清淤過濾</span>
+        </div>
+
+        <div class="b2-box">
+          <div class="meta-line font-mono-num" style="margin-bottom: 10px" id="b2DailyTitle">
+            LAYER 02 / BASE · 清淤過濾（發酵生椰菜 / 椰菜花蓉 / 熟蕃茄 / 蔥蒜）
+          </div>
+          <h3 style="margin: 0 0 8px; font-size: 20px" id="b2-card-title">Barrier Tier — 清淤過濾與緊密連接（Tight Junctions）重建</h3>
+          <p style="margin: 0 0 18px; font-size: 14.5px; color: var(--ink-muted); max-width: 72ch" id="b2DailySummary">
+            停止再由底部填滿精製碳水與工業種子油！以天然發酵蔬菜（Sauerkraut）、富含蘿蔔硫素（Sulforaphane）嘅十字花科與熟蕃茄茄紅素打底，從腸壁封堵內毒素 LPS 滲漏。
+          </p>
+          <div class="subtopic-grid">
+            <div class="subtopic-cell">
+              <strong id="b2-cell-1-title">① 減法第一步（Cut the Cutters）</strong><br />
+              <span id="b2-cell-1-body">戒走大豆油、粟米油、芥花籽油、人工乳化劑 CMC 及精製糖漿，止住黏膜持續撕裂。</span>
+            </div>
+            <div class="subtopic-cell">
+              <strong id="b2-cell-2-title">② 重建微生態（Restore Flora）</strong><br />
+              <span id="b2-cell-2-body">配合活性無糖克菲爾、傳統發酵泡菜與 100% 草飼完熟脂肪，為免疫監視回復充足燃料。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATALOG: DAILY FLOW EDITIONS & REAL FOOD INDEX (Exact df17 Version + Updated df15 Link) -->
+      <section id="sec-resources" class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="meta-line font-mono-num" id="cat-eyebrow">DAILY FLOW EDITIONS &amp; REAL FOOD INDEX</div>
+            <h2 class="font-editorial" id="cat-heading">日報專題 · 真食物選品 · 實測指南</h2>
+            <p class="section-sub" id="cat-sub">完整保留 Daily Flow Index 與真食物選品超連結分類整理，支援即時關鍵字過濾。</p>
           </div>
           <input
             type="search"
             id="search-input"
             class="search-box"
-            placeholder="搜尋選品、往期日報或關鍵字..."
+            placeholder="搜尋選品、日報或關鍵字..."
             oninput="renderCatalog()"
           />
         </div>
 
-        <div class="filter-row" id="cat-tabs">
-          <button type="button" class="filter-btn active" data-cat="all" onclick="setCat('all')" id="cat-all">全部</button>
-          <button type="button" class="filter-btn" data-cat="dailyflow" onclick="setCat('dailyflow')" id="cat-df">往期日報</button>
-          <button type="button" class="filter-btn" data-cat="provisions" onclick="setCat('provisions')" id="cat-prov">真食物選品</button>
+        <div class="filter-row no-print" id="cat-tabs">
+          <button type="button" class="filter-btn active" data-cat="all" onclick="setCat('all')" id="cat-all">全部 (15)</button>
+          <button type="button" class="filter-btn" data-cat="dailyflow" onclick="setCat('dailyflow')" id="cat-df">日報</button>
+          <button type="button" class="filter-btn" data-cat="provisions" onclick="setCat('provisions')" id="cat-prov">真食物選品 (4)</button>
           <button type="button" class="filter-btn" data-cat="guides" onclick="setCat('guides')" id="cat-guides">實測指南</button>
-          <button type="button" class="filter-btn" data-cat="community" onclick="setCat('community')" id="cat-comm">社群支持</button>
+          <button type="button" class="filter-btn" data-cat="community" onclick="setCat('community')" id="cat-comm">社群與支持 (5)</button>
         </div>
 
         <div class="directory-grid" id="catalog-grid"></div>
+      </section>
+
+      <!-- HELP THE NEXT ONE (Buy 1 Give 1 with Both Uploaded Mascots) -->
+      <section id="help-next-box" class="section-block" style="border-top: 0; padding-top: 0">
+        <div class="b1g1-box">
+          <div class="b1g1-head">
+            <div>
+              <div class="meta-line font-mono-num" id="b1g1-kicker">HELP THE NEXT ONE · 幫助下一位計劃</div>
+              <h2 class="font-editorial" style="margin: 4px 0 0; font-size: 22px" id="b1g1-title">
+                「抗炎日報」，幫多個想抗炎嘅人圓夢 · 抗炎之路，每日都做
+              </h2>
+            </div>
+            <span class="font-mono-num" style="font-size: 12px; color: var(--ink-muted)">BUY 1 GIVE 1</span>
+          </div>
+
+          <div class="b1g1-grid">
+            <div class="b1g1-col">
+              <span class="mascot-tile">
+                <img src="/assets/aistudio/IMG_0050_1c339223.jpeg" alt="You Buy Mascot" referrerpolicy="no-referrer" />
+              </span>
+              <div class="font-editorial" style="font-size: 28px; font-weight: 700" id="b1g1-you">你 · YOU BUY</div>
+              <p style="margin: 0; font-size: 13.5px; color: var(--ink-muted)" id="b1g1-you-desc">
+                支持計劃獲取密碼，解鎖 PREM 01–20 實戰資料，一次投入支持公開抗炎記錄。
+              </p>
+            </div>
+
+            <div class="b1g1-arrow">→</div>
+
+            <div class="b1g1-col b1g1-dark">
+              <span class="mascot-tile">
+                <img src="/assets/aistudio/IMG_0052_39e13000.JPG" alt="Next One Gets Mascot" referrerpolicy="no-referrer" />
+              </span>
+              <div class="font-editorial" style="font-size: 28px; font-weight: 700" id="b1g1-next">下一位 · NEXT ONE GETS</div>
+              <p style="margin: 0; font-size: 13.5px; color: #d4d4cf" id="b1g1-next-desc">
+                額外送出多一個專屬訪問權限，幫助正尋找康復出路嘅同行者踏出第一步，唔需額外收費。
+              </p>
+            </div>
+          </div>
+
+          <div class="b1g1-foot">
+            <span style="font-size: 13px; color: var(--ink-muted)" id="b1g1-foot-note">
+              買一個，我就送多一個 · 減低門檻，推動真食物與完整身體自主實證公開。
+            </span>
+            <a
+              href="https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=Less20"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-solid"
+              id="b1g1-cta"
+            >
+              一齊抗炎每日都做 ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- PREM ACCESS GATEWAY: Passkey (PREM 01–20) vs Pay-Per-Click (PREM 21–28) -->
+      <section id="sec-prem" class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="meta-line font-mono-num" id="prem-kicker">PREMIUM RESOURCE GATEWAY · PREM 01–20 (PASSKEY) / PREM 21–28 (PAY-PER-CLICK)</div>
+            <h2 class="font-editorial" id="prem-title">PREM 實戰檔案解鎖專區</h2>
+            <p class="section-sub" id="prem-sub">
+              保留舊密碼驗證解鎖 PREM 01–20；由 PREM 21 起全部採用單篇 Pay-Per-Click 按次解鎖機制。
+            </p>
+          </div>
+        </div>
+
+        <!-- Legacy Passkey Verification Card -->
+        <div class="passkey-panel">
+          <div class="meta-line font-mono-num" style="justify-content: space-between">
+            <span class="meta-strong" id="pk-label">舊密碼驗證 · 解鎖 PREM 01–20</span>
+            <span id="pk-scope">適用範圍：PREM 01 至 PREM 20</span>
+          </div>
+          <div class="passkey-row">
+            <input
+              type="text"
+              id="df18-passkey-input"
+              class="passkey-input font-mono-num"
+              placeholder="輸入舊密碼 Passkey（可解鎖 PREM 01–20）..."
+              onkeydown="if(event.key==='Enter') verifyDf18Passkey()"
+            />
+            <button type="button" class="btn-solid" onclick="verifyDf18Passkey()" id="pk-btn">驗證解鎖 PREM 01–20</button>
+          </div>
+          <div id="df18-pk-msg" class="meta-line font-mono-num" style="margin-top: 10px"></div>
+        </div>
+
+        <!-- Tier A: PREM 01-20 (Passkey Unlockable) -->
+        <div class="prem-split-title">
+          <strong class="font-mono-num" style="font-size: 13px" id="tier1-heading">A. 舊密碼解鎖清單 · PREM 01 – PREM 20（保留密碼存取）</strong>
+          <span class="font-mono-num" style="font-size: 12px; color: var(--ink-muted)" id="tier1-status">尚未驗證密碼</span>
+        </div>
+        <div class="prem-grid" id="prem-passkey-grid"></div>
+
+        <!-- Tier B: PREM 21-28 (Pay-Per-Click Only) -->
+        <div class="prem-split-title" style="margin-top: 38px">
+          <strong class="font-mono-num" style="font-size: 13px" id="tier2-heading">B. 單篇 Pay-Per-Click 解鎖專區 · PREM 21 – PREM 28（獨立付費解鎖）</strong>
+          <span class="font-mono-num" style="font-size: 12px; color: var(--ink-muted)" id="tier2-status">按篇付費 Pay-Per-Click</span>
+        </div>
+        <div class="prem-grid" id="prem-ppc-grid"></div>
       </section>
     </main>
 
     <footer>
       <div class="footer-inner">
-        <div>
-          <strong style="color: var(--ink)" id="footer-brand">Daily Flow · 抗炎日報 · Issue 18</strong>
-          <div style="margin-top: 4px" id="footer-note">
-            抗炎之路，每日都做 · 以下內容僅供個人營養與生活參考，並非醫療診斷。如有疑問，請諮詢專業或肯講人話之醫師。
+        <div style="display: flex; align-items: center; gap: 12px">
+          <img
+            src="/assets/aistudio/IMG_0052_39e13000.JPG"
+            alt="Daily Flow Solid Emblem"
+            style="width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line); object-fit: cover"
+            referrerpolicy="no-referrer"
+          />
+          <div>
+            <strong style="color: var(--ink)" id="footer-brand">抗炎日報 Daily Flow · Issue 18 · Minimalist Edition</strong>
+            <div style="margin-top: 4px" id="footer-note">
+              抗炎之路，每日都做 · 內容僅供個人營養及生活實證參考，並非醫療診斷。如有疑問，請諮詢值得信賴或肯講人話之專業醫師。
+            </div>
           </div>
         </div>
         <div class="font-mono-num">df18 / df18en</div>
@@ -607,194 +1963,502 @@
 
     <script>
       var params = new URLSearchParams(window.location.search);
-      var LANG = params.get('lang') === 'en' ? 'en' : 'zh';
+      var DEFAULT_LANG = 'zh';
+      var LANG = params.get('lang') === 'en' ? 'en' : params.get('lang') === 'zh' ? 'zh' : DEFAULT_LANG;
       var CAT = 'all';
 
-      var DATA = {
+      // Pay-Per-Click return handler: ?ppc=PREM_21 or ?unlocked=PREM_28
+      function loadPpcUnlocked() {
+        try {
+          var raw = localStorage.getItem('maga_ppc_unlocked');
+          var arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function savePpcUnlocked(arr) {
+        try {
+          localStorage.setItem('maga_ppc_unlocked', JSON.stringify(arr));
+        } catch (e) {}
+      }
+
+      var ppcParam = (params.get('ppc') || params.get('unlocked') || '').toUpperCase().trim();
+      if (/^PREM_2[1-8]$/.test(ppcParam)) {
+        var existingPpc = loadPpcUnlocked();
+        if (existingPpc.indexOf(ppcParam) === -1) {
+          existingPpc.push(ppcParam);
+          savePpcUnlocked(existingPpc);
+        }
+      }
+
+      var isPasskeyUnlocked = false;
+      try {
+        isPasskeyUnlocked = localStorage.getItem('maga_unlocked') === 'true';
+      } catch (e) {}
+
+      // 12 Infinite Endurance Tactics (Restored from dailyflow15.html)
+      var TACTICS = [
+        {
+          num: '01',
+          zhTitle: '皮質醇同維他命 D3+K2 重構',
+          enTitle: 'Cortisol & Vitamin D3 + K2 Restructuring',
+          zhMech: '用穩定足量 D3 協助調節炎症訊號，再配合 K2 引導鈣質進入骨骼而非沉積血管。',
+          enMech: 'Support clean immune modulation with D3 paired with K2 so calcium routes into bone rather than vascular walls.',
+          zhAction: '按日照與驗血指數補足 D3 + K2（配天然油脂餐食服用）',
+          enAction: 'Pair D3 + K2 alongside healthy natural dietary fat according to lab status.',
+          zhSource: '自然日光、牧養蛋黃、野生沙甸魚、天然發酵品',
+          enSource: 'Morning sunlight, pasture yolks, wild sardines, live ferments',
+        },
+        {
+          num: '02',
+          zhTitle: '過敏原一刀切 + 節律斷食',
+          enTitle: 'Allergen Cutoff + Circadian Fasting',
+          zhMech: '工業精製小麥麩質與商業 A1 酪蛋白持續誤導腸道免疫，給予腸道空白時間先能深層修復。',
+          enMech: 'Commercial gluten and pasteurized A1 casein trigger repeated gut irritation; structured digestive rest restores barrier order.',
+          zhAction: '暫停精製麵粉及商業牛奶製品，維持乾淨斷食窗口',
+          enAction: 'Eliminate commercial refined flour and conventional milk; hold consistent eating windows.',
+          zhSource: '無添加原生蔬菜、橄欖油、牛油果、真酸種替代選擇',
+          enSource: 'Single-ingredient greens, cold EVOO, avocado, true slow sourdough',
+        },
+        {
+          num: '03',
+          zhTitle: '潛伏微生物負荷清防',
+          enTitle: 'Whole-Food Vitamin C & Botanical Defense',
+          zhMech: '以天然全食物維他命 C 與蒜素等天然植化素支持日常免疫防線。',
+          enMech: 'Whole-food Vitamin C and raw garlic allicin support everyday mucosal defense.',
+          zhAction: '高維 C 原型蔬果配適量新鮮大蒜日常入饌',
+          enAction: 'Combine fresh Vitamin-C produce with crushed raw garlic in meals.',
+          zhSource: '油甘果、奇異果、燈籠椒、大蒜',
+          enSource: 'Amla berry, kiwi, bell pepper, fresh garlic',
+        },
+        {
+          num: '04',
+          zhTitle: '腸道黏膜深層維修',
+          enTitle: 'Intestinal Mucosa & Tight-Junction Rebuild',
+          zhMech: '停止種子油撕裂腸壁同時補給天然發酵好菌與鋅元素，封堵 LPS 滲漏。',
+          enMech: 'Pair fermented vegetables and food zinc while removing seed oils to protect tight junctions.',
+          zhAction: '每日少量天然發酵泡菜 ＋ 停用所有植物種子油',
+          enAction: 'Daily small serving of live sauerkraut + zero industrial seed oils.',
+          zhSource: '無添加發酵椰菜、慢熬骨湯、無鹽南瓜籽',
+          enSource: 'Unpasteurized sauerkraut, slow bone broth, unsalted pumpkin seeds',
+        },
+        {
+          num: '05',
+          zhTitle: '胰島素清淤 + 停斷零食習慣',
+          enTitle: 'Insulin Reset + Zero Constant Snacking',
+          zhMech: '全日不停口食零食令胰島素長時間居高不下，阻斷自噬清理。',
+          enMech: 'Continuous snacking keeps insulin chronically elevated and blocks cellular autophagy.',
+          zhAction: '集中正餐進食（如 16/8 節律），餐間只飲清水或純茶',
+          enAction: 'Consolidate into clean meals (16/8 rhythm) with water or pure tea between.',
+          zhSource: '草飼肉脂、綠葉蔬菜、高硒烏龍茶',
+          enSource: 'Grass-fed fats, leafy greens, high-selenium oolong',
+        },
+        {
+          num: '06',
+          zhTitle: '舊傷瘢痕發炎阻斷',
+          enTitle: 'Old Scar Tissue & Mechanical Inflammation Calm',
+          zhMech: '生薑素、新鮮薑黃與蕁麻根有助平息舊傷組織同筋膜慢性低度炎症。',
+          enMech: 'Fresh turmeric root and nettle support recovery around stiff fascia and prior tissue stress.',
+          zhAction: '日常以鮮薑黃或焯水草本配合微動伸展維持灌流',
+          enAction: 'Include fresh turmeric and gentle mobility around scarred or stiff joints.',
+          zhSource: '新鮮薑黃根、老薑、有機蕁麻嫩葉',
+          enSource: 'Fresh turmeric root, aged ginger, young nettle leaves',
+        },
+        {
+          num: '07',
+          zhTitle: '膽汁流動清淤 · 蒲公英葉',
+          enTitle: 'Bile Flow Clearance · Dandelion Leaf',
+          zhMech: '味苦促膽汁分泌，幫助油脂乳化及減輕肝膽代謝滯留壓力。',
+          enMech: 'Traditional bitter greens stimulate smooth bile flow and help ease hepatic sludge buildup.',
+          zhAction: '乾品蒲公英葉泡茶或鮮葉焯水搭配正餐',
+          enAction: 'Steep dried dandelion leaf or blanch fresh greens alongside balanced fats.',
+          zhSource: '可信賴中藥鋪乾貨或自家無農藥鮮葉',
+          enSource: 'Verified herbal suppliers or clean organic greens',
+        },
+        {
+          num: '08',
+          zhTitle: '維他命 D3 長線免疫監視防線',
+          enTitle: 'Serum Vitamin D3 Surveillance Baseline',
+          zhMech: '維持穩健血液維他命 D 水平，支援免疫識別能力，減低長期發炎土壤。',
+          enMech: 'Adequate circulating Vitamin D anchors immune surveillance and tissue repair.',
+          zhAction: '定期檢測血液 25(OH)D 並維持合理日照',
+          enAction: 'Track serum 25(OH)D levels and maintain steady midday sunlight exposure.',
+          zhSource: '天然陽光、野生沙甸魚、牧養蛋黃、日曬菇類',
+          enSource: 'Sunlight, wild sardines, pasture yolks, sun-dried mushrooms',
+        },
+        {
+          num: '09',
+          zhTitle: 'Omega-3 / Omega-6 比例重塑',
+          enTitle: 'Rebalancing the Omega-3 to Omega-6 Ratio',
+          zhMech: '大豆油與芥花籽油推高促炎 Omega-6，必用 EPA/DHA 及多酚單不飽和油對沖。',
+          enMech: 'Replace high-linoleic seed oils with EPA/DHA marine fats and cold-pressed EVOO polyphenols.',
+          zhAction: '嚴格用特級初榨橄欖油或動物純脂取代外食種子油',
+          enAction: 'Cook cleanly with cold EVOO or pure animal fats; eat small wild sardines.',
+          zhSource: '野生沙甸魚、核桃、冷壓特級初榨橄欖油 EVOO',
+          enSource: 'Wild sardines, walnuts, verified cold-extracted EVOO',
+        },
+        {
+          num: '10',
+          zhTitle: '環境微塑膠與毒素自噬清理',
+          enTitle: 'Reducing Microplastics & Supporting Autophagy',
+          zhMech: '減少熱飲與熱食接觸塑膠及塗層，配合深度睡眠推進細胞廢物清理。',
+          enMech: 'Strip heated plastic and PFAS contact from kitchen surfaces while supporting overnight autophagy.',
+          zhAction: '食物儲存及加熱改用玻璃、陶瓷、316 不鏽鋼或傳統砂鍋',
+          enAction: 'Transition exclusively to glass, ceramic, 316 stainless steel, and unglazed clay pots.',
+          zhSource: '無內漆純銅杯、玻璃瓶、鑄鐵／不鏽鋼廚具',
+          enSource: 'Uncoated glass, ceramic cookware, stainless utensils',
+        },
+        {
+          num: '11',
+          zhTitle: '過多游離鐵負荷屏蔽',
+          enTitle: 'Preventing Excess Free Iron Oxidative Stress',
+          zhMech: '無節制攝取強化鐵劑容易形成氧化燃料，亦會擾動鐵蛋白與腸菌平衡。',
+          enMech: 'Excess supplemental elemental iron feeds oxidative stress unless clinically indicated.',
+          zhAction: '避免非必要元素鐵補充劑；將含鐵天然食物與鈣／咖啡隔離 2 小時',
+          enAction: 'Avoid unnecessary iron pills; separate natural iron meals from coffee and calcium by 2h.',
+          zhSource: '非反應性不鏽鋼或天然砂鍋烹調',
+          enSource: 'Non-reactive cookware and real whole food iron',
+        },
+        {
+          num: '12',
+          zhTitle: '天然修復組合取代長期透支',
+          enTitle: 'Foundational Lifestyle Over Synthetic Shortcuts',
+          zhMech: '以穩定睡眠、完整蛋白質、日光 D3+K2 及零精製油建立身體自我調控能力。',
+          enMech: 'Prioritize intact sleep, clean protein, sunlight D3+K2, and low-toxin meals for resilient physiology.',
+          zhAction: '每日貫徹睡眠、日照、抗阻力活動與原型飲食四大支柱',
+          enAction: 'Lock in the four daily pillars: sleep timing, daylight, resistance work, and real food.',
+          zhSource: '天然陽光、完整食物、規律作息',
+          enSource: 'Daylight, whole proteins & fats, consistent sleep hygiene',
+        },
+      ];
+
+      // Exact df17 CATALOG (15 items) with "2026 DailyFlow Day 16 英文版" updated to "抗炎日報 DailyFlow" -> https://magasite.pages.dev/df15
+      var CATALOG = [
+        {
+          cat: 'dailyflow',
+          ref: 'MAGASite Hub',
+          zh: 'MAGASite 首頁 · 免費及解鎖專區',
+          en: 'MAGASite Home · Free & Unlock Zone',
+          descZh: '完整抗炎日報首頁，涵蓋免費入門、21 日行動及營養時機表。',
+          descEn: 'Main hub covering Free 01–06, 21-Day Action plan, and daily supplement timing.',
+          url: 'https://magasite.pages.dev/',
+        },
+        {
+          cat: 'dailyflow',
+          ref: 'DailyFlow Archive',
+          zh: '抗炎日報 DailyFlow',
+          en: '抗炎日報 DailyFlow (df15 Edition)',
+          descZh: '完整保留第 15 日報紙架構：舌診自檢、12 大戰術輪播、舊 A1 實彈檔案及逆轉金字塔。',
+          descEn: 'Full Daily Flow Day 15 edition featuring tongue check, 12-tactic carousel, and Food Pyramid.',
+          url: 'https://magasite.pages.dev/df15',
+        },
+        {
+          cat: 'provisions',
+          ref: 'Kefir · Artisan Lab',
+          zh: 'Green Fermentation Lab 發酵乳酪',
+          en: 'Green Fermentation Lab (Artisan Kefir)',
+          descZh: '活性益生菌發酵乳酪工坊，適合配無糖酸種麵包補充腸道好菌。',
+          descEn: 'Unflavored live-culture kefir craft—2 tsp on sourdough for active gut flora.',
+          url: 'https://greenfermentationlab.com/',
+        },
+        {
+          cat: 'provisions',
+          ref: 'Kwun Tong · HK',
+          zh: 'White Choice 天然選品辦館（觀塘）',
+          en: 'White Choice Natural Provisions',
+          descZh: '觀塘天然選品辦館：特級初榨橄欖油、冷榨豬油、維他命 D、蠔湯鋅及烏龍茶。',
+          descEn: 'Curated EVOO, cold-pressed lard, Vitamin D, oyster zinc, and selenium oolong.',
+          url: 'https://white-choice.com',
+        },
+        {
+          cat: 'provisions',
+          ref: 'High Street · HK',
+          zh: '高街凍肉 · One Stop Food Supply',
+          en: 'One Stop Food Supply (High Street Butcher)',
+          descZh: '高街實體選購點：葡萄牙沙甸魚、橄欖油浸罐頭沙甸魚與 100% 草飼完熟牛。',
+          descEn: 'Portuguese sardines in olive oil, frozen sardines, Guanciale, and grass-fed beef.',
+          url: 'https://instagram.com/onestop_foodsupply',
+        },
+        {
+          cat: 'provisions',
+          ref: 'Taiwan Natural Farm',
+          zh: '阿富的油甘日記 · 台灣自然農法',
+          en: '@xushengfu — Taiwan Amla Diary',
+          descZh: '台灣自然農法油甘果種植日常與天然油甘酵素發酵記錄。',
+          descEn: 'Natural-farmed Indian gooseberry harvest logs and enzyme fermentation notes.',
+          url: 'https://www.threads.com/@xushengfu',
+        },
+        {
+          cat: 'guides',
+          ref: 'EVOO Field Notes',
+          zh: '@ericwongkhk — 特級初榨橄欖油筆記 1–7',
+          en: '@ericwongkhk — EVOO Notes (1–7)',
+          descZh: '特級初榨橄欖油實戰拆解，涵蓋加達湖 Casaliva 及普利亞 PDO 選品。',
+          descEn: 'Field breakdowns on extra virgin olive oil polyphenols and Lake Garda PDO.',
+          url: 'https://threads.com/ericwongkhk',
+        },
+        {
+          cat: 'guides',
+          ref: 'Real Food Map',
+          zh: 'EVOO 品油指南 · RealFoodMap',
+          en: 'EVOO Tasting & Verification Guide',
+          descZh: '系統化真食物特級初榨橄欖油品油指南與認證清單。',
+          descEn: 'Structured reference guide for authentic cold-extracted extra virgin olive oils.',
+          url: 'https://sites.google.com/view/magamap/realfoodmap/v2ericwong',
+        },
+        {
+          cat: 'guides',
+          ref: 'Self-Check Protocol',
+          zh: '前往檢查脷苔指南（身體很誠實檢查）',
+          en: 'Tongue Coating Self-Inspection Guide',
+          descZh: '配合舌診自我檢測使用之脷苔實拍對照指南。',
+          descEn: 'Visual reference for checking damp-heat, spleen qi stagnation, and gut feedback.',
+          url: 'https://sites.google.com/view/magamap/%E8%BA%AB%E9%AB%94%E5%BE%88%E8%AA%A0%E5%AF%A6%E6%AA%A2%E6%9F%A5',
+        },
+        {
+          cat: 'guides',
+          ref: 'Everyday Amla',
+          zh: '挑選油甘粉，可以先看這 4 件事',
+          en: '4 Checks Before Buying Amla Powder',
+          descZh: '辨別純天然無添加油甘粉與低溫乾燥工藝嘅四個關鍵指標。',
+          descEn: 'Practical sourcing checklist for avoiding bleached or filler-cut fruit powders.',
+          url: 'https://everydayamla.com.tw/page/blog',
+        },
+        {
+          cat: 'community',
+          ref: 'DEAFBrew · Respect',
+          zh: '@zite.barista — DEAFBrew Respect 精神',
+          en: '@zita-barista — DEAFBrew Respect Spirit',
+          descZh: '連結客人同聽障咖啡師 Brewer 嘅社區精品咖啡故事。',
+          descEn: 'Community coffee craftsmanship connecting guests and deaf baristas in Hong Kong.',
+          url: 'https://instagram.com/zita-barista',
+        },
+        {
+          cat: 'community',
+          ref: 'Interactive Brewer',
+          zh: 'DEAFBrew 非真實 ORDER 互動體驗',
+          en: 'DEAFBrew Non-Real Order Experience',
+          descZh: '體驗聽障咖啡師手語溝通與點單流程嘅互動工具。',
+          descEn: 'Interactive barista ordering experience supporting sign-language connection.',
+          url: 'https://forbrew.magasite.workers.dev/c/team-1',
+        },
+        {
+          cat: 'community',
+          ref: 'YouTube Feature',
+          zh: 'YouTube 影片實戰解析',
+          en: 'Daily Flow YouTube Deep-Dive Video',
+          descZh: '原聲重點解析影片（附完整文字與 Timing 筆記）。',
+          descEn: 'Original walkthrough video with full narration and timing notes.',
+          url: 'https://youtu.be/jysZFc35daE',
+        },
+        {
+          cat: 'community',
+          ref: 'Instagram Broadcast',
+          zh: 'Daily Flow IG Channel 廣播專區',
+          en: 'Daily Flow IG Channel',
+          descZh: '每日即時接收成分表拆彈提醒同真食物選品情報。',
+          descEn: 'Broadcast channel for daily anti-inflammatory label alerts and real-food updates.',
+          url: 'https://lihi.vip/soHJv',
+        },
+        {
+          cat: 'community',
+          ref: 'Community Support',
+          zh: '幫助下一位 · 一齊抗炎每日都做',
+          en: 'Support the Next Reader (Less20)',
+          descZh: '頁尾「幫助下一位」直接支持鏈結，推動抗炎資訊持續公開。',
+          descEn: 'Community reader sponsorship supporting open anti-inflammatory journalism.',
+          url: 'https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=Less20',
+        },
+      ];
+
+      // PREM 01-20 (Legacy Passkey Unlocked)
+      var PREM_PASSKEY_ITEMS = [
+        { num: 1, code: 'PREM_01', zh: '胃部修復與黏膜重建', en: 'Stomach Repair & Mucosa Reconstruction', url: 'https://sites.google.com/view/magamap/%E8%AD%B7%E8%83%83%E6%93%8D%E4%BD%9C' },
+        { num: 2, code: 'PREM_02', zh: '益生元 Prebiotics 腸道軍糧', en: 'Prebiotics Protocol', url: 'https://sites.google.com/view/magamap/%E7%9B%8A%E7%94%9F%E5%85%83-prebiotics' },
+        { num: 3, code: 'PREM_03', zh: '維他命 K2 & U（重建胃壁黏膜）', en: 'Vitamins K2 & U', url: 'https://sites.google.com/view/magamap/%E7%B6%AD%E4%BB%96%E5%91%BD-k2-u' },
+        { num: 4, code: 'PREM_04', zh: '鐵質雙劍（平衡鐵蛋白）', en: 'Iron Balancing Protocol', url: 'https://sites.google.com/view/magamap/%E9%90%B5%E8%B3%AA%E9%9B%99%E5%8A%8D' },
+        { num: 5, code: 'PREM_05', zh: '抗氧化劑 · 減輕細胞氧化壓力', en: 'Antioxidants Shield', url: 'https://sites.google.com/view/magamap/%E6%8A%97%E6%B0%A7%E5%8C%96%E5%8A%91' },
+        { num: 6, code: 'PREM_06', zh: '精準補劑策略組合（避免盲補）', en: 'Precision Supplement Stack', url: 'https://sites.google.com/view/magamap/%E8%A3%9C%E5%8A%91%E7%AD%96%E7%95%A5' },
+        { num: 7, code: 'PREM_07', zh: '高維 C ＋ 生薑草本協同', en: 'High Vitamin C + Ginger', url: 'https://sites.google.com/view/magamap/vit-c-%E7%94%9F%E8%96%91' },
+        { num: 8, code: 'PREM_08', zh: '100% 草飼牛肉與牛脂（G.O.A.T 燃料）', en: '100% Grass-Finished Beef & Tallow', url: 'https://sites.google.com/view/magamap/grass-finished-beef' },
+        { num: 9, code: 'PREM_09', zh: '野生小沙甸魚 Omega-3', en: 'Wild Sardines Omega-3', url: 'https://sites.google.com/view/magamap/wild-sardines' },
+        { num: 10, code: 'PREM_10', zh: 'RFK Jr. 逆轉食物金字塔全景', en: 'RFK Jr. Inverted Pyramid Full Map', url: 'https://sites.google.com/view/magamap/rfk-pyramid' },
+        { num: 11, code: 'PREM_11', zh: '腸漏密封與單層細胞維修', en: 'Leaky Gut & Tight Junctions', url: 'https://sites.google.com/view/magamap/leaky-gut' },
+        { num: 12, code: 'PREM_12', zh: '深層排毒與自噬節律斷食', en: 'Autophagy & Circadian Fasting', url: 'https://sites.google.com/view/magamap/autophagy' },
+        { num: 13, code: 'PREM_13', zh: '維他命 D3 ＋ K2 免疫防線劑量邏輯', en: 'D3 + K2 Immune Surveillance', url: 'https://sites.google.com/view/magamap/d3-k2' },
+        { num: 14, code: 'PREM_14', zh: '蒲公英葉與膽汁清淤方案', en: 'Dandelion Bile Clearance', url: 'https://sites.google.com/view/magamap/dandelion-bile' },
+        { num: 15, code: 'PREM_15', zh: '切斷種子油 Omega-6 炸彈', en: 'Seed Oil Elimination', url: 'https://sites.google.com/view/magamap/seed-oil-cut' },
+        { num: 16, code: 'PREM_16', zh: '純紅銅杯與自家微孔濾水實戰', en: 'Copper Vessels & Clean Water', url: 'https://sites.google.com/view/magamap/water-hack' },
+        { num: 17, code: 'PREM_17', zh: '無核雜交蔬果與微塑膠生活 Swap', en: 'Non-Hybrid & Microplastic Swap', url: 'https://sites.google.com/view/magamap/life-swap' },
+        { num: 18, code: 'PREM_18', zh: '多系統病徵微生態三步對沖', en: 'Gut-Skin-Mucosa 3-Step Axis', url: 'https://sites.google.com/view/magamap/skin-gut-axis' },
+        { num: 19, code: 'PREM_19', zh: '9 分鐘審計與深睡恢復指南', en: '9-Minute Audit & Deep Sleep', url: 'https://sites.google.com/view/magamap/9min-audit' },
+        { num: 20, code: 'PREM_20', zh: '揭開腫瘤唔飲商業奶真相（雙語）', en: 'Stop Assuming "Milk" Equals Safe Nutrition', url: 'https://magasite.pages.dev/prem-20-milk-truth.html' },
+      ];
+
+      // PREM 21-28 (Pay-Per-Click Only)
+      var PREM_PPC_ITEMS = [
+        { num: 21, code: 'PREM_21', zh: '舌頭儀表板 2 · 14 種舌象與 70+ 無奶無穀食材', en: 'Tongue Dashboard 2 · 14 Signatures & 70+ Ingredients', url: 'https://magasite.pages.dev/prem-21-tongue2.html' },
+        { num: 22, code: 'PREM_22', zh: '補劑 Timing 生物駭客吸收時間表', en: 'Supplement Timing Biohack Schedule', url: 'https://magasite.pages.dev/prem-22-timing-protocol.html' },
+        { num: 23, code: 'PREM_23', zh: '2.5 萬 Views 賺百萬美金一人系統藍圖', en: '25k Views per Video Solopreneur Blueprint', url: 'https://magasite.pages.dev/prem-23-25k.html' },
+        { num: 24, code: 'PREM_24', zh: '純羅漢果萃取解剖室 · Mogroside V 受體機制', en: 'Pure Monk Fruit: Mogroside V Anatomy Lab', url: 'https://magasite.pages.dev/prem-24.html' },
+        { num: 25, code: 'PREM_25', zh: '慢性低度發炎四大元兇 × 3D 四路徑攔截', en: '4 Root Drivers of Chronic Inflammation × HSCRP Lab', url: '/prem-25.html' },
+        { num: 26, code: 'PREM_26', zh: '冷過濾奶 × 藍莓克菲爾 × 真酸種麵包 3D 標籤拆局', en: 'Cold Filtered Milk × Kefir × True Sourdough Audit', url: '/prem26.html', enUrl: '/prem26-en.html' },
+        { num: 27, code: 'PREM_27', zh: 'BIOAVA 熱力可用性 × 砂鍋「關火入鹽」5 步 × 24h 清場', en: 'BIOAVA Thermal Bioavailability × Clay-Pot Ritual', url: '/prem27.html', enUrl: '/prem27-en.html' },
+        { num: 28, code: 'PREM_28', zh: '第 18 日高密度抗癌戰略武器庫 × 冬至與完整身體防線', en: 'Day 18 Strategic Arsenal × Winter Defense Blueprint', url: '/prem28.html', enUrl: '/prem28-en.html' },
+      ];
+
+      var DIGEST_ITEMS = [
+        { day: 'DAY 17', zhT: '熱力吸收真相（BIOAVA）× 48h UPF 腸漏', enT: 'Thermal Bioavailability × 48h UPF Gut Cut', zhS: '「貨物喺度，司機炒晒魷魚」60–70°C 活菌失活與砂鍋關火入鹽。', enS: 'Cargo minerals survive heat while live drivers die above 60–70°C.', href: '/df17.html', enHref: '/df17-en.html', subIdx: 15 },
+        { day: 'DAY 16', zhT: '946ml 藍莓 1% 克菲爾四大標籤陷阱', enT: '946ml Blueberry 1% Kefir Four Label Traps', zhS: '蔗糖排第 2 位（18g 總糖 / 8g 添加）、零藍莓果肉與 1% 低脂吸收迷思。', enS: 'Cane sugar #2 (18g total / 8g added), 0% real berries, and 1% low-fat trap.', href: '/df16.html', enHref: '/df16-en.html', subIdx: 14 },
+        { day: 'DAY 15', zhT: '脾虛寒濕塞 ➔ 慢性低度發炎四大元兇', enT: 'Spleen Stagnation to 4 Chronic Inflammation Drivers', zhS: 'NOVA 4、久坐 LPL 停工、內臟脂肪 IL-6 與 400 倍腸道褪黑激素；加驗 HSCRP。', enS: 'NOVA 4 LPS, sedentary LPL stall, visceral IL-6 & 400× gut melatonin repair.', href: 'https://magasite.pages.dev/df15', enHref: 'https://magasite.pages.dev/df15', subIdx: 13 },
+        { day: 'DAY 14', zhT: '純羅漢果萃取甜味劑係「減糖工具」', enT: 'Pure Monk Fruit: Sugar-Reduction Tool', zhS: 'Mogroside V 受體機制與市面上赤藻糖醇混充滲透壓腹瀉警告。', enS: 'Mogroside V chemistry vs. erythritol osmotic bloating blends.', href: '#sec-b1', enHref: '#sec-b1', subIdx: 12 },
+        { day: 'DAY 01–13', zhT: '歷代基礎 A1：發酵、紅銅水、唔飲奶、生活 Swap、多系統病徵', enT: 'Foundational Issues 01–13: Fermentation, Copper Water, Milk Truth, Life Swaps', zhS: '全數濃縮收錄於下方 B1-1 12 大戰術輪播與 B1-2 檔案 #1 至 #11。', enS: 'Condensed inside B1-1 12-Tactic Carousel and B1-2 Archive Tabs #1–#11 below.', href: '#sec-b1', enHref: '#sec-b1', subIdx: 11 },
+      ];
+
+      var I18N = {
         zh: {
-          brandText: 'Daily Flow',
-          navCore: '第 18 日核心',
-          navTrap: '體制三盲點',
-          navDir: '選品與往期',
-          navPrev: '第 17 日日報',
-          hubCta: 'MAGASite 主頁',
+          brandText: '抗炎日報 Daily Flow',
+          navA1: '第18日 A1',
+          navTongue: '舌診漏電檢測',
+          navB1: 'B1 戰術與舊A1',
+          navCatalog: '日報與選品索引',
+          navPrem: 'PREM 權限區',
+          hubCta: '返回 MAGASite 主頁',
           hubHref: '/index.html',
-          prevHref: '/df17.html',
-          premHref: '/prem28.html',
-          issueLabel: '抗炎日報 · 第十八期',
-          editionLabel: '香港廣東話精簡實戰版',
-          dateLabel: '每日都做',
+          issueLabel: 'DAILY FLOW · 第 18 日',
+          editionLabel: '極簡實戰存檔版',
+          dateLabel: '抗炎之路，每日都做',
+          btnPrint: '列印 / 存檔',
           heroKicker: 'ISSUE 18 · 體制壓制與體質崩潰的現實拆解',
           heroTitle: '點解求「科學根據」反而求到失去翻盤本錢？',
-          heroLead:
-            '睇埋近期現實個案，講到底就係「體制壓制」同「體質崩潰」嘅真實寫照。真正高勝率、唔傷本體嘅修復方法，因為背後無龐大財團利潤推動，一早被邊緣化同打壓；反而破壞性最大、最貴嘅標準流水線，卻包裝成唯一「有科學根據」嘅正途。',
-          thesisLabel: '核心判斷',
-          thesisText:
-            '「踏入開刀、化療、放療流水線之前，無人敢問一句真實勝率。一旦切除器官、打殘骨髓同腸道機能，冬至轉冷就係最後一道考驗——唯有保留完整身體，先有本錢等半年後見真章。」',
-          trapHeading: '01. 醫療體制的商業底層：為何大眾集體盲從？',
-          cards: [
-            {
-              idx: '01 / BLIND SPOT',
-              title: '「有科學根據」嘅盲點',
-              body: '大眾被長期洗腦到只認單一標準流程，結果求「科學根據」求到送命。凡是無法為龐大財團帶來持續專利利潤的高勝率方案，都會被直接邊緣化同消音。',
-            },
-            {
-              idx: '02 / PIPELINE',
-              title: '利益體系閉環流水線',
-              body: '開刀、化療、放療、標靶、免疫治療砌成完整商業閉環。踏入呢條流水線之後，病人同家屬只會被「抗戰」情緒綁架，根本無人敢冷靜核對實際存活率。',
-            },
-            {
-              idx: '03 / ILLUSION',
-              title: '「抗癌成功」嘅時間差幻覺',
-              body: '喊「Cancer Free」嘅大部份只係時限未到。一旦切走器官、破壞微生態與免疫監視，半年、一年、兩年內復發轉移幾乎係結構必然；離去嘅人發唔到聲，體制便只宣傳極少數倖存個案。',
-            },
+          heroLead: '睇埋今次實戰筆記，講到底就係「體制壓制」同「體質崩潰」嘅真實現狀。真正有高勝率、唔傷元氣嘅修復方向，因為無龐大財團專利利潤推動，一早被邊緣化同打壓；反而破壞性最大、收費最貴嘅標準流水線，先會日日被包裝成唯一「有科學根據」嘅正途。',
+          thesisLabel: 'CORE AUDIT',
+          thesisText: '「踏入開刀、化療、放療流水線之前，好少人敢冷靜問一句真實勝率。一旦切走器官、打殘骨髓同腸道機能，冬至轉冷就係最後關口——唯有保留完整身體，先有本錢等半年後見真章。」',
+          matrixCards: [
+            { idx: '01 / BLIND SPOT', title: '「有科學根據」嘅盲點', body: '大眾被洗腦到只認單一西醫流程，結果求「科學根據」求到送命。高勝率但無法壟斷利潤嘅自然修復方案，被直接邊緣化同打壓。' },
+            { idx: '02 / PIPELINE', title: '醫療利益體系閉環', body: '開刀、化療、放療、標靶、免疫治療砌成完整商業流水線。踏入去之後，病人家屬只會被「抗戰」情緒綁架，無空間冷靜質疑真實勝率。' },
+            { idx: '03 / ILLUSION', title: '「抗癌成功」時間差幻覺', body: '喊「Cancer Free」好多時只係時限未到。切除器官兼破壞系統後，半年至兩年內復發轉移極之常見；離去嘅人發唔到聲，體制只宣傳極少數個案。' },
           ],
-          handoffTitle: '完整戰略武器庫（PREM 28）：生理代價、冬至關卡與保命藍圖',
-          handoffDesc:
-            '深入拆解開刀腸沾黏、放療纖維化瘻管、冬至低溫代謝崩潰連鎖反應，以及「保留完整身體、半年後恢復正常旅行」的實戰路線與張忠謀結語。',
-          handoffBtn: '進入 PREM 28 完整武器庫 →',
-          dirTitle: '日報往期 · 真食物選品 · 實測資源',
-          searchPh: '搜尋選品、往期日報或關鍵字...',
-          catAll: '全部',
-          catDf: '往期日報',
-          catProv: '真食物選品',
+          handoffTitle: 'PREM 28 高密度戰略武器庫：生理代價、冬至防線與保命承諾',
+          handoffDesc: '深入拆解開刀腸沾黏與胃腸失能、放療纖維化瘻管、冬至氣溫下降後微循環及修復失靈三大死亡連鎖，與「保留完整身體、半年後繼續正常生活旅行」實踐路線及張忠謀結語。',
+          handoffBtn: '開啟 PREM 28 完整武器庫 →',
+          handoffHref: '/prem28.html',
+          digestTitle: '第 1 至 17 日精簡精華總覽',
+          digestSub: '保留前 17 日核心重點脈絡，點選即可開啟對應專頁或展開下方完整檔案。',
+          tongueTitle: '👅 舌診「漏電」自我檢測儀（對應 PREM 21 舌頭儀表板 2）',
+          tongueSub: '朝早起身照鏡睇下自己脷苔：鉤選符合今朝狀況嘅特徵，即時計算代謝「漏電」警報，並配合 9 種常見脷苔指南對照存檔。',
+          tongueGuide: '前往檢查 9 種脷苔指南 ↗',
+          chk1T: '① 舌邊明顯齒痕',
+          chk1D: 'Teeth Marks：脾胃濕重、細胞膜流體性受損，代謝與排濕效能偏低。',
+          chk2T: '② 舌根厚苔',
+          chk2D: 'Thick Coating：腸道積滯、食物消化停頓與小腸菌群失衡訊號。',
+          b1Title: 'B1：12 大抗炎戰術與歷代 A1 完整檔案',
+          b1Sub: '每日輪換執行減法修復，切斷細胞「漏電」，並收錄第 1 至第 17 日早前 A1 實彈存檔。',
+          deck1: 'B1-1 · 12 大戰術輪播（含戰術 01 / 06）',
+          deck2: 'B1-2 · 早前 A1 實彈完整檔案 (#1–#15)',
+          prevBtn: '← 上一項',
+          nextBtn: '下一項 →',
+          tactic06: '鎖定檢視：戰術 06 舊傷瘢痕',
+          catHeading: '日報專題 · 真食物選品 · 實測指南',
+          catSub: '完整保留 Daily Flow Index 與真食物選品超連結分類整理，支援即時關鍵字過濾。',
+          searchPh: '搜尋選品、日報或關鍵字...',
+          catAll: '全部 (15)',
+          catDf: '日報',
+          catProv: '真食物選品 (4)',
           catGuides: '實測指南',
-          catComm: '社群支持',
-          openText: '開啟閱讀 →',
-          footerBrand: 'Daily Flow · 抗炎日報 · Issue 18',
-          footerNote: '抗炎之路，每日都做 · 以下內容僅供個人營養與生活參考，並非醫療診斷。如有疑問，請諮詢專業或肯講人話之醫師。',
+          catComm: '社群與支持 (5)',
+          b1g1Title: '「抗炎日報」，幫多個想抗炎嘅人圓夢 · 抗炎之路，每日都做',
+          b1g1You: '你 · YOU BUY',
+          b1g1YouD: '支持計劃獲取密碼，解鎖 PREM 01–20 實戰資料，一次投入支持公開抗炎記錄。',
+          b1g1Next: '下一位 · NEXT ONE GETS',
+          b1g1NextD: '額外送出多一個專屬訪問權限，幫助正尋找康復出路嘅同行者踏出第一步，唔需額外收費。',
+          b1g1Foot: '買一個，我就送多一個 · 減低門檻，推動真食物與完整身體自主實證公開。',
+          b1g1Cta: '一齊抗炎每日都做 ↗',
+          premTitle: 'PREM 實戰檔案解鎖專區',
+          premSub: '保留舊密碼驗證解鎖 PREM 01–20；由 PREM 21 起全部採用單篇 Pay-Per-Click 按次解鎖機制。',
+          pkLabel: '舊密碼驗證 · 解鎖 PREM 01–20',
+          pkScope: '適用範圍：PREM 01 至 PREM 20',
+          pkPh: '輸入舊密碼 Passkey（可解鎖 PREM 01–20）...',
+          pkBtn: '驗證解鎖 PREM 01–20',
+          tier1Head: 'A. 舊密碼解鎖清單 · PREM 01 – PREM 20（保留密碼存取）',
+          tier2Head: 'B. 單篇 Pay-Per-Click 解鎖專區 · PREM 21 – PREM 28（獨立付費解鎖）',
+          footerBrand: '抗炎日報 Daily Flow · Issue 18 · Minimalist Edition',
+          footerNote: '抗炎之路，每日都做 · 內容僅供個人營養及生活實證參考，並非醫療診斷。如有疑問，請諮詢值得信賴或肯講人話之專業醫師。',
         },
         en: {
           brandText: 'Daily Flow',
-          navCore: 'Issue 18 Core',
-          navTrap: '3 System Traps',
-          navDir: 'Archive & Shops',
-          navPrev: 'Day 17 Edition',
+          navA1: 'Day 18 A1',
+          navTongue: 'Tongue Check',
+          navB1: 'B1 Tactics & A1',
+          navCatalog: 'Editions & Index',
+          navPrem: 'PREM Access',
           hubCta: 'MAGASite Hub',
           hubHref: '/index-en.html',
-          prevHref: '/df17-en.html',
-          premHref: '/prem28-en.html',
           issueLabel: 'DAILY FLOW · ISSUE 18',
-          editionLabel: 'Minimalist English Edition',
+          editionLabel: 'Minimalist Archive Edition',
           dateLabel: 'Daily Practice',
+          btnPrint: 'Print / Save',
           heroKicker: 'ISSUE 18 · INSTITUTIONAL SUPPRESSION & PHYSIOLOGICAL COLLAPSE',
-          heroTitle: 'Why Chasing "Standard Protocol" Can Cost Your Recovery Margin',
-          heroLead:
-            'Looking squarely at real outcomes comes down to two forces: institutional suppression and physiological collapse. High-leverage, low-harm recovery paths lack corporate patent profit and get sidelined, while the costliest destructive conveyor belt is framed as the only evidence-backed option.',
+          heroTitle: 'Why Chasing "Standard Evidence" Can Cost Your Recovery Margin',
+          heroLead: 'Looking squarely at recent cases comes down to two forces: institutional suppression and physiological collapse. High-leverage, low-harm recovery paths carry no corporate patent margin and get sidelined—while the costliest destructive pipeline is packaged as the sole evidence-backed path.',
           thesisLabel: 'CORE AUDIT',
-          thesisText:
-            '"Once inside the surgery-chemo-radiation pipeline, emotional war rhetoric silences any question about real odds. Preserving an intact body is the prerequisite before winter cold stresses circulation and metabolism."',
-          trapHeading: '01. Commercial Architecture: Why the Public Follows Blindly',
-          cards: [
-            {
-              idx: '01 / BLIND SPOT',
-              title: 'The "Evidence-Only" Blind Spot',
-              body: 'Conditioned to trust only standardized hospital funnels, families overlook practical, high-win strategies simply because unpatentable lifestyle and biological preservation generate zero conglomerate margin.',
-            },
-            {
-              idx: '02 / PIPELINE',
-              title: 'The Closed-Loop Profit Conveyor',
-              body: 'Surgery, chemotherapy, radiation, targeted drugs, and immunotherapy form an airtight revenue loop. Fear-driven battle metaphors keep patients from auditing long-term organ survival odds.',
-            },
-            {
-              idx: '03 / ILLUSION',
-              title: 'The "Cancer Free" Timing Illusion',
-              body: 'Many early "Cancer Free" cheers merely precede the recurrence window. Removing organs and eroding immune surveillance sets up 6-to-24-month relapse patterns—while silent casualties leave only rare wins on billboards.',
-            },
+          thesisText: '"Before stepping onto the surgery-chemo-radiation conveyor belt, few families dare ask about real survival odds. Once organs are removed and marrow-gut resilience is depleted, winter cold hits hardest—keeping your body intact leaves real margin six months later."',
+          matrixCards: [
+            { idx: '01 / BLIND SPOT', title: 'The "Evidence-Only" Blind Spot', body: 'Conditioned to trust only hospital funnels, the public pays dearly for rigid compliance while effective unpatentable strategies get dismissed.' },
+            { idx: '02 / PIPELINE', title: 'Closed-Loop Profit Conveyor', body: 'Surgery, chemotherapy, radiation, targeted drugs, and immunotherapy form an airtight revenue loop where war rhetoric silences questions.' },
+            { idx: '03 / ILLUSION', title: 'The "Cancer Free" Timing Illusion', body: 'Early "Cancer Free" cheers often just precede the 6–24 month recurrence window; silent casualties never speak, leaving rare outliers on billboards.' },
           ],
-          handoffTitle: 'PREM 28 Full Strategic Arsenal: Tissue Cost, Winter Stress & Preservation Plan',
-          handoffDesc:
-            'Full breakdown of surgical adhesions, radiation fibrosis, winter solstice metabolic slowdown, the body-intact recovery blueprint, and the Morris Chang commitment.',
+          handoffTitle: 'PREM 28 Full Strategic Arsenal: Tissue Cost, Winter Cold & Whole-Body Covenant',
+          handoffDesc: 'Auditing surgical adhesions, radiation fibrosis, winter solstice circulation slowdown, and the 6-month intact recovery commitment.',
           handoffBtn: 'Open PREM 28 Full Arsenal →',
-          dirTitle: 'Daily Flow Archive & Real Food Provisions',
+          handoffHref: '/prem28-en.html',
+          digestTitle: 'Concise Archive Digest · Days 01 to 17',
+          digestSub: 'Key principles across the previous 17 Daily Flow issues with instant jump controls.',
+          tongueTitle: '👅 Tongue Leakage Self-Checker (Pairs with PREM 21 Dashboard 2)',
+          tongueSub: 'Inspect your morning tongue coating and toggle the two key signs below to calculate metabolic stress.',
+          tongueGuide: 'Open 9-Pattern Tongue Guide ↗',
+          chk1T: '1. Pronounced Teeth Marks on Edges',
+          chk1D: 'Teeth Marks: Spleen dampness and compromised cellular fluidity lowering metabolic output.',
+          chk2T: '2. Thick Coating at Tongue Root',
+          chk2D: 'Thick Coating: Digestive stagnation and small-intestine dysbiosis alert.',
+          b1Title: 'B1: 12 Anti-Inflammatory Tactics & Past A1 Archive (#1–#15)',
+          b1Sub: 'Rotate core subtraction protocols daily and read every archived A1 field dossier from Days 01–17.',
+          deck1: 'B1-1 · 12-Tactic Carousel (Includes #01 & #06)',
+          deck2: 'B1-2 · Past A1 Full Archive (#1–#15)',
+          prevBtn: '← Prev',
+          nextBtn: 'Next →',
+          tactic06: 'Jump to Tactic 06: Scar Inflammation',
+          catHeading: 'Daily Flow Editions & Real Food Index',
+          catSub: 'Full df17 directory covering Daily Flow editions, verified real-food provisions, field guides, and support.',
           searchPh: 'Search shops, editions, or topics...',
-          catAll: 'All',
+          catAll: 'All (15)',
           catDf: 'Daily Flow',
-          catProv: 'Real Food',
+          catProv: 'Real Food (4)',
           catGuides: 'Field Guides',
-          catComm: 'Community',
-          openText: 'Open Resource →',
+          catComm: 'Community (5)',
+          b1g1Title: 'Daily Flow: Help the Next Person Recover Step by Step',
+          b1g1You: 'YOU BUY',
+          b1g1YouD: 'Unlock legacy PREM 01–20 strategic materials with a passkey.',
+          b1g1Next: 'NEXT ONE GETS',
+          b1g1NextD: 'A second access pass goes to another seeker taking their first recovery step—zero extra charge.',
+          b1g1Foot: 'Buy one, give one · Lowering barriers so practical anti-inflammatory tools stay accessible.',
+          b1g1Cta: 'Support Daily Action ↗',
+          premTitle: 'PREM Access Gateway',
+          premSub: 'Legacy Passkey unlocks PREM 01–20; PREM 21 onward uses dedicated Pay-Per-Click checkout.',
+          pkLabel: 'Legacy Passkey Verification · Unlocks PREM 01–20',
+          pkScope: 'Scope: PREM 01 through PREM 20',
+          pkPh: 'Enter Legacy Passkey (unlocks PREM 01–20)...',
+          pkBtn: 'Unlock PREM 01–20',
+          tier1Head: 'A. Legacy Passkey Directory · PREM 01 – PREM 20',
+          tier2Head: 'B. Pay-Per-Click Exclusive Zone · PREM 21 – PREM 28',
           footerBrand: 'Daily Flow · Issue 18 · Minimalist Edition',
           footerNote: 'Educational wellness reference only, not medical diagnosis. Consult trusted practitioners before clinical decisions.',
         },
       };
 
-      var CATALOG = [
-        {
-          cat: 'dailyflow',
-          ref: 'ISSUE 17',
-          zh: '抗炎日報 第 17 日 · 熱力吸收真相',
-          en: 'Daily Flow Day 17 · Thermal Bioavailability',
-          descZh: '拆解「貨物喺度，司機炒晒魷魚」高溫營養流失與 48 小時 UPF 腸漏預警。',
-          descEn: 'Why pasteurization strips live nutrient drivers and how UPF gums stress gut lining.',
-          url: '/df17.html',
-          enUrl: '/df17-en.html',
-        },
-        {
-          cat: 'dailyflow',
-          ref: 'ISSUE 16',
-          zh: '抗炎日報 第 16 日 · 克菲爾標籤拆局',
-          en: 'Daily Flow Day 16 · Kefir Label Audit',
-          descZh: '946ml 藍莓低脂克菲爾 18g 糖份與 1% 低脂吸收陷阱實戰拆解。',
-          descEn: 'Auditing cane sugar rank #2 and 1% milkfat traps inside commercial blueberry kefir.',
-          url: '/df16.html',
-          enUrl: '/df16-en.html',
-        },
-        {
-          cat: 'provisions',
-          ref: 'KWUN TONG · HK',
-          zh: 'White Choice 天然選品辦館',
-          en: 'White Choice Natural Provisions',
-          descZh: '特級初榨橄欖油、冷榨豬油、維他命 D、蠔湯鋅與高硒茶日常支援。',
-          descEn: 'Curated EVOO, cold-pressed lard, Vitamin D3, oyster zinc, and high-selenium tea.',
-          url: 'https://white-choice.com',
-        },
-        {
-          cat: 'provisions',
-          ref: 'FERMENTATION',
-          zh: 'Green Fermentation Lab 發酵乳酪',
-          en: 'Green Fermentation Lab Kefir',
-          descZh: '無添加蔗糖與增稠膠體的活性益生菌發酵乳酪，日常重建腸道微生態。',
-          descEn: 'Unflavored live-culture kefir crafted without cane sugar or synthetic stabilizers.',
-          url: 'https://greenfermentationlab.com/',
-        },
-        {
-          cat: 'provisions',
-          ref: 'HIGH STREET · HK',
-          zh: '高街凍肉 · One Stop Food Supply',
-          en: 'One Stop Food Supply (High Street)',
-          descZh: '100% 草飼完熟牛肉、葡萄牙橄欖油浸沙甸魚及天然動物脂肪供應點。',
-          descEn: '100% grass-finished beef, Portuguese sardines in olive oil, and clean animal fats.',
-          url: 'https://instagram.com/onestop_foodsupply',
-        },
-        {
-          cat: 'guides',
-          ref: 'SELF AUDIT',
-          zh: '身體很誠實 · 舌診與體溫循環觀察',
-          en: 'Tongue & Circulation Self-Audit Guide',
-          descZh: '透過每日晨起舌苔厚膩、瘀點與末梢溫度變化，及早修正身體排毒與飲食方向。',
-          descEn: 'Track morning tongue coating, vascular signs, and peripheral warmth daily.',
-          url: 'https://sites.google.com/view/magamap/%E8%BA%AB%E9%AB%94%E5%BE%88%E8%AA%A0%E5%AF%A6%E6%AA%A2%E6%9F%A5',
-        },
-        {
-          cat: 'guides',
-          ref: 'REAL FOOD MAP',
-          zh: 'EVOO 特級初榨橄欖油認證索引',
-          en: 'EVOO Tasting & Verification Index',
-          descZh: '避開精煉溝油與陳舊種子油，直接鎖定高多酚冷壓初榨橄欖油。',
-          descEn: 'Identify authentic cold-extracted polyphenol-rich extra virgin olive oils.',
-          url: 'https://sites.google.com/view/magamap/realfoodmap/v2ericwong',
-        },
-        {
-          cat: 'community',
-          ref: 'HELP THE NEXT ONE',
-          zh: '幫助下一位 · 一齊抗炎每日都做',
-          en: 'Help The Next One · Daily Action',
-          descZh: '支持「抗炎之路，每日都做」公開計劃，令更多同路人獲得完整自救資源。',
-          descEn: 'Support open anti-inflammatory journalism and real-food recovery resources.',
-          url: 'https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=Less20',
-        },
-      ];
+      var currentSlideIndex = 0;
 
       function esc(str) {
         return String(str)
@@ -809,6 +2473,138 @@
         renderAll();
       }
 
+      function calculateLeakScore() {
+        var c1 = document.getElementById('chk-1').checked;
+        var c2 = document.getElementById('chk-2').checked;
+        var count = (c1 ? 1 : 0) + (c2 ? 1 : 0);
+        var statusEl = document.getElementById('diagStatus');
+        var descEl = document.getElementById('diagDesc');
+
+        if (LANG === 'zh') {
+          if (count === 0) {
+            statusEl.textContent = '目前未見顯著「漏電」特徵';
+            descEl.textContent = '代謝狀態平穩，請保持停用精製種子油、加工乳化劑與保持固定作息。';
+          } else if (count === 1) {
+            statusEl.textContent = '輕中度警報：脾胃濕滯或腸道消化停頓';
+            descEl.textContent = '線粒體膜可能受種子油或低溫飲食影響，建議即刻停用植物種子油，檢視上方 9 種脷苔對照指南。';
+          } else {
+            statusEl.textContent = '高度警報：濕滯兼腸菌失衡，請即執行減法清場';
+            descEl.textContent = '建議對照「身體很誠實」9 種脷苔實拍說明，停止超加工 UPF 入口並即刻列印紀錄。';
+          }
+        } else {
+          if (count === 0) {
+            statusEl.textContent = 'Baseline Clear: No Major Coating Signs Checked';
+            descEl.textContent = 'Maintain clean subtraction habits: zero refined seed oils and steady sleep hygiene.';
+          } else if (count === 1) {
+            statusEl.textContent = 'Moderate Alert: Early Spleen Dampness or Stagnation';
+            descEl.textContent = 'Cut industrial emulsifiers immediately and inspect the 9-pattern tongue guide for targeted swaps.';
+          } else {
+            statusEl.textContent = 'High Alert: Combined Damp Stagnation & Gut Flora Stress';
+            descEl.textContent = 'Pause all UPF packaged foods for 48 hours and print/save this note for reference.';
+          }
+        }
+      }
+
+      function renderCarousel() {
+        var t = TACTICS[currentSlideIndex];
+        var counterEl = document.getElementById('carouselCounter');
+        var contentEl = document.getElementById('carouselSlideContent');
+        var dotsEl = document.getElementById('carouselDots');
+
+        if (counterEl) counterEl.textContent = t.num + ' / ' + TACTICS.length;
+        if (contentEl) {
+          var title = LANG === 'zh' ? t.zhTitle : t.enTitle;
+          var mech = LANG === 'zh' ? t.zhMech : t.enMech;
+          var act = LANG === 'zh' ? t.zhAction : t.enAction;
+          var src = LANG === 'zh' ? t.zhSource : t.enSource;
+          contentEl.innerHTML =
+            '<div class="meta-line font-mono-num" style="margin-bottom:8px">' +
+            '<span class="meta-strong">' + (LANG === 'zh' ? '戰術 ' : 'TACTIC ') + esc(t.num) + '</span>' +
+            '<span>/</span><span>' + (LANG === 'zh' ? '每日輪換協議' : 'DAILY PROTOCOL') + '</span></div>' +
+            '<h3 style="margin:0 0 10px; font-size:20px">' + esc(title) + '</h3>' +
+            '<p style="margin:0 0 14px; font-size:14.5px; color:var(--ink-muted)">' + esc(mech) + '</p>' +
+            '<div style="border:1px solid var(--line); border-radius:6px; padding:14px; background:var(--bg); margin-bottom:10px">' +
+            '<div class="font-mono-num" style="font-size:11px; color:var(--ink-muted); margin-bottom:4px">' + (LANG === 'zh' ? '每日執行重點' : 'DAILY EXECUTION') + '</div>' +
+            '<div style="font-size:14px; font-weight:600">' + esc(act) + '</div></div>' +
+            '<div class="font-mono-num" style="font-size:12px; color:var(--ink-muted)"><strong>' + (LANG === 'zh' ? '天然來源：' : 'Natural Sources: ') + '</strong>' + esc(src) + '</div>';
+        }
+        if (dotsEl) {
+          dotsEl.innerHTML = TACTICS.map(function (p, idx) {
+            return '<button type="button" class="dot-btn font-mono-num' + (idx === currentSlideIndex ? ' active' : '') + '" onclick="goToSlide(' + idx + ')">' + esc(p.num) + '</button>';
+          }).join('');
+        }
+      }
+
+      function prevSlide() {
+        currentSlideIndex = (currentSlideIndex - 1 + TACTICS.length) % TACTICS.length;
+        renderCarousel();
+      }
+
+      function nextSlide() {
+        currentSlideIndex = (currentSlideIndex + 1) % TACTICS.length;
+        renderCarousel();
+      }
+
+      function goToSlide(idx) {
+        currentSlideIndex = idx;
+        renderCarousel();
+      }
+
+      function showB1FeatureCard(num) {
+        var c1 = document.getElementById('b1-feature-card-1');
+        var c2 = document.getElementById('b1-feature-card-2');
+        var b1 = document.getElementById('btn-b1-deck-1');
+        var b2 = document.getElementById('btn-b1-deck-2');
+        if (num === 1) {
+          c1.classList.remove('hidden');
+          c2.classList.add('hidden');
+          b1.classList.add('active');
+          b2.classList.remove('active');
+        } else {
+          c1.classList.add('hidden');
+          c2.classList.remove('hidden');
+          b1.classList.remove('active');
+          b2.classList.add('active');
+        }
+      }
+
+      function switchOldA1SubTopic(num) {
+        for (var i = 1; i <= 15; i++) {
+          var panel = document.getElementById('sub-a1-topic-' + i);
+          var btn = document.getElementById('sub-a1-btn-' + i);
+          if (panel) panel.classList.toggle('active', i === num);
+          if (btn) btn.classList.toggle('active', i === num);
+        }
+      }
+
+      function openB1ArchiveTopic(num) {
+        showB1FeatureCard(2);
+        switchOldA1SubTopic(num);
+        var el = document.getElementById('sec-b1');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function renderQuickArchive() {
+        var container = document.getElementById('quick-archive-list');
+        var picks = [
+          { n: 15, tag: '#15 · DAY 17 A1', zh: '點解你食極補劑都無效？「貨物喺度，司機炒晒魷魚」熱力吸收真相 × UPF 腸漏', en: 'Thermal Bioavailability: Cargo Is Here, Drivers Got Fired × 48h UPF Alert' },
+          { n: 14, tag: '#14 · DAY 16 A1', zh: '藍莓低脂克菲爾 946ml 四大字眼陷阱 × 每日 100ml 精明避險擺位', en: '946ml Blueberry 1% Kefir Four Front-of-Pack Traps × Smart Placement' },
+          { n: 13, tag: '#13 · DAY 15 A1', zh: '脾虛寒濕塞 ➔ 慢性低度發炎四大元兇 8 步鏈條 × HSCRP 自保指標', en: 'Spleen Damp Stagnation to 4 Chronic Inflammation Drivers × HSCRP Benchmark' },
+          { n: 12, tag: '#12 · DAY 14 A1', zh: '純羅漢果萃取甜味劑係減糖工具：Mogroside V 解剖 × 赤藻糖醇脹氣避坑', en: 'Pure Monk Fruit: Sugar Tool, Not Gut Cure × Erythritol Blend Audit' },
+        ];
+        container.innerHTML = picks.map(function (p) {
+          return (
+            '<button type="button" class="quick-archive-item" onclick="openB1ArchiveTopic(' + p.n + ')">' +
+            '<div class="meta-line font-mono-num" style="justify-content:space-between">' +
+            '<span class="meta-strong">' + esc(p.tag) + '</span>' +
+            '<span>' + (LANG === 'zh' ? '展開完整檔案 ↓' : 'Expand Dossier ↓') + '</span>' +
+            '</div>' +
+            '<div style="font-weight:700; font-size:15px; margin-top:4px">' + esc(LANG === 'zh' ? p.zh : p.en) + '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
       function setCat(cat) {
         CAT = cat;
         document.querySelectorAll('#cat-tabs .filter-btn').forEach(function (b) {
@@ -820,7 +2616,6 @@
       function renderCatalog() {
         var q = (document.getElementById('search-input').value || '').trim().toLowerCase();
         var grid = document.getElementById('catalog-grid');
-        var d = DATA[LANG];
         var list = CATALOG.filter(function (item) {
           if (CAT !== 'all' && item.cat !== CAT) return false;
           if (!q) return true;
@@ -833,86 +2628,208 @@
           );
         });
 
-        grid.innerHTML = list
-          .map(function (item) {
-            var title = LANG === 'zh' ? item.zh : item.en;
-            var desc = LANG === 'zh' ? item.descZh : item.descEn;
-            var href = LANG === 'en' && item.enUrl ? item.enUrl : item.url;
-            var isExternal = href.indexOf('http') === 0;
-            return (
-              '<article class="dir-card">' +
-              '<div>' +
-              '<div class="dir-meta font-mono-num">' + esc(item.ref) + '</div>' +
-              '<h3>' + esc(title) + '</h3>' +
-              '<p>' + esc(desc) + '</p>' +
-              '</div>' +
-              '<a class="dir-link" href="' + esc(href) + '"' + (isExternal ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
-              '<span>' + esc(d.openText) + '</span>' +
-              '</a>' +
-              '</article>'
-            );
-          })
-          .join('');
+        grid.innerHTML = list.map(function (item) {
+          var title = LANG === 'zh' ? item.zh : item.en;
+          var desc = LANG === 'zh' ? item.descZh : item.descEn;
+          var openTxt = LANG === 'zh' ? 'FREE · 免費開啟 ↗' : 'FREE · Open Resource ↗';
+          return (
+            '<article class="dir-card">' +
+            '<div>' +
+            '<div class="dir-meta font-mono-num">' + esc(item.ref) + ' · FREE</div>' +
+            '<h3>' + esc(title) + '</h3>' +
+            '<p>' + esc(desc) + '</p>' +
+            '</div>' +
+            '<a class="dir-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span>' + esc(openTxt) + '</span>' +
+            '</a>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function verifyDf18Passkey() {
+        var input = (document.getElementById('df18-passkey-input').value || '').trim().toLowerCase();
+        var msgEl = document.getElementById('df18-pk-msg');
+        if (input === 'cc00' || input === '4lome') {
+          isPasskeyUnlocked = true;
+          try { localStorage.setItem('maga_unlocked', 'true'); } catch (e) {}
+          msgEl.textContent = LANG === 'zh'
+            ? '✓ 密碼驗證成功：PREM 01–20 已解鎖（PREM 21–28 請使用下方 Pay-Per-Click 單篇解鎖）。'
+            : '✓ Passkey accepted: PREM 01–20 unlocked. PREM 21–28 require Pay-Per-Click checkout below.';
+          renderPremGrids();
+        } else {
+          msgEl.textContent = LANG === 'zh'
+            ? '密碼無效，請確認後再試。'
+            : 'Invalid passkey. Please verify and try again.';
+        }
+      }
+
+      function renderPremGrids() {
+        var pkGrid = document.getElementById('prem-passkey-grid');
+        var ppcGrid = document.getElementById('prem-ppc-grid');
+        var t1Status = document.getElementById('tier1-status');
+        var ppcList = loadPpcUnlocked();
+
+        t1Status.textContent = isPasskeyUnlocked
+          ? (LANG === 'zh' ? '已透過密碼解鎖' : 'Unlocked via Passkey')
+          : (LANG === 'zh' ? '需輸入舊密碼解鎖' : 'Passkey Required');
+
+        pkGrid.innerHTML = PREM_PASSKEY_ITEMS.map(function (item) {
+          var title = LANG === 'zh' ? item.zh : item.en;
+          var actionHtml = isPasskeyUnlocked
+            ? '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer" class="link-quiet">' + (LANG === 'zh' ? '開啟閱讀 ↗' : 'Open File ↗') + '</a>'
+            : '<span class="font-mono-num" style="color:var(--ink-muted)">' + (LANG === 'zh' ? '密碼鎖定（PREM 01–20）' : 'Passkey Locked') + '</span>';
+          return (
+            '<div class="prem-card' + (isPasskeyUnlocked ? ' unlocked' : '') + '">' +
+            '<div>' +
+            '<div class="meta-line font-mono-num"><span class="meta-strong">' + esc(item.code) + '</span><span>·</span><span>' + (LANG === 'zh' ? '密碼解鎖層' : 'PASSKEY TIER') + '</span></div>' +
+            '<div style="font-weight:700; font-size:15px; margin-top:4px">' + esc(title) + '</div>' +
+            '</div>' +
+            '<div class="prem-card-foot">' + actionHtml + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        ppcGrid.innerHTML = PREM_PPC_ITEMS.map(function (item) {
+          var title = LANG === 'zh' ? item.zh : item.en;
+          var targetUrl = LANG === 'en' && item.enUrl ? item.enUrl : item.url;
+          var unlocked = ppcList.indexOf(item.code) !== -1;
+          var stripeUrl = 'https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=' + encodeURIComponent(item.code);
+          var footHtml = unlocked
+            ? '<span class="font-mono-num" style="font-weight:600">' + (LANG === 'zh' ? '✓ 已單篇解鎖' : '✓ PPC Unlocked') + '</span>' +
+              '<a href="' + esc(targetUrl) + '" target="_blank" rel="noopener noreferrer" class="btn-solid" style="padding:6px 14px; font-size:12px">' + (LANG === 'zh' ? '開啟專頁 ↗' : 'Open Issue ↗') + '</a>'
+            : '<span class="font-mono-num" style="color:var(--ink-muted)">Pay-Per-Click Only</span>' +
+              '<a href="' + esc(stripeUrl) + '" target="_blank" rel="noopener noreferrer" class="btn-outline">' + (LANG === 'zh' ? 'Pay-Per-Click 解鎖 ↗' : 'Unlock Pay-Per-Click ↗') + '</a>';
+
+          return (
+            '<div class="prem-card' + (unlocked ? ' unlocked' : '') + '" style="border-color: var(--line-strong)">' +
+            '<div>' +
+            '<div class="meta-line font-mono-num"><span class="meta-strong">' + esc(item.code) + '</span><span>·</span><span>PAY-PER-CLICK</span></div>' +
+            '<div style="font-weight:700; font-size:15px; margin-top:4px">' + esc(title) + '</div>' +
+            '</div>' +
+            '<div class="prem-card-foot">' + footHtml + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderDigest() {
+        var el = document.getElementById('digest-list');
+        el.innerHTML = DIGEST_ITEMS.map(function (d) {
+          var t = LANG === 'zh' ? d.zhT : d.enT;
+          var s = LANG === 'zh' ? d.zhS : d.enS;
+          var href = LANG === 'en' ? d.enHref : d.href;
+          var ext = href.indexOf('http') === 0 || href.indexOf('/') === 0;
+          return (
+            '<div class="digest-row">' +
+            '<div class="digest-day font-mono-num">' + esc(d.day) + '</div>' +
+            '<div class="digest-summary"><strong>' + esc(t) + '</strong><span>' + esc(s) + '</span></div>' +
+            '<div class="digest-actions no-print">' +
+            '<button type="button" class="btn-outline" onclick="openB1ArchiveTopic(' + d.subIdx + ')">' + (LANG === 'zh' ? 'B1 檢視 #' + d.subIdx : 'B1 Tab #' + d.subIdx) + '</button>' +
+            (ext ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" class="link-quiet">' + (LANG === 'zh' ? '開啟專頁 ↗' : 'Open ↗') + '</a>' : '') +
+            '</div>' +
+            '</div>'
+          );
+        }).join('');
       }
 
       function renderAll() {
-        var d = DATA[LANG];
+        var c = I18N[LANG];
         document.documentElement.lang = LANG === 'zh' ? 'zh-HK' : 'en';
         document.getElementById('btn-zh').className = 'seg-btn' + (LANG === 'zh' ? ' active' : '');
         document.getElementById('btn-en').className = 'seg-btn' + (LANG === 'en' ? ' active' : '');
 
-        document.getElementById('brand-text').textContent = d.brandText;
-        document.getElementById('nav-core').textContent = d.navCore;
-        document.getElementById('nav-trap').textContent = d.navTrap;
-        document.getElementById('nav-dir').textContent = d.navDir;
-        var prevEl = document.getElementById('nav-prev');
-        prevEl.textContent = d.navPrev;
-        prevEl.setAttribute('href', d.prevHref);
+        document.getElementById('brand-text').textContent = c.brandText;
+        document.getElementById('brand-link').setAttribute('href', c.hubHref);
+        document.getElementById('nav-a1').textContent = c.navA1;
+        document.getElementById('nav-tongue').textContent = c.navTongue;
+        document.getElementById('nav-b1').textContent = c.navB1;
+        document.getElementById('nav-catalog').textContent = c.navCatalog;
+        document.getElementById('nav-prem').textContent = c.navPrem;
+        document.getElementById('hub-cta').textContent = c.hubCta;
+        document.getElementById('hub-cta').setAttribute('href', c.hubHref);
 
-        var hubEl = document.getElementById('hub-cta');
-        hubEl.textContent = d.hubCta;
-        hubEl.setAttribute('href', d.hubHref);
+        document.getElementById('issue-label').textContent = c.issueLabel;
+        document.getElementById('edition-label').textContent = c.editionLabel;
+        document.getElementById('date-label').textContent = c.dateLabel;
+        document.getElementById('btn-print').textContent = c.btnPrint;
 
-        document.getElementById('issue-label').textContent = d.issueLabel;
-        document.getElementById('edition-label').textContent = d.editionLabel;
-        document.getElementById('date-label').textContent = d.dateLabel;
-        document.getElementById('hero-kicker').textContent = d.heroKicker;
-        document.getElementById('hero-title').textContent = d.heroTitle;
-        document.getElementById('hero-lead').textContent = d.heroLead;
-        document.getElementById('thesis-label').textContent = d.thesisLabel;
-        document.getElementById('thesis-text').textContent = d.thesisText;
-        document.getElementById('trap-heading').textContent = d.trapHeading;
+        document.getElementById('hero-kicker').textContent = c.heroKicker;
+        document.getElementById('hero-title').textContent = c.heroTitle;
+        document.getElementById('hero-lead').textContent = c.heroLead;
+        document.getElementById('thesis-label').textContent = c.thesisLabel;
+        document.getElementById('thesis-text').textContent = c.thesisText;
 
-        document.getElementById('matrix-grid').innerHTML = d.cards
-          .map(function (c) {
-            return (
-              '<article class="matrix-cell">' +
-              '<div class="cell-index font-mono-num">' + esc(c.idx) + '</div>' +
-              '<h2>' + esc(c.title) + '</h2>' +
-              '<p>' + esc(c.body) + '</p>' +
-              '</article>'
-            );
-          })
-          .join('');
+        document.getElementById('matrix-grid').innerHTML = c.matrixCards.map(function (m) {
+          return (
+            '<article class="matrix-cell">' +
+            '<div class="cell-index font-mono-num">' + esc(m.idx) + '</div>' +
+            '<h3>' + esc(m.title) + '</h3>' +
+            '<p>' + esc(m.body) + '</p>' +
+            '</article>'
+          );
+        }).join('');
 
-        document.getElementById('handoff-title').textContent = d.handoffTitle;
-        document.getElementById('handoff-desc').textContent = d.handoffDesc;
-        var handoffBtn = document.getElementById('handoff-btn');
-        handoffBtn.textContent = d.handoffBtn;
-        handoffBtn.setAttribute('href', d.premHref);
+        document.getElementById('handoff-title').textContent = c.handoffTitle;
+        document.getElementById('handoff-desc').textContent = c.handoffDesc;
+        var hb = document.getElementById('handoff-btn');
+        hb.textContent = c.handoffBtn;
+        hb.setAttribute('href', c.handoffHref);
 
-        document.getElementById('dir-title').textContent = d.dirTitle;
-        document.getElementById('search-input').placeholder = d.searchPh;
-        document.getElementById('cat-all').textContent = d.catAll;
-        document.getElementById('cat-df').textContent = d.catDf;
-        document.getElementById('cat-prov').textContent = d.catProv;
-        document.getElementById('cat-guides').textContent = d.catGuides;
-        document.getElementById('cat-comm').textContent = d.catComm;
+        document.getElementById('digest-title').textContent = c.digestTitle;
+        document.getElementById('digest-sub').textContent = c.digestSub;
 
-        document.getElementById('footer-brand').textContent = d.footerBrand;
-        document.getElementById('footer-note').textContent = d.footerNote;
+        document.getElementById('tongue-title').textContent = c.tongueTitle;
+        document.getElementById('tongue-sub').textContent = c.tongueSub;
+        document.getElementById('tongue-guide-btn').textContent = c.tongueGuide;
+        document.getElementById('chk-1-title').textContent = c.chk1T;
+        document.getElementById('chk-1-desc').textContent = c.chk1D;
+        document.getElementById('chk-2-title').textContent = c.chk2T;
+        document.getElementById('chk-2-desc').textContent = c.chk2D;
 
+        document.getElementById('b1-title').textContent = c.b1Title;
+        document.getElementById('b1-sub').textContent = c.b1Sub;
+        document.getElementById('btn-b1-deck-1').textContent = c.deck1;
+        document.getElementById('btn-b1-deck-2').textContent = c.deck2;
+        document.getElementById('btn-prev-slide').textContent = c.prevBtn;
+        document.getElementById('btn-next-slide').textContent = c.nextBtn;
+        document.getElementById('btn-tactic-06').textContent = c.tactic06;
+
+        document.getElementById('cat-heading').textContent = c.catHeading;
+        document.getElementById('cat-sub').textContent = c.catSub;
+        document.getElementById('search-input').placeholder = c.searchPh;
+        document.getElementById('cat-all').textContent = c.catAll;
+        document.getElementById('cat-df').textContent = c.catDf;
+        document.getElementById('cat-prov').textContent = c.catProv;
+        document.getElementById('cat-guides').textContent = c.catGuides;
+        document.getElementById('cat-comm').textContent = c.catComm;
+
+        document.getElementById('b1g1-title').textContent = c.b1g1Title;
+        document.getElementById('b1g1-you').textContent = c.b1g1You;
+        document.getElementById('b1g1-you-desc').textContent = c.b1g1YouD;
+        document.getElementById('b1g1-next').textContent = c.b1g1Next;
+        document.getElementById('b1g1-next-desc').textContent = c.b1g1NextD;
+        document.getElementById('b1g1-foot-note').textContent = c.b1g1Foot;
+        document.getElementById('b1g1-cta').textContent = c.b1g1Cta;
+
+        document.getElementById('prem-title').textContent = c.premTitle;
+        document.getElementById('prem-sub').textContent = c.premSub;
+        document.getElementById('pk-label').textContent = c.pkLabel;
+        document.getElementById('pk-scope').textContent = c.pkScope;
+        document.getElementById('df18-passkey-input').placeholder = c.pkPh;
+        document.getElementById('pk-btn').textContent = c.pkBtn;
+        document.getElementById('tier1-heading').textContent = c.tier1Head;
+        document.getElementById('tier2-heading').textContent = c.tier2Head;
+
+        document.getElementById('footer-brand').textContent = c.footerBrand;
+        document.getElementById('footer-note').textContent = c.footerNote;
+
+        calculateLeakScore();
+        renderDigest();
+        renderQuickArchive();
+        renderCarousel();
         renderCatalog();
+        renderPremGrids();
       }
 
       renderAll();
