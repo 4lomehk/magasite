@@ -1,0 +1,2632 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>抗炎日報 Daily Flow · 第 18a 日 | 停滯。覺醒。重生。（15 秒微縮演繹版）</title>
+    <meta
+      name="description"
+      content="抗炎日報 Daily Flow 第 18a 日（dailyflow-18a）：從醫療依賴到自主抗炎 16:9 微縮全景與 15 秒確定性 Three.js 四幕互動立體演繹，保留第 18 日標準版並提供雙版本檢視。"
+    />
+    <meta property="og:title" content="抗炎日報 Daily Flow · 第 18a 日 | 停滯。覺醒。重生。" />
+    <meta
+      property="og:description"
+      content="由冷色調醫療靜止區跨越真食物與陽光金橋，抵達綠意戶外再生核心的 15 秒 3D 互動微縮演繹（抗炎日報 18a 版）。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/images/holistic-diorama-hero.jpg" />
+    <link rel="icon" type="image/jpeg" href="/assets/images/dailyflow-mascot-outline.jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #f7f6f2;
+        --surface: #ffffff;
+        --surface-soft: #efede7;
+        --ink: #141514;
+        --ink-muted: #585a56;
+        --line: #d8d5cc;
+        --line-strong: #1e201d;
+        --accent-gold: #c68b2c;
+        --accent-emerald: #276243;
+        --stage-bg: #121416;
+        --radius: 10px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.72;
+        font-size: 15px;
+      }
+
+      .font-display {
+        font-family: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+      }
+
+      .font-mono-num {
+        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+      }
+
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Strict 3-Zone Top Bar */
+      .site-header {
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        padding: 16px 24px;
+      }
+
+      .brand-wordmark {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 4px 0;
+        border-bottom: 1px solid transparent;
+        transition: color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .nav-links a:hover {
+        color: var(--ink);
+        border-bottom-color: var(--line-strong);
+      }
+
+      .nav-links a:focus-visible,
+      .btn-primary:focus-visible,
+      .btn-ghost:focus-visible,
+      .dock-btn:focus-visible,
+      .story-card:focus-visible,
+      .link-row:focus-visible {
+        outline: 2px solid var(--accent-emerald);
+        outline-offset: 2px;
+      }
+
+      .topbar-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 18px;
+        min-height: 40px;
+        font-size: 13px;
+        font-weight: 600;
+        background: var(--ink);
+        color: #ffffff;
+        border: 1px solid var(--ink);
+        border-radius: 7px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .topbar-cta:hover {
+        background: #2b2e2b;
+      }
+
+      /* Section Spacing */
+      section {
+        padding: 48px 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+
+      .meta-kicker {
+        font-size: 13px;
+        color: var(--ink-muted);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .section-title {
+        margin: 6px 0 0;
+        font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+        text-wrap: balance;
+      }
+
+      /* 16:9 Hero Diorama Visual + 3-Word Slogan */
+      .hero-section {
+        padding-top: 32px;
+        padding-bottom: 36px;
+      }
+
+      .hero-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: linear-gradient(135deg, #252a30 0%, #3d3c34 48%, #1f3328 100%);
+      }
+
+      .hero-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .hero-fallback {
+        position: absolute;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #f3f1ec;
+        text-align: center;
+        padding: 24px;
+      }
+
+      .hero-frame.is-fallback .hero-fallback {
+        display: flex;
+      }
+
+      .hero-frame.is-fallback img {
+        display: none;
+      }
+
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(12, 14, 16, 0.9) 0%,
+          rgba(12, 14, 16, 0.48) 42%,
+          rgba(12, 14, 16, 0.04) 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: clamp(20px, 4vw, 44px);
+      }
+
+      .hero-meta {
+        font-size: 13px;
+        color: rgba(244, 242, 237, 0.84);
+        margin-bottom: 10px;
+      }
+
+      .hero-slogan {
+        margin: 0;
+        font-size: clamp(2.25rem, 4.6vw, 3.85rem);
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+        text-wrap: balance;
+        max-width: 22ch;
+      }
+
+      .hero-sub {
+        margin: 12px 0 0;
+        font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+        color: rgba(244, 242, 237, 0.9);
+        max-width: 62ch;
+      }
+
+      .hero-actions {
+        margin-top: 22px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 20px;
+        min-height: 44px;
+        font-size: 14px;
+        font-weight: 600;
+        background: #ffffff;
+        color: #111315;
+        border: 1px solid #ffffff;
+        border-radius: 7px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .btn-primary:hover {
+        background: #eceae4;
+      }
+
+      .btn-ghost {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        color: #f4f2ed;
+        padding: 9px 16px;
+        min-height: 44px;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .btn-ghost:hover {
+        border-color: #ffffff;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* Section 2: 3D Stage Viewport & Unobstructed HUD */
+      .stage-section {
+        border-top: 1px solid var(--line);
+        padding-top: 48px;
+        padding-bottom: 48px;
+      }
+
+      .stage-shell {
+        position: relative;
+        width: 100%;
+        height: min(76vh, 700px);
+        min-height: 500px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: #efede8;
+      }
+
+      #diorama-canvas-mount {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      #diorama-canvas-mount canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Top-Left Minimal Readout (No Pulsing Dots, No Backdrop Blur) */
+      .hud-readout {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        z-index: 10;
+        background: rgba(18, 20, 22, 0.9);
+        color: #f5f3ee;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 13px;
+        line-height: 1.4;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        pointer-events: none;
+        max-width: calc(100% - 32px);
+      }
+
+      .hud-readout-swatch {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: #9ca3af;
+        flex-shrink: 0;
+      }
+
+      .hud-readout-act {
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .hud-readout-time {
+        color: #d6d3cd;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* Collapsible Bottom-Center Dock */
+      .hud-dock-wrap {
+        position: absolute;
+        left: 50%;
+        bottom: 16px;
+        transform: translateX(-50%);
+        width: min(920px, calc(100% - 28px));
+        z-index: 12;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .hud-dock-wrap.is-collapsed {
+        transform: translate(-50%, calc(100% - 34px));
+      }
+
+      .dock-collapse-tab {
+        background: rgba(18, 20, 22, 0.92);
+        color: #f5f3ee;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-bottom: none;
+        border-radius: 8px 8px 0 0;
+        padding: 5px 14px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        min-height: 30px;
+      }
+
+      .dock-collapse-tab:hover {
+        background: #22262a;
+      }
+
+      .hud-dock {
+        width: 100%;
+        background: rgba(18, 20, 22, 0.92);
+        color: #f5f3ee;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 10px;
+        padding: 12px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .dock-scrubber-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .dock-range {
+        -webkit-appearance: none;
+        appearance: none;
+        flex: 1;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.22);
+        outline: none;
+        cursor: pointer;
+      }
+
+      .dock-range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #e2a53d;
+        border: 2px solid #ffffff;
+        cursor: pointer;
+      }
+
+      .dock-range::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #e2a53d;
+        border: 2px solid #ffffff;
+        cursor: pointer;
+      }
+
+      .dock-controls-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .dock-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .dock-btn {
+        background: rgba(255, 255, 255, 0.08);
+        color: #f5f3ee;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 6px;
+        padding: 6px 11px;
+        min-height: 36px;
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .dock-btn:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      .dock-btn.is-active {
+        background: #e2a53d;
+        color: #121416;
+        border-color: #e2a53d;
+        font-weight: 700;
+      }
+
+      .dock-btn.is-green {
+        background: #2e7751;
+        color: #ffffff;
+        border-color: #2e7751;
+        font-weight: 600;
+      }
+
+      /* WebGL Fallback Notice inside canvas area */
+      .stage-fallback {
+        position: absolute;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: #1a1c1e;
+        color: #f5f3ee;
+        text-align: center;
+        padding: 32px;
+        z-index: 20;
+      }
+
+      .stage-fallback.visible {
+        display: flex;
+      }
+
+      /* Section 3: 4-Act Storyboard Strip */
+      .storyboard-section {
+        border-top: 1px solid var(--line);
+      }
+
+      .storyboard-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .story-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px;
+        cursor: pointer;
+        transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .story-card:hover {
+        border-color: var(--line-strong);
+        transform: translateY(-2px);
+      }
+
+      .story-card.is-current {
+        border-color: var(--accent-emerald);
+        background: #f4f8f5;
+      }
+
+      .story-meta {
+        font-size: 12.5px;
+        color: var(--ink-muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+
+      .story-title {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--ink);
+      }
+
+      .story-body {
+        margin: 10px 0 0;
+        font-size: 14px;
+        color: var(--ink-muted);
+        line-height: 1.65;
+      }
+
+      .story-jump {
+        margin-top: 16px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--accent-emerald);
+      }
+
+      /* Section 4: Deep-Dive / Topic Links */
+      .deepdive-section {
+        border-top: 1px solid var(--line);
+      }
+
+      .deepdive-split {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 36px;
+        align-items: start;
+      }
+
+      .deepdive-prose h3 {
+        margin: 0 0 12px;
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .deepdive-prose p {
+        margin: 0 0 16px;
+        color: var(--ink-muted);
+      }
+
+      .principles-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .principles-list li {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        gap: 12px;
+        align-items: baseline;
+      }
+
+      .principles-num {
+        font-size: 13px;
+        color: var(--ink-muted);
+      }
+
+      .links-stack {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--line);
+      }
+
+      .link-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 4px;
+        border-bottom: 1px solid var(--line);
+        transition: padding-left 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .link-row:hover {
+        padding-left: 8px;
+      }
+
+      .link-row-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .link-row-sub {
+        font-size: 13px;
+        color: var(--ink-muted);
+        margin-top: 2px;
+      }
+
+      .link-row-arrow {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* Minimal Footer */
+      .site-footer {
+        border-top: 1px solid var(--line-strong);
+        padding: 28px 0 40px;
+        font-size: 13px;
+        color: var(--ink-muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a:hover {
+        color: var(--ink);
+      }
+
+      /* Responsive Breakpoints */
+      @media (max-width: 960px) {
+        .storyboard-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .deepdive-split {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-links {
+          display: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .storyboard-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stage-shell {
+          height: 68vh;
+          min-height: 440px;
+        }
+
+        .hud-dock {
+          padding: 10px 12px;
+        }
+
+        .dock-btn {
+          min-height: 40px;
+          padding: 6px 10px;
+        }
+
+        .hero-frame {
+          aspect-ratio: 16 / 10;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container topbar">
+        <a href="#hero-diorama" class="brand-wordmark" id="brand-wordmark">抗炎日報 · 18a</a>
+        <nav class="nav-links" aria-label="主要導覽">
+          <a href="#hero-diorama" id="nav-hero">全景微縮</a>
+          <a href="#stage-3d" id="nav-stage">15 秒實景</a>
+          <a href="#storyboard" id="nav-story">四幕分鏡</a>
+          <a href="#deep-dive" id="nav-dive">延伸實戰</a>
+        </nav>
+        <a href="/df18.html" class="topbar-cta" id="topbar-cta">第 18 日標準版 →</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. 16:9 Hero + 3-Word Slogan -->
+      <section id="hero-diorama" class="hero-section">
+        <div class="container">
+          <div class="hero-frame" id="hero-frame">
+            <img
+              src="/assets/images/holistic-diorama-hero.jpg"
+              alt="冷色調醫療靜止環境經真食物與陽光金橋過渡至綠意戶外運動場景的 16:9 微縮模型剖面圖"
+              referrerpolicy="no-referrer"
+              onerror="document.getElementById('hero-frame').classList.add('is-fallback')"
+            />
+            <div class="hero-fallback" aria-hidden="true">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 17h4l3-6 4 6h7" />
+                <circle cx="17.5" cy="7.5" r="2.5" />
+              </svg>
+              <div class="font-mono-num">16:9 Miniature Diorama · Holistic Transition</div>
+            </div>
+            <div class="hero-scrim">
+              <div class="hero-meta font-mono-num" id="hero-kicker">
+                抗炎日報 Daily Flow 18a · 從醫療依賴到自主抗炎
+              </div>
+              <h1 class="hero-slogan font-display" id="hero-slogan">停滯。覺醒。重生。</h1>
+              <p class="hero-sub" id="hero-sub">
+                由冷灰病房靜止狀態出發，跨過真食物與金色日光橋樑，重返戶外步行與細胞活力核心。
+              </p>
+              <div class="hero-actions">
+                <a href="#stage-3d" class="btn-primary" id="hero-play-cta">進入 15 秒 3D 實景演繹 ↓</a>
+                <button type="button" class="btn-ghost" id="lang-toggle-btn">Switch to English</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 15s Interactive Three.js Diorama Stage -->
+      <section id="stage-3d" class="stage-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="meta-kicker font-mono-num" id="stage-kicker">
+                <span>實時互動 3D 舞台</span>
+                <span aria-hidden="true">·</span>
+                <span>0.0s – 15.0s 時間軸同步</span>
+                <span aria-hidden="true">·</span>
+                <span>可拖曳旋轉視角</span>
+              </div>
+              <h2 class="section-title font-display" id="stage-heading">
+                四幕轉化微縮模型：從靜止依賴走向自主活力
+              </h2>
+            </div>
+          </div>
+
+          <div class="stage-shell" id="stage-shell">
+            <div id="diorama-canvas-mount" aria-label="15 秒自主抗炎轉化 Three.js 微縮模型互動視口"></div>
+
+            <!-- Minimal Top-Left Readout (No Pulsing Dot) -->
+            <div class="hud-readout" id="hud-readout" aria-live="polite">
+              <span class="hud-readout-swatch" id="hud-swatch"></span>
+              <span class="hud-readout-act" id="hud-act-label">第一幕 · 停滯觀察</span>
+              <span aria-hidden="true">·</span>
+              <span class="hud-readout-time font-mono-num" id="hud-time-label">00.0s / 15.0s</span>
+            </div>
+
+            <!-- Collapsible Bottom-Center Dock -->
+            <div class="hud-dock-wrap" id="hud-dock-wrap">
+              <button
+                type="button"
+                class="dock-collapse-tab"
+                id="dock-collapse-btn"
+                aria-expanded="true"
+                aria-controls="hud-dock"
+              >
+                ▾ 收合控制台 (H)
+              </button>
+              <div class="hud-dock" id="hud-dock" role="region" aria-label="3D 時間軸與視角控制">
+                <div class="dock-scrubber-row">
+                  <button type="button" class="dock-btn is-active" id="btn-play-pause">⏸ 暫停</button>
+                  <input
+                    type="range"
+                    min="0"
+                    max="15"
+                    step="0.01"
+                    value="0"
+                    class="dock-range"
+                    id="timeline-scrubber"
+                    aria-label="15 秒動畫時間軸滑桿"
+                  />
+                  <span class="font-mono-num" id="dock-time-readout" style="font-size: 12.5px; min-width: 88px; text-align: right;">00.0 / 15.0s</span>
+                </div>
+                <div class="dock-controls-row">
+                  <div class="dock-group" role="group" aria-label="四幕章節跳轉">
+                    <button type="button" class="dock-btn is-active" data-act-jump="0" id="act-btn-0">I 停滯</button>
+                    <button type="button" class="dock-btn" data-act-jump="1" id="act-btn-1">II 覺醒</button>
+                    <button type="button" class="dock-btn" data-act-jump="2" id="act-btn-2">III 活絡</button>
+                    <button type="button" class="dock-btn" data-act-jump="3" id="act-btn-3">IV 重生</button>
+                  </div>
+                  <div class="dock-group">
+                    <button type="button" class="dock-btn" id="btn-speed">1.0× 速度</button>
+                    <button type="button" class="dock-btn is-green" id="btn-auto-tour">自動導覽：開</button>
+                    <button type="button" class="dock-btn" id="btn-reset-cam">3/4 全景</button>
+                    <button type="button" class="dock-btn" id="btn-audio">靜音</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-fallback" id="stage-fallback">
+              <div>
+                <h3 style="margin: 0 0 8px;">WebGL 3D 場景載入失敗</h3>
+                <p style="margin: 0; color: #cbd5e1; font-size: 14px;">
+                  目前裝置暫不支援 WebGL 加速，請改用上方 16:9 微縮全景與下方四幕分鏡圖解。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 4-Act Storyboard Strip -->
+      <section id="storyboard" class="storyboard-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="meta-kicker font-mono-num" id="story-kicker">
+                <span>四幕確定性時間軸</span>
+                <span aria-hidden="true">·</span>
+                <span>點擊任意分鏡立即跳轉對應畫面</span>
+              </div>
+              <h2 class="section-title font-display" id="story-heading">從被動照護到細胞重生的四個階段</h2>
+            </div>
+          </div>
+
+          <div class="storyboard-grid" id="storyboard-grid">
+            <button type="button" class="story-card is-current" data-act-card="0">
+              <div>
+                <div class="story-meta font-mono-num">
+                  <span>01</span>
+                  <span aria-hidden="true">·</span>
+                  <span>0.0s – 3.8s</span>
+                </div>
+                <h3 class="story-title" id="sc-title-0">停滯：病房依賴</h3>
+                <p class="story-body" id="sc-body-0">
+                  冷灰金屬病房與靜止病床中，身體只靠輸液與儀器維持基本讀數，發炎底層火種仍未被拆除。
+                </p>
+              </div>
+              <span class="story-jump" id="sc-cta-0">跳至第一幕 →</span>
+            </button>
+
+            <button type="button" class="story-card" data-act-card="1">
+              <div>
+                <div class="story-meta font-mono-num">
+                  <span>02</span>
+                  <span aria-hidden="true">·</span>
+                  <span>3.8s – 7.8s</span>
+                </div>
+                <h3 class="story-title" id="sc-title-1">覺醒：真食物金橋</h3>
+                <p class="story-body" id="sc-body-1">
+                  離開病床踏上金色抗炎橋樑，草飼肉類、牛油果、柑橘與天然油脂取代精製糖與工業種子油。
+                </p>
+              </div>
+              <span class="story-jump" id="sc-cta-1">跳至第二幕 →</span>
+            </button>
+
+            <button type="button" class="story-card" data-act-card="2">
+              <div>
+                <div class="story-meta font-mono-num">
+                  <span>03</span>
+                  <span aria-hidden="true">·</span>
+                  <span>7.8s – 11.8s</span>
+                </div>
+                <h3 class="story-title" id="sc-title-2">活絡：陽光與步行</h3>
+                <p class="story-body" id="sc-body-2">
+                  平穩步入綠意戶外木棧道，接觸清晨日照與低衝擊步行刺激肌肉泵浦，重新激活代謝循環。
+                </p>
+              </div>
+              <span class="story-jump" id="sc-cta-2">跳至第三幕 →</span>
+            </button>
+
+            <button type="button" class="story-card" data-act-card="3">
+              <div>
+                <div class="story-meta font-mono-num">
+                  <span>04</span>
+                  <span aria-hidden="true">·</span>
+                  <span>11.8s – 15.0s</span>
+                </div>
+                <h3 class="story-title" id="sc-title-3">重生：細胞活力核心</h3>
+                <p class="story-body" id="sc-body-3">
+                  園區中心展開金綠雙軌「活力核心」，象徵粒線體供能恢復、氧化壓力回落與完整身體主權。
+                </p>
+              </div>
+              <span class="story-jump" id="sc-cta-3">跳至第四幕 →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Deep-Dive & Links -->
+      <section id="deep-dive" class="deepdive-section">
+        <div class="container">
+          <div class="deepdive-split">
+            <div class="deepdive-prose">
+              <h3 id="dive-title">點解三個步驟必須串成同一條時間軸？</h3>
+              <p id="dive-desc">
+                單靠被動介入無法重建粒線體發電廠；只有先截斷種子油與超加工食物的發炎來源，配合真食物密集營養與日間日照步行，身體才有本錢重啟自癒回路。
+              </p>
+              <ul class="principles-list">
+                <li>
+                  <span class="principles-num font-mono-num">01</span>
+                  <span id="pr-1">停用精製種子油與人工乳化劑，減輕腸黏膜與內皮持續磨損。</span>
+                </li>
+                <li>
+                  <span class="principles-num font-mono-num">02</span>
+                  <span id="pr-2">以完整原型食材與天然脂質供能，穩定血糖波幅與神經訊號。</span>
+                </li>
+                <li>
+                  <span class="principles-num font-mono-num">03</span>
+                  <span id="pr-3">每日每 30 分鐘起身活動 2 分鐘並接收自然日光，重建免疫節律。</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="meta-kicker font-mono-num" style="margin-bottom: 10px;" id="links-kicker">
+                相關實戰文檔與工具
+              </div>
+              <div class="links-stack">
+                <a href="/df18.html" class="link-row">
+                  <div>
+                    <div class="link-row-title" id="lnk-1-t">抗炎日報 Daily Flow · 第 18 日（標準完整版）</div>
+                    <div class="link-row-sub" id="lnk-1-s">保留原版第 18 日：體制迷思拆解、舌診對照、12 大抗炎戰術與小店地圖</div>
+                  </div>
+                  <span class="link-row-arrow font-mono-num">前往 →</span>
+                </a>
+                <a href="/prem28.html" class="link-row">
+                  <div>
+                    <div class="link-row-title" id="lnk-2-t">PREM 28 · 保留完整身體防線</div>
+                    <div class="link-row-sub" id="lnk-2-s">冬至低溫微循環保護與半年重建路線檢查清單</div>
+                  </div>
+                  <span class="link-row-arrow font-mono-num">前往 →</span>
+                </a>
+                <a href="/prem-21.html" class="link-row">
+                  <div>
+                    <div class="link-row-title" id="lnk-3-t">身體即時儀表板 · 舌象自我對照</div>
+                    <div class="link-row-sub" id="lnk-3-s">早上照鏡快速對照齒痕、舌苔與代謝漏電訊號</div>
+                  </div>
+                  <span class="link-row-arrow font-mono-num">前往 →</span>
+                </a>
+                <a href="/" class="link-row">
+                  <div>
+                    <div class="link-row-title" id="lnk-4-t">MAGA 實戰資源總庫</div>
+                    <div class="link-row-sub" id="lnk-4-s">瀏覽所有免費公開指南與細胞調頻檔案</div>
+                  </div>
+                  <span class="link-row-arrow font-mono-num">前往 →</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div id="footer-copy">抗炎日報 Daily Flow 18a · 僅供健康教育與生活方式參考</div>
+        <div class="footer-links">
+          <a href="#hero-diorama">回到頂部</a>
+          <a href="/df18.html">第 18 日標準版</a>
+          <a href="/prem28.html">PREM 28</a>
+          <a href="/">主目錄</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module">
+      import * as THREE from 'three';
+      import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+      import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+      import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+      import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+      import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+      import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+      // =========================================================================
+      // 1. Editorial Localization State (Zero Pill / Plain UI)
+      // =========================================================================
+      let currentLang = 'zh';
+      const COPY = {
+        zh: {
+          brand: '抗炎日報 · 18a',
+          nav: ['全景微縮', '15 秒實景', '四幕分鏡', '延伸實戰'],
+          topCta: '第 18 日標準版 →',
+          heroKicker: '抗炎日報 Daily Flow 18a · 從醫療依賴到自主抗炎',
+          heroSlogan: '停滯。覺醒。重生。',
+          heroSub: '由冷灰病房靜止狀態出發，跨過真食物與金色日光橋樑，重返戶外步行與細胞活力核心。',
+          heroPlay: '進入 15 秒 3D 實景演繹 ↓',
+          langToggle: 'Switch to English',
+          stageKicker: '實時互動 3D 舞台 · 0.0s – 15.0s 時間軸同步 · 可拖曳旋轉視角',
+          stageHeading: '四幕轉化微縮模型：從靜止依賴走向自主活力',
+          acts: [
+            { badge: '第一幕 · 停滯觀察', jump: 'I 停滯', swatch: '#94a3b8' },
+            { badge: '第二幕 · 真食物覺醒', jump: 'II 覺醒', swatch: '#d99b38' },
+            { badge: '第三幕 · 陽光活絡', jump: 'III 活絡', swatch: '#2e7751' },
+            { badge: '第四幕 · 細胞重生', jump: 'IV 重生', swatch: '#e2a53d' }
+          ],
+          play: '▶ 播放',
+          pause: '⏸ 暫停',
+          tourOn: '自動導覽：開',
+          tourOff: '自動導覽：關',
+          resetCam: '3/4 全景',
+          audioOn: '聲景：開',
+          audioOff: '靜音',
+          collapse: '▾ 收合控制台 (H)',
+          expand: '▴ 展開控制台 (H)',
+          storyKicker: '四幕確定性時間軸 · 點擊任意分鏡立即跳轉對應畫面',
+          storyHeading: '從被動照護到細胞重生的四個階段',
+          cards: [
+            ['停滯：病房依賴', '冷灰金屬病房與靜止病床中，身體只靠輸液與儀器維持基本讀數，發炎底層火種仍未被拆除。', '跳至第一幕 →'],
+            ['覺醒：真食物金橋', '離開病床踏上金色抗炎橋樑，草飼肉類、牛油果、柑橘與天然油脂取代精製糖與工業種子油。', '跳至第二幕 →'],
+            ['活絡：陽光與步行', '平穩步入綠意戶外木棧道，接觸清晨日照與低衝擊步行刺激肌肉泵浦，重新激活代謝循環。', '跳至第三幕 →'],
+            ['重生：細胞活力核心', '園區中心展開金綠雙軌「活力核心」，象徵粒線體供能恢復、氧化壓力回落與完整身體主權。', '跳至第四幕 →']
+          ],
+          diveTitle: '點解三個步驟必須串成同一條時間軸？',
+          diveDesc: '單靠被動介入無法重建粒線體發電廠；只有先截斷種子油與超加工食物的發炎來源，配合真食物密集營養與日間日照步行，身體才有本錢重啟自癒回路。',
+          pr: [
+            '停用精製種子油與人工乳化劑，減輕腸黏膜與內皮持續磨損。',
+            '以完整原型食材與天然脂質供能，穩定血糖波幅與神經訊號。',
+            '每日每 30 分鐘起身活動 2 分鐘並接收自然日光，重建免疫節律。'
+          ],
+          linksKicker: '雙版本切換與相關實戰文檔',
+          links: [
+            ['抗炎日報 Daily Flow · 第 18 日（標準完整版）', '保留原版第 18 日：體制迷思拆解、舌診對照、12 大抗炎戰術與小店地圖'],
+            ['PREM 28 · 保留完整身體防線', '冬至低溫微循環保護與半年重建路線檢查清單'],
+            ['身體即時儀表板 · 舌象自我對照', '早上照鏡快速對照齒痕、舌苔與代謝漏電訊號'],
+            ['MAGA 實戰資源總庫', '瀏覽所有免費公開指南與細胞調頻檔案']
+          ],
+          footerCopy: '抗炎日報 Daily Flow 18a · 僅供健康教育與生活方式參考'
+        },
+        en: {
+          brand: 'Daily Flow · 18a',
+          nav: ['Overview', '15s 3D Stage', 'Storyboard', 'Deep Dive'],
+          topCta: 'Day 18 Standard →',
+          heroKicker: 'Daily Flow Edition 18a · Medical Stagnation to Holistic Vitality',
+          heroSlogan: 'Stagnation. Awakening. Renewal.',
+          heroSub: 'From static clinical dependency across a sunlit real-food bridge into an outdoor garden of movement and cellular renewal.',
+          heroPlay: 'Launch 15s 3D Stage ↓',
+          langToggle: '切換繁體中文',
+          stageKicker: 'Interactive 3D Stage · Deterministic 0.0s – 15.0s Timeline · Orbit Enabled',
+          stageHeading: 'Four-Act Spatial Transition: Stagnation to Vitality',
+          acts: [
+            { badge: 'Act I · Stagnation', jump: 'I Stagnation', swatch: '#94a3b8' },
+            { badge: 'Act II · Awakening', jump: 'II Awakening', swatch: '#d99b38' },
+            { badge: 'Act III · Vitality', jump: 'III Vitality', swatch: '#2e7751' },
+            { badge: 'Act IV · Renewal', jump: 'IV Renewal', swatch: '#e2a53d' }
+          ],
+          play: '▶ Play',
+          pause: '⏸ Pause',
+          tourOn: 'Auto Tour: On',
+          tourOff: 'Auto Tour: Off',
+          resetCam: '3/4 Slab',
+          audioOn: 'Sound: On',
+          audioOff: 'Muted',
+          collapse: '▾ Hide Controls (H)',
+          expand: '▴ Show Controls (H)',
+          storyKicker: 'Deterministic Four-Act Timeline · Select any card to jump',
+          storyHeading: 'Four Stages from Dependency to Self-Regulated Vitality',
+          cards: [
+            ['01. Stagnation in Clinical Care', 'Positioned inside a cold-grey sterile ward, passive monitoring holds baseline metrics steady while root inflammation stays unresolved.', 'Jump to Act I →'],
+            ['02. Crossing the Whole-Food Bridge', 'Stepping across the amber transit curve surrounded by grass-fed cuts, avocado, citrus, and sunlight particles instead of seed oils.', 'Jump to Act II →'],
+            ['03. Outdoor Sunlight & Stride', 'Arriving onto warm cedar timber and green canopy terrain where natural light and rhythmic walking reactivate lipid and metabolic flow.', 'Jump to Act III →'],
+            ['04. Vitality Core Renewal', 'At the garden plaza, the golden cellular core blooms with orbiting rings—signaling restored mitochondrial energy and bodily sovereignty.', 'Jump to Act IV →']
+          ],
+          diveTitle: 'Why All Three Transitions Belong on One Continuous Timeline',
+          diveDesc: 'Passive clinical maintenance alone rarely restores cellular ATP output. Removing industrial seed oils, nourishing with bioavailable whole foods, and reintroducing daylight movement compound together.',
+          pr: [
+            'Eliminate refined seed oils and synthetic emulsifiers to protect gut barrier integrity.',
+            'Fuel with intact animal proteins, wild nutrients, and stable natural fats.',
+            'Stand for two minutes every half hour and capture direct morning daylight.'
+          ],
+          linksKicker: 'Edition Switcher & Related Protocols',
+          links: [
+            ['Daily Flow · Day 18 (Standard Edition)', 'Full Day 18 edition: institutional teardown, tongue check, 12 tactics & local provisions map'],
+            ['PREM 28 · Winter Defense Arsenal', 'Cold-weather microcirculation protection and six-month recovery roadmap'],
+            ['Tongue Dashboard Self-Check', 'Morning inspection for teeth marks, coating, and metabolic leakage signals'],
+            ['MAGA Real Food Index', 'Browse the complete open resource index and metabolic guides']
+          ],
+          footerCopy: 'Daily Flow 18a · Educational Lifestyle Reference'
+        }
+      };
+
+      // =========================================================================
+      // 2. Software WebGL Guard & Renderer Initialization
+      // =========================================================================
+      const mountEl = document.getElementById('diorama-canvas-mount');
+      const fallbackEl = document.getElementById('stage-fallback');
+
+      const isSoftwareGl = (() => {
+        try {
+          const probe = document.createElement('canvas');
+          const gl = probe.getContext('webgl2');
+          if (!gl) return true;
+          const ext = gl.getExtension('WEBGL_debug_renderer_info');
+          const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+          const gpu = String(gl.getParameter(param) || '');
+          gl.getExtension('WEBGL_lose_context')?.loseContext();
+          return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+        } catch (_e) {
+          return true;
+        }
+      })();
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({
+          antialias: !isSoftwareGl,
+          powerPreference: 'high-performance'
+        });
+      } catch (_err) {
+        fallbackEl.classList.add('visible');
+        throw _err;
+      }
+
+      const maxAnisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy() || 1);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = !isSoftwareGl;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.setSize(mountEl.clientWidth || 1080, mountEl.clientHeight || 620);
+      mountEl.appendChild(renderer.domElement);
+
+      renderer.domElement.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+        fallbackEl.classList.add('visible');
+      });
+      renderer.domElement.addEventListener('webglcontextrestored', () => {
+        fallbackEl.classList.remove('visible');
+      });
+
+      // =========================================================================
+      // 3. Scene, Camera, Fog, PMREM Studio Reflection, Lighting Rig
+      // =========================================================================
+      const scene = new THREE.Scene();
+      const BG_COLOR = 0xefede8;
+      scene.background = new THREE.Color(BG_COLOR);
+      scene.fog = new THREE.FogExp2(BG_COLOR, 0.0145);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+
+      const camera = new THREE.PerspectiveCamera(
+        38,
+        (mountEl.clientWidth || 1080) / (mountEl.clientHeight || 620),
+        0.2,
+        120
+      );
+      camera.position.set(10.6, 8.8, 14.2);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = !isSoftwareGl;
+      controls.dampingFactor = 0.06;
+      controls.maxPolarAngle = Math.PI / 2.04;
+      controls.minPolarAngle = 0.22;
+      controls.minDistance = 6.2;
+      controls.maxDistance = 28;
+      controls.target.set(0, 0.85, 0);
+
+      // Lighting Rig (<= 3 shadow casters, warm key + cool hemisphere + warm rim)
+      const hemiLight = new THREE.HemisphereLight(0xdceeff, 0x3b4438, 0.92);
+      scene.add(hemiLight);
+
+      const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.35);
+      keyLight.position.set(9.5, 14.5, 9.0);
+      keyLight.castShadow = !isSoftwareGl;
+      keyLight.shadow.mapSize.set(2048, 2048);
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 36;
+      keyLight.shadow.camera.left = -9.5;
+      keyLight.shadow.camera.right = 9.5;
+      keyLight.shadow.camera.top = 7.5;
+      keyLight.shadow.camera.bottom = -7.5;
+      keyLight.shadow.bias = -0.0004;
+      keyLight.shadow.normalBias = 0.02;
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0xb8d4f5, 0.72);
+      rimLight.position.set(-10, 8, -9);
+      scene.add(rimLight);
+
+      const vitalityPointLight = new THREE.PointLight(0xffb838, 0.0, 9.5, 1.8);
+      vitalityPointLight.position.set(4.9, 2.35, 0);
+      scene.add(vitalityPointLight);
+
+      // Post-processing Bloom on GPU only; software WebGL renders directly with crisp additive halos
+      let composer = null;
+      let bloomPass = null;
+      if (!isSoftwareGl) {
+        composer = new EffectComposer(renderer);
+        composer.addPass(new RenderPass(scene, camera));
+        bloomPass = new UnrealBloomPass(
+          new THREE.Vector2(mountEl.clientWidth || 1080, mountEl.clientHeight || 620),
+          0.16,
+          0.55,
+          0.86
+        );
+        composer.addPass(bloomPass);
+        composer.addPass(new OutputPass());
+      }
+
+      // =========================================================================
+      // 4. Procedural CanvasTextures (SRGBColorSpace + maxAnisotropy, Zero 404s)
+      // =========================================================================
+      function makeStonePlinthTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#cfccc4';
+        ctx.fillRect(0, 0, 512, 512);
+        for (let i = 0; i < 4200; i++) {
+          const x = (Math.sin(i * 12.9898) * 43758.5453) % 1;
+          const y = (Math.sin(i * 78.233) * 19283.123) % 1;
+          const px = Math.abs(x) * 512;
+          const py = Math.abs(y) * 512;
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(90,88,82,0.06)' : 'rgba(255,255,255,0.08)';
+          ctx.fillRect(px, py, 3, 2);
+        }
+        ctx.strokeStyle = 'rgba(105,102,94,0.12)';
+        ctx.lineWidth = 2;
+        for (let v = 0; v < 6; v++) {
+          ctx.beginPath();
+          ctx.moveTo(0, 70 + v * 78);
+          ctx.bezierCurveTo(170, 50 + v * 78, 340, 95 + v * 78, 512, 74 + v * 78);
+          ctx.stroke();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = maxAnisotropy;
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        return tex;
+      }
+
+      function makeHospitalTileTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#dfe5ea';
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.strokeStyle = '#b9c4ce';
+        ctx.lineWidth = 4;
+        const step = 64;
+        for (let i = 0; i <= 512; i += step) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i, 512);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, i);
+          ctx.lineTo(512, i);
+          ctx.stroke();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = maxAnisotropy;
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(2, 2);
+        return tex;
+      }
+
+      function makeMonitorTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 160;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#121b22';
+        ctx.fillRect(0, 0, 256, 160);
+        ctx.strokeStyle = 'rgba(72, 187, 160, 0.22)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < 256; x += 24) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, 160);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = '#5eead4';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(8, 86);
+        ctx.lineTo(62, 86);
+        ctx.lineTo(74, 62);
+        ctx.lineTo(86, 114);
+        ctx.lineTo(98, 42);
+        ctx.lineTo(112, 98);
+        ctx.lineTo(126, 86);
+        ctx.lineTo(248, 86);
+        ctx.stroke();
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = maxAnisotropy;
+        return tex;
+      }
+
+      function makeCitrusSliceTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#f8a51b';
+        ctx.fillRect(0, 0, 256, 256);
+        ctx.fillStyle = '#fff5d6';
+        ctx.beginPath();
+        ctx.arc(128, 128, 112, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fb923c';
+        for (let i = 0; i < 8; i++) {
+          const a0 = (i / 8) * Math.PI * 2 + 0.06;
+          const a1 = ((i + 1) / 8) * Math.PI * 2 - 0.06;
+          ctx.beginPath();
+          ctx.moveTo(128, 128);
+          ctx.arc(128, 128, 98, a0, a1);
+          ctx.closePath();
+          ctx.fill();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = maxAnisotropy;
+        return tex;
+      }
+
+      function makeRadialShadowTexture() {
+        const c = document.createElement('canvas');
+        c.width = 128;
+        c.height = 128;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(64, 64, 6, 64, 64, 62);
+        g.addColorStop(0, 'rgba(15,18,20,0.52)');
+        g.addColorStop(0.55, 'rgba(15,18,20,0.22)');
+        g.addColorStop(1, 'rgba(15,18,20,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 128, 128);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      // =========================================================================
+      // 5. Shared Grounded Plinth Stage (Top Surface Strictly Y = 0)
+      // =========================================================================
+      const dioramaRoot = new THREE.Group();
+      scene.add(dioramaRoot);
+
+      // Chamfered architectural stone slab with top at Y = 0
+      const plinthShape = new THREE.Shape();
+      plinthShape.moveTo(-7.6, -4.1);
+      plinthShape.lineTo(7.6, -4.1);
+      plinthShape.lineTo(8.1, -3.5);
+      plinthShape.lineTo(8.1, 3.5);
+      plinthShape.lineTo(7.6, 4.1);
+      plinthShape.lineTo(-7.6, 4.1);
+      plinthShape.lineTo(-8.1, 3.5);
+      plinthShape.lineTo(-8.1, -3.5);
+      plinthShape.closePath();
+
+      const plinthGeo = new THREE.ExtrudeGeometry(plinthShape, {
+        depth: 0.68,
+        bevelEnabled: true,
+        bevelThickness: 0.08,
+        bevelSize: 0.1,
+        bevelSegments: 2
+      });
+      plinthGeo.rotateX(Math.PI / 2);
+      // After rotateX(PI/2), top lies at Y = +0.08; translate down -0.08 so top surface is Y = 0.00
+      plinthGeo.translate(0, -0.08, 0);
+
+      const plinthMat = new THREE.MeshStandardMaterial({
+        map: makeStonePlinthTexture(),
+        roughness: 0.82,
+        metalness: 0.04
+      });
+      const plinthMesh = new THREE.Mesh(plinthGeo, plinthMat);
+      plinthMesh.receiveShadow = true;
+      plinthMesh.castShadow = true;
+      dioramaRoot.add(plinthMesh);
+
+      // Subtle architectural contact backdrop plane well below plinth
+      const studioFloor = new THREE.Mesh(
+        new THREE.PlaneGeometry(80, 80),
+        new THREE.MeshStandardMaterial({ color: BG_COLOR, roughness: 0.96, metalness: 0 })
+      );
+      studioFloor.rotation.x = -Math.PI / 2;
+      studioFloor.position.y = -0.8;
+      studioFloor.receiveShadow = true;
+      scene.add(studioFloor);
+
+      // =========================================================================
+      // 6. Zone A (Left: X in [-7.4, -2.5]): Sterile Clinical Room & Multi-Part Bed
+      // =========================================================================
+      const zoneA = new THREE.Group();
+      dioramaRoot.add(zoneA);
+
+      const hospitalFloorMat = new THREE.MeshStandardMaterial({
+        map: makeHospitalTileTexture(),
+        roughness: 0.48,
+        metalness: 0.12
+      });
+      const hospitalFloor = new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.03, 7.2), hospitalFloorMat);
+      hospitalFloor.position.set(-4.95, 0.015, 0);
+      hospitalFloor.receiveShadow = true;
+      zoneA.add(hospitalFloor);
+
+      // L-shaped cutaway architectural walls (cold metallic grey + brushed trim)
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0xd0d7de, roughness: 0.65, metalness: 0.12 });
+      const metalTrimMat = new THREE.MeshStandardMaterial({ color: 0x8a97a6, roughness: 0.28, metalness: 0.78 });
+
+      const backWall = new THREE.Mesh(new THREE.BoxGeometry(5.0, 2.75, 0.18), wallMat);
+      backWall.position.set(-4.95, 1.375, -3.51);
+      backWall.castShadow = true;
+      backWall.receiveShadow = true;
+      zoneA.add(backWall);
+
+      const sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.75, 7.2), wallMat);
+      sideWall.position.set(-7.36, 1.375, 0);
+      sideWall.castShadow = true;
+      sideWall.receiveShadow = true;
+      zoneA.add(sideWall);
+
+      const topTrimBack = new THREE.Mesh(new THREE.BoxGeometry(5.05, 0.14, 0.24), metalTrimMat);
+      topTrimBack.position.set(-4.95, 2.81, -3.51);
+      zoneA.add(topTrimBack);
+
+      const topTrimSide = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 7.24), metalTrimMat);
+      topTrimSide.position.set(-7.36, 2.81, 0);
+      zoneA.add(topTrimSide);
+
+      // Multi-part Hospital Bed (8 parts, bottom-center grounded at Y = 0.03)
+      const bedGroup = new THREE.Group();
+      bedGroup.position.set(-5.05, 0.03, 0.15);
+      zoneA.add(bedGroup);
+
+      const steelMat = new THREE.MeshStandardMaterial({ color: 0x9aa5b1, roughness: 0.26, metalness: 0.82 });
+      const sheetMat = new THREE.MeshStandardMaterial({ color: 0xf4f7fa, roughness: 0.88, metalness: 0.0 });
+      const railMat = new THREE.MeshStandardMaterial({ color: 0xb0bac5, roughness: 0.32, metalness: 0.72 });
+
+      // 4 casters + legs
+      const casterGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.06, 12);
+      casterGeo.rotateZ(Math.PI / 2);
+      const legGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.42, 10);
+      [[-1.05, -0.52], [-1.05, 0.52], [1.05, -0.52], [1.05, 0.52]].forEach(([lx, lz]) => {
+        const wheel = new THREE.Mesh(casterGeo, metalTrimMat);
+        wheel.position.set(lx, 0.08, lz);
+        bedGroup.add(wheel);
+        const leg = new THREE.Mesh(legGeo, steelMat);
+        leg.position.set(lx, 0.3, lz);
+        bedGroup.add(leg);
+      });
+
+      const bedChassis = new THREE.Mesh(new THREE.BoxGeometry(2.38, 0.1, 1.24), steelMat);
+      bedChassis.position.y = 0.52;
+      bedChassis.castShadow = true;
+      bedGroup.add(bedChassis);
+
+      const mattress = new THREE.Mesh(new THREE.BoxGeometry(2.26, 0.2, 1.14), sheetMat);
+      mattress.position.y = 0.67;
+      mattress.castShadow = true;
+      mattress.receiveShadow = true;
+      bedGroup.add(mattress);
+
+      const headboard = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.52, 1.22), railMat);
+      headboard.position.set(-1.16, 0.78, 0);
+      bedGroup.add(headboard);
+
+      const footboard = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.38, 1.22), railMat);
+      footboard.position.set(1.16, 0.71, 0);
+      bedGroup.add(footboard);
+
+      const pillow = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.1, 0.68), sheetMat);
+      pillow.position.set(-0.82, 0.81, 0);
+      pillow.rotation.z = -0.14;
+      bedGroup.add(pillow);
+
+      [-0.58, 0.58].forEach((rz) => {
+        const sideRail = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.16, 0.04), railMat);
+        sideRail.position.set(-0.1, 0.84, rz);
+        bedGroup.add(sideRail);
+      });
+
+      // Multi-part IV Stand & Dual Wall Clinical Monitors
+      const ivGroup = new THREE.Group();
+      ivGroup.position.set(-6.05, 0.03, -1.15);
+      zoneA.add(ivGroup);
+
+      const ivBase = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.06, 6), steelMat);
+      ivBase.position.y = 0.03;
+      ivGroup.add(ivBase);
+
+      const ivPole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 1.95, 10), steelMat);
+      ivPole.position.y = 1.0;
+      ivPole.castShadow = true;
+      ivGroup.add(ivPole);
+
+      const ivBag = new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.08, 0.16, 4, 8),
+        new THREE.MeshStandardMaterial({ color: 0xcbe8f5, roughness: 0.25, metalness: 0.05 })
+      );
+      ivBag.position.set(0.14, 1.72, 0);
+      ivGroup.add(ivBag);
+
+      const monitorMat = new THREE.MeshStandardMaterial({
+        map: makeMonitorTexture(),
+        emissive: new THREE.Color(0x2dd4bf),
+        emissiveIntensity: 0.45,
+        roughness: 0.35
+      });
+
+      const monitorBox = new THREE.Group();
+      monitorBox.position.set(-5.0, 1.75, -3.32);
+      zoneA.add(monitorBox);
+      const monitorBezel = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.68, 0.08), metalTrimMat);
+      monitorBox.add(monitorBezel);
+      const monitorScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.54), monitorMat);
+      monitorScreen.position.z = 0.045;
+      monitorBox.add(monitorScreen);
+
+      // =========================================================================
+      // 7. Zone B (Center: X in [-2.5, 2.5]): Golden Bridge & Whole-Food River
+      // =========================================================================
+      const zoneB = new THREE.Group();
+      dioramaRoot.add(zoneB);
+
+      // Cool mineral water channel underneath the bridge
+      const creekBed = new THREE.Mesh(
+        new THREE.BoxGeometry(5.1, 0.02, 7.2),
+        new THREE.MeshStandardMaterial({ color: 0x8aa3ab, roughness: 0.42, metalness: 0.1 })
+      );
+      creekBed.position.set(0, 0.01, 0);
+      creekBed.receiveShadow = true;
+      zoneB.add(creekBed);
+
+      // Curved Golden Bridge & Amber River
+      const bridgeCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-2.65, 0.16, 0.15),
+        new THREE.Vector3(-1.2, 0.56, 0.22),
+        new THREE.Vector3(0.0, 0.78, 0.0),
+        new THREE.Vector3(1.3, 0.54, -0.18),
+        new THREE.Vector3(2.65, 0.14, 0.0)
+      ]);
+
+      const bridgeExtrudeShape = new THREE.Shape();
+      bridgeExtrudeShape.moveTo(-0.92, -0.1);
+      bridgeExtrudeShape.lineTo(0.92, -0.1);
+      bridgeExtrudeShape.lineTo(1.04, 0.06);
+      bridgeExtrudeShape.lineTo(-1.04, 0.06);
+      bridgeExtrudeShape.closePath();
+
+      // Build stepped plank/amber bridge segments smoothly along curve
+      const bridgeGoldMat = new THREE.MeshPhysicalMaterial({
+        color: 0xe6a132,
+        roughness: 0.18,
+        metalness: 0.15,
+        clearcoat: 0.85,
+        clearcoatRoughness: 0.12,
+        emissive: new THREE.Color(0x9a5d08),
+        emissiveIntensity: 0.16
+      });
+      const bridgeStoneRailMat = new THREE.MeshStandardMaterial({
+        color: 0xd8c79e,
+        roughness: 0.68,
+        metalness: 0.08
+      });
+
+      const BRIDGE_STEPS = 28;
+      for (let i = 0; i <= BRIDGE_STEPS; i++) {
+        const u = i / BRIDGE_STEPS;
+        const pt = bridgeCurve.getPointAt(u);
+        const tan = bridgeCurve.getTangentAt(u);
+        const yaw = Math.atan2(tan.x, tan.z);
+        const pitch = -Math.asin(THREE.MathUtils.clamp(tan.y, -0.95, 0.95));
+
+        const segGroup = new THREE.Group();
+        segGroup.position.copy(pt);
+        segGroup.rotation.order = 'YXZ';
+        segGroup.rotation.y = yaw - Math.PI / 2;
+        segGroup.rotation.z = pitch;
+
+        const deck = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.1, 1.72), bridgeGoldMat);
+        deck.castShadow = true;
+        deck.receiveShadow = true;
+        segGroup.add(deck);
+
+        const railL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 0.12), bridgeStoneRailMat);
+        railL.position.set(0, 0.11, -0.88);
+        segGroup.add(railL);
+
+        const railR = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 0.12), bridgeStoneRailMat);
+        railR.position.set(0, 0.11, 0.88);
+        segGroup.add(railR);
+
+        zoneB.add(segGroup);
+      }
+
+      // Procedural Multi-Part Whole-Food Assemblies floating & orbiting gently above Zone B
+      const wholeFoods = [];
+
+      function buildAvocado() {
+        const g = new THREE.Group();
+        const rind = new THREE.Mesh(
+          new THREE.SphereGeometry(0.26, 16, 12, 0, Math.PI * 2, Math.PI * 0.45, Math.PI * 0.55),
+          new THREE.MeshStandardMaterial({ color: 0x263b22, roughness: 0.82 })
+        );
+        rind.scale.set(1, 1, 1.32);
+        g.add(rind);
+
+        const flesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.23, 0.23, 0.04, 16),
+          new THREE.MeshStandardMaterial({ color: 0xb7d968, roughness: 0.52 })
+        );
+        flesh.scale.set(1, 1, 1.28);
+        flesh.position.y = 0.02;
+        g.add(flesh);
+
+        const pit = new THREE.Mesh(
+          new THREE.SphereGeometry(0.1, 14, 12),
+          new THREE.MeshStandardMaterial({ color: 0x6b3a1e, roughness: 0.26, metalness: 0.05 })
+        );
+        pit.position.set(0, 0.06, 0.04);
+        g.add(pit);
+        return g;
+      }
+
+      function buildCitrusWheel() {
+        const g = new THREE.Group();
+        const rind = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.25, 0.25, 0.07, 18),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.62 })
+        );
+        g.add(rind);
+        const pulp = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.22, 0.22, 0.08, 18),
+          new THREE.MeshStandardMaterial({ map: makeCitrusSliceTexture(), roughness: 0.35 })
+        );
+        g.add(pulp);
+        const leaf = new THREE.Mesh(
+          new THREE.ConeGeometry(0.06, 0.16, 6),
+          new THREE.MeshStandardMaterial({ color: 0x2f7a44, roughness: 0.65 })
+        );
+        leaf.rotation.z = -Math.PI / 3;
+        leaf.position.set(0.24, 0.06, 0);
+        g.add(leaf);
+        return g;
+      }
+
+      function buildGrassFedCut() {
+        const g = new THREE.Group();
+        const steak = new THREE.Mesh(
+          new THREE.BoxGeometry(0.46, 0.13, 0.32),
+          new THREE.MeshStandardMaterial({ color: 0x9f332e, roughness: 0.58 })
+        );
+        steak.castShadow = true;
+        g.add(steak);
+        const fatCap = new THREE.Mesh(
+          new THREE.BoxGeometry(0.47, 0.06, 0.07),
+          new THREE.MeshStandardMaterial({ color: 0xf5ecd8, roughness: 0.38 })
+        );
+        fatCap.position.set(0, 0.02, -0.14);
+        g.add(fatCap);
+        const herbStem = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.015, 0.015, 0.3, 6),
+          new THREE.MeshStandardMaterial({ color: 0x3b6e3f, roughness: 0.78 })
+        );
+        herbStem.rotation.z = Math.PI / 2.2;
+        herbStem.position.set(0.04, 0.09, 0.02);
+        g.add(herbStem);
+        return g;
+      }
+
+      function buildOliveGheeJar() {
+        const g = new THREE.Group();
+        const jar = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.16, 0.18, 0.32, 16),
+          new THREE.MeshStandardMaterial({ color: 0xf4c44e, roughness: 0.18, metalness: 0.08 })
+        );
+        jar.position.y = 0.16;
+        g.add(jar);
+        const rim = new THREE.Mesh(
+          new THREE.TorusGeometry(0.14, 0.025, 8, 16),
+          new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.25, metalness: 0.4 })
+        );
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = 0.31;
+        g.add(rim);
+        const cork = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.11, 0.1, 0.09, 12),
+          new THREE.MeshStandardMaterial({ color: 0x9c6e44, roughness: 0.88 })
+        );
+        cork.position.y = 0.35;
+        g.add(cork);
+        return g;
+      }
+
+      const foodSpecs = [
+        { builder: buildGrassFedCut, u: 0.22, offsetZ: -0.78, baseY: 0.92 },
+        { builder: buildAvocado, u: 0.42, offsetZ: 0.84, baseY: 1.18 },
+        { builder: buildCitrusWheel, u: 0.60, offsetZ: -0.82, baseY: 1.24 },
+        { builder: buildOliveGheeJar, u: 0.78, offsetZ: 0.72, baseY: 0.95 },
+        { builder: buildCitrusWheel, u: 0.34, offsetZ: 0.68, baseY: 0.88 }
+      ];
+
+      foodSpecs.forEach((spec, idx) => {
+        const fg = spec.builder();
+        const p = bridgeCurve.getPointAt(spec.u);
+        fg.position.set(p.x, spec.baseY, spec.offsetZ);
+        zoneB.add(fg);
+        wholeFoods.push({ group: fg, baseX: p.x, baseY: spec.baseY, baseZ: spec.offsetZ, phase: idx * 1.35 });
+      });
+
+      // Instanced Golden Sun Particles drifting along Zone B curve
+      const PARTICLE_COUNT = 68;
+      const particleGeo = new THREE.IcosahedronGeometry(0.065, 1);
+      const particleMat = new THREE.MeshStandardMaterial({
+        color: 0xffcf5c,
+        emissive: new THREE.Color(0xf59e0b),
+        emissiveIntensity: 0.68,
+        roughness: 0.25
+      });
+      const particleInst = new THREE.InstancedMesh(particleGeo, particleMat, PARTICLE_COUNT);
+      particleInst.frustumCulled = false;
+      zoneB.add(particleInst);
+
+      const particleSeeds = Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
+        uBase: (i / PARTICLE_COUNT),
+        zSpread: (Math.sin(i * 4.71) * 1.15),
+        yOffset: 0.45 + Math.abs(Math.cos(i * 3.13)) * 1.35,
+        scale: 0.55 + Math.abs(Math.sin(i * 9.2)) * 0.85,
+        speed: 0.055 + (i % 5) * 0.012
+      }));
+
+      // =========================================================================
+      // 8. Zone C (Right: X in [2.5, 7.4]): Sunlit Outdoor Garden & Vitality Core
+      // =========================================================================
+      const zoneC = new THREE.Group();
+      dioramaRoot.add(zoneC);
+
+      const soilMat = new THREE.MeshStandardMaterial({ color: 0x9c5533, roughness: 0.9 });
+      const soilPad = new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.04, 7.2), soilMat);
+      soilPad.position.set(4.95, 0.02, 0);
+      soilPad.receiveShadow = true;
+      zoneC.add(soilPad);
+
+      const grassMat = new THREE.MeshStandardMaterial({ color: 0x4b8f4c, roughness: 0.85 });
+      const grassPad = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.03, 6.95), grassMat);
+      grassPad.position.set(4.95, 0.045, 0);
+      grassPad.receiveShadow = true;
+      zoneC.add(grassPad);
+
+      // Cedar Boardwalk (InstancedMesh on Y = 0.07)
+      const PLANK_COUNT = 16;
+      const plankInst = new THREE.InstancedMesh(
+        new THREE.BoxGeometry(0.24, 0.04, 1.56),
+        new THREE.MeshStandardMaterial({ color: 0xd19b66, roughness: 0.72 }),
+        PLANK_COUNT
+      );
+      plankInst.receiveShadow = true;
+      const _tmpObj = new THREE.Object3D();
+      const _tmpColor = new THREE.Color();
+      for (let i = 0; i < PLANK_COUNT; i++) {
+        _tmpObj.position.set(2.75 + i * 0.28, 0.075, 0);
+        _tmpObj.rotation.set(0, 0, 0);
+        _tmpObj.scale.set(1, 1, 1);
+        _tmpObj.updateMatrix();
+        plankInst.setMatrixAt(i, _tmpObj.matrix);
+        _tmpColor.setHSL(0.08, 0.48, 0.56 + ((i % 3) - 1) * 0.035);
+        plankInst.setColorAt(i, _tmpColor);
+      }
+      plankInst.computeBoundingSphere();
+      zoneC.add(plankInst);
+
+      // Botanical Trees (3 multi-part THREE.Group trees grounded at Y = 0.06)
+      const trees = [];
+      function buildBotanicalTree(scale, tintHex) {
+        const tree = new THREE.Group();
+        const barkMat = new THREE.MeshStandardMaterial({ color: 0x6b472b, roughness: 0.9 });
+        const leafMat = new THREE.MeshStandardMaterial({ color: tintHex, roughness: 0.8 });
+
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.11 * scale, 0.17 * scale, 1.35 * scale, 8), barkMat);
+        trunk.position.y = 0.675 * scale;
+        trunk.castShadow = true;
+        tree.add(trunk);
+
+        const branchA = new THREE.Mesh(new THREE.CylinderGeometry(0.05 * scale, 0.08 * scale, 0.72 * scale, 7), barkMat);
+        branchA.position.set(0.18 * scale, 1.15 * scale, 0.08 * scale);
+        branchA.rotation.z = -0.55;
+        tree.add(branchA);
+
+        const crownGroup = new THREE.Group();
+        crownGroup.position.y = 1.48 * scale;
+        const puffs = [
+          [0, 0.18, 0, 0.62],
+          [0.36, -0.05, 0.22, 0.45],
+          [-0.35, 0.02, -0.18, 0.48],
+          [0.08, 0.44, -0.12, 0.44]
+        ];
+        puffs.forEach(([px, py, pz, r]) => {
+          const leafSphere = new THREE.Mesh(new THREE.IcosahedronGeometry(r * scale, 1), leafMat);
+          leafSphere.position.set(px * scale, py * scale, pz * scale);
+          leafSphere.castShadow = true;
+          crownGroup.add(leafSphere);
+        });
+        tree.add(crownGroup);
+        tree.userData.crown = crownGroup;
+        return tree;
+      }
+
+      [
+        { x: 6.1, z: -2.15, s: 1.15, hex: 0x3b8747 },
+        { x: 3.85, z: -2.4, s: 0.88, hex: 0x4b9952 },
+        { x: 6.25, z: 2.15, s: 1.02, hex: 0x2e7540 }
+      ].forEach((spec, idx) => {
+        const tMesh = buildBotanicalTree(spec.s, spec.hex);
+        tMesh.position.set(spec.x, 0.06, spec.z);
+        tMesh.rotation.y = idx * 1.4;
+        zoneC.add(tMesh);
+        trees.push({ group: tMesh, seed: idx * 2.1 });
+      });
+
+      // Central Vitality Core Pedestal (X = 5.45, Z = 0, Y = 0.06)
+      const PLAZA_X = 5.55;
+      const plazaPedestal = new THREE.Group();
+      plazaPedestal.position.set(PLAZA_X, 0.06, 0);
+      zoneC.add(plazaPedestal);
+
+      const dialBase = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.12, 1.24, 0.1, 24),
+        new THREE.MeshStandardMaterial({ color: 0xe6e2d8, roughness: 0.72, metalness: 0.06 })
+      );
+      dialBase.position.y = 0.05;
+      dialBase.receiveShadow = true;
+      plazaPedestal.add(dialBase);
+
+      const dialRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.92, 0.04, 10, 32),
+        new THREE.MeshStandardMaterial({ color: 0xc68b2c, roughness: 0.25, metalness: 0.85 })
+      );
+      dialRing.rotation.x = Math.PI / 2;
+      dialRing.position.y = 0.11;
+      plazaPedestal.add(dialRing);
+
+      // Act IV: Glowing Vitality Core + Orbital Rings (Revealed at t = 11.8 -> 15.0s)
+      const vitalityCoreGroup = new THREE.Group();
+      vitalityCoreGroup.position.set(PLAZA_X, 2.25, 0);
+      zoneC.add(vitalityCoreGroup);
+
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: 0xffd166,
+        emissive: new THREE.Color(0xff9f1c),
+        emissiveIntensity: 0.0,
+        roughness: 0.2,
+        metalness: 0.35
+      });
+      const coreCrystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 1), coreMat);
+      vitalityCoreGroup.add(coreCrystal);
+
+      const coreHaloMat = new THREE.MeshBasicMaterial({
+        color: 0xffcf56,
+        transparent: true,
+        opacity: 0.0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const coreHalo = new THREE.Mesh(new THREE.SphereGeometry(0.66, 20, 16), coreHaloMat);
+      vitalityCoreGroup.add(coreHalo);
+
+      const orbitRingGoldMat = new THREE.MeshStandardMaterial({
+        color: 0xe2a53d,
+        emissive: new THREE.Color(0xb45309),
+        emissiveIntensity: 0.2,
+        roughness: 0.22,
+        metalness: 0.88
+      });
+      const orbitRingGreenMat = new THREE.MeshStandardMaterial({
+        color: 0x34d399,
+        emissive: new THREE.Color(0x059669),
+        emissiveIntensity: 0.35,
+        roughness: 0.3,
+        metalness: 0.45
+      });
+
+      const ringA = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.03, 10, 40), orbitRingGoldMat);
+      const ringB = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.025, 10, 44), orbitRingGreenMat);
+      ringB.rotation.x = Math.PI / 3;
+      const ringC = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.02, 10, 48), orbitRingGoldMat);
+      ringC.rotation.y = Math.PI / 3;
+      vitalityCoreGroup.add(ringA, ringB, ringC);
+
+      // =========================================================================
+      // 9. Articulated 12-Part Hero Figure (Grounded Bottom-Center Pivot)
+      // =========================================================================
+      const subjectRoot = new THREE.Group();
+      dioramaRoot.add(subjectRoot);
+
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xdcb898, roughness: 0.56, metalness: 0.02 });
+      const tunicMat = new THREE.MeshStandardMaterial({ color: 0x6b7280, roughness: 0.84, metalness: 0.04 });
+      const pantMat = new THREE.MeshStandardMaterial({ color: 0x374151, roughness: 0.86, metalness: 0.02 });
+      const crestMat = new THREE.MeshStandardMaterial({ color: 0xd99b38, roughness: 0.24, metalness: 0.88 });
+
+      const bodyPivot = new THREE.Group();
+      subjectRoot.add(bodyPivot);
+
+      // Pelvis centered at local Y = 0.72 when standing upright (legs = 0.72 height)
+      const pelvisPivot = new THREE.Group();
+      pelvisPivot.position.y = 0.72;
+      bodyPivot.add(pelvisPivot);
+
+      const pelvisMesh = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.16, 0.18), pantMat);
+      pelvisMesh.castShadow = true;
+      pelvisPivot.add(pelvisMesh);
+
+      const torsoMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.14, 0.46, 12), tunicMat);
+      torsoMesh.position.y = 0.28;
+      torsoMesh.castShadow = true;
+      pelvisPivot.add(torsoMesh);
+
+      const chestCrest = new THREE.Mesh(new THREE.OctahedronGeometry(0.065, 0), crestMat);
+      chestCrest.position.set(0, 0.34, 0.15);
+      pelvisPivot.add(chestCrest);
+
+      const neckHeadGroup = new THREE.Group();
+      neckHeadGroup.position.y = 0.55;
+      pelvisPivot.add(neckHeadGroup);
+
+      const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 14), skinMat);
+      headMesh.position.y = 0.14;
+      headMesh.castShadow = true;
+      neckHeadGroup.add(headMesh);
+
+      // Arms (pivoted at shoulder)
+      function makeArm(sideSign) {
+        const shoulder = new THREE.Group();
+        shoulder.position.set(sideSign * 0.23, 0.45, 0);
+        const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.3, 4, 8), tunicMat);
+        upper.position.y = -0.18;
+        upper.castShadow = true;
+        shoulder.add(upper);
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), skinMat);
+        hand.position.y = -0.39;
+        shoulder.add(hand);
+        pelvisPivot.add(shoulder);
+        return shoulder;
+      }
+      const leftArm = makeArm(-1);
+      const rightArm = makeArm(1);
+
+      // Legs (pivoted at hip = pelvis Y=0.72 down to sole Y=0.0)
+      function makeLeg(sideSign) {
+        const hip = new THREE.Group();
+        hip.position.set(sideSign * 0.095, -0.02, 0);
+        const legMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.065, 0.48, 4, 8), pantMat);
+        legMesh.position.y = -0.31;
+        legMesh.castShadow = true;
+        hip.add(legMesh);
+        const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.08, 0.2), crestMat);
+        shoe.position.set(0, -0.66, 0.04);
+        shoe.castShadow = true;
+        hip.add(shoe);
+        pelvisPivot.add(hip);
+        return hip;
+      }
+      const leftLeg = makeLeg(-1);
+      const rightLeg = makeLeg(1);
+
+      // Soft radial contact shadow beneath subject
+      const contactShadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.95, 0.95),
+        new THREE.MeshBasicMaterial({
+          map: makeRadialShadowTexture(),
+          transparent: true,
+          opacity: 0.45,
+          depthWrite: false
+        })
+      );
+      contactShadow.rotation.x = -Math.PI / 2;
+      dioramaRoot.add(contactShadow);
+
+      // =========================================================================
+      // 10. Deterministic Timeline State & Pure Function of t in [0, 15]
+      // =========================================================================
+      const DURATION = 15.0;
+      const ACT_STARTS = [0.0, 3.8, 7.8, 11.8];
+      let currentT = 0.0;
+      let isPlaying = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let playbackSpeed = 1.0;
+      let autoTour = true;
+      let audioEnabled = false;
+      let dockCollapsed = false;
+
+      // Camera Choreography Curve across the 4 Acts
+      const camPosCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-4.2, 5.2, 7.6),   // Act I: Close studio angle on clinical bed
+        new THREE.Vector3(-0.8, 5.6, 8.8),   // Act II: Tracking golden food bridge
+        new THREE.Vector3(5.8, 5.5, 9.2),    // Act III: Opening onto outdoor garden
+        new THREE.Vector3(8.2, 5.2, 7.6)     // Act IV: Heroic reveal of Vitality Core
+      ]);
+      const camTargetCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-5.0, 0.85, 0.15),
+        new THREE.Vector3(0.0, 1.05, 0.0),
+        new THREE.Vector3(4.5, 0.95, 0.0),
+        new THREE.Vector3(PLAZA_X, 1.55, 0.0)
+      ]);
+      const OVERVIEW_POS = new THREE.Vector3(10.6, 8.8, 14.2);
+      const OVERVIEW_TARGET = new THREE.Vector3(0, 0.85, 0);
+      let returningToOverview = false;
+
+      controls.addEventListener('start', () => {
+        if (autoTour || returningToOverview) {
+          autoTour = false;
+          returningToOverview = false;
+          syncControlButtons();
+        }
+      });
+
+      // Reusable math helpers (Zero GC inside render loop)
+      const _p0 = new THREE.Vector3();
+      const _p1 = new THREE.Vector3();
+      const _t0 = new THREE.Vector3();
+      const _m4 = new THREE.Matrix4();
+      const _q = new THREE.Quaternion();
+      const _s = new THREE.Vector3();
+      const _colColdTunic = new THREE.Color(0x6b7280);
+      const _colWarmTunic = new THREE.Color(0x2e7751);
+      const _colColdPant = new THREE.Color(0x374151);
+      const _colWarmPant = new THREE.Color(0x4b3f35);
+
+      function getActIndex(t) {
+        if (t < 3.8) return 0;
+        if (t < 7.8) return 1;
+        if (t < 11.8) return 2;
+        return 3;
+      }
+
+      function applyTimeline(t) {
+        const clampedT = THREE.MathUtils.clamp(t, 0, DURATION);
+
+        // 1) Color & Environmental Transition (Cold Clinical -> Golden/Green Vitality)
+        const warmth = THREE.MathUtils.smoothstep(clampedT, 3.2, 9.4);
+        tunicMat.color.copy(_colColdTunic).lerp(_colWarmTunic, warmth);
+        pantMat.color.copy(_colColdPant).lerp(_colWarmPant, warmth);
+        monitorMat.emissiveIntensity = THREE.MathUtils.lerp(0.55, 0.08, THREE.MathUtils.smoothstep(clampedT, 3.8, 7.8));
+        bridgeGoldMat.emissiveIntensity = 0.14 + 0.34 * THREE.MathUtils.smoothstep(clampedT, 3.4, 6.2) * (1 - 0.3 * THREE.MathUtils.smoothstep(clampedT, 9.8, 12.2));
+        keyLight.intensity = 2.15 + 0.5 * warmth;
+
+        // 2) Subject Transform & Articulated Posture strictly from t
+        let sx = -5.05, sy = 0.78, sz = 0.15;
+        let rotY = Math.PI / 2;
+        let lieBlend = 1.0; // 1 = reclined on mattress, 0 = upright standing
+        let strideAmp = 0.0;
+        let stridePhase = 0.0;
+        let celebrateLift = 0.0;
+
+        if (clampedT < 3.8) {
+          // ACT I: Static reclined posture on bed (Y=0.77 top of mattress), subtle breathing
+          const breath = Math.sin(clampedT * 2.2) * 0.025;
+          sx = -5.45;
+          sy = 0.85 + breath;
+          sz = 0.15;
+          rotY = Math.PI / 2;
+          lieBlend = 1.0;
+          contactShadow.position.set(-5.05, 0.04, 0.15);
+          contactShadow.material.opacity = 0.25;
+        } else if (clampedT < 4.75) {
+          // Smooth rising transition from hospital bed edge onto bridge start
+          const u = THREE.MathUtils.smootherstep(clampedT, 3.8, 4.75);
+          lieBlend = 1 - u;
+          sx = THREE.MathUtils.lerp(-5.45, -2.65, u);
+          sy = THREE.MathUtils.lerp(0.85, 0.22, u);
+          sz = THREE.MathUtils.lerp(0.15, 0.15, u);
+          rotY = Math.PI / 2;
+          strideAmp = u * 0.35;
+          stridePhase = u * Math.PI * 2;
+          contactShadow.position.set(sx, THREE.MathUtils.lerp(0.04, 0.22, u), sz);
+          contactShadow.material.opacity = 0.4;
+        } else if (clampedT < 8.4) {
+          // ACT II -> early ACT III: Walking along golden CatmullRomCurve3 bridge
+          const uBridge = THREE.MathUtils.smoothstep(clampedT, 4.75, 8.4);
+          bridgeCurve.getPointAt(uBridge, _p0);
+          bridgeCurve.getTangentAt(uBridge, _t0);
+          sx = _p0.x;
+          sy = _p0.y + 0.06;
+          sz = _p0.z;
+          rotY = Math.atan2(_t0.x, _t0.z);
+          lieBlend = 0.0;
+          strideAmp = 0.58;
+          stridePhase = (clampedT - 4.75) * 6.4;
+          contactShadow.position.set(sx, _p0.y + 0.075, sz);
+          contactShadow.material.opacity = 0.42;
+        } else if (clampedT < 11.4) {
+          // ACT III: Smooth deceleration onto cedar boardwalk toward Vitality Plaza
+          const uWalk = THREE.MathUtils.smootherstep(clampedT, 8.4, 11.4);
+          sx = THREE.MathUtils.lerp(2.65, 4.25, uWalk);
+          sy = 0.095;
+          sz = 0.0;
+          rotY = Math.PI / 2;
+          lieBlend = 0.0;
+          const speedEnv = 1 - THREE.MathUtils.smoothstep(clampedT, 10.2, 11.4);
+          strideAmp = 0.5 * speedEnv;
+          stridePhase = (clampedT - 4.75) * 6.4;
+          contactShadow.position.set(sx, 0.11, sz);
+          contactShadow.material.opacity = 0.46;
+        } else {
+          // ACT IV: Grounded stance facing the glowing Vitality Core
+          sx = 4.25;
+          sy = 0.095;
+          sz = 0.0;
+          rotY = Math.PI / 2;
+          lieBlend = 0.0;
+          strideAmp = 0.0;
+          celebrateLift = THREE.MathUtils.smootherstep(clampedT, 11.8, 13.4);
+          contactShadow.position.set(sx, 0.11, sz);
+          contactShadow.material.opacity = 0.48;
+        }
+
+        subjectRoot.position.set(sx, sy, sz);
+        subjectRoot.rotation.set(0, rotY, 0);
+
+        // Apply reclined-vs-upright pivot cleanly
+        bodyPivot.rotation.x = lieBlend * (Math.PI / 2);
+        bodyPivot.position.y = lieBlend * 0.14;
+        pelvisPivot.position.y = 0.72 + Math.abs(Math.sin(stridePhase)) * strideAmp * 0.045;
+        pelvisPivot.rotation.x = strideAmp * 0.08;
+
+        leftLeg.rotation.x = Math.sin(stridePhase) * strideAmp;
+        rightLeg.rotation.x = -Math.sin(stridePhase) * strideAmp;
+        leftArm.rotation.x = -Math.sin(stridePhase) * strideAmp * 0.85 - celebrateLift * 0.55;
+        rightArm.rotation.x = Math.sin(stridePhase) * strideAmp * 0.85 - celebrateLift * 0.55;
+        leftArm.rotation.z = -celebrateLift * 0.45 - (1 - lieBlend) * 0.08;
+        rightArm.rotation.z = celebrateLift * 0.45 + (1 - lieBlend) * 0.08;
+        neckHeadGroup.rotation.x = -celebrateLift * 0.22 + (lieBlend * Math.sin(clampedT * 1.4) * 0.05);
+
+        // 3) Procedural Whole Foods Float & Gentle Rotation
+        const foodLiftEnv = 0.55 + 0.45 * THREE.MathUtils.smoothstep(clampedT, 3.2, 7.6);
+        wholeFoods.forEach((f) => {
+          f.group.position.y = f.baseY + Math.sin(clampedT * 1.85 + f.phase) * 0.12 * foodLiftEnv;
+          f.group.rotation.y = clampedT * 0.55 + f.phase;
+          f.group.rotation.z = Math.sin(clampedT * 1.2 + f.phase) * 0.08;
+        });
+
+        // 4) Golden Sun-Particles InstancedMesh (pure function of t)
+        const particleEnergy = 0.35 + 0.65 * THREE.MathUtils.smoothstep(clampedT, 3.0, 8.2);
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const s = particleSeeds[i];
+          const u = (s.uBase + clampedT * s.speed) % 1.0;
+          bridgeCurve.getPointAt(u, _p1);
+          _p1.y += s.yOffset + Math.sin(clampedT * 2.4 + i) * 0.16;
+          _p1.z += s.zSpread;
+          const sc = s.scale * particleEnergy;
+          _s.set(sc, sc, sc);
+          _q.setFromEuler(new THREE.Euler(clampedT + i, clampedT * 0.7, 0));
+          _m4.compose(_p1, _q, _s);
+          particleInst.setMatrixAt(i, _m4);
+        }
+        particleInst.instanceMatrix.needsUpdate = true;
+
+        // 5) Trees Gentle Sunlight Sway
+        trees.forEach((tr) => {
+          tr.group.userData.crown.rotation.z = Math.sin(clampedT * 1.3 + tr.seed) * 0.035;
+        });
+
+        // 6) Act IV Reveal: Vitality Core & Bloom Intensity
+        const revealProgress = THREE.MathUtils.smootherstep(clampedT, 11.8, 13.6);
+        const coreScale = Math.max(0.001, revealProgress);
+        vitalityCoreGroup.scale.set(coreScale, coreScale, coreScale);
+        vitalityCoreGroup.position.y = 2.05 + Math.sin(clampedT * 2.1) * 0.08 * revealProgress;
+        coreCrystal.rotation.y = clampedT * 0.9;
+        coreCrystal.rotation.x = clampedT * 0.45;
+        ringA.rotation.z = clampedT * 1.1;
+        ringA.rotation.x = 0.35 + clampedT * 0.4;
+        ringB.rotation.y = -clampedT * 0.95;
+        ringC.rotation.z = -clampedT * 0.75;
+
+        coreMat.emissiveIntensity = revealProgress * (1.85 + Math.sin(clampedT * 4.5) * 0.25);
+        coreHaloMat.opacity = revealProgress * (isSoftwareGl ? 0.42 : 0.26);
+        vitalityPointLight.intensity = revealProgress * 4.5;
+
+        if (bloomPass) {
+          bloomPass.strength = 0.16 + revealProgress * 0.52;
+        }
+
+        // 7) Update HUD Readouts & Storyboard Active State
+        updateHudFromT(clampedT);
+      }
+
+      // =========================================================================
+      // 11. Web Audio Procedural Soundscape (Deterministic from t, Muted Default)
+      // =========================================================================
+      let audioCtx = null;
+      let droneOsc = null;
+      let warmOsc = null;
+      let chimeOsc = null;
+      let droneGain = null;
+      let warmGain = null;
+      let chimeGain = null;
+
+      function ensureAudio() {
+        if (audioCtx) return;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        audioCtx = new Ctx();
+        droneGain = audioCtx.createGain();
+        warmGain = audioCtx.createGain();
+        chimeGain = audioCtx.createGain();
+        droneGain.gain.value = 0;
+        warmGain.gain.value = 0;
+        chimeGain.gain.value = 0;
+
+        droneOsc = audioCtx.createOscillator();
+        droneOsc.type = 'sine';
+        droneOsc.frequency.value = 110; // A2 subtle room hum
+
+        warmOsc = audioCtx.createOscillator();
+        warmOsc.type = 'triangle';
+        warmOsc.frequency.value = 220; // A3
+
+        chimeOsc = audioCtx.createOscillator();
+        chimeOsc.type = 'sine';
+        chimeOsc.frequency.value = 528; // warm harmonic chime
+
+        droneOsc.connect(droneGain).connect(audioCtx.destination);
+        warmOsc.connect(warmGain).connect(audioCtx.destination);
+        chimeOsc.connect(chimeGain).connect(audioCtx.destination);
+
+        droneOsc.start();
+        warmOsc.start();
+        chimeOsc.start();
+      }
+
+      function updateAudioForT(t) {
+        if (!audioCtx || !audioEnabled) return;
+        const now = audioCtx.currentTime;
+        const act = getActIndex(t);
+        const reveal = THREE.MathUtils.smoothstep(t, 11.8, 14.5);
+        const transit = THREE.MathUtils.smoothstep(t, 3.8, 7.8);
+
+        droneGain.gain.setTargetAtTime(act === 0 ? 0.035 : 0.012, now, 0.12);
+        warmOsc.frequency.setTargetAtTime(220 + transit * 110, now, 0.18);
+        warmGain.gain.setTargetAtTime(0.015 + transit * 0.025, now, 0.12);
+        chimeOsc.frequency.setTargetAtTime(act === 3 ? 659.25 : 440, now, 0.18);
+        chimeGain.gain.setTargetAtTime(reveal * 0.025, now, 0.12);
+      }
+
+      // =========================================================================
+      // 12. HUD, Storyboard & Localization Wiring
+      // =========================================================================
+      const hudActLabel = document.getElementById('hud-act-label');
+      const hudTimeLabel = document.getElementById('hud-time-label');
+      const hudSwatch = document.getElementById('hud-swatch');
+      const scrubber = document.getElementById('timeline-scrubber');
+      const dockTimeReadout = document.getElementById('dock-time-readout');
+      const btnPlayPause = document.getElementById('btn-play-pause');
+      const btnSpeed = document.getElementById('btn-speed');
+      const btnAutoTour = document.getElementById('btn-auto-tour');
+      const btnResetCam = document.getElementById('btn-reset-cam');
+      const btnAudio = document.getElementById('btn-audio');
+      const dockWrap = document.getElementById('hud-dock-wrap');
+      const dockCollapseBtn = document.getElementById('dock-collapse-btn');
+      const actBtns = [0, 1, 2, 3].map((i) => document.getElementById(`act-btn-${i}`));
+      const storyCards = Array.from(document.querySelectorAll('[data-act-card]'));
+
+      let lastDisplayedAct = -1;
+      function updateHudFromT(t) {
+        const tStr = t.toFixed(1).padStart(4, '0');
+        hudTimeLabel.textContent = `${tStr}s / 15.0s`;
+        dockTimeReadout.textContent = `${tStr} / 15.0s`;
+        if (document.activeElement !== scrubber) {
+          scrubber.value = t.toFixed(2);
+        }
+
+        const actIdx = getActIndex(t);
+        if (actIdx !== lastDisplayedAct) {
+          lastDisplayedAct = actIdx;
+          const pack = COPY[currentLang].acts[actIdx];
+          hudActLabel.textContent = pack.badge;
+          hudSwatch.style.background = pack.swatch;
+          actBtns.forEach((b, i) => b.classList.toggle('is-active', i === actIdx));
+          storyCards.forEach((c, i) => c.classList.toggle('is-current', i === actIdx));
+        }
+      }
+
+      function syncControlButtons() {
+        const c = COPY[currentLang];
+        btnPlayPause.textContent = isPlaying ? c.pause : c.play;
+        btnPlayPause.classList.toggle('is-active', isPlaying);
+        btnSpeed.textContent = `${playbackSpeed.toFixed(1)}×`;
+        btnAutoTour.textContent = autoTour ? c.tourOn : c.tourOff;
+        btnAutoTour.classList.toggle('is-green', autoTour);
+        btnResetCam.textContent = c.resetCam;
+        btnAudio.textContent = audioEnabled ? c.audioOn : c.audioOff;
+        btnAudio.classList.toggle('is-active', audioEnabled);
+        dockCollapseBtn.textContent = dockCollapsed ? c.expand : c.collapse;
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const c = COPY[lang];
+        document.documentElement.lang = lang === 'zh' ? 'zh-HK' : 'en';
+        document.getElementById('brand-wordmark').textContent = c.brand;
+        document.getElementById('nav-hero').textContent = c.nav[0];
+        document.getElementById('nav-stage').textContent = c.nav[1];
+        document.getElementById('nav-story').textContent = c.nav[2];
+        document.getElementById('nav-dive').textContent = c.nav[3];
+        document.getElementById('topbar-cta').textContent = c.topCta;
+
+        document.getElementById('hero-kicker').textContent = c.heroKicker;
+        document.getElementById('hero-slogan').textContent = c.heroSlogan;
+        document.getElementById('hero-sub').textContent = c.heroSub;
+        document.getElementById('hero-play-cta').textContent = c.heroPlay;
+        document.getElementById('lang-toggle-btn').textContent = c.langToggle;
+
+        document.getElementById('stage-kicker').textContent = c.stageKicker;
+        document.getElementById('stage-heading').textContent = c.stageHeading;
+        c.acts.forEach((a, i) => {
+          actBtns[i].textContent = a.jump;
+        });
+
+        document.getElementById('story-kicker').textContent = c.storyKicker;
+        document.getElementById('story-heading').textContent = c.storyHeading;
+        c.cards.forEach(([title, body, cta], i) => {
+          document.getElementById(`sc-title-${i}`).textContent = title;
+          document.getElementById(`sc-body-${i}`).textContent = body;
+          document.getElementById(`sc-cta-${i}`).textContent = cta;
+        });
+
+        document.getElementById('dive-title').textContent = c.diveTitle;
+        document.getElementById('dive-desc').textContent = c.diveDesc;
+        document.getElementById('pr-1').textContent = c.pr[0];
+        document.getElementById('pr-2').textContent = c.pr[1];
+        document.getElementById('pr-3').textContent = c.pr[2];
+
+        document.getElementById('links-kicker').textContent = c.linksKicker;
+        c.links.forEach(([t, s], i) => {
+          document.getElementById(`lnk-${i + 1}-t`).textContent = t;
+          document.getElementById(`lnk-${i + 1}-s`).textContent = s;
+        });
+
+        document.getElementById('footer-copy').textContent = c.footerCopy;
+        lastDisplayedAct = -1;
+        updateHudFromT(currentT);
+        syncControlButtons();
+      }
+
+      // Event Listeners
+      document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+        applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
+      });
+
+      document.getElementById('hero-play-cta').addEventListener('click', () => {
+        isPlaying = true;
+        autoTour = true;
+        returningToOverview = false;
+        syncControlButtons();
+      });
+
+      btnPlayPause.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        syncControlButtons();
+      });
+
+      scrubber.addEventListener('input', (e) => {
+        currentT = parseFloat(e.target.value) || 0;
+        applyTimeline(currentT);
+        updateAudioForT(currentT);
+      });
+
+      actBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          currentT = ACT_STARTS[idx];
+          applyTimeline(currentT);
+          updateAudioForT(currentT);
+        });
+      });
+
+      storyCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.getAttribute('data-act-card')) || 0;
+          currentT = ACT_STARTS[idx];
+          isPlaying = true;
+          autoTour = true;
+          returningToOverview = false;
+          applyTimeline(currentT);
+          syncControlButtons();
+          document.getElementById('stage-3d').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      const SPEEDS = [0.5, 1.0, 1.5];
+      btnSpeed.addEventListener('click', () => {
+        const nextIdx = (SPEEDS.indexOf(playbackSpeed) + 1) % SPEEDS.length;
+        playbackSpeed = SPEEDS[nextIdx];
+        syncControlButtons();
+      });
+
+      btnAutoTour.addEventListener('click', () => {
+        autoTour = !autoTour;
+        returningToOverview = false;
+        syncControlButtons();
+      });
+
+      btnResetCam.addEventListener('click', () => {
+        autoTour = false;
+        returningToOverview = true;
+        syncControlButtons();
+      });
+
+      btnAudio.addEventListener('click', () => {
+        audioEnabled = !audioEnabled;
+        if (audioEnabled) {
+          ensureAudio();
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          updateAudioForT(currentT);
+        } else if (audioCtx && droneGain && warmGain && chimeGain) {
+          const now = audioCtx.currentTime;
+          droneGain.gain.setTargetAtTime(0, now, 0.08);
+          warmGain.gain.setTargetAtTime(0, now, 0.08);
+          chimeGain.gain.setTargetAtTime(0, now, 0.08);
+        }
+        syncControlButtons();
+      });
+
+      dockCollapseBtn.addEventListener('click', () => {
+        dockCollapsed = !dockCollapsed;
+        dockWrap.classList.toggle('is-collapsed', dockCollapsed);
+        dockCollapseBtn.setAttribute('aria-expanded', String(!dockCollapsed));
+        syncControlButtons();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (e.key === 'h' || e.key === 'H') {
+          dockCollapseBtn.click();
+        } else if (e.code === 'Space' && document.activeElement?.tagName !== 'BUTTON') {
+          e.preventDefault();
+          btnPlayPause.click();
+        }
+      });
+
+      // =========================================================================
+      // 13. Render Loop (Deterministic delta + Software-WebGL afterDraw pacing)
+      // =========================================================================
+      let frameId = 0;
+      let lastTimeMs = performance.now();
+      const _camGoal = new THREE.Vector3();
+      const _tgtGoal = new THREE.Vector3();
+
+      function afterDraw(cb) {
+        const gl = renderer.getContext();
+        if (!gl || typeof gl.fenceSync !== 'function') {
+          frameId = window.setTimeout(cb, 80);
+          return;
+        }
+        const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        gl.flush();
+        const poll = () => {
+          const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+          if (state === gl.UNSIGNALED) {
+            frameId = window.setTimeout(poll, 5);
+          } else {
+            if (sync) gl.deleteSync(sync);
+            frameId = window.setTimeout(cb, 80);
+          }
+        };
+        frameId = window.setTimeout(poll, 5);
+      }
+
+      function renderFrame() {
+        const now = performance.now();
+        const delta = Math.min(0.1, (now - lastTimeMs) / 1000);
+        lastTimeMs = now;
+
+        if (isPlaying) {
+          currentT = (currentT + delta * playbackSpeed) % DURATION;
+        }
+
+        applyTimeline(currentT);
+        updateAudioForT(currentT);
+
+        // Smooth camera damping along CatmullRomCurve3 or 3/4 Slab overview
+        if (autoTour) {
+          const uCam = THREE.MathUtils.clamp(currentT / DURATION, 0, 1);
+          camPosCurve.getPointAt(uCam, _camGoal);
+          camTargetCurve.getPointAt(uCam, _tgtGoal);
+          camera.position.x = THREE.MathUtils.damp(camera.position.x, _camGoal.x, 3.6, delta);
+          camera.position.y = THREE.MathUtils.damp(camera.position.y, _camGoal.y, 3.6, delta);
+          camera.position.z = THREE.MathUtils.damp(camera.position.z, _camGoal.z, 3.6, delta);
+          controls.target.x = THREE.MathUtils.damp(controls.target.x, _tgtGoal.x, 4.2, delta);
+          controls.target.y = THREE.MathUtils.damp(controls.target.y, _tgtGoal.y, 4.2, delta);
+          controls.target.z = THREE.MathUtils.damp(controls.target.z, _tgtGoal.z, 4.2, delta);
+        } else if (returningToOverview) {
+          camera.position.x = THREE.MathUtils.damp(camera.position.x, OVERVIEW_POS.x, 4.8, delta);
+          camera.position.y = THREE.MathUtils.damp(camera.position.y, OVERVIEW_POS.y, 4.8, delta);
+          camera.position.z = THREE.MathUtils.damp(camera.position.z, OVERVIEW_POS.z, 4.8, delta);
+          controls.target.x = THREE.MathUtils.damp(controls.target.x, OVERVIEW_TARGET.x, 5.0, delta);
+          controls.target.y = THREE.MathUtils.damp(controls.target.y, OVERVIEW_TARGET.y, 5.0, delta);
+          controls.target.z = THREE.MathUtils.damp(controls.target.z, OVERVIEW_TARGET.z, 5.0, delta);
+          if (camera.position.distanceTo(OVERVIEW_POS) < 0.08) {
+            returningToOverview = false;
+          }
+        }
+
+        controls.update();
+
+        if (isSoftwareGl || !composer) {
+          renderer.render(scene, camera);
+        } else {
+          composer.render();
+        }
+
+        if (isSoftwareGl) {
+          afterDraw(renderFrame);
+        } else {
+          frameId = requestAnimationFrame(renderFrame);
+        }
+      }
+
+      // Handle Responsive Resize
+      const ro = new ResizeObserver(() => {
+        const w = mountEl.clientWidth || 1080;
+        const h = mountEl.clientHeight || 620;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+        if (composer) composer.setSize(w, h);
+        if (bloomPass) bloomPass.resolution.set(w, h);
+      });
+      ro.observe(mountEl);
+
+      // Initialize once cleanly
+      if (!isSoftwareGl) {
+        renderer.compile(scene, camera);
+      }
+      applyLanguage('zh');
+      applyTimeline(currentT);
+      renderFrame();
+    </script>
+  </body>
+</html>
