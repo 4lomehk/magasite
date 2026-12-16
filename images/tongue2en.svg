@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" role="img" aria-label="Your Tongue Is Your Body's Real-Time Dashboard">
+  <defs>
+    <linearGradient id="tongue-bg-grad-en" x1="0%" y1="45%" x2="100%" y2="55%">
+      <stop offset="0%" stop-color="#07878A" />
+      <stop offset="52%" stop-color="#2D7AE8" />
+      <stop offset="100%" stop-color="#7D59FB" />
+    </linearGradient>
+    <clipPath id="card-clip-en">
+      <rect x="0" y="0" width="1120" height="340" rx="24" ry="24" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card-clip-en)">
+    <rect x="0" y="0" width="1120" height="340" fill="url(#tongue-bg-grad-en)" />
+    <circle cx="990" cy="48" r="195" fill="#FFFFFF" fill-opacity="0.14" />
+
+    <text
+      x="44"
+      y="62"
+      fill="#DDF6FF"
+      font-family="'IBM Plex Mono', 'Plus Jakarta Sans', sans-serif"
+      font-size="15"
+      font-weight="600"
+      letter-spacing="1.4"
+    >
+      DAILY CHECK · REAL-TIME HEALTH RADAR
+    </text>
+
+    <text
+      x="44"
+      y="114"
+      fill="#FFFFFF"
+      font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif"
+      font-size="38"
+      font-weight="800"
+      letter-spacing="-0.5"
+    >
+      Your Tongue Is Your Body's Live Dashboard
+    </text>
+
+    <text
+      x="44"
+      y="160"
+      fill="#EEF6FF"
+      font-family="'Plus Jakarta Sans', sans-serif"
+      font-size="18"
+      font-weight="400"
+    >
+      TCM Visual Inspection paired with Ayurvedic mapping—decode what your body is broadcasting today
+    </text>
+    <text
+      x="44"
+      y="190"
+      fill="#EEF6FF"
+      font-family="'Plus Jakarta Sans', sans-serif"
+      font-size="18"
+      font-weight="400"
+    >
+      with targeted real-food swaps instead of random internet searches.
+    </text>
+
+    <!-- Stat Box 1 -->
+    <rect x="44" y="222" width="142" height="78" rx="14" ry="14" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.2" />
+    <text x="64" y="256" fill="#FFFFFF" font-family="'IBM Plex Mono', 'Plus Jakarta Sans', sans-serif" font-size="24" font-weight="800">14</text>
+    <text x="64" y="282" fill="#E6F2FF" font-family="'Plus Jakarta Sans', sans-serif" font-size="13.5" font-weight="500">Tongue Signs</text>
+
+    <!-- Stat Box 2 -->
+    <rect x="200" y="222" width="142" height="78" rx="14" ry="14" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.2" />
+    <text x="220" y="256" fill="#FFFFFF" font-family="'IBM Plex Mono', 'Plus Jakarta Sans', sans-serif" font-size="24" font-weight="800">2</text>
+    <text x="220" y="282" fill="#E6F2FF" font-family="'Plus Jakarta Sans', sans-serif" font-size="13.5" font-weight="500">Medical Lenses</text>
+
+    <!-- Stat Box 3 -->
+    <rect x="356" y="222" width="142" height="78" rx="14" ry="14" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.2" />
+    <text x="376" y="256" fill="#FFFFFF" font-family="'IBM Plex Mono', 'Plus Jakarta Sans', sans-serif" font-size="24" font-weight="800">70+</text>
+    <text x="376" y="282" fill="#E6F2FF" font-family="'Plus Jakarta Sans', sans-serif" font-size="13.5" font-weight="500">Food Swaps</text>
+  </g>
+</svg>
