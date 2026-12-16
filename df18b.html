@@ -6,11 +6,11 @@
     <title>抗炎日報 Daily Flow · 第 18 日 | 體制壓制與完整身體主權</title>
     <meta
       name="description"
-      content="抗炎日報 Daily Flow 第 18 日極簡版：拆解體制壓制與「有科學根據」盲點、Holistic 3D Motion 透視拆解、Free Resource 05 舌密即時儀表板、DF14 12大戰術輪播、歷代 A1 實彈檔案 #1–#17、真食物索引與 PREM 01–28 分類權限庫。"
+      content="抗炎日報 Daily Flow 第 18 日極簡版：拆解體制壓制與「有科學根據」盲點、Holistic 實景相片運鏡與 SVG 透視拆解、Free Resource 05 舌密即時儀表板、DF14 12大戰術輪播、歷代 A1 實彈檔案 #1–#17、2D 港台採購地圖與 PREM 01–28 分類權限庫。"
     />
-    <link rel="icon" type="image/jpeg" href="/assets/images/df18holistic.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/ring-face.svg" />
     <meta property="og:title" content="抗炎日報 DAILY FLOW 第 18 日 · 體制壓制與完整身體主權" />
-    <meta property="og:description" content="保留完整身體與自癒本錢，匯集第1–18日實戰檔案、舌密即時儀表板、Holistic 3D 動線與 PREM 01–28 分類資料庫。" />
+    <meta property="og:description" content="保留完整身體與自癒本錢，匯集第1–18日實戰檔案、舌密即時儀表板、Holistic 動態圖層演繹與 PREM 01–28 分類資料庫。" />
     <meta property="og:type" content="article" />
     <meta property="og:image" content="/assets/images/df18holistic.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -18,15 +18,6 @@
     <meta property="og:image:alt" content="抗炎日報 DAILY FLOW 第18日 · DON'T GET PLAYED · 咪亂切！留番條命" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="/assets/images/df18holistic.jpg" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.8/ScrollMagic.min.js"></script>
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
-        }
-      }
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -619,11 +610,11 @@
         color: var(--ink-muted);
       }
 
-      /* Section B1 2-Col Split */
+      /* Section B1 Full-Width Stack */
       .b1-layout {
         display: grid;
-        grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
-        gap: 28px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
         align-items: start;
       }
 
@@ -836,14 +827,13 @@
         height: auto;
       }
 
-      /* 3D / 2D Provisions Map Theater */
+      /* 2D Provisions Route Map & Merged Collapsible Hub */
       .map-theater {
         position: relative;
         background: var(--surface);
-        border: 1px solid var(--line-strong);
-        border-radius: var(--radius);
+        border: 1px solid var(--line);
+        border-radius: 8px;
         overflow: hidden;
-        margin-bottom: 28px;
       }
 
       .map-theater-head {
@@ -852,14 +842,14 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 16px 20px;
-        border-bottom: 1px solid var(--line-strong);
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--line);
         background: var(--surface);
       }
 
       .map-theater-head h3 {
         margin: 2px 0 0;
-        font-size: 17px;
+        font-size: 16px;
         line-height: 1.35;
       }
 
@@ -893,27 +883,9 @@
         border-color: var(--ink);
       }
 
-      .map-viewport {
-        position: relative;
-        width: 100%;
-        min-height: 430px;
-        background: var(--bg);
-      }
-
-      .map-stage-3d {
-        width: 100%;
-        height: 430px;
-        cursor: grab;
-      }
-
-      .map-stage-3d:active {
-        cursor: grabbing;
-      }
-
       .map-stage-2d {
         width: 100%;
-        min-height: 430px;
-        padding: 18px;
+        padding: 14px;
         background: var(--bg);
         display: flex;
         align-items: center;
@@ -922,7 +894,7 @@
 
       .map-stage-2d svg {
         width: 100%;
-        max-height: 394px;
+        max-height: 360px;
         height: auto;
         display: block;
       }
@@ -940,17 +912,23 @@
 
       .svg-pin {
         cursor: pointer;
-        transition: opacity 150ms ease;
+        transition: transform 150ms ease, opacity 150ms ease;
       }
 
       .svg-pin:hover {
-        opacity: 0.8;
+        opacity: 0.85;
+      }
+
+      .svg-pin.active circle {
+        stroke: #111111;
+        stroke-width: 3.5;
+        filter: drop-shadow(0 0 6px rgba(180, 83, 9, 0.55));
       }
 
       .map-dock {
-        border-top: 1px solid var(--line-strong);
+        border-top: 1px solid var(--line);
         background: var(--surface);
-        padding: 12px 20px 16px;
+        padding: 10px 18px 14px;
       }
 
       .map-dock.collapsed .map-dock-body {
@@ -975,16 +953,116 @@
         border-top: 1px solid var(--line);
       }
 
+      .shop-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
       .shop-list li[data-map-pin] {
         cursor: pointer;
-        padding: 12px 10px;
+        padding: 11px 13px;
+        border: 1px solid var(--line);
         border-radius: 6px;
-        transition: background-color 140ms ease;
+        background: var(--bg);
+        transition: background-color 140ms ease, border-color 140ms ease;
       }
 
       .shop-list li[data-map-pin]:hover,
       .shop-list li[data-map-pin].active {
+        background: var(--surface);
+        border-color: var(--line-strong);
+      }
+
+      /* Merged Collapsible Hub Under Formula */
+      .merged-hub {
+        margin-top: 20px;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        background: var(--surface);
+        overflow: hidden;
+      }
+
+      .merged-hub-head {
+        width: 100%;
+        border: 0;
+        background: var(--surface);
+        color: var(--ink);
+        padding: 16px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        cursor: pointer;
+        text-align: left;
+        border-bottom: 1px solid transparent;
+        transition: background-color 150ms ease;
+      }
+
+      .merged-hub-head:hover {
         background: var(--surface-soft);
+      }
+
+      .merged-hub.is-open .merged-hub-head {
+        border-bottom-color: var(--line-strong);
+      }
+
+      .merged-hub-body {
+        padding: 16px 20px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        background: var(--bg);
+      }
+
+      .merged-hub:not(.is-open) .merged-hub-body {
+        display: none;
+      }
+
+      .merged-drawer {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        overflow: hidden;
+      }
+
+      .merged-drawer > summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 13px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: var(--surface);
+        transition: background-color 140ms ease;
+      }
+
+      .merged-drawer > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .merged-drawer > summary:hover {
+        background: var(--surface-soft);
+      }
+
+      .merged-drawer[open] > summary {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .merged-drawer-body {
+        padding: 14px 16px;
+        background: var(--bg);
+      }
+
+      .merged-drawer-caret::before {
+        content: '▾ 展開';
+      }
+
+      .merged-drawer[open] .merged-drawer-caret::before {
+        content: '▴ 收起';
       }
 
       /* B2 Food Pyramid & Daily Reminder */
@@ -1003,31 +1081,31 @@
         margin-bottom: 22px;
       }
 
-      /* Catalog Search & Filters */
+      /* Compact Flashcards & Tiered Catalog Accordions */
       .search-box {
         border: 1px solid var(--line-strong);
         background: var(--surface);
         color: var(--ink);
-        padding: 8px 14px;
+        padding: 7px 12px;
         border-radius: 6px;
-        font-size: 13px;
-        min-width: 240px;
+        font-size: 12.5px;
+        min-width: 210px;
       }
 
       .filter-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 20px;
+        gap: 6px;
+        margin-bottom: 12px;
       }
 
       .filter-btn {
         border: 1px solid var(--line);
         background: var(--surface);
         color: var(--ink-muted);
-        padding: 7px 14px;
+        padding: 5px 11px;
         border-radius: 6px;
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 500;
         cursor: pointer;
         white-space: nowrap;
@@ -1046,21 +1124,67 @@
         font-weight: 600;
       }
 
+      .cat-tier-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .cat-tier-group {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        overflow: hidden;
+      }
+
+      .cat-tier-header {
+        width: 100%;
+        border: 0;
+        background: var(--surface);
+        color: var(--ink);
+        padding: 11px 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        cursor: pointer;
+        text-align: left;
+        transition: background-color 140ms ease;
+      }
+
+      .cat-tier-header:hover {
+        background: var(--surface-soft);
+      }
+
+      .cat-tier-group.is-open .cat-tier-header {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .cat-tier-body {
+        padding: 12px 14px;
+        background: var(--bg);
+      }
+
+      .cat-tier-group:not(.is-open) .cat-tier-body {
+        display: none;
+      }
+
       .directory-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
+        gap: 10px;
       }
 
       .dir-card {
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: var(--radius);
-        padding: 20px;
+        border-radius: 8px;
+        padding: 11px 13px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 14px;
+        gap: 8px;
         transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
       }
 
@@ -1069,31 +1193,35 @@
       }
 
       .dir-meta {
-        font-size: 11px;
+        font-size: 10px;
         color: var(--ink-muted);
-        margin-bottom: 6px;
+        margin-bottom: 3px;
       }
 
       .dir-card h3 {
-        margin: 0 0 6px;
-        font-size: 16px;
-        line-height: 1.35;
+        margin: 0 0 4px;
+        font-size: 13.5px;
+        line-height: 1.3;
         font-weight: 700;
       }
 
       .dir-card p {
         margin: 0;
-        font-size: 13px;
+        font-size: 11.5px;
         color: var(--ink-muted);
-        line-height: 1.6;
+        line-height: 1.45;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
       }
 
       .dir-link {
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 600;
         color: var(--ink);
         border-top: 1px solid var(--line);
-        padding-top: 10px;
+        padding-top: 7px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -1281,7 +1409,7 @@
         font-size: 12px;
       }
 
-      /* A1 Holistic Motion Diorama & Heyframe Strip */
+      /* A1 Holistic Photo Motion Stage + SVG Cutout Layers */
       .a1-holistic-block {
         margin-top: 24px;
         border: 1px solid var(--line-strong);
@@ -1300,44 +1428,79 @@
         gap: 12px;
       }
 
-      .a1-holistic-hero {
+      .a1-photo-stage {
         position: relative;
         width: 100%;
         aspect-ratio: 16 / 9;
-        background: #1b2026;
+        background: #1a212b;
         overflow: hidden;
+        perspective: 1200px;
+        transition: background-color 400ms ease;
       }
 
-      .a1-holistic-hero img {
+      .a1-photo-camera-rig {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform-origin: center center;
+        will-change: transform, filter;
+      }
+
+      .a1-photo-hero-img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         display: block;
+        /* Soft radial mask blends off-white studio perimeter into morning/dusk lighting backdrop */
+        -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 52%, #000 66%, rgba(0, 0, 0, 0.72) 86%, rgba(0, 0, 0, 0.35) 100%);
+        mask-image: radial-gradient(ellipse 92% 88% at 50% 52%, #000 66%, rgba(0, 0, 0, 0.72) 86%, rgba(0, 0, 0, 0.35) 100%);
+      }
+
+      .a1-photo-lighting {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        mix-blend-mode: soft-light;
+        z-index: 2;
+      }
+
+      .a1-photo-vignette {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(12, 16, 22, 0.52) 100%);
+        z-index: 3;
+      }
+
+      .a1-svg-overlay {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 4;
+      }
+
+      .a1-teardown-layer {
+        opacity: 0;
+        transition: opacity 280ms ease;
+      }
+
+      .a1-photo-stage.is-teardown .a1-teardown-layer {
+        opacity: 1;
       }
 
       .a1-holistic-scrim {
         position: absolute;
         inset: 0;
-        background: linear-gradient(to top, rgba(12, 14, 16, 0.88) 0%, rgba(12, 14, 16, 0.36) 44%, rgba(12, 14, 16, 0.04) 100%);
-        padding: 24px;
+        z-index: 5;
+        background: linear-gradient(to top, rgba(12, 14, 16, 0.82) 0%, rgba(12, 14, 16, 0.22) 34%, rgba(12, 14, 16, 0.0) 64%);
+        padding: 20px 24px;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
-      }
-
-      .a1-motion-stage {
-        position: relative;
-        width: 100%;
-        height: 440px;
-        background: #1d232b;
-        border-top: 1px solid var(--line-strong);
-      }
-
-      .a1-motion-canvas {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
+        pointer-events: none;
       }
 
       .a1-motion-hud-top {
@@ -1345,7 +1508,7 @@
         top: 14px;
         left: 14px;
         z-index: 8;
-        background: rgba(16, 18, 21, 0.9);
+        background: rgba(16, 18, 21, 0.88);
         color: #f4f2ed;
         border: 1px solid rgba(255, 255, 255, 0.16);
         border-radius: 6px;
@@ -1516,6 +1679,7 @@
         }
         .matrix-grid,
         .directory-grid,
+        .shop-list,
         .b1-layout,
         .check-grid,
         .subtopic-grid,
@@ -1555,14 +1719,14 @@
     <header class="no-print">
       <div class="wrap topbar">
         <a href="/index.html" class="brand" id="brand-link">
-          <img src="/assets/images/dailyflow-mascot-outline.jpeg" alt="Daily Flow Cloud Mark" referrerpolicy="no-referrer" />
+          <img src="/assets/images/ring-face.svg" alt="Daily Flow Ring Face Mark" referrerpolicy="no-referrer" />
           <span id="brand-text">抗炎日報 Daily Flow</span>
         </a>
         <nav class="nav-links" aria-label="Primary Navigation">
           <a href="#sec-a1" id="nav-a1">第18日 A1</a>
           <a href="#sec-tongue-game" id="nav-tongue">舌密即時儀表板</a>
           <a href="#sec-b1" id="nav-b1">B1 戰術與舊A1</a>
-          <a href="#sec-resources" id="nav-catalog">日報與選品索引</a>
+          <a href="#merged-catalog-drawer" id="nav-catalog">日報與選品索引</a>
           <a href="#sec-prem" id="nav-prem">PREM 權限區</a>
         </nav>
         <a href="/index.html" class="top-cta" id="hub-cta">返回 MAGASite 主頁</a>
@@ -1581,12 +1745,10 @@
         </div>
 
         <div class="toolbar-actions">
-          <a href="/df18a.html" class="btn-outline" id="btn-18a">18a 微縮 3D 版 →</a>
           <div class="segmented" role="tablist" aria-label="Language Switcher">
             <button type="button" class="seg-btn active" id="btn-zh" onclick="setLang('zh')">廣東話</button>
             <button type="button" class="seg-btn" id="btn-en" onclick="setLang('en')">English</button>
           </div>
-          <button type="button" class="btn-outline" id="btn-export-html" onclick="exportSingleFileHtml()">匯出單一 HTML ↓</button>
           <button type="button" class="btn-outline" id="btn-print" onclick="window.print()">列印 / 存檔</button>
         </div>
       </div>
@@ -1601,10 +1763,10 @@
             </div>
             <div class="mascot-pair" aria-label="Daily Flow Mascot Marks">
               <span class="mascot-tile">
-                <img src="/assets/images/dailyflow-mascot-outline.jpeg" alt="Daily Flow Outlined Mascot" referrerpolicy="no-referrer" />
+                <img src="/assets/images/ring-face.svg" alt="Daily Flow Ring Face Mascot" referrerpolicy="no-referrer" />
               </span>
               <span class="mascot-tile">
-                <img src="/assets/images/dailyflow-mascot-solid.jpg" alt="Daily Flow Solid Mascot" referrerpolicy="no-referrer" />
+                <img src="/assets/images/blob.svg" alt="Daily Flow Blob Mascot" referrerpolicy="no-referrer" />
               </span>
             </div>
           </div>
@@ -1636,53 +1798,117 @@
           </figcaption>
         </figure>
 
-        <!-- A1 HOLISTIC IMAGE + 15s 3D MOTION / HEYFRAME / TEARDOWN DIORAMA -->
-        <section class="a1-holistic-block" aria-label="A1 Holistic Transition Diorama and Motion Stage">
+        <!-- A1 HOLISTIC PHOTO MOTION + SVG KNOCKOUT LAYERS / TEARDOWN -->
+        <section class="a1-holistic-block" aria-label="A1 Holistic Recovery Photo Motion and SVG Layers">
           <div class="a1-holistic-head">
             <div>
               <div class="meta-line font-mono-num" id="holistic-kicker">
-                HOLISTIC RECOVERY DIORAMA · DOLLY-IN 病床 → PAN LEFT 橋 → ORBIT 曬太陽
+                HOLISTIC RECOVERY STORYBOARD · 從醫療依賴過渡至自主抗炎
               </div>
               <h3 class="font-editorial" style="margin: 2px 0 0; font-size: 20px" id="holistic-title">
-                停滯。覺醒。重生。— 醫療依賴到自主抗炎微縮動線與透視拆解
+                停滯。覺醒。重生。— 實景相片運鏡與動態圖層拆解
               </h3>
             </div>
             <div class="map-controls no-print">
-              <button type="button" class="map-ctrl-btn active" id="a1-view-motion" onclick="setA1StageMode('motion')">15s 3D 動線舞台</button>
-              <button type="button" class="map-ctrl-btn" id="a1-view-image" onclick="setA1StageMode('image')">16:9 微縮概念全圖</button>
               <button type="button" class="map-ctrl-btn" id="a1-btn-teardown">透視拆解 (Teardown)</button>
             </div>
           </div>
 
-          <div id="a1-holistic-image-wrap" class="a1-holistic-hero hidden">
-            <img
-              src="/assets/images/holistic-diorama-hero.jpg"
-              alt="冷灰醫療靜止環境經真食物與陽光金橋過渡至綠意戶外公園的 16:9 微縮全景圖"
-              referrerpolicy="no-referrer"
-            />
-            <div class="a1-holistic-scrim">
-              <div class="font-mono-num" style="font-size: 11.5px; color: rgba(244, 242, 237, 0.85); margin-bottom: 6px" id="holistic-img-kicker">
-                A1 HOLISTIC VISUAL · 從早間病床靜止 ➔ 黃昏戶外日照再生
-              </div>
-              <div class="font-editorial" style="font-size: clamp(1.75rem, 3.4vw, 2.75rem); font-weight: 700; color: #ffffff; line-height: 1.15" id="holistic-slogan">
-                停滯。覺醒。重生。
-              </div>
-            </div>
-          </div>
+          <div id="a1-photo-stage" class="a1-photo-stage">
+            <div id="a1-photo-camera-rig" class="a1-photo-camera-rig">
+              <img
+                id="a1-photo-hero-img"
+                class="a1-photo-hero-img"
+                src="/assets/images/holistic-diorama-hero.jpg"
+                alt="從早間病房靜臥跨越真食物與陽光金橋抵達黃昏戶外日照公園的動態實景畫面"
+                referrerpolicy="no-referrer"
+              />
+              <!-- SVG Knockout Cutout & Lighting Overlay locked to Photo Coordinates -->
+              <svg id="a1-svg-overlay" class="a1-svg-overlay" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <radialGradient id="a1-bed-glow" cx="27%" cy="50%" r="22%">
+                    <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.34" />
+                    <stop offset="100%" stop-color="#1e293b" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="a1-bridge-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.05" />
+                    <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.88" />
+                    <stop offset="100%" stop-color="#fde68a" stop-opacity="0.15" />
+                  </linearGradient>
+                  <radialGradient id="a1-sun-glow" cx="76%" cy="32%" r="36%">
+                    <stop offset="0%" stop-color="#fb923c" stop-opacity="0.58" />
+                    <stop offset="48%" stop-color="#f59e0b" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#7c2d12" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
 
-          <div id="a1-motion-stage" class="a1-motion-stage">
-            <div id="a1-diorama-canvas" class="a1-motion-canvas" aria-label="A1 Three.js Holistic Motion Stage"></div>
+                <!-- Zone A Cool Morning Aura -->
+                <g id="a1-layer-morning" style="mix-blend-mode: screen; opacity: 0.9">
+                  <rect x="0" y="0" width="1600" height="900" fill="url(#a1-bed-glow)" />
+                  <ellipse cx="420" cy="445" rx="140" ry="86" fill="none" stroke="#93c5fd" stroke-width="2" stroke-dasharray="8 8" opacity="0.55" />
+                </g>
+
+                <!-- Zone B Golden Whole-Food Bridge Particles & Stream -->
+                <g id="a1-layer-bridge" style="mix-blend-mode: screen; opacity: 0.4">
+                  <path id="a1-bridge-path" d="M 520 620 C 660 560, 760 400, 1085 360" fill="none" stroke="url(#a1-bridge-grad)" stroke-width="10" stroke-linecap="round" />
+                  <circle r="8" fill="#fde68a">
+                    <animateMotion dur="3.4s" repeatCount="indefinite" path="M 520 620 C 660 560, 760 400, 1085 360" />
+                  </circle>
+                  <circle r="5.5" fill="#fb923c" opacity="0.85">
+                    <animateMotion dur="3.4s" begin="1.4s" repeatCount="indefinite" path="M 520 620 C 660 560, 760 400, 1085 360" />
+                  </circle>
+                </g>
+
+                <!-- Zone C Dusk Sunbeams & Vitality Halo -->
+                <g id="a1-layer-dusk" style="mix-blend-mode: screen; opacity: 0.2">
+                  <rect x="0" y="0" width="1600" height="900" fill="url(#a1-sun-glow)" />
+                  <polygon points="1380,60 1030,420 1185,480" fill="#fbbf24" opacity="0.16" />
+                  <polygon points="1450,140 1120,450 1290,515" fill="#fb923c" opacity="0.14" />
+                  <circle cx="1165" cy="405" r="78" fill="none" stroke="#fde68a" stroke-width="2.5" stroke-dasharray="10 8" opacity="0.72">
+                    <animateTransform attributeName="transform" type="rotate" from="0 1165 405" to="360 1165 405" dur="14s" repeatCount="indefinite" />
+                  </circle>
+                </g>
+
+                <!-- Teardown Cutout Wireframe Overlay (Toggled by Teardown Button) -->
+                <g class="a1-teardown-layer">
+                  <polygon points="165,305 685,180 735,485 485,635 165,505" fill="rgba(147,197,253,0.12)" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="10 6" />
+                  <rect x="210" y="210" width="210" height="34" rx="5" fill="rgba(15,23,42,0.86)" stroke="#94a3b8" stroke-width="1.5" />
+                  <text x="315" y="232" text-anchor="middle" fill="#f8fafc" font-family="'IBM Plex Mono', monospace" font-size="15" font-weight="600">ZONE A · 停滯病床區</text>
+
+                  <path d="M 495 620 Q 795 365 1105 348 L 1145 412 Q 830 430 560 658 Z" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="8 6" />
+                  <rect x="695" y="295" width="220" height="34" rx="5" fill="rgba(15,23,42,0.86)" stroke="#fbbf24" stroke-width="1.5" />
+                  <text x="805" y="317" text-anchor="middle" fill="#fef3c7" font-family="'IBM Plex Mono', monospace" font-size="15" font-weight="600">ZONE B · 真食物金橋</text>
+
+                  <polygon points="885,495 1425,295 1465,485 1110,635 885,595" fill="rgba(74,222,128,0.14)" stroke="#86efac" stroke-width="2.5" stroke-dasharray="10 6" />
+                  <rect x="1155" y="205" width="230" height="34" rx="5" fill="rgba(15,23,42,0.86)" stroke="#86efac" stroke-width="1.5" />
+                  <text x="1270" y="227" text-anchor="middle" fill="#dcfce7" font-family="'IBM Plex Mono', monospace" font-size="15" font-weight="600">ZONE C · 日照公園再生</text>
+                </g>
+              </svg>
+            </div>
+
+            <div id="a1-photo-lighting" class="a1-photo-lighting"></div>
+            <div class="a1-photo-vignette"></div>
+
             <div class="a1-motion-hud-top font-mono-num" aria-live="polite">
-              <span id="a1-hud-move">DOLLY-IN 病床（早）</span>
+              <span id="a1-hud-move">早間病床：靜止停滯</span>
               <span>·</span>
               <span id="a1-hud-time">00.0s / 15.0s</span>
+            </div>
+
+            <div class="a1-holistic-scrim">
+              <div class="font-mono-num" style="font-size: 11.5px; color: rgba(244, 242, 237, 0.85); margin-bottom: 4px" id="holistic-img-kicker">
+                A1 HOLISTIC STORYBOARD · 從早間病床靜止 ➔ 黃昏戶外日照再生
+              </div>
+              <div class="font-editorial" style="font-size: clamp(1.55rem, 3vw, 2.35rem); font-weight: 700; color: #ffffff; line-height: 1.15" id="holistic-slogan">
+                停滯。覺醒。重生。
+              </div>
             </div>
           </div>
 
           <div class="a1-motion-controls no-print">
             <div class="a1-motion-scrubber-row">
               <button type="button" class="map-ctrl-btn active" id="a1-btn-play">⏸ 暫停</button>
-              <input type="range" min="0" max="15" step="0.02" value="0" id="a1-scrubber" class="a1-motion-range" aria-label="A1 3D 動線時間軸" />
+              <input type="range" min="0" max="15" step="0.02" value="0" id="a1-scrubber" class="a1-motion-range" aria-label="A1 實景運鏡時間軸" />
               <span class="font-mono-num" id="a1-time-readout" style="font-size: 12px; min-width: 84px; text-align: right">00.0 / 15.0s</span>
             </div>
             <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center">
@@ -1691,27 +1917,27 @@
               </span>
               <div style="display: flex; gap: 6px; flex-wrap: wrap">
                 <button type="button" class="map-ctrl-btn active" id="a1-btn-autotour">自動運鏡：開</button>
-                <button type="button" class="map-ctrl-btn" id="a1-btn-overview">3/4 全景</button>
+                <button type="button" class="map-ctrl-btn" id="a1-btn-overview">全景預覽</button>
               </div>
             </div>
           </div>
 
           <div class="heyframe-strip no-print" id="a1-heyframe-strip">
             <button type="button" class="heyframe-btn is-active" data-a1-act="0">
-              <div class="heyframe-meta font-mono-num">FRAME 01 · DOLLY-IN 病床 · 0.0–4.5s</div>
-              <div style="font-weight: 700; font-size: 13.5px" id="hf-t-0">早病床推進：停滯靜臥</div>
+              <div class="heyframe-meta font-mono-num" id="hf-m-0">ACT 01 · 早間病房 · 0.0–4.5s</div>
+              <div style="font-weight: 700; font-size: 13.5px" id="hf-t-0">停滯靜臥：病床近景推進</div>
             </button>
             <button type="button" class="heyframe-btn" data-a1-act="1">
-              <div class="heyframe-meta font-mono-num">FRAME 02 · PAN LEFT 橋 · 4.5–9.8s</div>
-              <div style="font-weight: 700; font-size: 13.5px" id="hf-t-1">左搖橫掃：真食物金橋</div>
+              <div class="heyframe-meta font-mono-num" id="hf-m-1">ACT 02 · 午後金橋 · 4.5–9.8s</div>
+              <div style="font-weight: 700; font-size: 13.5px" id="hf-t-1">覺醒過渡：橫掃真食物河流</div>
             </button>
             <button type="button" class="heyframe-btn" data-a1-act="2">
-              <div class="heyframe-meta font-mono-num">FRAME 03 · ORBIT 曬太陽 · 9.8–12.6s</div>
-              <div style="font-weight: 700; font-size: 13.5px" id="hf-t-2">環繞公園：黃昏曬太陽</div>
+              <div class="heyframe-meta font-mono-num" id="hf-m-2">ACT 03 · 黃昏公園 · 9.8–12.6s</div>
+              <div style="font-weight: 700; font-size: 13.5px" id="hf-t-2">動態日照：步入綠意曬太陽</div>
             </button>
             <button type="button" class="heyframe-btn" data-a1-act="3">
-              <div class="heyframe-meta font-mono-num">FRAME 04 · ORBIT 核心 · 12.6–15.0s</div>
-              <div style="font-weight: 700; font-size: 13.5px" id="hf-t-3">完整身體：黃昏活力再生</div>
+              <div class="heyframe-meta font-mono-num" id="hf-m-3">ACT 04 · 活力核心 · 12.6–15.0s</div>
+              <div style="font-weight: 700; font-size: 13.5px" id="hf-t-3">完整身體：黃昏全景再生</div>
             </button>
           </div>
         </section>
@@ -1725,7 +1951,13 @@
               深入拆解開刀腸沾黏與胃腸失能、放療纖維化瘻管、冬至氣溫下降後微循環及修復失靈三大死亡連鎖，與「保留完整身體、半年後繼續正常生活旅行」實踐路線及張忠謀結語。
             </p>
           </div>
-          <a href="/prem28.html" class="btn-solid" id="handoff-btn">開啟 PREM 28 完整武器庫 →</a>
+          <a
+            href="https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=PREM_28"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-solid"
+            id="handoff-btn"
+          >開啟 PREM 28 完整武器庫 →</a>
         </aside>
       </section>
 
@@ -1768,110 +2000,17 @@
         </div>
       </section>
 
-      <!-- SECTION B1: LOCAL PROVISIONS 3D/2D MAP + B1-1 (12大戰術輪播) & B1-2 (早前 A1 實彈完整檔案 #1-#17) + SIDEBAR -->
+      <!-- SECTION B1: B1-1 (12大戰術輪播) & B1-2 (早前 A1 實彈完整檔案 #1-#17) + MERGED COLLAPSIBLE HUB BELOW FORMULA -->
       <section id="sec-b1" class="section-block">
         <div class="section-head">
           <div>
             <div class="meta-line font-mono-num" id="b1-kicker">SECTION B1 · 戰術輪播 × 早前 A1 實彈完整檔案 (#1–#17)</div>
             <h2 class="font-editorial" id="b1-title">B1：12 大抗炎戰術與歷代 A1 完整檔案 (#1–#17)</h2>
-            <p class="section-sub" id="b1-sub">每日輪換執行減法修復，整合香港 × 台灣小店抗炎採購 3D/2D 地圖，並完整收錄第 1 至第 17 日 A1 精華存檔。</p>
-          </div>
-        </div>
-
-        <!-- LOCAL PROVISIONS 3D & 2D Animated Route Plan -->
-        <div id="local-provisions-theater" class="map-theater">
-          <div class="map-theater-head">
-            <div>
-              <div class="meta-line font-mono-num">LOCAL PROVISIONS · HK + TAIWAN SOURCING STUDIO</div>
-              <h3 class="font-editorial" id="map-title">香港 × 台灣 小店抗炎採購 3D/2D 實戰地圖</h3>
-            </div>
-            <div class="map-controls no-print">
-              <button type="button" class="map-ctrl-btn active" data-map-view="3d" id="btn-map-3d">UE5 3D 地形圖</button>
-              <button type="button" class="map-ctrl-btn" data-map-view="2d" id="btn-map-2d">2D 動態路線圖</button>
-              <button type="button" class="map-ctrl-btn" data-map-preset="overview" id="btn-map-all">港台全景</button>
-              <button type="button" class="map-ctrl-btn" data-map-preset="hk" id="btn-map-hk">香港採購區</button>
-              <button type="button" class="map-ctrl-btn" data-map-preset="tw" id="btn-map-tw">台灣產區</button>
-            </div>
-          </div>
-
-          <div class="map-viewport">
-            <div id="provisions-3d-canvas-wrap" class="map-stage-3d" aria-label="Three.js Unreal Engine 5 style HK and Taiwan provisions 3D map"></div>
-
-            <div id="provisions-2d-plan" class="map-stage-2d hidden" aria-label="2D Animated Hong Kong and Taiwan Provisions Schematic">
-              <svg viewBox="0 0 960 400" role="img" aria-label="香港與台灣抗炎採購 2D 動態路線圖">
-                <defs>
-                  <pattern id="plan-grid-2d" width="32" height="32" patternUnits="userSpaceOnUse">
-                    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e4e4df" stroke-width="1" />
-                  </pattern>
-                </defs>
-                <rect x="0" y="0" width="960" height="400" fill="#fafafa" stroke="#1c1c1c" stroke-width="1.5" rx="8" />
-                <rect x="0" y="0" width="960" height="400" fill="url(#plan-grid-2d)" />
-
-                <!-- Hong Kong Region Footprint -->
-                <g>
-                  <polygon points="95,190 250,175 290,235 235,280 120,265" fill="#18181b" stroke="#111111" stroke-width="2" />
-                  <polygon points="150,290 230,282 245,315 170,322" fill="#27272a" stroke="#111111" stroke-width="1.5" />
-                  <text x="110" y="155" fill="#111111" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700">HONG KONG · 採購核心區</text>
-                </g>
-
-                <!-- Taiwan Region Footprint -->
-                <g>
-                  <polygon points="685,115 745,105 805,180 795,295 740,340 685,290 660,195" fill="#18181b" stroke="#111111" stroke-width="2" />
-                  <polygon points="718,145 752,152 758,275 724,285 706,210" fill="#3f3f46" />
-                  <text x="652" y="88" fill="#111111" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700">TAIWAN · 南投 / 阿里山產區</text>
-                </g>
-
-                <!-- Animated Cross-Strait Supply Curve -->
-                <path d="M 245,235 Q 485,68 725,212" fill="none" stroke="#d4d4cf" stroke-width="3" />
-                <path d="M 245,235 Q 485,68 725,212" fill="none" stroke="#b45309" stroke-width="3" class="route-flow" />
-                <circle r="6" fill="#f59e0b" stroke="#111111" stroke-width="1.5">
-                  <animateMotion dur="4.2s" repeatCount="indefinite" path="M 245,235 Q 485,68 725,212" />
-                </circle>
-
-                <!-- Interactive Pin Markers -->
-                <g class="svg-pin" data-map-pin="hk-market">
-                  <circle cx="135" cy="222" r="10" fill="#15803d" stroke="#ffffff" stroke-width="2" />
-                  <text x="58" y="356" fill="#111111" font-family="'Plus Jakarta Sans', 'Noto Sans TC', sans-serif" font-size="11.5" font-weight="700">④ 香港街市原型菜籃</text>
-                </g>
-                <g class="svg-pin" data-map-pin="hk-highst">
-                  <circle cx="178" cy="302" r="10" fill="#c2410c" stroke="#ffffff" stroke-width="2" />
-                  <text x="200" y="362" fill="#111111" font-family="'Plus Jakarta Sans', 'Noto Sans TC', sans-serif" font-size="11.5" font-weight="700">① 西營盤高街 One Stop</text>
-                </g>
-                <g class="svg-pin" data-map-pin="hk-craft">
-                  <circle cx="205" cy="212" r="10" fill="#0f766e" stroke="#ffffff" stroke-width="2" />
-                  <text x="165" y="132" fill="#111111" font-family="'Plus Jakarta Sans', 'Noto Sans TC', sans-serif" font-size="11.5" font-weight="700">③ Kefir / DEAFBrew / EVOO</text>
-                </g>
-                <g class="svg-pin" data-map-pin="hk-kwuntong">
-                  <circle cx="248" cy="235" r="10" fill="#b45309" stroke="#ffffff" stroke-width="2" />
-                  <text x="275" y="255" fill="#111111" font-family="'Plus Jakarta Sans', 'Noto Sans TC', sans-serif" font-size="11.5" font-weight="700">② 觀塘 White Choice</text>
-                </g>
-                <g class="svg-pin" data-map-pin="tw-nantou">
-                  <circle cx="725" cy="212" r="11" fill="#991b1b" stroke="#ffffff" stroke-width="2" />
-                  <text x="640" y="370" fill="#111111" font-family="'Plus Jakarta Sans', 'Noto Sans TC', sans-serif" font-size="11.5" font-weight="700">⑤ 台灣南投阿里山 · 阿富油甘日記 &amp; 高硒茶</text>
-                </g>
-              </svg>
-            </div>
-          </div>
-
-          <div class="map-dock" id="map-dock">
-            <div class="map-dock-bar">
-              <span class="font-mono-num" style="font-size: 11.5px; color: var(--ink-muted)">
-                3DSCROLL ENGINE · 點選 3D 標記或下方小店即同步定位
-              </span>
-              <button type="button" class="map-ctrl-btn no-print" id="map-dock-toggle">▾ 收起控制列</button>
-            </div>
-            <div class="map-dock-body">
-              <div>
-                <div style="font-weight: 700; font-size: 14.5px" id="map-active-title">觀塘 · White Choice 天然選品辦館</div>
-                <div style="font-size: 12.5px; color: var(--ink-muted)" id="map-active-desc">特級初榨橄欖油、冷榨豬油、維他命 D、蠔湯鋅、阿里山高硒烏龍與乳清益生菌。</div>
-              </div>
-              <a href="https://white-choice.com" target="_blank" rel="noopener noreferrer" class="btn-outline" id="map-active-link">開啟地點 ↗</a>
-            </div>
+            <p class="section-sub" id="b1-sub">每日輪換執行減法修復，完整收錄第 1 至第 17 日 A1 精華存檔，並於公式下方整合港台 2D 採購地圖與日報選品索引。</p>
           </div>
         </div>
 
         <div class="b1-layout">
-          <!-- Left 2/3 Column -->
           <div>
             <!-- Deck Switcher Tabs -->
             <div class="b1-deck-tabs no-print">
@@ -2275,66 +2414,251 @@
                 細胞能量 = (草飼完熟牛肉頂級燃料 × 線粒體活性) - 工業種子油毒性
               </div>
             </div>
-          </div>
+            <!-- Merged Collapsible Hub Under MAGA Formula Band: 2D Provisions Route Map + Shop List + 15-Item Tiered Catalog -->
+            <div class="merged-hub is-open" id="provisions-index-hub">
+              <button
+                type="button"
+                class="merged-hub-head"
+                id="merged-hub-toggle"
+                onclick="toggleMergedHub()"
+                aria-expanded="true"
+              >
+                <div>
+                  <div class="meta-line font-mono-num" id="merged-hub-kicker" style="margin-bottom: 3px">
+                    LOCAL PROVISIONS × REAL FOOD INDEX · 2D 採購地圖 × 小店選點 × 15 項分類總庫
+                  </div>
+                  <div class="font-editorial" style="font-size: 18px; font-weight: 700" id="merged-hub-title">
+                    港台小店抗炎採購 2D 實戰地圖、選點清單與日報選品索引
+                  </div>
+                </div>
+                <span class="font-mono-num" style="font-size: 12px; font-weight: 600" id="merged-hub-caret">▾ 收起整區</span>
+              </button>
 
-          <!-- Right 1/3 Sidebar -->
-          <aside class="sidebar-stack">
-            <div class="surface-box">
-              <div class="meta-line font-mono-num" style="margin-bottom: 6px" id="shop-kicker">LOCAL PROVISIONS</div>
-              <h3 style="margin: 0 0 12px; font-size: 17px; border-bottom: 1px solid var(--line-strong); padding-bottom: 8px" id="shop-title">
-                小店抗炎採購地圖（港台實戰選點 · 點選即定位）
-              </h3>
-              <ul class="shop-list">
-                <li data-map-pin="hk-craft">
-                  <div class="shop-kicker font-mono-num">Kefir · 活性發酵</div>
-                  <div class="shop-name"><a href="https://greenfermentationlab.com/" target="_blank" rel="noopener noreferrer" class="link-quiet">Green Fermentation Lab 發酵乳酪 ↗</a></div>
-                  <div class="shop-desc">每日 2 茶匙配天然真酸種麵包 Sourdough，補充活性腸道好菌。</div>
-                </li>
-                <li data-map-pin="hk-kwuntong">
-                  <div class="shop-kicker font-mono-num">Kwun Tong · 觀塘</div>
-                  <div class="shop-name"><a href="https://white-choice.com" target="_blank" rel="noopener noreferrer" class="link-quiet">White Choice 天然選品辦館 ↗</a></div>
-                  <div class="shop-desc">特級初榨橄欖油 / 冷榨豬油 / 維他命 D / 蠔湯鋅 / 阿里山高硒烏龍 / 乳清蛋白益生菌（150 日減一半 CEA 實踐參考）。</div>
-                </li>
-                <li data-map-pin="hk-highst">
-                  <div class="shop-kicker font-mono-num">High Street · 西營盤高街</div>
-                  <div class="shop-name"><a href="https://instagram.com/onestop_foodsupply" target="_blank" rel="noopener noreferrer" class="link-quiet">One Stop Food Supply 凍肉 ↗</a></div>
-                  <div class="shop-desc">葡萄牙急凍沙甸魚 / 橄欖油浸罐頭沙甸魚 / 豬臉頰 Guanciale / 100% Grass-Finished 草飼完熟牛。</div>
-                </li>
-                <li data-map-pin="hk-craft">
-                  <div class="shop-kicker font-mono-num">EVOO Notes · 1–7 款筆記</div>
-                  <div class="shop-name">
-                    <a href="https://threads.com/ericwongkhk" target="_blank" rel="noopener noreferrer" class="link-quiet">@ericwongkhk ↗</a>
-                    <span style="color: var(--ink-muted)"> · </span>
-                    <a href="https://sites.google.com/view/magamap/realfoodmap/v2ericwong" target="_blank" rel="noopener noreferrer" class="link-quiet">EVOO 品油指南 ↗</a>
+              <div class="merged-hub-body">
+                <!-- 1. 2D Animated Route Map (No Three.js) -->
+                <details class="merged-drawer" id="merged-map-drawer" open>
+                  <summary>
+                    <div>
+                      <div class="meta-line font-mono-num" style="margin-bottom: 2px">
+                        LOCAL PROVISIONS · HK + TAIWAN SOURCING STUDIO
+                      </div>
+                      <strong id="map-title" style="font-size: 15px">香港 × 台灣 小店抗炎採購 2D 動態路線圖</strong>
+                    </div>
+                    <span class="merged-drawer-caret font-mono-num" style="font-size: 12px; font-weight: 600"></span>
+                  </summary>
+                  <div class="merged-drawer-body">
+                    <div class="map-theater">
+                      <div class="map-stage-2d">
+                        <svg
+                          id="provisions-2d-plan"
+                          viewBox="0 0 920 340"
+                          role="img"
+                          aria-label="Hong Kong and Taiwan Real Food Provisions 2D Route Map"
+                        >
+                          <defs>
+                            <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+                              <stop offset="0%" stop-color="#f7f7f4" />
+                              <stop offset="100%" stop-color="#ecebe3" />
+                            </linearGradient>
+                            <marker id="routeArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                              <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309" />
+                            </marker>
+                          </defs>
+                          <rect x="0" y="0" width="920" height="340" rx="10" fill="url(#seaGrad)" stroke="#d6d3cb" />
+                          <!-- Subtle architectural coordinate grid -->
+                          <g stroke="#e4e2da" stroke-width="1">
+                            <line x1="180" y1="0" x2="180" y2="340" />
+                            <line x1="360" y1="0" x2="360" y2="340" />
+                            <line x1="540" y1="0" x2="540" y2="340" />
+                            <line x1="720" y1="0" x2="720" y2="340" />
+                            <line x1="0" y1="115" x2="920" y2="115" />
+                            <line x1="0" y1="225" x2="920" y2="225" />
+                          </g>
+
+                          <!-- Region Outlines: Hong Kong (Left) & Taiwan (Right) -->
+                          <path d="M52 246 C82 184 140 162 212 164 C282 166 364 134 432 166 C482 190 486 248 430 276 C355 304 220 302 128 292 C78 286 40 270 52 246 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" />
+                          <text x="68" y="42" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#525252">ZONE 01 · HONG KONG SOURCING CORRIDOR</text>
+
+                          <path d="M685 76 C735 50 806 60 834 108 C860 156 840 248 796 292 C754 316 704 282 686 226 C666 168 654 96 685 76 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" />
+                          <text x="626" y="42" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#525252">ZONE 02 · TAIWAN NATURAL FARM</text>
+
+                          <!-- Animated Sourcing Flow Routes -->
+                          <path d="M126 248 Q224 206 322 224" fill="none" stroke="#111111" stroke-width="1.5" stroke-opacity="0.25" />
+                          <path d="M126 248 Q224 206 322 224" class="route-flow" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#routeArrow)" />
+                          <path d="M322 224 Q370 176 410 198" fill="none" stroke="#111111" stroke-width="1.5" stroke-opacity="0.25" />
+                          <path d="M322 224 Q370 176 410 198" class="route-flow" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#routeArrow)" />
+                          <path d="M322 224 Q245 142 204 128" class="route-flow" fill="none" stroke="#0f766e" stroke-width="2" />
+                          <path d="M410 198 C518 118 618 122 752 178" fill="none" stroke="#111111" stroke-width="1.5" stroke-opacity="0.2" />
+                          <path d="M410 198 C518 118 618 122 752 178" class="route-flow" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#routeArrow)" />
+
+                          <!-- Interactive 2D Pins -->
+                          <g class="svg-pin" data-map-pin="hk-highst" transform="translate(126, 248)">
+                            <circle r="11" fill="#ffffff" stroke="#111111" stroke-width="2" />
+                            <circle r="4.5" fill="#b45309" />
+                            <text x="0" y="-18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">西營盤高街 One Stop</text>
+                            <text x="0" y="25" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#525252">Grass-Finished / Sardine</text>
+                          </g>
+
+                          <g class="svg-pin active" data-map-pin="hk-kwuntong" transform="translate(322, 224)">
+                            <circle r="12" fill="#ffffff" stroke="#111111" stroke-width="2.5" />
+                            <circle r="5" fill="#b45309" />
+                            <text x="0" y="-19" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">觀塘 White Choice</text>
+                            <text x="0" y="27" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#525252">EVOO / Zinc / Oolong</text>
+                          </g>
+
+                          <g class="svg-pin" data-map-pin="hk-craft" transform="translate(410, 198)">
+                            <circle r="11" fill="#ffffff" stroke="#111111" stroke-width="2" />
+                            <circle r="4.5" fill="#0f766e" />
+                            <text x="0" y="-18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">手工發酵 Kefir / DEAFBrew</text>
+                            <text x="0" y="25" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#525252">Live Probiotics / EVOO Notes</text>
+                          </g>
+
+                          <g class="svg-pin" data-map-pin="hk-market" transform="translate(204, 128)">
+                            <circle r="10" fill="#ffffff" stroke="#111111" stroke-width="2" />
+                            <circle r="4" fill="#15803d" />
+                            <text x="0" y="-16" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">本地街市原型食材</text>
+                            <text x="0" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#525252">Ginger / Coriander / Brassicas</text>
+                          </g>
+
+                          <g class="svg-pin" data-map-pin="tw-nantou" transform="translate(752, 178)">
+                            <circle r="12" fill="#ffffff" stroke="#111111" stroke-width="2" />
+                            <circle r="5" fill="#b45309" />
+                            <text x="0" y="-19" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">台灣南投／阿里山</text>
+                            <text x="0" y="26" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#525252">Amla / High-Se Oolong</text>
+                          </g>
+                        </svg>
+                      </div>
+
+                      <div class="map-dock" id="map-dock">
+                        <div class="map-dock-bar">
+                          <span class="font-mono-num" style="font-size: 11px; color: var(--ink-muted)" id="map-dock-hint">
+                            2D ROUTE MAP · 點選路線標記或展開小店清單同步定位
+                          </span>
+                          <button type="button" class="map-ctrl-btn" id="map-dock-toggle">▾ 收起詳細定位</button>
+                        </div>
+                        <div class="map-dock-body">
+                          <div>
+                            <div style="font-weight: 700; font-size: 15px" id="map-active-title">觀塘 · White Choice 天然選品辦館</div>
+                            <div style="font-size: 13px; color: var(--ink-muted); margin-top: 2px" id="map-active-desc">
+                              特級初榨橄欖油 / 冷榨豬油 / 維他命 D / 蠔湯鋅 / 阿里山高硒烏龍與乳清蛋白益生菌。
+                            </div>
+                          </div>
+                          <a href="https://white-choice.com" target="_blank" rel="noopener noreferrer" class="btn-solid" id="map-active-link">
+                            開啟地點 ↗
+                          </a>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <div class="shop-desc">特級初榨橄欖油實戰拆解，涵蓋加達湖 Casaliva 與普利亞 PDO 等認證產區。</div>
-                </li>
-                <li data-map-pin="hk-craft">
-                  <div class="shop-kicker font-mono-num">Respect Spirit · 精品咖啡</div>
-                  <div class="shop-name">
-                    <a href="https://instagram.com/zita-barista" target="_blank" rel="noopener noreferrer" class="link-quiet">DEAFBrew @zita-barista ↗</a>
-                    <span style="color: var(--ink-muted)"> · </span>
-                    <a href="https://forbrew.magasite.workers.dev/c/team-1" target="_blank" rel="noopener noreferrer" class="link-quiet">非真實 ORDER ↗</a>
+                </details>
+
+                <!-- 2. Local Provisions Shop List (7 Verified Spots, Syncs to 2D Map) -->
+                <details class="merged-drawer" id="merged-shops-drawer">
+                  <summary>
+                    <div>
+                      <div class="meta-line font-mono-num" id="shop-kicker" style="margin-bottom: 2px">
+                        LOCAL PROVISIONS · 7 個實戰選點
+                      </div>
+                      <strong id="shop-title" style="font-size: 15px">小店抗炎採購地圖（港台實戰選點 · 點選即定位）</strong>
+                    </div>
+                    <span class="merged-drawer-caret font-mono-num" style="font-size: 12px; font-weight: 600"></span>
+                  </summary>
+                  <div class="merged-drawer-body">
+                    <ul class="shop-list">
+                      <li data-map-pin="hk-craft">
+                        <div class="shop-kicker font-mono-num">Kefir · 活性發酵</div>
+                        <div class="shop-name"><a href="https://greenfermentationlab.com/" target="_blank" rel="noopener noreferrer" class="link-quiet">Green Fermentation Lab 發酵乳酪 ↗</a></div>
+                        <div class="shop-desc">每日 2 茶匙配天然真酸種麵包 Sourdough，補充活性腸道好菌。</div>
+                      </li>
+                      <li data-map-pin="hk-kwuntong" class="active">
+                        <div class="shop-kicker font-mono-num">Kwun Tong · 觀塘</div>
+                        <div class="shop-name"><a href="https://white-choice.com" target="_blank" rel="noopener noreferrer" class="link-quiet">White Choice 天然選品辦館 ↗</a></div>
+                        <div class="shop-desc">特級初榨橄欖油 / 冷榨豬油 / 維他命 D / 蠔湯鋅 / 阿里山高硒烏龍 / 乳清蛋白益生菌（150 日減一半 CEA 實踐參考）。</div>
+                      </li>
+                      <li data-map-pin="hk-highst">
+                        <div class="shop-kicker font-mono-num">High Street · 西營盤高街</div>
+                        <div class="shop-name"><a href="https://instagram.com/onestop_foodsupply" target="_blank" rel="noopener noreferrer" class="link-quiet">One Stop Food Supply 凍肉 ↗</a></div>
+                        <div class="shop-desc">葡萄牙急凍沙甸魚 / 橄欖油浸罐頭沙甸魚 / 豬臉頰 Guanciale / 100% Grass-Finished 草飼完熟牛。</div>
+                      </li>
+                      <li data-map-pin="hk-craft">
+                        <div class="shop-kicker font-mono-num">EVOO Notes · 1–7 款筆記</div>
+                        <div class="shop-name">
+                          <a href="https://threads.com/ericwongkhk" target="_blank" rel="noopener noreferrer" class="link-quiet">@ericwongkhk ↗</a>
+                          <span style="color: var(--ink-muted)"> · </span>
+                          <a href="https://sites.google.com/view/magamap/realfoodmap/v2ericwong" target="_blank" rel="noopener noreferrer" class="link-quiet">EVOO 品油指南 ↗</a>
+                        </div>
+                        <div class="shop-desc">特級初榨橄欖油實戰拆解，涵蓋加達湖 Casaliva 與普利亞 PDO 等認證產區。</div>
+                      </li>
+                      <li data-map-pin="hk-craft">
+                        <div class="shop-kicker font-mono-num">Respect Spirit · 精品咖啡</div>
+                        <div class="shop-name">
+                          <a href="https://instagram.com/zita-barista" target="_blank" rel="noopener noreferrer" class="link-quiet">DEAFBrew @zita-barista ↗</a>
+                          <span style="color: var(--ink-muted)"> · </span>
+                          <a href="https://forbrew.magasite.workers.dev/c/team-1" target="_blank" rel="noopener noreferrer" class="link-quiet">非真實 ORDER ↗</a>
+                        </div>
+                        <div class="shop-desc">連結客人與聽障咖啡師 Brewer 嘅共融點單互動體驗。</div>
+                      </li>
+                      <li data-map-pin="tw-nantou">
+                        <div class="shop-kicker font-mono-num">台灣自然農法 · 南投 / 阿里山</div>
+                        <div class="shop-name">
+                          <a href="https://www.threads.com/@xushengfu" target="_blank" rel="noopener noreferrer" class="link-quiet">阿富的油甘日記 ↗</a>
+                          <span style="color: var(--ink-muted)"> · </span>
+                          <a href="https://everydayamla.com.tw/page/blog" target="_blank" rel="noopener noreferrer" class="link-quiet">油甘粉選購 4 要點 ↗</a>
+                        </div>
+                        <div class="shop-desc">台灣自然農法種植油甘果與天然發酵油甘酵素紀錄。</div>
+                      </li>
+                      <li data-map-pin="hk-market">
+                        <div class="shop-kicker font-mono-num">本地街市 · 原型食材</div>
+                        <div class="shop-name">有機原材常備清單</div>
+                        <div class="shop-desc">生薑與老薑、連根芫茜、白蘿蔔、西蘭花／椰菜花、西芹、藍莓、紅石榴與無鹽南瓜籽（Pumpkin Seeds）。</div>
+                      </li>
+                    </ul>
                   </div>
-                  <div class="shop-desc">連結客人與聽障咖啡師 Brewer 嘅共融點單互動體驗。</div>
-                </li>
-                <li data-map-pin="tw-nantou">
-                  <div class="shop-kicker font-mono-num">台灣自然農法 · 南投 / 阿里山</div>
-                  <div class="shop-name">
-                    <a href="https://www.threads.com/@xushengfu" target="_blank" rel="noopener noreferrer" class="link-quiet">阿富的油甘日記 ↗</a>
-                    <span style="color: var(--ink-muted)"> · </span>
-                    <a href="https://everydayamla.com.tw/page/blog" target="_blank" rel="noopener noreferrer" class="link-quiet">油甘粉選購 4 要點 ↗</a>
+                </details>
+
+                <!-- 3. Daily Flow Editions & Real Food Index (15 Compact Tiered Collapsible Flashcards) -->
+                <details class="merged-drawer" id="merged-catalog-drawer">
+                  <summary>
+                    <div>
+                      <div class="meta-line font-mono-num" id="cat-eyebrow" style="margin-bottom: 2px">
+                        DAILY FLOW EDITIONS &amp; REAL FOOD INDEX · 15 項分層整理
+                      </div>
+                      <strong id="cat-heading" style="font-size: 15px">日報專題 · 真食物選品 · 實測指南</strong>
+                    </div>
+                    <span class="merged-drawer-caret font-mono-num" style="font-size: 12px; font-weight: 600"></span>
+                  </summary>
+                  <div class="merged-drawer-body">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px">
+                      <span id="cat-sub" style="font-size: 12.5px; color: var(--ink-muted)">
+                        精簡圖卡分四層收起，點擊各層即可展開；支援即時關鍵字過濾。
+                      </span>
+                      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+                        <input
+                          type="search"
+                          id="search-input"
+                          class="search-box"
+                          placeholder="搜尋選品、日報或關鍵字..."
+                          oninput="renderCatalog()"
+                        />
+                        <button type="button" class="filter-btn" id="btn-cat-expand-all" onclick="toggleAllCatTiers(true)">全部展開</button>
+                        <button type="button" class="filter-btn" id="btn-cat-collapse-all" onclick="toggleAllCatTiers(false)">全部收起</button>
+                      </div>
+                    </div>
+
+                    <div class="filter-row" id="cat-tabs">
+                      <button type="button" class="filter-btn active" data-cat="all" id="cat-all" onclick="setCat('all')">全部 (15)</button>
+                      <button type="button" class="filter-btn" data-cat="dailyflow" id="cat-df" onclick="setCat('dailyflow')">日報 (2)</button>
+                      <button type="button" class="filter-btn" data-cat="provisions" id="cat-prov" onclick="setCat('provisions')">真食物選品 (4)</button>
+                      <button type="button" class="filter-btn" data-cat="guides" id="cat-guides" onclick="setCat('guides')">實測指南 (4)</button>
+                      <button type="button" class="filter-btn" data-cat="community" id="cat-comm" onclick="setCat('community')">社群與支持 (5)</button>
+                    </div>
+
+                    <div class="cat-tier-list" id="catalog-grid"></div>
                   </div>
-                  <div class="shop-desc">台灣自然農法種植油甘果與天然發酵油甘酵素紀錄。</div>
-                </li>
-                <li data-map-pin="hk-market">
-                  <div class="shop-kicker font-mono-num">本地街市 · 原型食材</div>
-                  <div class="shop-name">有機原材常備清單</div>
-                  <div class="shop-desc">生薑與老薑、連根芫茜、白蘿蔔、西蘭花／椰菜花、西芹、藍莓、紅石榴與無鹽南瓜籽（Pumpkin Seeds）。</div>
-                </li>
-              </ul>
+                </details>
+              </div>
             </div>
-          </aside>
+          </div>
         </div>
       </section>
 
@@ -2376,36 +2700,8 @@
         </div>
       </section>
 
-      <!-- CATALOG: DAILY FLOW EDITIONS & REAL FOOD INDEX (Exact df17 Version + Updated df15 Link) -->
-      <section id="sec-resources" class="section-block">
-        <div class="section-head">
-          <div>
-            <div class="meta-line font-mono-num" id="cat-eyebrow">DAILY FLOW EDITIONS &amp; REAL FOOD INDEX</div>
-            <h2 class="font-editorial" id="cat-heading">日報專題 · 真食物選品 · 實測指南</h2>
-            <p class="section-sub" id="cat-sub">完整保留 Daily Flow Index 與真食物選品超連結分類整理，支援即時關鍵字過濾。</p>
-          </div>
-          <input
-            type="search"
-            id="search-input"
-            class="search-box"
-            placeholder="搜尋選品、日報或關鍵字..."
-            oninput="renderCatalog()"
-          />
-        </div>
-
-        <div class="filter-row no-print" id="cat-tabs">
-          <button type="button" class="filter-btn active" data-cat="all" onclick="setCat('all')" id="cat-all">全部 (15)</button>
-          <button type="button" class="filter-btn" data-cat="dailyflow" onclick="setCat('dailyflow')" id="cat-df">日報</button>
-          <button type="button" class="filter-btn" data-cat="provisions" onclick="setCat('provisions')" id="cat-prov">真食物選品 (4)</button>
-          <button type="button" class="filter-btn" data-cat="guides" onclick="setCat('guides')" id="cat-guides">實測指南</button>
-          <button type="button" class="filter-btn" data-cat="community" onclick="setCat('community')" id="cat-comm">社群與支持 (5)</button>
-        </div>
-
-        <div class="directory-grid" id="catalog-grid"></div>
-      </section>
-
-      <!-- HELP THE NEXT ONE (Buy 1 Give 1 with Both Uploaded Mascots) -->
-      <section id="help-next-box" class="section-block" style="border-top: 0; padding-top: 0">
+      <!-- HELP THE NEXT ONE (Buy 1 Give 1 with blob.svg & "?") -->
+      <section id="help-next-box" class="section-block">
         <div class="b1g1-box">
           <div class="b1g1-head">
             <div>
@@ -2420,7 +2716,7 @@
           <div class="b1g1-grid">
             <div class="b1g1-col">
               <span class="mascot-tile">
-                <img src="/assets/images/dailyflow-mascot-outline.jpeg" alt="You Buy Mascot" referrerpolicy="no-referrer" />
+                <img src="/assets/images/blob.svg" alt="You Buy Mascot Blob" referrerpolicy="no-referrer" />
               </span>
               <div class="font-editorial" style="font-size: 28px; font-weight: 700" id="b1g1-you">你 · YOU BUY</div>
               <p style="margin: 0; font-size: 13.5px; color: var(--ink-muted)" id="b1g1-you-desc">
@@ -2431,9 +2727,11 @@
             <div class="b1g1-arrow">→</div>
 
             <div class="b1g1-col b1g1-dark">
-              <span class="mascot-tile">
-                <img src="/assets/images/dailyflow-mascot-solid.jpg" alt="Next One Gets Mascot" referrerpolicy="no-referrer" />
-              </span>
+              <span
+                class="mascot-tile font-editorial"
+                style="font-size: 30px; font-weight: 700; color: #111111; background: #ffffff; border-color: #ffffff"
+                aria-label="Next One Mystery Question Mark"
+              >?</span>
               <div class="font-editorial" style="font-size: 28px; font-weight: 700" id="b1g1-next">下一位 · NEXT ONE GETS</div>
               <p style="margin: 0; font-size: 13.5px; color: #d4d4cf" id="b1g1-next-desc">
                 額外送出多一個專屬訪問權限，幫助正尋找康復出路嘅同行者踏出第一步，唔需額外收費。
@@ -2521,9 +2819,9 @@
       <div class="footer-inner">
         <div style="display: flex; align-items: center; gap: 12px">
           <img
-            src="/assets/images/dailyflow-mascot-solid.jpg"
-            alt="Daily Flow Solid Emblem"
-            style="width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line); object-fit: cover"
+            src="/assets/images/ring-face.svg"
+            alt="Daily Flow Ring Face Emblem"
+            style="width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line); background: #ffffff; object-fit: contain; padding: 2px"
             referrerpolicy="no-referrer"
           />
           <div>
@@ -2929,7 +3227,7 @@
           brandText: '抗炎日報 Daily Flow',
           navA1: '第18日 A1',
           navTongue: '舌密即時儀表板',
-          navB1: 'B1 戰術與港台地圖',
+          navB1: 'B1 戰術與舊A1',
           navCatalog: '日報與選品索引',
           navPrem: 'PREM 權限區',
           hubCta: '返回 MAGASite 主頁',
@@ -2937,19 +3235,19 @@
           issueLabel: 'DAILY FLOW · 第 18 日',
           editionLabel: '極簡實戰存檔版',
           dateLabel: '抗炎之路，每日都做',
-          btnExport: '匯出單一 HTML ↓',
           btnPrint: '列印 / 存檔',
           heroKicker: 'ISSUE 18 · 體制壓制與體質崩潰的現實拆解',
           heroTitle: '點解求「科學根據」反而求到失去翻盤本錢？',
           heroLead: '睇埋今次實戰筆記，講到底就係「體制壓制」同「體質崩潰」嘅真實現狀。真正有高勝率、唔傷元氣嘅修復方向，因為無龐大財團專利利潤推動，一早被邊緣化同打壓；反而破壞性最大、收費最貴嘅標準流水線，先會日日被包裝成唯一「有科學根據」嘅正途。',
           thesisLabel: 'CORE AUDIT',
           thesisText: '「踏入開刀、化療、放療流水線之前，好少人敢冷靜問一句真實勝率。一旦切走器官、打殘骨髓同腸道機能，冬至轉冷就係最後關口——唯有保留完整身體，先有本錢等半年後見真章。」',
-          holisticKicker: 'HOLISTIC RECOVERY DIORAMA · DOLLY-IN 病床 → PAN LEFT 橋 → ORBIT 曬太陽',
-          holisticTitle: '停滯。覺醒。重生。— 醫療依賴到自主抗炎微縮動線與透視拆解',
-          holisticImgKicker: 'A1 HOLISTIC VISUAL · 從早間病床靜止 ➔ 黃昏戶外日照再生',
+          holisticKicker: 'HOLISTIC RECOVERY STORYBOARD · 從醫療依賴過渡至自主抗炎',
+          holisticTitle: '停滯。覺醒。重生。— 實景相片運鏡與動態圖層拆解',
+          holisticImgKicker: 'A1 HOLISTIC STORYBOARD · 從早間病床靜止 ➔ 黃昏戶外日照再生',
           holisticSlogan: '停滯。覺醒。重生。',
           lightingNote: '光線漸變：冷色早間病房（低曝光防刺眼）→ 午後真食物橋樑 → 黃昏金橘日照長影',
-          hfTitles: ['早病床推進：停滯靜臥', '左搖橫掃：真食物金橋', '環繞公園：黃昏曬太陽', '完整身體：黃昏活力再生'],
+          hfMeta: ['ACT 01 · 早間病房 · 0.0–4.5s', 'ACT 02 · 午後金橋 · 4.5–9.8s', 'ACT 03 · 黃昏公園 · 9.8–12.6s', 'ACT 04 · 活力核心 · 12.6–15.0s'],
+          hfTitles: ['停滯靜臥：病床近景推進', '覺醒過渡：橫掃真食物河流', '動態日照：步入綠意曬太陽', '完整身體：黃昏全景再生'],
           matrixCards: [
             { idx: '01 / BLIND SPOT', title: '「有科學根據」嘅盲點', body: '大眾被洗腦到只認單一西醫流程，結果求「科學根據」求到送命。高勝率但無法壟斷利潤嘅自然修復方案，被直接邊緣化同打壓。' },
             { idx: '02 / PIPELINE', title: '醫療利益體系閉環', body: '開刀、化療、放療、標靶、免疫治療砌成完整商業流水線。踏入去之後，病人家屬只會被「抗戰」情緒綁架，無空間冷靜質疑真實勝率。' },
@@ -2958,15 +3256,19 @@
           handoffTitle: 'PREM 28 高密度戰略武器庫：生理代價、冬至防線與保命承諾',
           handoffDesc: '深入拆解開刀腸沾黏與胃腸失能、放療纖維化瘻管、冬至氣溫下降後微循環及修復失靈三大死亡連鎖，與「保留完整身體、半年後繼續正常生活旅行」實踐路線及張忠謀結語。',
           handoffBtn: '開啟 PREM 28 完整武器庫 →',
-          handoffHref: '/prem28.html',
+          handoffHref: 'https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=PREM_28',
           tongueKicker: 'FREE RESOURCE 05 · 互動小遊戲 · 身體很誠實自檢儀',
           tongueTitle: '舌密「漏電」與舌頭即時儀表板',
           tongueSub: '點擊下方「舌頭係你身體嘅即時儀表板」向量圖卡或按鈕，直達身體很誠實舌象對照指南（14 舌象 · 中醫 + 阿育吠陀 · 70+ 食材建議）。',
           tongueGuide: '前往身體很誠實舌密儀表板 ↗',
           b1Kicker: 'SECTION B1 · 戰術輪播 × 早前 A1 實彈完整檔案 (#1–#17)',
           b1Title: 'B1：12 大抗炎戰術與歷代 A1 完整檔案 (#1–#17)',
-          b1Sub: '每日輪換執行減法修復，整合香港 × 台灣小店抗炎採購 3D/2D 地圖，並完整收錄第 1 至第 17 日 A1 精華存檔。',
-          mapTitle: '香港 × 台灣 小店抗炎採購 3D/2D 實戰地圖',
+          b1Sub: '每日輪換執行減法修復，完整收錄第 1 至第 17 日 A1 精華存檔，並於公式下方整合港台 2D 採購地圖與日報選品索引。',
+          mergedHubKicker: 'LOCAL PROVISIONS × REAL FOOD INDEX · 2D 採購地圖 × 小店選點 × 15 項分類總庫',
+          mergedHubTitle: '港台小店抗炎採購 2D 實戰地圖、選點清單與日報選品索引',
+          mapTitle: '香港 × 台灣 小店抗炎採購 2D 動態路線圖',
+          mapDockHint: '2D ROUTE MAP · 點選路線標記或展開小店清單同步定位',
+          shopKicker: 'LOCAL PROVISIONS · 7 個實戰選點',
           shopTitle: '小店抗炎採購地圖（港台實戰選點 · 點選即定位）',
           deck1: 'B1-1 · 12 大戰術輪播（含戰術 01 / 06）',
           deck2: 'B1-2 · 早前 A1 實彈完整檔案 (#1–#17)',
@@ -2984,13 +3286,14 @@
           b2Cell1B: '戒走大豆油、粟米油、芥花籽油、人工乳化劑 CMC 及精製糖漿，止住黏膜持續撕裂。',
           b2Cell2T: '② 重建微生態（Restore Flora）',
           b2Cell2B: '配合活性無糖克菲爾、傳統發酵泡菜與 100% 草飼完熟脂肪，為免疫監視回復充足燃料。',
+          catEyebrow: 'DAILY FLOW EDITIONS & REAL FOOD INDEX · 15 項分層整理',
           catHeading: '日報專題 · 真食物選品 · 實測指南',
-          catSub: '完整保留 Daily Flow Index 與真食物選品超連結分類整理，支援即時關鍵字過濾。',
+          catSub: '精簡圖卡分四層收起，點擊各層即可展開；支援即時關鍵字過濾。',
           searchPh: '搜尋選品、日報或關鍵字...',
           catAll: '全部 (15)',
-          catDf: '日報',
+          catDf: '日報 (2)',
           catProv: '真食物選品 (4)',
-          catGuides: '實測指南',
+          catGuides: '實測指南 (4)',
           catComm: '社群與支持 (5)',
           b1g1Title: '「抗炎日報」，幫多個想抗炎嘅人圓夢 · 抗炎之路，每日都做',
           b1g1You: '你 · YOU BUY',
@@ -3020,7 +3323,7 @@
           brandText: 'Daily Flow',
           navA1: 'Day 18 A1',
           navTongue: 'Tongue Secret',
-          navB1: 'B1 Tactics & Map',
+          navB1: 'B1 Tactics & A1',
           navCatalog: 'Editions & Index',
           navPrem: 'PREM Directory',
           hubCta: 'MAGASite Hub',
@@ -3028,19 +3331,19 @@
           issueLabel: 'DAILY FLOW · ISSUE 18',
           editionLabel: 'Minimalist Archive Edition',
           dateLabel: 'Daily Practice',
-          btnExport: 'Export Single HTML ↓',
           btnPrint: 'Print / Save',
           heroKicker: 'ISSUE 18 · INSTITUTIONAL SUPPRESSION & PHYSIOLOGICAL COLLAPSE',
           heroTitle: 'Why Chasing "Standard Evidence" Can Cost Your Recovery Margin',
           heroLead: 'Looking squarely at recent cases comes down to two forces: institutional suppression and physiological collapse. High-leverage, low-harm recovery paths carry no corporate patent margin and get sidelined—while the costliest destructive pipeline is packaged as the sole evidence-backed path.',
           thesisLabel: 'CORE AUDIT',
           thesisText: '"Before stepping onto the surgery-chemo-radiation conveyor belt, few families dare ask about real survival odds. Once organs are removed and marrow-gut resilience is depleted, winter cold hits hardest—keeping your body intact leaves real margin six months later."',
-          holisticKicker: 'HOLISTIC RECOVERY DIORAMA · DOLLY-IN BED → PAN LEFT BRIDGE → ORBIT SUNBATH',
-          holisticTitle: 'Stagnation. Awakening. Renewal. — Holistic 3D Motion & Teardown',
-          holisticImgKicker: 'A1 HOLISTIC VISUAL · MORNING HOSPITAL BED ➔ DUSK OUTDOOR SUNBATHING',
+          holisticKicker: 'HOLISTIC RECOVERY STORYBOARD · FROM MEDICAL DEPENDENCE TO AUTONOMOUS RECOVERY',
+          holisticTitle: 'Stagnation. Awakening. Renewal. — Photo Motion & Layered Teardown',
+          holisticImgKicker: 'A1 HOLISTIC STORYBOARD · MORNING HOSPITAL BED ➔ DUSK OUTDOOR SUNBATHING',
           holisticSlogan: 'Stagnation. Awakening. Renewal.',
           lightingNote: 'Lighting Progression: Cool morning bed (restrained glare) → Afternoon whole-food bridge → Golden-hour sunset rays',
-          hfTitles: ['Dolly-In Bed (Morning)', 'Pan Left Whole-Food Bridge', 'Orbit Dusk Sunbath', 'Vitality Core Renewal'],
+          hfMeta: ['ACT 01 · MORNING WARD · 0.0–4.5s', 'ACT 02 · GOLDEN BRIDGE · 4.5–9.8s', 'ACT 03 · DUSK PARK · 9.8–12.6s', 'ACT 04 · RENEWAL CORE · 12.6–15.0s'],
+          hfTitles: ['Stillness: Morning Hospital Bed', 'Awakening: Whole-Food Golden Bridge', 'Movement: Outdoor Dusk Sunbathing', 'Intact Body: Full-Spectrum Renewal'],
           matrixCards: [
             { idx: '01 / BLIND SPOT', title: 'The "Evidence-Only" Blind Spot', body: 'Conditioned to trust only hospital funnels, the public pays dearly for rigid compliance while effective unpatentable strategies get dismissed.' },
             { idx: '02 / PIPELINE', title: 'Closed-Loop Profit Conveyor', body: 'Surgery, chemotherapy, radiation, targeted drugs, and immunotherapy form an airtight revenue loop where war rhetoric silences questions.' },
@@ -3049,16 +3352,20 @@
           handoffTitle: 'PREM 28 Full Strategic Arsenal: Tissue Cost, Winter Cold & Whole-Body Covenant',
           handoffDesc: 'Auditing surgical adhesions, radiation fibrosis, winter solstice circulation slowdown, and the 6-month intact recovery commitment.',
           handoffBtn: 'Open PREM 28 Full Arsenal →',
-          handoffHref: '/prem28-en.html',
+          handoffHref: 'https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=PREM_28',
           tongueKicker: 'FREE RESOURCE 05 · INTERACTIVE GAME · TONGUE SECRET',
           tongueTitle: 'Tongue Secret: Live Dashboard & Visual Guide',
           tongueSub: 'Click the vector dashboard card below or top-right button to open the live Tongue Secret guide (14 patterns · TCM & Ayurveda · 70+ clean food swaps).',
           tongueGuide: 'Open Tongue Secret Dashboard ↗',
           b1Kicker: 'SECTION B1 · TACTICS CAROUSEL × PAST A1 ARCHIVE (#1–#17)',
           b1Title: 'B1: 12 Anti-Inflammatory Tactics & Past A1 Archive (#1–#17)',
-          b1Sub: 'Rotate core subtraction protocols daily, explore the Hong Kong & Taiwan 3D/2D sourcing map, and browse all A1 field dossiers from Days 01–17.',
-          mapTitle: 'Hong Kong × Taiwan Independent Real-Food 3D/2D Map',
-          shopTitle: 'Independent Real-Food Sourcing Map (Click Pin to Focus)',
+          b1Sub: 'Rotate core subtraction protocols daily, browse A1 field dossiers (#1–#17), and open the merged 2D sourcing map & real-food index below the core formula.',
+          mergedHubKicker: 'LOCAL PROVISIONS × REAL FOOD INDEX · 2D ROUTE MAP × SHOPS × 15 TIERED ITEMS',
+          mergedHubTitle: 'HK × Taiwan 2D Sourcing Route Map, Shop List & Tiered Real Food Index',
+          mapTitle: 'Hong Kong × Taiwan Independent Real-Food 2D Animated Route Map',
+          mapDockHint: '2D ROUTE MAP · Click any pin or expand Shop List to sync focus',
+          shopKicker: 'LOCAL PROVISIONS · 7 VERIFIED SPOTS',
+          shopTitle: 'Independent Real-Food Sourcing Map (Click to Locate)',
           deck1: 'B1-1 · 12-Tactic Carousel (Includes #01 & #06)',
           deck2: 'B1-2 · Past A1 Full Archive (#1–#17)',
           archiveLabel: 'Past A1 Dossiers · Reverse Order #17 ➔ #1',
@@ -3075,13 +3382,14 @@
           b2Cell1B: 'Zero soybean, corn, or canola oils; zero synthetic CMC gums or emulsifiers.',
           b2Cell2T: '2. Feed Protective Flora',
           b2Cell2B: 'Pair small daily live ferments with grass-finished proteins and clean mineral cofactors.',
+          catEyebrow: 'DAILY FLOW EDITIONS & REAL FOOD INDEX · 15 TIERED ITEMS',
           catHeading: 'Daily Flow Editions & Real Food Index',
-          catSub: 'Full df17 directory covering Daily Flow editions, verified real-food provisions, field guides, and support.',
+          catSub: 'Compact flashcards organized in 4 collapsible tiers with live keyword search.',
           searchPh: 'Search shops, editions, or topics...',
           catAll: 'All (15)',
-          catDf: 'Daily Flow',
+          catDf: 'Daily Flow (2)',
           catProv: 'Real Food (4)',
-          catGuides: 'Field Guides',
+          catGuides: 'Field Guides (4)',
           catComm: 'Community (5)',
           b1g1Title: 'Daily Flow: Help the Next Person Recover Step by Step',
           b1g1You: 'YOU BUY',
@@ -3112,6 +3420,13 @@
       var currentSlideIndex = 0;
       var PREM_TIER = 'all';
       var OPEN_PREM_CATS = { gut: true, food: false, timing: false, strategy: false };
+      var OPEN_CAT_TIERS = { dailyflow: true, provisions: false, guides: false, community: false };
+      var CATALOG_TIERS = [
+        { id: 'dailyflow', code: 'TIER 01', zhTitle: '日報專題 · Daily Flow Editions', enTitle: 'Daily Flow Editions' },
+        { id: 'provisions', code: 'TIER 02', zhTitle: '真食物選品 · Real Food Provisions', enTitle: 'Real Food Provisions' },
+        { id: 'guides', code: 'TIER 03', zhTitle: '實測指南 · Field Guides & Tools', enTitle: 'Field Guides & Tools' },
+        { id: 'community', code: 'TIER 04', zhTitle: '社群與支持 · Community & Action', enTitle: 'Community & Action' },
+      ];
 
       function esc(str) {
         return String(str)
@@ -3133,22 +3448,17 @@
         if (window.df18RefreshA1Lang) window.df18RefreshA1Lang(lang);
       }
 
-      function setA1StageMode(mode) {
-        var imgWrap = document.getElementById('a1-holistic-image-wrap');
-        var stageWrap = document.getElementById('a1-motion-stage');
-        var bM = document.getElementById('a1-view-motion');
-        var bI = document.getElementById('a1-view-image');
-        if (mode === 'image') {
-          if (imgWrap) imgWrap.classList.remove('hidden');
-          if (stageWrap) stageWrap.classList.add('hidden');
-          if (bM) bM.classList.remove('active');
-          if (bI) bI.classList.add('active');
-        } else {
-          if (imgWrap) imgWrap.classList.add('hidden');
-          if (stageWrap) stageWrap.classList.remove('hidden');
-          if (bM) bM.classList.add('active');
-          if (bI) bI.classList.remove('active');
-          if (window.df18ResizeA1Diorama) window.df18ResizeA1Diorama();
+      function toggleMergedHub() {
+        var hub = document.getElementById('provisions-index-hub');
+        var btn = document.getElementById('merged-hub-toggle');
+        var caret = document.getElementById('merged-hub-caret');
+        if (!hub) return;
+        var open = hub.classList.toggle('is-open');
+        if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (caret) {
+          caret.textContent = open
+            ? (LANG === 'zh' ? '▴ 收起整區' : '▴ Collapse Section')
+            : (LANG === 'zh' ? '▾ 展開整區' : '▾ Expand Section');
         }
       }
 
@@ -3233,44 +3543,83 @@
 
       function setCat(cat) {
         CAT = cat;
+        if (cat !== 'all') {
+          OPEN_CAT_TIERS[cat] = true;
+        }
         document.querySelectorAll('#cat-tabs .filter-btn').forEach(function (b) {
           b.className = 'filter-btn' + (b.getAttribute('data-cat') === cat ? ' active' : '');
         });
         renderCatalog();
       }
 
-      function renderCatalog() {
-        var q = (document.getElementById('search-input').value || '').trim().toLowerCase();
-        var grid = document.getElementById('catalog-grid');
-        var list = CATALOG.filter(function (item) {
-          if (CAT !== 'all' && item.cat !== CAT) return false;
-          if (!q) return true;
-          return (
-            item.zh.toLowerCase().indexOf(q) !== -1 ||
-            item.en.toLowerCase().indexOf(q) !== -1 ||
-            item.descZh.toLowerCase().indexOf(q) !== -1 ||
-            item.descEn.toLowerCase().indexOf(q) !== -1 ||
-            item.ref.toLowerCase().indexOf(q) !== -1
-          );
-        });
+      function toggleCatTier(tierId) {
+        OPEN_CAT_TIERS[tierId] = !OPEN_CAT_TIERS[tierId];
+        renderCatalog();
+      }
 
-        grid.innerHTML = list.map(function (item) {
-          var title = LANG === 'zh' ? item.zh : item.en;
-          var desc = LANG === 'zh' ? item.descZh : item.descEn;
-          var openTxt = LANG === 'zh' ? 'FREE · 免費開啟 ↗' : 'FREE · Open Resource ↗';
+      function toggleAllCatTiers(open) {
+        CATALOG_TIERS.forEach(function (tier) {
+          OPEN_CAT_TIERS[tier.id] = !!open;
+        });
+        renderCatalog();
+      }
+
+      function renderCatalog() {
+        var searchEl = document.getElementById('search-input');
+        var q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+        var root = document.getElementById('catalog-grid');
+        if (!root) return;
+
+        var tiersHtml = CATALOG_TIERS.map(function (tier) {
+          if (CAT !== 'all' && tier.id !== CAT) return '';
+          var list = CATALOG.filter(function (item) {
+            if (item.cat !== tier.id) return false;
+            if (!q) return true;
+            return (
+              item.zh.toLowerCase().indexOf(q) !== -1 ||
+              item.en.toLowerCase().indexOf(q) !== -1 ||
+              item.descZh.toLowerCase().indexOf(q) !== -1 ||
+              item.descEn.toLowerCase().indexOf(q) !== -1 ||
+              item.ref.toLowerCase().indexOf(q) !== -1
+            );
+          });
+          if (!list.length) return '';
+
+          var isOpen = q || CAT !== 'all' ? true : !!OPEN_CAT_TIERS[tier.id];
+          var cardsHtml = list.map(function (item) {
+            var title = LANG === 'zh' ? item.zh : item.en;
+            var desc = LANG === 'zh' ? item.descZh : item.descEn;
+            var openTxt = LANG === 'zh' ? 'FREE · 免費開啟 ↗' : 'FREE · Open ↗';
+            return (
+              '<article class="dir-card">' +
+              '<div>' +
+              '<div class="dir-meta font-mono-num">' + esc(item.ref) + ' · FREE</div>' +
+              '<h3>' + esc(title) + '</h3>' +
+              '<p>' + esc(desc) + '</p>' +
+              '</div>' +
+              '<a class="dir-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' +
+              '<span>' + esc(openTxt) + '</span>' +
+              '</a>' +
+              '</article>'
+            );
+          }).join('');
+
           return (
-            '<article class="dir-card">' +
-            '<div>' +
-            '<div class="dir-meta font-mono-num">' + esc(item.ref) + ' · FREE</div>' +
-            '<h3>' + esc(title) + '</h3>' +
-            '<p>' + esc(desc) + '</p>' +
+            '<div class="cat-tier-group' + (isOpen ? ' is-open' : '') + '">' +
+            '<button type="button" class="cat-tier-header" onclick="toggleCatTier(\'' + tier.id + '\')" aria-expanded="' + isOpen + '">' +
+            '<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">' +
+            '<span class="font-mono-num" style="font-size:11px; color:var(--ink-muted)">' + esc(tier.code) + '</span>' +
+            '<strong style="font-size:14px">' + esc(LANG === 'zh' ? tier.zhTitle : tier.enTitle) + '</strong>' +
+            '<span class="font-mono-num" style="font-size:11px; color:var(--ink-muted)">(' + list.length + ')</span>' +
             '</div>' +
-            '<a class="dir-link" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' +
-            '<span>' + esc(openTxt) + '</span>' +
-            '</a>' +
-            '</article>'
+            '<span class="font-mono-num" style="font-size:11.5px; font-weight:600">' + (isOpen ? (LANG === 'zh' ? '▴ 收起' : '▴ Hide') : (LANG === 'zh' ? '▾ 展開' : '▾ Open')) + '</span>' +
+            '</button>' +
+            '<div class="cat-tier-body"><div class="directory-grid">' + cardsHtml + '</div></div>' +
+            '</div>'
           );
         }).join('');
+
+        root.innerHTML = tiersHtml || '<div style="padding:16px; font-size:13px; color:var(--ink-muted)">' + (LANG === 'zh' ? '未找到符合項目。' : 'No matching items found.') + '</div>';
       }
 
       function verifyDf18Passkey() {
@@ -3403,7 +3752,6 @@
       }
 
       function exportSingleFileHtml() {
-        var btn = document.getElementById('btn-export-html');
         var premBtn = document.getElementById('prem-export-btn');
         var triggerDownload = function (htmlText) {
           var blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
@@ -3420,7 +3768,6 @@
           .then(function (r) { return r.text(); })
           .then(function (txt) {
             triggerDownload(txt);
-            if (btn) { btn.textContent = LANG === 'zh' ? '✓ 已匯出單一 HTML' : '✓ Exported HTML'; }
             if (premBtn) { premBtn.textContent = LANG === 'zh' ? '✓ 已下載完整單檔' : '✓ Downloaded Single File'; }
           })
           .catch(function () {
@@ -3468,7 +3815,6 @@
         document.getElementById('issue-label').textContent = c.issueLabel;
         document.getElementById('edition-label').textContent = c.editionLabel;
         document.getElementById('date-label').textContent = c.dateLabel;
-        document.getElementById('btn-export-html').textContent = c.btnExport;
         document.getElementById('btn-print').textContent = c.btnPrint;
 
         document.getElementById('hero-kicker').textContent = c.heroKicker;
@@ -3482,6 +3828,10 @@
         document.getElementById('holistic-img-kicker').textContent = c.holisticImgKicker;
         document.getElementById('holistic-slogan').textContent = c.holisticSlogan;
         document.getElementById('a1-lighting-note').textContent = c.lightingNote;
+        c.hfMeta.forEach(function (hm, idx) {
+          var el = document.getElementById('hf-m-' + idx);
+          if (el) el.textContent = hm;
+        });
         c.hfTitles.forEach(function (ht, idx) {
           var el = document.getElementById('hf-t-' + idx);
           if (el) el.textContent = ht;
@@ -3502,6 +3852,8 @@
         var hb = document.getElementById('handoff-btn');
         hb.textContent = c.handoffBtn;
         hb.setAttribute('href', c.handoffHref);
+        hb.setAttribute('target', '_blank');
+        hb.setAttribute('rel', 'noopener noreferrer');
 
         document.getElementById('tongue-kicker').textContent = c.tongueKicker;
         setTaggedHeading('tongue-title', c.tongueTitle);
@@ -3517,7 +3869,14 @@
         document.getElementById('b1-kicker').textContent = c.b1Kicker;
         setTaggedHeading('b1-title', c.b1Title);
         document.getElementById('b1-sub').textContent = c.b1Sub;
+        document.getElementById('merged-hub-kicker').textContent = c.mergedHubKicker;
+        setTaggedHeading('merged-hub-title', c.mergedHubTitle);
+        var hubOpen = document.getElementById('provisions-index-hub') && document.getElementById('provisions-index-hub').classList.contains('is-open');
+        var hubCaret = document.getElementById('merged-hub-caret');
+        if (hubCaret) hubCaret.textContent = hubOpen ? (LANG === 'zh' ? '▴ 收起整區' : '▴ Collapse Section') : (LANG === 'zh' ? '▾ 展開整區' : '▾ Expand Section');
         setTaggedHeading('map-title', c.mapTitle);
+        document.getElementById('map-dock-hint').textContent = c.mapDockHint;
+        document.getElementById('shop-kicker').textContent = c.shopKicker;
         setTaggedHeading('shop-title', c.shopTitle);
         document.getElementById('btn-b1-deck-1').textContent = c.deck1;
         document.getElementById('btn-b1-deck-2').textContent = c.deck2;
@@ -3537,9 +3896,12 @@
         document.getElementById('b2-cell-2-title').textContent = c.b2Cell2T;
         document.getElementById('b2-cell-2-body').textContent = c.b2Cell2B;
 
+        document.getElementById('cat-eyebrow').textContent = c.catEyebrow;
         setTaggedHeading('cat-heading', c.catHeading);
         document.getElementById('cat-sub').textContent = c.catSub;
         document.getElementById('search-input').placeholder = c.searchPh;
+        document.getElementById('btn-cat-expand-all').textContent = c.expandAll;
+        document.getElementById('btn-cat-collapse-all').textContent = c.collapseAll;
         document.getElementById('cat-all').textContent = c.catAll;
         document.getElementById('cat-df').textContent = c.catDf;
         document.getElementById('cat-prov').textContent = c.catProv;
@@ -3580,275 +3942,59 @@
       }
 
       renderAll();
+
+      var navCatEl = document.getElementById('nav-catalog');
+      if (navCatEl) {
+        navCatEl.addEventListener('click', function () {
+          var hub = document.getElementById('provisions-index-hub');
+          var drawer = document.getElementById('merged-catalog-drawer');
+          if (hub && !hub.classList.contains('is-open')) toggleMergedHub();
+          if (drawer) drawer.open = true;
+        });
+      }
     </script>
 
-    <!-- Inlined Single-File Module 1: A1 Holistic 3D Motion Diorama (Dolly-in Bed -> Pan Left Bridge -> Orbit Sunbath) & Teardown -->
-    <script type="module">
-      import * as THREE from 'three';
-      import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-      import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    <!-- Inlined Module 1: A1 Holistic Photo Motion + SVG Cutout Layers (Morning Bed -> Whole-Food Bridge -> Dusk Sunbathing) -->
+    <script>
+      (function initA1PhotoMotion() {
+        var stage = document.getElementById('a1-photo-stage');
+        var rig = document.getElementById('a1-photo-camera-rig');
+        var img = document.getElementById('a1-photo-hero-img');
+        var lightEl = document.getElementById('a1-photo-lighting');
+        var layerMorning = document.getElementById('a1-layer-morning');
+        var layerBridge = document.getElementById('a1-layer-bridge');
+        var layerDusk = document.getElementById('a1-layer-dusk');
+        var hudMove = document.getElementById('a1-hud-move');
+        var hudTime = document.getElementById('a1-hud-time');
+        var scrubber = document.getElementById('a1-scrubber');
+        var timeReadout = document.getElementById('a1-time-readout');
+        var btnPlay = document.getElementById('a1-btn-play');
+        var btnTour = document.getElementById('a1-btn-autotour');
+        var btnOverview = document.getElementById('a1-btn-overview');
+        var btnTeardown = document.getElementById('a1-btn-teardown');
+        var hfBtns = Array.prototype.slice.call(document.querySelectorAll('[data-a1-act]'));
+        if (!stage || !rig || !img) return;
 
-      (function initA1HolisticMotion() {
-        const mountEl = document.getElementById('a1-diorama-canvas');
-        if (!mountEl) return;
+        var ACT_T = [0.0, 4.5, 9.8, 12.6];
+        var curT = 0.0;
+        var playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var autoTour = true;
+        var overviewMode = false;
+        var teardownOn = false;
+        var lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
 
-        const isSoftwareGl = (() => {
-          try {
-            const c = document.createElement('canvas');
-            const gl = c.getContext('webgl2');
-            if (!gl) return true;
-            const ext = gl.getExtension('WEBGL_debug_renderer_info');
-            const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '');
-            gl.getExtension('WEBGL_lose_context')?.loseContext();
-            return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
-          } catch (_e) {
-            return true;
-          }
-        })();
-
-        const w0 = Math.max(mountEl.clientWidth || 720, 320);
-        const h0 = Math.max(mountEl.clientHeight || 440, 320);
-        const renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, powerPreference: 'high-performance' });
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 0.85;
-        renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
-        renderer.shadowMap.enabled = !isSoftwareGl;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-        renderer.setSize(w0, h0);
-        mountEl.appendChild(renderer.domElement);
-
-        const scene = new THREE.Scene();
-        const colMorningBg = new THREE.Color(0x1f262e);
-        const colNoonBg = new THREE.Color(0x2a2926);
-        const colDuskBg = new THREE.Color(0x2a1f18);
-        scene.background = colMorningBg.clone();
-        scene.fog = new THREE.FogExp2(0x1f262e, 0.018);
-
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-        pmrem.dispose();
-
-        const camera = new THREE.PerspectiveCamera(38, w0 / h0, 0.2, 100);
-        camera.position.set(-3.1, 4.4, 8.1);
-
-        const controls = new OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = !isSoftwareGl;
-        controls.dampingFactor = 0.06;
-        controls.maxPolarAngle = Math.PI / 2.04;
-        controls.minDistance = 4.2;
-        controls.maxDistance = 26;
-        controls.target.set(-5.1, 0.88, 0.15);
-
-        // Restrained Morning-to-Dusk Lighting (Never blown-out pale white)
-        const hemiLight = new THREE.HemisphereLight(0x88b0d8, 0x262925, 0.36);
-        scene.add(hemiLight);
-
-        const colMorningKey = new THREE.Color(0x8fb8de);
-        const colBridgeKey = new THREE.Color(0xe6b56c);
-        const colDuskKey = new THREE.Color(0xd96b27);
-        const keyLight = new THREE.DirectionalLight(colMorningKey, 1.15);
-        keyLight.position.set(4.5, 13.5, 6.5);
-        keyLight.castShadow = !isSoftwareGl;
-        keyLight.shadow.mapSize.set(1024, 1024);
-        keyLight.shadow.camera.left = -9;
-        keyLight.shadow.camera.right = 9;
-        keyLight.shadow.camera.top = 7;
-        keyLight.shadow.camera.bottom = -7;
-        keyLight.shadow.bias = -0.0005;
-        scene.add(keyLight);
-
-        const rimLight = new THREE.DirectionalLight(0x9ab8d8, 0.38);
-        rimLight.position.set(-9, 6, -8);
-        scene.add(rimLight);
-
-        const sunLight = new THREE.PointLight(0xff9c38, 0.0, 9.5, 1.8);
-        sunLight.position.set(5.35, 2.35, 0);
-        scene.add(sunLight);
-
-        const root = new THREE.Group();
-        scene.add(root);
-
-        // Grounded Stone Plinth (top Y = 0)
-        const plinth = new THREE.Mesh(
-          new THREE.BoxGeometry(15.6, 0.6, 7.6),
-          new THREE.MeshStandardMaterial({ color: 0x6f6c64, roughness: 0.88, metalness: 0.06 })
-        );
-        plinth.position.y = -0.3;
-        plinth.receiveShadow = true;
-        root.add(plinth);
-
-        // Zone A: Clinical Ward (Subdued Slate Tiles & Bed, Zero Glare)
-        const zoneA = new THREE.Group();
-        root.add(zoneA);
-        const hospFloor = new THREE.Mesh(
-          new THREE.BoxGeometry(4.9, 0.03, 7.1),
-          new THREE.MeshStandardMaterial({ color: 0x8e9aa6, roughness: 0.62, metalness: 0.14 })
-        );
-        hospFloor.position.set(-4.95, 0.015, 0);
-        hospFloor.receiveShadow = true;
-        zoneA.add(hospFloor);
-
-        const wallGroup = new THREE.Group();
-        zoneA.add(wallGroup);
-        const wallMat = new THREE.MeshStandardMaterial({ color: 0x7d8792, roughness: 0.72, metalness: 0.14 });
-        const backWall = new THREE.Mesh(new THREE.BoxGeometry(4.9, 2.55, 0.16), wallMat);
-        backWall.position.set(-4.95, 1.28, -3.45);
-        backWall.castShadow = true;
-        wallGroup.add(backWall);
-        const sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.55, 7.1), wallMat);
-        sideWall.position.set(-7.32, 1.28, 0);
-        sideWall.castShadow = true;
-        wallGroup.add(sideWall);
-
-        const bed = new THREE.Group();
-        bed.position.set(-5.1, 0.03, 0.15);
-        zoneA.add(bed);
-        const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.12, 1.18), new THREE.MeshStandardMaterial({ color: 0x5c6670, metalness: 0.72, roughness: 0.34 }));
-        chassis.position.y = 0.48;
-        bed.add(chassis);
-        const mattress = new THREE.Mesh(new THREE.BoxGeometry(2.18, 0.2, 1.08), new THREE.MeshStandardMaterial({ color: 0xcbd2d9, roughness: 0.88 }));
-        mattress.position.y = 0.64;
-        mattress.castShadow = true;
-        mattress.receiveShadow = true;
-        bed.add(mattress);
-
-        // Zone B: Golden Whole-Food Bridge
-        const zoneB = new THREE.Group();
-        root.add(zoneB);
-        const bridgeCurve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(-2.6, 0.14, 0.12),
-          new THREE.Vector3(-1.2, 0.56, 0.18),
-          new THREE.Vector3(0.0, 0.78, 0.0),
-          new THREE.Vector3(1.25, 0.54, -0.15),
-          new THREE.Vector3(2.6, 0.14, 0.0),
-        ]);
-        const bridgeMat = new THREE.MeshPhysicalMaterial({ color: 0xd48b28, roughness: 0.28, metalness: 0.22, clearcoat: 0.65 });
-        const bridgeRailsGroup = new THREE.Group();
-        zoneB.add(bridgeRailsGroup);
-        for (let i = 0; i <= 24; i++) {
-          const u = i / 24;
-          const pt = bridgeCurve.getPointAt(u);
-          const tan = bridgeCurve.getTangentAt(u);
-          const seg = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.1, 1.62), bridgeMat);
-          seg.position.copy(pt);
-          seg.rotation.y = Math.atan2(tan.x, tan.z) - Math.PI / 2;
-          seg.castShadow = true;
-          seg.receiveShadow = true;
-          zoneB.add(seg);
-
-          const post = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.2, 0.1), new THREE.MeshStandardMaterial({ color: 0xa8926a, roughness: 0.7 }));
-          post.position.set(pt.x, pt.y + 0.12, pt.z - 0.8);
-          bridgeRailsGroup.add(post);
+        function clamp(v, a, b) {
+          return Math.max(a, Math.min(b, v));
         }
 
-        const foods = [];
-        [
-          { x: -1.4, y: 1.05, z: -0.7, col: 0x9f332e, geo: new THREE.BoxGeometry(0.42, 0.13, 0.28) },
-          { x: -0.2, y: 1.25, z: 0.75, col: 0x7cb342, geo: new THREE.SphereGeometry(0.2, 14, 12) },
-          { x: 1.1, y: 1.18, z: -0.72, col: 0xf59e0b, geo: new THREE.CylinderGeometry(0.22, 0.22, 0.08, 16) },
-        ].forEach((f, idx) => {
-          const m = new THREE.Mesh(f.geo, new THREE.MeshStandardMaterial({ color: f.col, roughness: 0.5 }));
-          m.position.set(f.x, f.y, f.z);
-          m.castShadow = true;
-          zoneB.add(m);
-          foods.push({ m, baseY: f.y, p: idx * 1.4 });
-        });
+        function lerp(a, b, k) {
+          return a + (b - a) * k;
+        }
 
-        // Zone C: Outdoor Dusk Sunbathing Park + Vitality Core
-        const zoneC = new THREE.Group();
-        root.add(zoneC);
-        const grass = new THREE.Mesh(
-          new THREE.BoxGeometry(4.9, 0.04, 7.1),
-          new THREE.MeshStandardMaterial({ color: 0x386e3b, roughness: 0.88 })
-        );
-        grass.position.set(4.95, 0.02, 0);
-        grass.receiveShadow = true;
-        zoneC.add(grass);
-
-        const canopyGroup = new THREE.Group();
-        zoneC.add(canopyGroup);
-        [[6.2, -2.1], [3.9, -2.3], [6.3, 2.2]].forEach(([tx, tz]) => {
-          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.15, 1.2, 8), new THREE.MeshStandardMaterial({ color: 0x5c3c24, roughness: 0.9 }));
-          trunk.position.set(tx, 0.62, tz);
-          trunk.castShadow = true;
-          zoneC.add(trunk);
-          const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1), new THREE.MeshStandardMaterial({ color: 0x2b6b38, roughness: 0.82 }));
-          leaf.position.set(tx, 1.45, tz);
-          leaf.castShadow = true;
-          canopyGroup.add(leaf);
-        });
-
-        const PLAZA_X = 5.35;
-        const coreGroup = new THREE.Group();
-        coreGroup.position.set(PLAZA_X, 1.95, 0);
-        zoneC.add(coreGroup);
-        const coreMat = new THREE.MeshStandardMaterial({ color: 0xffb74d, emissive: 0xe65100, emissiveIntensity: 0.5, roughness: 0.22, metalness: 0.4 });
-        const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.34, 1), coreMat);
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.03, 10, 32), new THREE.MeshStandardMaterial({ color: 0xd99b38, metalness: 0.85, roughness: 0.2 }));
-        coreGroup.add(core, ring);
-
-        // Articulated Hero Subject
-        const subject = new THREE.Group();
-        root.add(subject);
-        const bodyPivot = new THREE.Group();
-        subject.add(bodyPivot);
-        const torsoMat = new THREE.MeshStandardMaterial({ color: 0x5b6470, roughness: 0.82 });
-        const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.42, 4, 10), torsoMat);
-        torso.position.y = 0.85;
-        torso.castShadow = true;
-        bodyPivot.add(torso);
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 12), new THREE.MeshStandardMaterial({ color: 0xd6b090, roughness: 0.6 }));
-        head.position.y = 1.28;
-        head.castShadow = true;
-        bodyPivot.add(head);
-
-        // Camera Choreography: Dolly-in 病床 -> Pan Left 橋 -> Orbit 曬太陽
-        const camCurve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(-3.0, 4.4, 8.2),   // Start wide ward
-          new THREE.Vector3(-4.45, 2.55, 3.85), // Act I end: Dolly-in close on bed
-          new THREE.Vector3(2.8, 3.35, 5.6),    // Act II start: East of bridge
-          new THREE.Vector3(-1.3, 3.35, 5.6),   // Act II end: Pan Left across bridge
-          new THREE.Vector3(3.7, 3.15, 4.95),   // Act III: Begin Orbit park
-          new THREE.Vector3(7.9, 2.85, 1.1),    // Act IV mid Orbit sunbathing
-          new THREE.Vector3(6.5, 3.45, -4.15),  // Act IV end Orbit dusk
-        ]);
-        const tgtCurve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(-5.0, 0.9, 0.15),
-          new THREE.Vector3(-5.15, 0.88, 0.15),
-          new THREE.Vector3(1.5, 0.98, 0.05),
-          new THREE.Vector3(-1.0, 0.98, 0.05),
-          new THREE.Vector3(PLAZA_X - 0.3, 1.15, 0.0),
-          new THREE.Vector3(PLAZA_X, 1.25, 0.0),
-          new THREE.Vector3(PLAZA_X, 1.35, 0.0),
-        ]);
-        const OVERVIEW_POS = new THREE.Vector3(9.8, 8.2, 13.6);
-        const OVERVIEW_TGT = new THREE.Vector3(0, 0.9, 0);
-
-        let curT = 0.0;
-        let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let autoTour = true;
-        let goOverview = false;
-        let teardownTarget = 0;
-        let teardownVal = 0;
-        let lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
-
-        const hudMove = document.getElementById('a1-hud-move');
-        const hudTime = document.getElementById('a1-hud-time');
-        const scrubber = document.getElementById('a1-scrubber');
-        const timeReadout = document.getElementById('a1-time-readout');
-        const btnPlay = document.getElementById('a1-btn-play');
-        const btnTour = document.getElementById('a1-btn-autotour');
-        const btnOverview = document.getElementById('a1-btn-overview');
-        const btnTeardown = document.getElementById('a1-btn-teardown');
-        const hfBtns = Array.from(document.querySelectorAll('[data-a1-act]'));
-        const ACT_T = [0.0, 4.5, 9.8, 12.6];
-
-        controls.addEventListener('start', () => {
-          autoTour = false;
-          goOverview = false;
-          syncBtns();
-        });
+        function smoothstep(edge0, edge1, x) {
+          var t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+          return t * t * (3 - 2 * t);
+        }
 
         function getStageIndex(t) {
           if (t < 4.5) return 0;
@@ -3857,165 +4003,135 @@
           return 3;
         }
 
-        function syncBtns() {
-          if (btnPlay) btnPlay.textContent = playing ? (lang === 'en' ? '⏸ Pause' : '⏸ 暫停') : (lang === 'en' ? '▶ Play' : '▶ 播放');
-          if (btnPlay) btnPlay.classList.toggle('active', playing);
-          if (btnTour) btnTour.textContent = autoTour ? (lang === 'en' ? 'Auto Camera: On' : '自動運鏡：開') : (lang === 'en' ? 'Auto Camera: Off' : '自動運鏡：關');
-          if (btnTour) btnTour.classList.toggle('active', autoTour);
-          if (btnOverview) btnOverview.textContent = lang === 'en' ? '3/4 Overview' : '3/4 全景';
-          if (btnTeardown) {
-            btnTeardown.textContent = teardownTarget > 0.5 ? (lang === 'en' ? 'Teardown: Exploded' : '透視拆解：已展開') : (lang === 'en' ? 'Teardown Layer' : '透視拆解 (Teardown)');
-            btnTeardown.classList.toggle('active', teardownTarget > 0.5);
+        function samplePose(t) {
+          if (overviewMode || !autoTour) {
+            return { s: 1.02, tx: 0, ty: 0, ry: 0 };
           }
+          // Deterministic photo-motion choreography using holistic-diorama-hero.jpg coordinates
+          if (t < 4.5) {
+            var k1 = smoothstep(0.0, 4.0, t);
+            return {
+              s: lerp(1.06, 1.72, k1),
+              tx: lerp(0, 22.0, k1),
+              ty: lerp(0, -1.5, k1),
+              ry: lerp(0, 2.2, k1),
+            };
+          }
+          if (t < 9.8) {
+            var k2 = smoothstep(4.5, 9.6, t);
+            return {
+              s: lerp(1.72, 1.58, k2),
+              tx: lerp(22.0, -12.0, k2),
+              ty: lerp(-1.5, 2.2, k2),
+              ry: lerp(2.2, -1.8, k2),
+            };
+          }
+          if (t < 12.6) {
+            var k3 = smoothstep(9.8, 12.4, t);
+            var orbitSwirl = Math.sin(k3 * Math.PI) * 3.0;
+            return {
+              s: lerp(1.58, 1.68, k3),
+              tx: lerp(-12.0, -21.0, k3),
+              ty: lerp(2.2, 4.2, k3),
+              ry: lerp(-1.8, 2.4, k3) + orbitSwirl,
+            };
+          }
+          var k4 = smoothstep(12.6, 14.8, t);
+          return {
+            s: lerp(1.68, 1.06, k4),
+            tx: lerp(-21.0, 0, k4),
+            ty: lerp(4.2, 0, k4),
+            ry: lerp(2.4, 0, k4),
+          };
         }
 
-        const _pt = new THREE.Vector3();
-        const _camGoal = new THREE.Vector3();
-        const _tgtGoal = new THREE.Vector3();
-        const _colColdT = new THREE.Color(0x5b6470);
-        const _colWarmT = new THREE.Color(0x2e7751);
+        function syncBtns() {
+          if (btnPlay) {
+            btnPlay.textContent = playing ? (lang === 'en' ? '⏸ Pause' : '⏸ 暫停') : (lang === 'en' ? '▶ Play' : '▶ 播放');
+            btnPlay.classList.toggle('active', playing);
+          }
+          if (btnTour) {
+            btnTour.textContent = autoTour ? (lang === 'en' ? 'Auto Motion: On' : '自動運鏡：開') : (lang === 'en' ? 'Auto Motion: Off' : '自動運鏡：關');
+            btnTour.classList.toggle('active', autoTour);
+          }
+          if (btnOverview) {
+            btnOverview.textContent = lang === 'en' ? 'Full Overview' : '全景預覽';
+            btnOverview.classList.toggle('active', overviewMode);
+          }
+          if (btnTeardown) {
+            btnTeardown.textContent = teardownOn ? (lang === 'en' ? 'Teardown: Active' : '透視拆解：已展開') : (lang === 'en' ? 'Teardown Layer' : '透視拆解 (Teardown)');
+            btnTeardown.classList.toggle('active', teardownOn);
+          }
+          stage.classList.toggle('is-teardown', teardownOn);
+        }
 
         function applyT(t) {
-          const warmth = THREE.MathUtils.smoothstep(t, 3.5, 13.2);
-          const dusk = THREE.MathUtils.smoothstep(t, 8.8, 14.5);
+          var pose = samplePose(t);
+          rig.style.transform =
+            'rotateY(' + pose.ry.toFixed(2) + 'deg) scale(' + pose.s.toFixed(3) + ') translate3d(' + pose.tx.toFixed(2) + '%, ' + pose.ty.toFixed(2) + '%, 0)';
 
-          // Morning-to-Afternoon-to-Dusk Lighting & Backdrop (Controlled exposure, never pale washed-out)
-          scene.background.copy(colMorningBg).lerp(colNoonBg, warmth * (1 - dusk)).lerp(colDuskBg, dusk);
-          scene.fog.color.copy(scene.background);
+          // Morning cool subdued lighting -> afternoon bridge warmth -> golden-hour dusk rays (never washed-out pale white)
+          var bridgeAmt = smoothstep(3.8, 7.2, t) * (1 - smoothstep(10.5, 13.5, t));
+          var duskAmt = smoothstep(8.2, 13.8, t);
 
-          keyLight.color.copy(colMorningKey).lerp(colBridgeKey, THREE.MathUtils.smoothstep(t, 3.8, 8.8)).lerp(colDuskKey, dusk);
-          keyLight.intensity = 1.12 + 0.34 * warmth;
-          keyLight.position.set(
-            THREE.MathUtils.lerp(4.5, 11.8, dusk),
-            THREE.MathUtils.lerp(13.5, 6.2, dusk),
-            THREE.MathUtils.lerp(6.5, 5.2, dusk)
-          );
-          hemiLight.intensity = 0.36 + 0.08 * warmth;
+          var brightness = lerp(0.84, 0.96, smoothstep(3.0, 11.5, t));
+          var contrast = lerp(1.06, 1.12, duskAmt);
+          var saturate = lerp(0.82, 1.18, smoothstep(3.5, 12.8, t));
+          var sepia = lerp(0.04, 0.22, duskAmt);
+          img.style.filter =
+            'brightness(' + brightness.toFixed(2) + ') contrast(' + contrast.toFixed(2) + ') saturate(' + saturate.toFixed(2) + ') sepia(' + sepia.toFixed(2) + ')';
 
-          torsoMat.color.copy(_colColdT).lerp(_colWarmT, warmth);
-
-          let sx = -5.1, sy = 0.82, sz = 0.15, lie = 1.0, rotY = Math.PI / 2;
-          if (t < 4.5) {
-            lie = 1.0 - THREE.MathUtils.smoothstep(t, 3.8, 4.5);
-            sx = THREE.MathUtils.lerp(-5.45, -2.6, THREE.MathUtils.smoothstep(t, 3.8, 4.5));
-            sy = THREE.MathUtils.lerp(0.82, 0.16, THREE.MathUtils.smoothstep(t, 3.8, 4.5));
-          } else if (t < 9.2) {
-            const ub = THREE.MathUtils.smoothstep(t, 4.5, 9.2);
-            bridgeCurve.getPointAt(ub, _pt);
-            sx = _pt.x; sy = _pt.y + 0.05; sz = _pt.z;
-            lie = 0;
-          } else {
-            const uw = THREE.MathUtils.smoothstep(t, 9.2, 12.2);
-            sx = THREE.MathUtils.lerp(2.6, 4.3, uw);
-            sy = 0.04; sz = 0.0;
-            lie = 0;
+          if (lightEl) {
+            lightEl.style.background = duskAmt > 0.25
+              ? 'radial-gradient(circle at 78% 28%, rgba(251, 146, 60, ' + (0.45 * duskAmt).toFixed(2) + '), rgba(28, 22, 18, 0.35) 75%)'
+              : 'linear-gradient(125deg, rgba(100, 145, 195, ' + (0.34 * (1 - bridgeAmt)).toFixed(2) + ') 0%, rgba(245, 158, 11, ' + (0.28 * bridgeAmt).toFixed(2) + ') 100%)';
           }
-          subject.position.set(sx, sy, sz);
-          subject.rotation.y = rotY;
-          bodyPivot.rotation.x = lie * (Math.PI / 2);
 
-          foods.forEach((f) => {
-            f.m.position.y = f.baseY + Math.sin(t * 1.9 + f.p) * 0.12;
-            f.m.rotation.y = t * 0.6 + f.p;
-          });
+          if (layerMorning) layerMorning.style.opacity = String((1 - smoothstep(3.2, 6.2, t)).toFixed(2));
+          if (layerBridge) layerBridge.style.opacity = String((0.25 + 0.75 * bridgeAmt).toFixed(2));
+          if (layerDusk) layerDusk.style.opacity = String((0.15 + 0.85 * duskAmt).toFixed(2));
 
-          const rev = THREE.MathUtils.smootherstep(t, 11.2, 14.0);
-          coreGroup.scale.setScalar(Math.max(0.05, rev));
-          core.rotation.y = t * 0.9;
-          ring.rotation.x = 0.4 + t * 0.8;
-          sunLight.intensity = rev * 2.8;
-
-          const idx = getStageIndex(t);
-          const labels = lang === 'en'
-            ? ['DOLLY-IN BED (Morning)', 'PAN LEFT BRIDGE (Afternoon)', 'ORBIT SUNBATH (Dusk)', 'ORBIT RENEWAL (Sunset)']
-            : ['DOLLY-IN 病床（早）', 'PAN LEFT 橋（午後）', 'ORBIT 曬太陽（黃昏）', 'ORBIT 活力再生（日落）'];
+          var idx = getStageIndex(t);
+          var labels = lang === 'en'
+            ? ['ACT 01 · Morning Ward Stillness', 'ACT 02 · Golden Whole-Food Bridge', 'ACT 03 · Dusk Park Sunbathing', 'ACT 04 · Intact Body Renewal']
+            : ['早間病床：靜止停滯', '真食物金橋：跨區過渡', '黃昏公園：戶外曬太陽', '完整身體：黃昏全景再生'];
           if (hudMove) hudMove.textContent = labels[idx];
-          const ts = t.toFixed(1).padStart(4, '0');
+          var ts = (t < 10 ? '0' : '') + t.toFixed(1);
           if (hudTime) hudTime.textContent = ts + 's / 15.0s';
           if (timeReadout) timeReadout.textContent = ts + ' / 15.0s';
           if (scrubber && document.activeElement !== scrubber) scrubber.value = t.toFixed(2);
-          hfBtns.forEach((b, i) => b.classList.toggle('is-active', i === idx));
+          hfBtns.forEach(function (b, i) { b.classList.toggle('is-active', i === idx); });
         }
 
-        if (btnPlay) btnPlay.addEventListener('click', () => { playing = !playing; syncBtns(); });
-        if (btnTour) btnTour.addEventListener('click', () => { autoTour = !autoTour; goOverview = false; syncBtns(); });
-        if (btnOverview) btnOverview.addEventListener('click', () => { autoTour = false; goOverview = true; syncBtns(); });
-        if (btnTeardown) btnTeardown.addEventListener('click', () => { teardownTarget = teardownTarget > 0.5 ? 0 : 1; syncBtns(); });
-        if (scrubber) scrubber.addEventListener('input', (e) => { curT = parseFloat(e.target.value) || 0; applyT(curT); });
-        hfBtns.forEach((b) => {
-          b.addEventListener('click', () => {
-            const idx = Number(b.getAttribute('data-a1-act')) || 0;
+        if (btnPlay) btnPlay.addEventListener('click', function () { playing = !playing; syncBtns(); });
+        if (btnTour) btnTour.addEventListener('click', function () { autoTour = !autoTour; overviewMode = false; syncBtns(); applyT(curT); });
+        if (btnOverview) btnOverview.addEventListener('click', function () { overviewMode = !overviewMode; autoTour = !overviewMode; syncBtns(); applyT(curT); });
+        if (btnTeardown) btnTeardown.addEventListener('click', function () { teardownOn = !teardownOn; syncBtns(); });
+        if (scrubber) scrubber.addEventListener('input', function (e) { curT = parseFloat(e.target.value) || 0; applyT(curT); });
+        hfBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var idx = Number(b.getAttribute('data-a1-act')) || 0;
             curT = ACT_T[idx];
             playing = true;
             autoTour = true;
-            goOverview = false;
-            applyT(curT);
+            overviewMode = false;
             syncBtns();
+            applyT(curT);
           });
         });
 
-        window.df18RefreshA1Lang = (l) => { lang = l; syncBtns(); applyT(curT); };
-        window.df18ResizeA1Diorama = () => {
-          const w = Math.max(mountEl.clientWidth || 720, 320);
-          const h = Math.max(mountEl.clientHeight || 440, 320);
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-          renderer.setSize(w, h);
-        };
+        window.df18RefreshA1Lang = function (l) { lang = l; syncBtns(); applyT(curT); };
 
-        const ro = new ResizeObserver(window.df18ResizeA1Diorama);
-        ro.observe(mountEl);
-
-        let lastMs = performance.now();
-        function afterDraw(cb) {
-          const gl = renderer.getContext();
-          if (!gl || typeof gl.fenceSync !== 'function') { setTimeout(cb, 80); return; }
-          const s = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-          gl.flush();
-          const poll = () => {
-            if (s && gl.getSyncParameter(s, gl.SYNC_STATUS) === gl.UNSIGNALED) setTimeout(poll, 5);
-            else { if (s) gl.deleteSync(s); setTimeout(cb, 80); }
-          };
-          setTimeout(poll, 5);
-        }
-
+        var lastMs = performance.now();
         function tick() {
-          const now = performance.now();
-          const dt = Math.min(0.1, (now - lastMs) / 1000);
+          var now = performance.now();
+          var dt = Math.min(0.1, (now - lastMs) / 1000);
           lastMs = now;
-          if (playing) curT = (curT + dt) % 15.0;
-
-          teardownVal = THREE.MathUtils.damp(teardownVal, teardownTarget, 5.5, dt);
-          wallGroup.position.y = teardownVal * 1.45;
-          wallGroup.position.z = -teardownVal * 0.7;
-          bridgeRailsGroup.position.y = teardownVal * 0.75;
-          canopyGroup.position.y = teardownVal * 1.25;
-
-          applyT(curT);
-
-          if (autoTour) {
-            const u = THREE.MathUtils.clamp(curT / 15.0, 0, 1);
-            camCurve.getPointAt(u, _camGoal);
-            tgtCurve.getPointAt(u, _tgtGoal);
-            camera.position.x = THREE.MathUtils.damp(camera.position.x, _camGoal.x, 3.8, dt);
-            camera.position.y = THREE.MathUtils.damp(camera.position.y, _camGoal.y, 3.8, dt);
-            camera.position.z = THREE.MathUtils.damp(camera.position.z, _camGoal.z, 3.8, dt);
-            controls.target.x = THREE.MathUtils.damp(controls.target.x, _tgtGoal.x, 4.4, dt);
-            controls.target.y = THREE.MathUtils.damp(controls.target.y, _tgtGoal.y, 4.4, dt);
-            controls.target.z = THREE.MathUtils.damp(controls.target.z, _tgtGoal.z, 4.4, dt);
-          } else if (goOverview) {
-            camera.position.x = THREE.MathUtils.damp(camera.position.x, OVERVIEW_POS.x, 4.5, dt);
-            camera.position.y = THREE.MathUtils.damp(camera.position.y, OVERVIEW_POS.y, 4.5, dt);
-            camera.position.z = THREE.MathUtils.damp(camera.position.z, OVERVIEW_POS.z, 4.5, dt);
-            controls.target.x = THREE.MathUtils.damp(controls.target.x, OVERVIEW_TGT.x, 4.8, dt);
-            controls.target.y = THREE.MathUtils.damp(controls.target.y, OVERVIEW_TGT.y, 4.8, dt);
-            controls.target.z = THREE.MathUtils.damp(controls.target.z, OVERVIEW_TGT.z, 4.8, dt);
+          if (playing) {
+            curT = (curT + dt) % 15.0;
           }
-
-          controls.update();
-          renderer.render(scene, camera);
-          if (isSoftwareGl) afterDraw(tick);
-          else requestAnimationFrame(tick);
+          applyT(curT);
+          requestAnimationFrame(tick);
         }
 
         syncBtns();
@@ -4024,308 +4140,67 @@
       })();
     </script>
 
-    <!-- Inlined Single-File Module 2: Local Provisions 3D/2D Map (No External JS Dependency) -->
-    <script type="module">
-      import * as THREE from 'three';
-      import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-      import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    <!-- Inlined Module 2: Local Provisions 2D Animated Route Map Controller (No Three.js) -->
+    <script>
+      (function initProvisions2DMap() {
+        var PINS = [
+          { id: 'hk-highst', zhTitle: '西營盤高街 · One Stop Food Supply', enTitle: 'High Street HK · One Stop Food Supply', zhDesc: '100% Grass-Finished 草飼完熟牛、葡萄牙急凍及橄欖油浸沙甸魚、豬臉頰肉 Guanciale。', enDesc: '100% grass-finished beef, Portuguese frozen & olive-oil sardines, heritage Guanciale.', url: 'https://instagram.com/onestop_foodsupply' },
+          { id: 'hk-kwuntong', zhTitle: '觀塘 · White Choice 天然選品辦館', enTitle: 'Kwun Tong HK · White Choice Provisions', zhDesc: '特級初榨橄欖油、冷榨豬油、維他命 D、蠔湯鋅、阿里山高硒烏龍與乳清益生菌。', enDesc: 'Cold-extracted EVOO, lard, Vitamin D, oyster zinc, Alishan selenium oolong, probiotics.', url: 'https://white-choice.com' },
+          { id: 'hk-craft', zhTitle: '香港手工發酵 & 咖啡 · Kefir / DEAFBrew / EVOO Notes', enTitle: 'HK Craft · Green Fermentation Lab / DEAFBrew / EVOO', zhDesc: 'Green Fermentation Lab 活性克菲爾、DEAFBrew @zita-barista 共融點單、@ericwongkhk 品油筆記。', enDesc: 'Live-culture Kefir, DEAFBrew @zita-barista inclusive coffee, @ericwongkhk EVOO notes.', url: 'https://greenfermentationlab.com/' },
+          { id: 'hk-market', zhTitle: '香港本地街市 · 每日原型菜籃', enTitle: 'HK Wet Markets · Daily Whole Produce', zhDesc: '生薑／老薑、連根芫茜、白蘿蔔、西蘭花、椰菜花、西芹、藍莓、紅石榴與無鹽南瓜籽。', enDesc: 'Fresh/aged ginger, rooted coriander, daikon, cruciferous greens, berries, pumpkin seeds.', url: '#merged-shops-drawer' },
+          { id: 'tw-nantou', zhTitle: '台灣南投 / 阿里山 · 自然農法油甘果與高硒烏龍', enTitle: 'Taiwan Nantou / Alishan · Natural Farm Amla & Oolong', zhDesc: '阿富的油甘日記 (@xushengfu) 台灣自然農法油甘果、天然油甘酵素與選購 4 要點。', enDesc: 'Taiwanese natural-farmed Indian gooseberry (Amla), live enzymes & high-selenium tea.', url: 'https://www.threads.com/@xushengfu' },
+        ];
 
-      const PINS = [
-        { id: 'hk-highst', region: 'hk', pos: [-4.15, 0.42, 0.92], color: 0x111111, accent: 0xc2410c, zhTitle: '西營盤高街 · One Stop Food Supply', enTitle: 'High Street HK · One Stop Food Supply', zhDesc: '100% Grass-Finished 草飼完熟牛、葡萄牙急凍及橄欖油浸沙甸魚、豬臉頰肉 Guanciale。', enDesc: '100% grass-finished beef, Portuguese frozen & olive-oil sardines, heritage Guanciale.', url: 'https://instagram.com/onestop_foodsupply' },
-        { id: 'hk-kwuntong', region: 'hk', pos: [-3.25, 0.46, 0.55], color: 0x111111, accent: 0xb45309, zhTitle: '觀塘 · White Choice 天然選品辦館', enTitle: 'Kwun Tong HK · White Choice Provisions', zhDesc: '特級初榨橄欖油、冷榨豬油、維他命 D、蠔湯鋅、阿里山高硒烏龍與乳清益生菌。', enDesc: 'Cold-extracted EVOO, lard, Vitamin D, oyster zinc, Alishan selenium oolong, probiotics.', url: 'https://white-choice.com' },
-        { id: 'hk-craft', region: 'hk', pos: [-3.65, 0.42, 0.12], color: 0x111111, accent: 0x0f766e, zhTitle: '香港手工發酵 & 咖啡 · Kefir / DEAFBrew / EVOO Notes', enTitle: 'HK Craft · Green Fermentation Lab / DEAFBrew / EVOO', zhDesc: 'Green Fermentation Lab 活性克菲爾、DEAFBrew @zita-barista 共融點單、@ericwongkhk 品油筆記。', enDesc: 'Live-culture Kefir, DEAFBrew @zita-barista inclusive coffee, @ericwongkhk EVOO notes.', url: 'https://greenfermentationlab.com/' },
-        { id: 'hk-market', region: 'hk', pos: [-4.55, 0.36, 0.25], color: 0x111111, accent: 0x15803d, zhTitle: '香港本地街市 · 每日原型菜籃', enTitle: 'HK Wet Markets · Daily Whole Produce', zhDesc: '生薑／老薑、連根芫茜、白蘿蔔、西蘭花、椰菜花、西芹、藍莓、紅石榴與無鹽南瓜籽。', enDesc: 'Fresh/aged ginger, rooted coriander, daikon, cruciferous greens, berries, pumpkin seeds.', url: '#sec-b1' },
-        { id: 'tw-nantou', region: 'tw', pos: [3.35, 0.62, -0.15], color: 0x111111, accent: 0x991b1b, zhTitle: '台灣南投 / 阿里山 · 自然農法油甘果與高硒烏龍', enTitle: 'Taiwan Nantou / Alishan · Natural Farm Amla & Oolong', zhDesc: '阿富的油甘日記 (@xushengfu) 台灣自然農法油甘果、天然油甘酵素與選購 4 要點。', enDesc: 'Taiwanese natural-farmed Indian gooseberry (Amla), live enzymes & high-selenium tea.', url: 'https://www.threads.com/@xushengfu' },
-      ];
+        var activePinId = 'hk-kwuntong';
+        var infoTitleEl = document.getElementById('map-active-title');
+        var infoDescEl = document.getElementById('map-active-desc');
+        var infoLinkEl = document.getElementById('map-active-link');
+        var dockEl = document.getElementById('map-dock');
+        var dockToggleBtn = document.getElementById('map-dock-toggle');
 
-      const CAMERA_PRESETS = {
-        overview: { pos: [0, 7.6, 10.2], target: [0, 0.15, 0.2] },
-        hk: { pos: [-3.8, 3.8, 4.4], target: [-3.85, 0.25, 0.5] },
-        tw: { pos: [3.4, 4.3, 4.8], target: [3.35, 0.35, -0.15] },
-      };
-
-      function createGridTexture(maxAnisotropy) {
-        const canvas = document.createElement('canvas');
-        canvas.width = 512;
-        canvas.height = 512;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#f5f5f2';
-        ctx.fillRect(0, 0, 512, 512);
-        ctx.strokeStyle = '#d4d4cf';
-        ctx.lineWidth = 1;
-        for (let i = 0; i <= 512; i += 32) {
-          ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 512); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(512, i); ctx.stroke();
+        function getLang() {
+          return document.documentElement.lang === 'en' ? 'en' : 'zh';
         }
-        ctx.strokeStyle = '#1c1c1c';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(1, 1, 510, 510);
-        const tex = new THREE.CanvasTexture(canvas);
-        tex.colorSpace = THREE.SRGBColorSpace;
-        tex.wrapS = THREE.RepeatWrapping;
-        tex.wrapT = THREE.RepeatWrapping;
-        tex.repeat.set(4, 2.5);
-        tex.anisotropy = maxAnisotropy;
-        return tex;
-      }
-
-      function buildExtrudedLandmass(points, depth, color, metalness, roughness) {
-        const shape = new THREE.Shape();
-        points.forEach(([x, y], idx) => { if (idx === 0) shape.moveTo(x, y); else shape.lineTo(x, y); });
-        shape.closePath();
-        const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 2 });
-        geo.rotateX(-Math.PI / 2);
-        const mat = new THREE.MeshPhysicalMaterial({ color, metalness, roughness, clearcoat: 0.35, clearcoatRoughness: 0.35 });
-        const mesh = new THREE.Mesh(geo, mat);
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
-        return mesh;
-      }
-
-      function buildBeaconGroup(pin) {
-        const group = new THREE.Group();
-        group.position.set(pin.pos[0], pin.pos[1], pin.pos[2]);
-        group.userData.pinId = pin.id;
-        const baseRing = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.07, 24), new THREE.MeshStandardMaterial({ color: 0x1c1c1c, metalness: 0.7, roughness: 0.28 }));
-        baseRing.position.y = 0.035; baseRing.userData.pinId = pin.id; group.add(baseRing);
-        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.72, 16), new THREE.MeshStandardMaterial({ color: 0x3f3f46, metalness: 0.85, roughness: 0.22 }));
-        stem.position.y = 0.4; stem.castShadow = true; stem.userData.pinId = pin.id; group.add(stem);
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 20), new THREE.MeshPhysicalMaterial({ color: pin.accent, emissive: pin.accent, emissiveIntensity: 0.25, metalness: 0.35, roughness: 0.18, clearcoat: 1.0 }));
-        head.position.y = 0.84; head.castShadow = true; head.userData.pinId = pin.id; group.add(head);
-        return { group, head };
-      }
-
-      function initProvisionsMap() {
-        const mountEl = document.getElementById('provisions-3d-canvas-wrap');
-        const stage2dEl = document.getElementById('provisions-2d-plan');
-        const infoTitleEl = document.getElementById('map-active-title');
-        const infoDescEl = document.getElementById('map-active-desc');
-        const infoLinkEl = document.getElementById('map-active-link');
-        const dockEl = document.getElementById('map-dock');
-        const dockToggleBtn = document.getElementById('map-dock-toggle');
-        if (!mountEl) return;
-
-        const getLang = () => (document.documentElement.lang === 'en' ? 'en' : 'zh');
-        let activePinId = PINS[1].id;
-        let activeMode = '3d';
-        let userInteracting = false;
-        const targetCamPos = new THREE.Vector3(...CAMERA_PRESETS.overview.pos);
-        const targetLookAt = new THREE.Vector3(...CAMERA_PRESETS.overview.target);
 
         function selectPin(pinId) {
-          const pin = PINS.find((p) => p.id === pinId) || PINS[0];
+          var pin = null;
+          for (var i = 0; i < PINS.length; i++) {
+            if (PINS[i].id === pinId) { pin = PINS[i]; break; }
+          }
+          if (!pin) pin = PINS[1];
           activePinId = pin.id;
-          const lang = getLang();
+          var lang = getLang();
           if (infoTitleEl) infoTitleEl.textContent = lang === 'zh' ? pin.zhTitle : pin.enTitle;
           if (infoDescEl) infoDescEl.textContent = lang === 'zh' ? pin.zhDesc : pin.enDesc;
           if (infoLinkEl) {
             infoLinkEl.setAttribute('href', pin.url);
-            if (pin.url.startsWith('#')) infoLinkEl.removeAttribute('target');
+            if (pin.url.indexOf('#') === 0) infoLinkEl.removeAttribute('target');
             else infoLinkEl.setAttribute('target', '_blank');
             infoLinkEl.textContent = lang === 'zh' ? '開啟地點 ↗' : 'Open Spot ↗';
           }
-          document.querySelectorAll('[data-map-pin]').forEach((el) => {
+          document.querySelectorAll('[data-map-pin]').forEach(function (el) {
             el.classList.toggle('active', el.getAttribute('data-map-pin') === pin.id);
           });
         }
 
-        function focusPreset(presetName) {
-          const p = CAMERA_PRESETS[presetName] || CAMERA_PRESETS.overview;
-          userInteracting = false;
-          targetCamPos.set(p.pos[0], p.pos[1], p.pos[2]);
-          targetLookAt.set(p.target[0], p.target[1], p.target[2]);
-          if (presetName === 'hk') selectPin('hk-kwuntong');
-          if (presetName === 'tw') selectPin('tw-nantou');
-          requestRender();
-        }
-
-        function setViewMode(mode) {
-          activeMode = mode;
-          if (mode === '2d') { mountEl.classList.add('hidden'); if (stage2dEl) stage2dEl.classList.remove('hidden'); }
-          else { mountEl.classList.remove('hidden'); if (stage2dEl) stage2dEl.classList.add('hidden'); requestRender(); }
-          document.querySelectorAll('[data-map-view]').forEach((btn) => btn.classList.toggle('active', btn.getAttribute('data-map-view') === mode));
-        }
-
-        const isSoftwareGl = (() => {
-          const gl = document.createElement('canvas').getContext('webgl2');
-          if (!gl) return true;
-          const ext = gl.getExtension('WEBGL_debug_renderer_info');
-          const gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
-          gl.getExtension('WEBGL_lose_context')?.loseContext();
-          return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
-        })();
-
-        const width = Math.max(mountEl.clientWidth || 640, 320);
-        const height = Math.max(mountEl.clientHeight || 420, 320);
-        const renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, powerPreference: 'high-performance' });
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.02;
-        renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
-        renderer.setSize(width, height);
-        renderer.shadowMap.enabled = !isSoftwareGl;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-        mountEl.appendChild(renderer.domElement);
-
-        const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0xfafafa);
-        scene.fog = new THREE.Fog(0xfafafa, 14, 34);
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-        pmrem.dispose();
-
-        const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
-        camera.position.copy(targetCamPos);
-        const controls = new OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = !isSoftwareGl;
-        controls.dampingFactor = 0.06;
-        controls.minDistance = 3.2;
-        controls.maxDistance = 17;
-        controls.maxPolarAngle = Math.PI / 2.15;
-        controls.target.copy(targetLookAt);
-        controls.addEventListener('start', () => { userInteracting = true; });
-
-        scene.add(new THREE.HemisphereLight(0xf8fafc, 0xd6d3d1, 0.72));
-        const keyLight = new THREE.DirectionalLight(0xfff5e6, 2.0);
-        keyLight.position.set(6, 10, 7);
-        keyLight.castShadow = !isSoftwareGl;
-        scene.add(keyLight);
-        const rimLight = new THREE.DirectionalLight(0xe0f2fe, 0.78);
-        rimLight.position.set(-7, 5, -6);
-        scene.add(rimLight);
-
-        const gridTex = createGridTexture(renderer.capabilities.getMaxAnisotropy());
-        const plinth = new THREE.Mesh(new THREE.BoxGeometry(13.2, 0.36, 6.2), new THREE.MeshStandardMaterial({ map: gridTex, roughness: 0.78, metalness: 0.08 }));
-        plinth.position.y = -0.18; plinth.receiveShadow = true; scene.add(plinth);
-        const trim = new THREE.Mesh(new THREE.BoxGeometry(13.32, 0.1, 6.32), new THREE.MeshStandardMaterial({ color: 0x1c1c1c, metalness: 0.65, roughness: 0.3 }));
-        trim.position.y = -0.34; scene.add(trim);
-
-        const hkGroup = new THREE.Group();
-        hkGroup.add(
-          buildExtrudedLandmass([[-5.1, -0.8], [-3.1, -1.1], [-2.55, -0.3], [-3.25, 0.35], [-4.65, 0.2]], 0.22, 0x27272a, 0.35, 0.45),
-          buildExtrudedLandmass([[-4.45, -1.2], [-3.55, -1.3], [-3.35, -0.85], [-4.2, -0.75]], 0.26, 0x18181b, 0.45, 0.32),
-          buildExtrudedLandmass([[-5.55, -1.25], [-4.75, -1.35], [-4.65, -0.85], [-5.4, -0.75]], 0.18, 0x3f3f46, 0.25, 0.58)
-        );
-        hkGroup.position.set(0, 0.02, 0); scene.add(hkGroup);
-
-        const twGroup = new THREE.Group();
-        twGroup.add(
-          buildExtrudedLandmass([[2.65, -1.55], [3.35, -1.65], [4.15, -0.6], [4.05, 1.05], [3.55, 1.85], [2.85, 1.35], [2.4, 0.15]], 0.24, 0x27272a, 0.35, 0.44),
-          buildExtrudedLandmass([[3.15, -0.95], [3.6, -0.85], [3.7, 0.95], [3.2, 1.15], [2.95, 0.1]], 0.42, 0x18181b, 0.5, 0.28)
-        );
-        twGroup.position.set(0, 0.02, 0); scene.add(twGroup);
-
-        const routeCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-3.25, 0.52, 0.55), new THREE.Vector3(-0.2, 2.25, -0.35), new THREE.Vector3(3.35, 0.68, -0.15)]);
-        scene.add(new THREE.Mesh(new THREE.TubeGeometry(routeCurve, 44, 0.032, 10, false), new THREE.MeshPhysicalMaterial({ color: 0xb45309, emissive: 0xb45309, emissiveIntensity: 0.45, metalness: 0.6, roughness: 0.25 })));
-        const cargoOrb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), new THREE.MeshPhysicalMaterial({ color: 0xfacc15, emissive: 0xf59e0b, emissiveIntensity: 0.75, roughness: 0.15, metalness: 0.2 }));
-        scene.add(cargoOrb);
-
-        const beaconRefs = PINS.map((pin) => { const b = buildBeaconGroup(pin); scene.add(b.group); return { pin, ...b }; });
-        const raycaster = new THREE.Raycaster();
-        const pointer = new THREE.Vector2();
-        const _clock = new THREE.Clock();
-        let renderBusy = false, renderDirty = false, routeT = 0;
-
-        function afterDraw(cb) {
-          const gl = renderer.getContext();
-          if (!gl || !gl.fenceSync) { setTimeout(cb, 80); return; }
-          const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-          gl.flush();
-          const poll = () => {
-            if (sync && gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) setTimeout(poll, 5);
-            else { gl.deleteSync(sync); setTimeout(cb, 80); }
-          };
-          setTimeout(poll, 5);
-        }
-
-        function requestRender() {
-          if (activeMode !== '3d') return;
-          if (renderBusy) { renderDirty = true; return; }
-          renderBusy = true;
-          requestAnimationFrame(() => {
-            renderDirty = false;
-            const dt = Math.min(_clock.getDelta(), 0.05) || 0.016;
-            let needsMore = false;
-            if (!userInteracting && (camera.position.distanceTo(targetCamPos) > 0.03 || controls.target.distanceTo(targetLookAt) > 0.03)) {
-              camera.position.x = THREE.MathUtils.damp(camera.position.x, targetCamPos.x, 5.2, dt);
-              camera.position.y = THREE.MathUtils.damp(camera.position.y, targetCamPos.y, 5.2, dt);
-              camera.position.z = THREE.MathUtils.damp(camera.position.z, targetCamPos.z, 5.2, dt);
-              controls.target.x = THREE.MathUtils.damp(controls.target.x, targetLookAt.x, 5.8, dt);
-              controls.target.y = THREE.MathUtils.damp(controls.target.y, targetLookAt.y, 5.8, dt);
-              controls.target.z = THREE.MathUtils.damp(controls.target.z, targetLookAt.z, 5.8, dt);
-              needsMore = true;
-            }
-            routeT = (routeT + dt * 0.18) % 1;
-            routeCurve.getPointAt(routeT, cargoOrb.position);
-            beaconRefs.forEach((b) => {
-              const ts = b.pin.id === activePinId ? 1.32 : 1.0;
-              b.head.scale.setScalar(THREE.MathUtils.damp(b.head.scale.x, ts, 8, dt));
-            });
-            controls.update();
-            renderer.render(scene, camera);
-            const done = () => { renderBusy = false; if (renderDirty || needsMore) requestRender(); };
-            if (isSoftwareGl) afterDraw(done); else done();
+        document.querySelectorAll('[data-map-pin]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            selectPin(el.getAttribute('data-map-pin'));
           });
-        }
-
-        controls.addEventListener('change', () => requestRender());
-        renderer.domElement.addEventListener('pointerdown', (ev) => {
-          const rect = renderer.domElement.getBoundingClientRect();
-          pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
-          pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
-          raycaster.setFromCamera(pointer, camera);
-          const hits = raycaster.intersectObjects(beaconRefs.map((b) => b.group), true);
-          if (hits.length > 0) {
-            const id = hits[0].object.userData.pinId;
-            if (id) { selectPin(id); const pin = PINS.find((p) => p.id === id); if (pin) focusPreset(pin.region); }
-          }
         });
-
-        document.querySelectorAll('[data-map-preset]').forEach((btn) => btn.addEventListener('click', () => { setViewMode('3d'); focusPreset(btn.getAttribute('data-map-preset')); }));
-        document.querySelectorAll('[data-map-view]').forEach((btn) => btn.addEventListener('click', () => setViewMode(btn.getAttribute('data-map-view'))));
-        document.querySelectorAll('[data-map-pin]').forEach((el) => el.addEventListener('click', () => {
-          const id = el.getAttribute('data-map-pin');
-          selectPin(id);
-          const pin = PINS.find((p) => p.id === id);
-          if (pin && activeMode === '3d') focusPreset(pin.region);
-        }));
 
         if (dockToggleBtn && dockEl) {
-          dockToggleBtn.addEventListener('click', () => {
-            const collapsed = dockEl.classList.toggle('collapsed');
-            dockToggleBtn.textContent = collapsed ? (getLang() === 'zh' ? '▴ 展開地圖控制' : '▴ Show Map Controls') : (getLang() === 'zh' ? '▾ 收起控制列' : '▾ Hide Controls');
+          dockToggleBtn.addEventListener('click', function () {
+            var collapsed = dockEl.classList.toggle('collapsed');
+            dockToggleBtn.textContent = collapsed
+              ? (getLang() === 'zh' ? '▴ 展開詳細定位' : '▴ Show Spot Info')
+              : (getLang() === 'zh' ? '▾ 收起詳細定位' : '▾ Hide Spot Info');
           });
         }
 
-        if (typeof window.ScrollMagic !== 'undefined') {
-          const controller = new window.ScrollMagic.Controller();
-          const triggerEl = document.getElementById('local-provisions-theater');
-          if (triggerEl) {
-            const smScene = new window.ScrollMagic.Scene({ triggerElement: triggerEl, duration: 460, triggerHook: 0.72 });
-            smScene.on('progress', (e) => {
-              if (userInteracting || activeMode !== '3d') return;
-              const p = e.progress;
-              targetCamPos.set(THREE.MathUtils.lerp(-3.5, 3.2, p), THREE.MathUtils.lerp(4.4, 5.2, Math.sin(p * Math.PI)), THREE.MathUtils.lerp(5.2, 6.2, Math.sin(p * Math.PI)));
-              targetLookAt.set(THREE.MathUtils.lerp(-3.6, 3.3, p), 0.25, THREE.MathUtils.lerp(0.5, -0.15, p));
-              requestRender();
-            });
-            smScene.addTo(controller);
-          }
-        }
-
-        const ro = new ResizeObserver(() => {
-          const w = Math.max(mountEl.clientWidth || 640, 320);
-          const h = Math.max(mountEl.clientHeight || 420, 320);
-          camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); requestRender();
-        });
-        ro.observe(mountEl);
-        window.df18RefreshMapLang = () => selectPin(activePinId);
+        window.df18RefreshMapLang = function () { selectPin(activePinId); };
         selectPin(activePinId);
-        requestRender();
-      }
-
-      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initProvisionsMap);
-      else initProvisionsMap();
+      })();
     </script>
   </body>
 </html>
