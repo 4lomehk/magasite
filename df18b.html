@@ -2272,33 +2272,18 @@
         </div>
       </section>
 
-      <!-- PREM ACCESS GATEWAY: Unified Categorized & Collapsible PREM 01–28 -->
-      <section id="sec-prem" class="section-block">
-        <div class="section-head">
-          <div>
-            <div class="meta-line font-mono-num" id="prem-kicker">PREMIUM ARCHIVE · PREM 01–28（分類折疊總庫 · 單一檔案整合）</div>
-            <h2 class="font-editorial" id="prem-title">PREM 01–28 分類實戰檔案庫</h2>
-            <p class="section-sub" id="prem-sub">
-              統整 PREM 01–28（未輸入密碼即刻鎖上；PREM 21–28 亦可逐篇進入解鎖），按四大實戰主題分類並支援一鍵展開或收起，方便單檔匯出檢視。
-            </p>
-          </div>
-          <button type="button" class="btn-outline no-print" onclick="exportSingleFileHtml()" id="prem-export-btn">
-            匯出完整單一 HTML（AI Agent）↓
-          </button>
-        </div>
-
         <!-- Passkey Verification Card -->
         <div class="passkey-panel">
           <div class="meta-line font-mono-num" style="justify-content: space-between">
             <span class="meta-strong" id="pk-label">密碼驗證 · 解鎖 PREM 01–28</span>
-            <span id="pk-scope">適用範圍：PREM 01–28（未輸入密碼即鎖上 · PREM 21–28 支援進入解鎖）</span>
+            <span id="pk-scope">適用範圍：PREM 01–28（PREM 21–28 支援進入解鎖）</span>
           </div>
           <div class="passkey-row">
             <input
               type="text"
               id="df18-passkey-input"
               class="passkey-input font-mono-num"
-              placeholder="輸入密碼 Passkey（可解鎖 PREM 01–28）..."
+              placeholder="輸入密碼 Passkey（解鎖 PREM 01–28）..."
               onkeydown="if(event.key==='Enter') verifyDf18Passkey()"
             />
             <button type="button" class="btn-solid" onclick="verifyDf18Passkey()" id="pk-btn">驗證解鎖 PREM 01–28</button>
