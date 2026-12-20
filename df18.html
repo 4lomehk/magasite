@@ -2001,8 +2001,7 @@
         left: 12px;
         right: 12px;
         bottom: 12px;
-        background: rgba(255, 255, 255, 0.9);
-        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 255, 0.95);
         border: 1px solid var(--line-strong);
         border-radius: 8px;
         padding: 8px 12px;
@@ -2052,8 +2051,19 @@
       }
 
       .gtao-stage-box canvas {
+        position: relative;
+        z-index: 2;
         width: 100%;
         height: 100%;
+        display: block;
+      }
+
+      .gtao-svg-fallback {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
         display: block;
       }
 
@@ -2069,8 +2079,7 @@
         gap: 8px;
         padding: 8px 12px;
         border-radius: 8px;
-        background: rgba(255, 255, 255, 0.92);
-        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 255, 0.95);
         border: 1px solid var(--line);
         z-index: 4;
       }
@@ -2081,6 +2090,257 @@
         gap: 20px;
         align-items: stretch;
         margin-top: 18px;
+      }
+
+      /* Full Uncompressed P21 Diagram & Card Extensions */
+      .p21-hz-timeline {
+        width: 100%;
+        overflow-x: auto;
+        background: var(--p21-soft);
+        border: 1px solid var(--p21-line);
+        border-radius: 14px;
+        background-image: linear-gradient(var(--p21-line) 1px, transparent 1px), linear-gradient(90deg, var(--p21-line) 1px, transparent 1px);
+        background-size: 38px 38px;
+      }
+      .p21-hz-stage { min-width: 840px; position: relative; padding: 38px 34px 175px 34px; }
+      .p21-hz-track { position: relative; width: 100%; height: 42px; margin-top: 32px; display: flex; }
+      .p21-hz-mk { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700; color: var(--p21-ink); }
+      .p21-hz-mk.top { bottom: calc(100% + 6px); }
+      .p21-hz-mk.bot { top: calc(100% + 6px); }
+      .p21-bar-fast { width: 28.57%; background: rgba(183, 156, 237, 0.16); border: 1px solid var(--p21-line); border-right: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; color: var(--p21-ink); border-radius: 6px 0 0 6px; }
+      .p21-bar-eat { width: 57.14%; background: var(--p21-ink); color: var(--p21-card); display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; }
+      .p21-bar-night { width: 14.28%; border: 1px solid var(--p21-line); border-left: none; background: repeating-linear-gradient(45deg, transparent, transparent 3px, rgba(161, 98, 7, 0.14) 3px, rgba(161, 98, 7, 0.14) 6px); border-radius: 0 6px 6px 0; }
+      .p21-hz-note { position: absolute; top: 126px; font-size: 12px; color: var(--p21-ink); line-height: 1.5; background: var(--p21-card); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--p21-line); box-shadow: 0 4px 12px rgba(17, 17, 25, 0.05); }
+      .p21-hz-note strong { display: block; margin-bottom: 3px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; }
+      .p21-phase-flow { display: flex; align-items: center; margin-bottom: 18px; overflow-x: auto; padding: 8px 0; }
+      .p21-pf-step { display: flex; flex-direction: column; align-items: center; text-align: center; flex-shrink: 0; padding: 0 8px; }
+      .p21-pf-circle { width: 48px; height: 48px; border-radius: 50%; border: 2px solid; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 17px; font-weight: 700; margin-bottom: 5px; background: var(--p21-card); }
+      .p21-pf-line { flex: 1; height: 2px; min-width: 28px; background: var(--p21-line); }
+      .p21-phase-card { background: var(--p21-soft); border: 1px solid var(--p21-line); border-radius: 14px; overflow: hidden; }
+      .p21-phase-hdr { padding: 14px 16px 10px; border-bottom: 1px solid var(--p21-line); position: relative; }
+      .p21-phase-bg-num { position: absolute; right: 12px; top: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 56px; font-weight: 700; line-height: 1; opacity: 0.07; color: var(--p21-ink); }
+      .p21-phase-body { padding: 14px 16px; }
+      .p21-phase-item { font-size: 12.5px; color: var(--p21-muted); margin-bottom: 9px; padding-left: 14px; position: relative; line-height: 1.55; }
+      .p21-phase-item::before { content: '▸'; position: absolute; left: 0; color: var(--p21-ink); }
+      .p21-phase-item strong { display: block; color: var(--p21-ink); font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; margin-bottom: 1px; }
+      .p21-phase-goal { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; padding: 6px 10px; margin-top: 10px; text-align: center; border: 1px solid; border-radius: 8px; }
+      .p21-toggle-list { background: var(--p21-card); border: 1px solid var(--p21-line); border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 12px; }
+      .p21-toggle-list summary { font-family: 'IBM Plex Mono', monospace; font-weight: 700; cursor: pointer; color: var(--p21-ink); }
+      .p21-breath-meter { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+      .p21-bm-step { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 6px; border: 1px solid var(--p21-line); }
+
+      /* B1-2 Mobile-Editorial Feed (Uploaded Screenshot Aesthetic) */
+      .b1a-shell {
+        background: linear-gradient(155deg, #fbfaf8 0%, #f5f3fb 58%, #edeef9 100%);
+        border: 1px solid var(--line-strong);
+        border-radius: 22px;
+        padding: 24px;
+        color: #131318;
+      }
+      .b1a-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .b1a-hl-line {
+        display: inline-block;
+        background: #ffffff;
+        color: #111115;
+        padding: 4px 12px;
+        border-radius: 8px;
+        font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+        font-weight: 900;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        box-shadow: 0 2px 10px rgba(17, 17, 25, 0.05);
+      }
+      .b1a-squiggle {
+        width: 180px;
+        height: 12px;
+        display: block;
+        margin-top: 4px;
+      }
+      .b1a-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .b1a-seg-bar {
+        display: inline-flex;
+        background: #ffffff;
+        border: 1px solid #e2e0ec;
+        border-radius: 12px;
+        padding: 3px;
+        gap: 4px;
+      }
+      .b1a-seg-btn {
+        border: 0;
+        background: transparent;
+        color: #5a5965;
+        padding: 7px 14px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 150ms ease;
+      }
+      .b1a-seg-btn.active {
+        background: #131318;
+        color: #ffffff;
+      }
+      .b1a-search {
+        background: #ffffff;
+        border: 1px solid #e2e0ec;
+        border-radius: 12px;
+        padding: 8px 12px;
+        font-size: 12.5px;
+        color: #131318;
+        min-width: 175px;
+      }
+      .b1a-featured-dark {
+        background: #131318;
+        color: #ffffff;
+        border-radius: 18px;
+        padding: 18px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+        cursor: pointer;
+        transition: transform 140ms ease;
+      }
+      .b1a-featured-dark:hover {
+        transform: translateY(-1px);
+      }
+      .b1a-featured-num {
+        text-align: right;
+        flex-shrink: 0;
+      }
+      .b1a-featured-num strong {
+        display: block;
+        font-size: 36px;
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      .b1a-section-lbl {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-weight: 800;
+        font-size: 15px;
+        letter-spacing: -0.01em;
+      }
+      .b1a-feed {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .b1a-row-card {
+        width: 100%;
+        text-align: left;
+        background: #ffffff;
+        border: 1.5px solid #e4e2ee;
+        border-radius: 16px;
+        padding: 12px 14px;
+        display: grid;
+        grid-template-columns: 56px 1fr auto;
+        align-items: center;
+        gap: 14px;
+        cursor: pointer;
+        box-shadow: 0 2px 10px rgba(17, 17, 25, 0.03);
+        transition: border-color 150ms ease, transform 140ms ease, box-shadow 150ms ease;
+      }
+      .b1a-row-card:hover {
+        border-color: #9e86d8;
+        transform: translateY(-1px);
+      }
+      .b1a-row-card.active {
+        border-color: #131318;
+        box-shadow: 0 6px 18px rgba(17, 17, 25, 0.09);
+      }
+      .b1a-pixel-thumb {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        border: 1px solid #e4e2ee;
+        overflow: hidden;
+        background: #f6f5fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .b1a-pixel-thumb svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        shape-rendering: crispEdges;
+      }
+      .b1a-row-title {
+        font-size: 14.5px;
+        font-weight: 800;
+        color: #131318;
+        line-height: 1.3;
+        text-wrap: balance;
+      }
+      .b1a-row-sub {
+        font-size: 12px;
+        color: #5a5965;
+        margin-top: 2px;
+        line-height: 1.4;
+      }
+      .b1a-row-chevron {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 18px;
+        color: #8f8d9c;
+        padding-left: 6px;
+      }
+      .b1a-row-card.active .b1a-row-chevron {
+        color: #131318;
+      }
+      .b1a-older-drawer {
+        margin-top: 14px;
+        border: 1px solid #e2e0ec;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.65);
+        overflow: hidden;
+      }
+      .b1a-older-drawer > summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 12px 16px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #131318;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .b1a-older-drawer > summary::-webkit-details-marker {
+        display: none;
+      }
+      .b1a-older-body {
+        padding: 0 12px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .b1a-reader {
+        margin-top: 18px;
+        background: #ffffff;
+        border: 1.5px solid #131318;
+        border-radius: 18px;
+        padding: 20px 22px;
+        box-shadow: 0 10px 26px rgba(17, 17, 25, 0.06);
       }
 
       .b1g1-gtao-wrap {
@@ -2250,480 +2510,12 @@
         </aside>
       </section>
 
-      <!-- 21日抗炎基本原則 (PNG Mobile-Editorial Aesthetic · CH_01–CH_14 + Lock Gate + Chart) -->
+      <!-- 21日抗炎基本原則 (Collapsed by default, full uncompressed bilingual CH_01–CH_14) -->
       <section id="sec-21day-principles" class="section-block">
-        <div class="p21-shell p21-locked" id="p21-shell">
-          <!-- Hero Header with White Highlighter Text + Lavender Squiggle + Scalloped Badge -->
-          <div class="p21-hero">
-            <div>
-              <div class="meta-line font-mono-num" style="margin-bottom: 6px">
-                <span class="meta-strong">PROTOCOL V5.3</span>
-                <span>/</span>
-                <span>SYSTEM RESET · 21-DAY ANTI-INFLAMMATORY FOUNDATION</span>
-              </div>
-              <div class="p21-hl-stack">
-                <div class="p21-hl-line">21日抗炎基本原則</div>
-                <div class="p21-hl-line" style="font-size: clamp(1rem, 1.8vw, 1.35rem)">臨床生存實踐架構 · CH_01 — CH_14</div>
-              </div>
-              <svg class="p21-squiggle" viewBox="0 0 210 14" fill="none" aria-hidden="true">
-                <path d="M4 9 C18 2, 32 13, 46 7 C60 1, 74 13, 88 7 C102 1, 116 13, 130 7 C144 1, 158 13, 172 7 C186 2, 198 11, 206 6" stroke="#b79ced" stroke-width="4.5" stroke-linecap="round"/>
-              </svg>
-            </div>
-
-            <div class="p21-hero-actions no-print">
-              <div class="p21-seg-bar" role="group" aria-label="21 Day Display Controls">
-                <button type="button" class="p21-seg-btn active" id="p21-theme-light" onclick="p21SetDark(false)">日間模式</button>
-                <button type="button" class="p21-seg-btn" id="p21-theme-dark" onclick="p21SetDark(true)">🌙 夜間</button>
-              </div>
-              <button type="button" class="btn-outline" id="p21-collapse-btn" onclick="p21ToggleShell()">▴ 收起 21 日全章</button>
-              <div class="p21-scallop-badge" title="21-Day Tracker Progress">
-                <svg viewBox="0 0 64 64" aria-hidden="true">
-                  <path fill="#111115" d="M32 3 L38 7 L45 5 L49 11 L56 12 L57 19 L62 24 L59 31 L62 38 L56 43 L56 50 L49 52 L45 58 L38 56 L32 61 L26 56 L19 58 L15 52 L8 50 L8 43 L2 38 L5 31 L2 24 L7 19 L8 12 L15 11 L19 5 L26 7 Z"/>
-                </svg>
-                <span id="p21-badge-count">0/21</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Top Highlight Strip -->
-          <div class="p21-banner-strip">
-            <div>
-              <strong>💥 實戰聲明：</strong>「你寧願用幾百蚊買 supplement，定想知你個身體依家係咪慢性發炎緊？」公開抗炎經歷令更多人受惠，個人實證僅供參考，並非醫療診斷。沒有與任何供應商有利益關係。
-            </div>
-            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
-              <a href="https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=Less20" target="_blank" rel="noopener noreferrer" class="btn-solid" style="padding: 6px 12px; font-size: 12px">🛒「經歷交換」解鎖全部版面 ↗</a>
-            </div>
-          </div>
-
-          <!-- Minimalist Mobile-App Tab Bar -->
-          <nav class="p21-app-tabs no-print" aria-label="21 Day Chapter Filter">
-            <button type="button" class="p21-tab-btn active" data-p21-tab="all" onclick="p21SetTab('all')">ALL CHAPTERS (14)</button>
-            <button type="button" class="p21-tab-btn" data-p21-tab="diag" onclick="p21SetTab('diag')">HOME · CH_01–03 診斷</button>
-            <button type="button" class="p21-tab-btn" data-p21-tab="lock" onclick="p21SetTab('lock')">🔒 解鎖控制台</button>
-            <button type="button" class="p21-tab-btn" data-p21-tab="core" onclick="p21SetTab('core')">CALENDAR · CH_04–08 執行</button>
-            <button type="button" class="p21-tab-btn" data-p21-tab="track" onclick="p21SetTab('track')">STATS · CH_09–14 追蹤與實戰</button>
-            <button type="button" class="p21-tab-btn" data-p21-tab="vis" onclick="p21SetTab('vis')">DATA · 對決圖表</button>
-          </nav>
-
-          <div class="p21-body">
-            <!-- CH_01 -->
-            <article class="p21-ch" id="p21-ch01" data-p21-group="diag">
-              <div class="p21-ch-head">
-                <div style="display: flex; align-items: center; gap: 10px">
-                  <span class="p21-ch-tag">CH_01</span>
-                  <strong>生存者覺醒 — NPC vs MAGA Sigma</strong>
-                </div>
-                <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)">FREE DIAGNOSTIC</span>
-              </div>
-              <div class="p21-ch-body">
-                <div class="p21-callout">
-                  大藥廠同大食品公司最鍾意你做一世 NPC，乖乖交「發炎稅」。兩次同腫瘤交手並贏返轉頭唔係靠奇蹟，係靠一套<strong>21 日強制格式化程序</strong>。你係想繼續做 NPC，定係成為 Sigma Survivor？
-                </div>
-                <div class="p21-table-wrap">
-                  <table class="p21-table">
-                    <thead><tr><th>類別</th><th>🚫 NPC 狀態</th><th>✅ 抗炎實踐 (Sigma)</th></tr></thead>
-                    <tbody>
-                      <tr><td>油脂</td><td style="color:var(--p21-red);font-weight:600">種子油 — 血管氧化膠水</td><td style="color:var(--p21-green);font-weight:600">Ghee / Tallow / EVOO / 天然花生油 / 冷壓豬油</td></tr>
-                      <tr><td>廚具</td><td style="color:var(--p21-red);font-weight:600">鐵氟龍鑊 PFAS；塑膠加熱盒鄰苯二甲酸酯</td><td style="color:var(--p21-green);font-weight:600">鑄鐵鑊、不鏽鋼、玻璃容器</td></tr>
-                      <tr><td>護理</td><td style="color:var(--p21-red);font-weight:600">含氟牙膏（鈣化松果體）、含鋁止汗劑</td><td style="color:var(--p21-green);font-weight:600">無氟牙膏、天然肥皂</td></tr>
-                      <tr><td>光學</td><td style="color:var(--p21-red);font-weight:600">21:00 後藍光 = 褪黑素歸零</td><td style="color:var(--p21-green);font-weight:600">21:00 飛航模式 / 暖黃燈 / 防藍光鏡片</td></tr>
-                      <tr><td>蛋白質</td><td style="color:var(--p21-red);font-weight:600">普通 Grass-fed（最後階段餵穀物，Omega-6 飆升）</td><td style="color:var(--p21-green);font-weight:600">100% Grass-finished / 伊比利亞豬 / 走地雞</td></tr>
-                      <tr><td>飲品</td><td style="color:var(--p21-red);font-weight:600">濾紙咖啡（濾走護肝油層）、含糖飲品</td><td style="color:var(--p21-green);font-weight:600">法式濾壓 + 錫蘭肉桂 + C8 MCT；高硒茶</td></tr>
-                      <tr><td>調味</td><td style="color:var(--p21-red);font-weight:600">普通豉油（含防腐劑 E211）；精製糖</td><td style="color:var(--p21-green);font-weight:600">天然釀製豉油；海鹽；盡量減化學添加</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <div class="p21-callout warn" style="margin-bottom:0">
-                  <strong>⚠️ 21 日洗禮預覽：</strong>Day 1–7 糖癮戒斷、偏頭痛（正常現象）➔ Day 8–14 腦霧消散、Omega 比例修正 ➔ Day 15–21 皮膚更新、專注回復 ➔ Day 21+ 細胞膜重組完成。
-                </div>
-              </div>
-              <div class="p21-ch-foot">
-                <span>PROTOCOL_ID: NPC_VS_SIGMA_AWAKENING_V1.0</span>
-                <a href="https://www.notion.so/323305d2497a805e9496ee15c708dfdb?pvs=1" target="_blank" rel="noopener noreferrer" class="link-quiet">Notion: MAGA Evidence 實證 ↗</a>
-              </div>
-            </article>
-
-            <!-- CH_02 -->
-            <article class="p21-ch" id="p21-ch02" data-p21-group="diag">
-              <div class="p21-ch-head">
-                <div style="display: flex; align-items: center; gap: 10px">
-                  <span class="p21-ch-tag red">CH_02</span>
-                  <strong>症狀掃描：系統崩潰前兆 (8 Debug Signals)</strong>
-                </div>
-                <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)">TONGUE &amp; BODY CHECK</span>
-              </div>
-              <div class="p21-ch-body">
-                <div class="p21-callout">
-                  <strong>核心邏輯：</strong>身體係一套精密系統，當腸道屏障受損（腸漏），內毒素入血，引發全身性慢性發炎。本方案目標：<strong>修復系統漏洞，唔係掩蓋症狀</strong>。
-                </div>
-                <div class="p21-grid-4">
-                  <div class="p21-mini-card"><h4>[ERR_01] 腳後跟劇痛</h4><p>寒濕體質底盤滲漏。朝早落床第一腳痛如踩釘，係強烈發炎訊號。</p></div>
-                  <div class="p21-mini-card"><h4>[ERR_02] 三陰交凹陷不回彈</h4><p>脾胃抽濕失靈。按小腿內側三陰交凹陷難彈起（麵粉團感），提示系統水腫。</p></div>
-                  <div class="p21-mini-card"><h4>[ERR_03] 脷苔異常</h4><p>白厚＝爐火熄滅（寒濕）；黃厚＝肝膽超載（濕熱）。每日起身先伸脷拍照記錄。</p></div>
-                  <div class="p21-mini-card"><h4>[ERR_04] 泡沫尿不散</h4><p>尿泡超過 1 分鐘不散，提示腎臟過濾器壓力爆燈、蛋白流失與微循環滲漏。</p></div>
-                  <div class="p21-mini-card"><h4>[ERR_05] 腳趾罅水泡</h4><p>濕熱毒素無處釋放，迫於末端皮膚突破；若伴口乾口苦屬濕熱發炎表現。</p></div>
-                  <div class="p21-mini-card"><h4>[ERR_06] 夜尿頻繁 &gt;2 次</h4><p style="color:var(--p21-red)">腎臟為全身過濾排毒核心，必先修復腎功能，否則補品無法吸收。目標 5→1 次。</p></div>
-                  <div class="p21-mini-card"><h4>[ERR_07] 腦霧 Brain Fog</h4><p>腸腦軸受擾導致記性跌、專注差，反映腸道微生態嚴重失衡。</p></div>
-                  <div class="p21-mini-card"><h4>[ERR_08] 持續疲勞</h4><p>瞓足 8 小時依然極倦，主因種子油氧化副產物持續破壞粒線體電子傳遞鏈。</p></div>
-                </div>
-                <h4 class="p21-subhead">// 舌苔每日儀表板</h4>
-                <div class="p21-table-wrap">
-                  <table class="p21-table">
-                    <thead><tr><th>脷苔狀態</th><th>系統解讀</th><th>即時行動指令</th></tr></thead>
-                    <tbody>
-                      <tr><td style="color:var(--p21-amber);font-weight:700">厚膩黃色</td><td>濕熱重，發炎沼澤狀態</td><td>加強溫水蘋果醋協議，嚴格戒糖戒油炸</td></tr>
-                      <tr><td style="font-weight:700">厚膩白色</td><td>寒濕重，脾胃引擎電池耗盡</td><td>加多乾薑、溫熱飲食，徹底走凍飲</td></tr>
-                      <tr><td style="color:var(--p21-muted)">略薄白色</td><td>過渡期，系統逐步清淤中</td><td>繼續維持每日協議切勿中斷</td></tr>
-                      <tr><td style="color:var(--p21-green);font-weight:700">淡紅薄白</td><td>正常 · 脾胃抽濕 Online ✓</td><td>保持節奏，進入 90 日細胞膜重組期</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <div class="p21-callout warn" style="margin-bottom:0">
-                  <strong>⚠️ 收到 3 個以上訊號？</strong>香港逾九成人偏「寒濕底」，未清淤前亂補高熱燥補品容易反效果。
-                </div>
-              </div>
-              <div class="p21-ch-foot"><span>PROTOCOL_ID: SCAN_DEBUG_V1.0</span><span>SYMPTOM_AUDIT_ACTIVE</span></div>
-            </article>
-
-            <!-- CH_03 (Receipt / Ticket Card Styling from PNG Screenshot 5) -->
-            <article class="p21-ch" id="p21-ch03" data-p21-group="diag">
-              <div class="p21-ch-head">
-                <div style="display: flex; align-items: center; gap: 10px">
-                  <span class="p21-ch-tag">CH_03</span>
-                  <strong>生命數據對比矩陣 (Biomarker Receipt)</strong>
-                </div>
-                <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)">OPTIMAL_RANGE vs NPC_NORM</span>
-              </div>
-              <div class="p21-ch-body">
-                <div class="p21-callout">
-                  多數人化驗報告「在參考區間內」，只是統計學上的 NPC 平均數。生存者追蹤的是 <strong>OPTIMAL_RANGE</strong>，而非「暫時未確診」。
-                </div>
-                <div class="p21-receipt">
-                  <div class="p21-receipt-row"><strong>血清尿酸（男）</strong><span style="color:var(--p21-red)">&gt; 7.0 mg/dL (發炎沼澤)</span><span style="color:var(--p21-green);font-weight:700">&lt; 5.5 mg/dL (目標)</span></div>
-                  <div class="p21-receipt-row"><strong>血清尿酸（女）</strong><span style="color:var(--p21-red)">&gt; 6.0 mg/dL (上限警報)</span><span style="color:var(--p21-green);font-weight:700">&lt; 4.4 mg/dL (目標)</span></div>
-                  <div class="p21-receipt-row"><strong>維他命 D3 (25-OHD)</strong><span style="color:var(--p21-red)">&lt; 30 ng/mL (嚴重不足)</span><span style="color:var(--p21-green);font-weight:700">50–80 ng/mL (最佳區間)</span></div>
-                  <div class="p21-receipt-row"><strong>Omega 6 : 3 比例</strong><span style="color:var(--p21-red)">20 : 1 (平均發炎值)</span><span style="color:var(--p21-green);font-weight:700">3.6 : 1 (理想 2 : 1)</span></div>
-                  <div class="p21-receipt-row"><strong>空腹血糖</strong><span style="color:var(--p21-red)">&gt; 100 mg/dL (阻抗前兆)</span><span style="color:var(--p21-green);font-weight:700">70–85 mg/dL (代謝靈活)</span></div>
-                  <div class="p21-receipt-row"><strong>hs-CRP 發炎蛋白</strong><span style="color:var(--p21-red)">&gt; 3.0 mg/L (慢性發炎)</span><span style="color:var(--p21-green);font-weight:700">&lt; 1.0 mg/L (最優狀態)</span></div>
-                  <div class="p21-receipt-row"><strong>皮質醇晝夜節律</strong><span style="color:var(--p21-red)">平坦曲線 (長期消耗)</span><span style="color:var(--p21-green);font-weight:700">08:00 AM 峰值 · 夜間極低</span></div>
-                </div>
-              </div>
-              <div class="p21-ch-foot"><span>PROTOCOL_ID: BIOMARKER_ANALYSIS_V1.1</span><span>TRACK_MONTHLY</span></div>
-            </article>
-
-            <!-- LOCK GATE + FREE ACCESS 02-04 -->
-            <article class="p21-ch" id="p21-lock-gate" data-p21-group="lock" style="border: 1.5px solid var(--p21-strong)">
-              <div class="p21-ch-head">
-                <div style="display: flex; align-items: center; gap: 10px">
-                  <span class="p21-ch-tag red">LOCK_GATE</span>
-                  <strong>21日實戰全章解鎖控制台 × Free Access 02–04</strong>
-                </div>
-                <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)" id="p21-lock-status-label">LOCKED · 輸入密碼解鎖 CH_04–CH_14</span>
-              </div>
-              <div class="p21-ch-body">
-                <div class="p21-locked-only">
-                  <div class="p21-callout danger">
-                    <strong>💥 實戰揭密入口：</strong>輸入解鎖碼可同步解鎖下方 CH_04 至 CH_14 供應鏈名單、16:8 執行時間表、還魂湯/修脾配方與腫瘤 Hard Mode 協議，並同步解鎖頁尾 PREM 01–28 檔案庫。
-                  </div>
-                  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border: 1px solid var(--p21-line); border-radius: 14px; background: var(--p21-soft); margin-bottom: 18px">
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1">
-                      <input type="password" id="p21-passkey-input" class="passkey-input font-mono-num" placeholder="輸入解鎖 Code（與 PREM 通行碼同步）" autocomplete="off" onkeydown="if(event.key==='Enter') p21UnlockContent()" />
-                      <button type="button" class="btn-solid" onclick="p21UnlockContent()">驗證解鎖 CH_04–CH_14</button>
-                    </div>
-                    <a href="https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=Less20" target="_blank" rel="noopener noreferrer" class="btn-outline">👉 支持與經歷交換 ↗</a>
-                  </div>
-                  <div id="p21-passkey-error" class="font-mono-num" style="display: none; color: var(--p21-red); font-size: 12px; margin-bottom: 14px">❌ Code 不正確，請重試。</div>
-                </div>
-
-                <div class="p21-unlocked-only">
-                  <div class="p21-callout ok" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-                    <div><strong>✓ CH_04–CH_14 已解鎖</strong> · 歡迎完整瀏覽供應鏈清單、24H 時間表與中醫固本方。</div>
-                    <div style="display: flex; gap: 8px">
-                      <a href="https://sites.google.com/view/magamap/magasite" target="_blank" rel="noopener noreferrer" class="btn-solid" style="padding: 6px 12px; font-size: 12px">Bookmark 完整站點 ↗</a>
-                      <button type="button" class="btn-outline" onclick="p21LockContent()">重新鎖上</button>
-                    </div>
-                  </div>
-                </div>
-
-                <h4 class="p21-subhead">// 免費公開體驗區 FREE ACCESS 02–04（毋須密碼）</h4>
-                <div class="p21-grid-3">
-                  <a href="https://sites.google.com/view/magamap/7-action-7%E4%BB%B6%E4%BA%8B" target="_blank" rel="noopener noreferrer" class="p21-mini-card" style="display:flex;flex-direction:column;justify-content:space-between">
-                    <div>
-                      <div class="font-mono-num" style="font-size:11px;color:var(--p21-green);font-weight:700">FREE ACCESS 02</div>
-                      <h4 style="margin-top:4px">⚡ 7 Action 7 件實戰修復指南</h4>
-                      <p>落地執行硬核細胞修復動作，直達日常規劃。</p>
-                    </div>
-                    <div class="font-mono-num" style="margin-top:10px;font-size:11.5px;font-weight:700">LAUNCH ↗</div>
-                  </a>
-                  <a href="https://sites.google.com/view/magamap/7-action-7%E4%BB%B6%E4%BA%8B/coffee-%E6%B7%BA%E7%82%92%E5%92%96%E5%95%A1" target="_blank" rel="noopener noreferrer" class="p21-mini-card" style="display:flex;flex-direction:column;justify-content:space-between">
-                    <div>
-                      <div class="font-mono-num" style="font-size:11px;color:var(--p21-green);font-weight:700">FREE ACCESS 03</div>
-                      <h4 style="margin-top:4px">☕ 淺炒咖啡抗炎 HACK 1</h4>
-                      <p>保留淺焙多酚與護肝雙萜油層，修正晨間第一杯燃料。</p>
-                    </div>
-                    <div class="font-mono-num" style="margin-top:10px;font-size:11.5px;font-weight:700">LAUNCH ↗</div>
-                  </a>
-                  <a href="https://sites.google.com/view/magamap/7-action-7%E4%BB%B6%E4%BA%8B/%E7%B6%AD%E4%BB%96%E5%91%BD-vitamin-d" target="_blank" rel="noopener noreferrer" class="p21-mini-card" style="display:flex;flex-direction:column;justify-content:space-between">
-                    <div>
-                      <div class="font-mono-num" style="font-size:11px;color:var(--p21-green);font-weight:700">FREE ACCESS 04</div>
-                      <h4 style="margin-top:4px">☀️ 維他命 D3 細胞升級源</h4>
-                      <p>曬陽池穴日照與接地氣對流最佳頻率組合。</p>
-                    </div>
-                    <div class="font-mono-num" style="margin-top:10px;font-size:11.5px;font-weight:700">LAUNCH ↗</div>
-                  </a>
-                </div>
-              </div>
-              <div class="p21-ch-foot"><span>SECURITY_GATEWAY_V1.3</span><span>SYNC_WITH_PREM_01_28</span></div>
-            </article>
-
-            <!-- PREMIUM BLUR CONTAINER FOR CH_04 – CH_14 -->
-            <div class="p21-premium-blur" style="display:flex; flex-direction:column; gap:18px">
-              <!-- CH_04 -->
-              <article class="p21-ch" id="p21-ch04" data-p21-group="core">
-                <div class="p21-ch-head">
-                  <div style="display: flex; align-items: center; gap: 10px">
-                    <span class="p21-ch-tag red">CH_04</span>
-                    <strong>防火牆紅色警戒 (Firewall Blocklist)</strong>
-                  </div>
-                  <span class="font-mono-num" style="font-size: 11px; color: var(--p21-red)">ZERO TOLERANCE</span>
-                </div>
-                <div class="p21-ch-body">
-                  <div class="p21-callout danger"><strong>⚠️ 零容忍規則：</strong>21 日內破戒一次往往抵消一星期清淤進度。先停地雷，後談進補。</div>
-                  <div class="p21-grid-3">
-                    <div class="p21-mini-card"><h4>[ERR_SUGAR] 精製糖 / 高果糖</h4><p>果糖糖化速度比葡萄糖快 10 倍，促發炎兼阻礙尿酸排出。</p></div>
-                    <div class="p21-mini-card"><h4>[ERR_GLUTEN] 麩質麵粉</h4><p>破壞腸道緊密連接蛋白（Tight Junction），引發腸漏與免疫錯亂。</p></div>
-                    <div class="p21-mini-card"><h4>[ERR_SEED_OIL] 工業種子油</h4><p>大豆油、粟米油、菜籽油含極高易氧化 Omega-6，黏附細胞膜。</p></div>
-                    <div class="p21-mini-card"><h4>[ERR_UPF] 廚具 &amp; 超加工食品</h4><p>停用塗層易潔鑊 PFAS 與塑膠加熱盒，轉用不鏽鋼、鑄鐵與玻璃器皿。</p></div>
-                    <div class="p21-mini-card"><h4>[ERR_FLUORIDE] 含氟口腔護理</h4><p>改用無氟天然護理，減低松果體鈣化與夜間睡眠質素干擾。</p></div>
-                    <div class="p21-mini-card"><h4>[ERR_BLUE_LIGHT] 夜間藍光</h4><p>21:00 後轉暖黃光並減少近距離冷白光，護住夜間褪黑激素修復窗口。</p></div>
-                  </div>
-                </div>
-                <div class="p21-ch-foot"><span>PROTOCOL_ID: FIREWALL_RULES_V1.1</span><span>AUTOIMMUNE_BLOCKADE</span></div>
-              </article>
-
-              <!-- CH_05 -->
-              <article class="p21-ch" id="p21-ch05" data-p21-group="core">
-                <div class="p21-ch-head">
-                  <div style="display: flex; align-items: center; gap: 10px">
-                    <span class="p21-ch-tag">CH_05</span>
-                    <strong>食好腫瘤供應鏈與採購勾選清單（無利益關係實測）</strong>
-                  </div>
-                  <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)">LOCAL CHECKLIST</span>
-                </div>
-                <div class="p21-ch-body">
-                  <div class="p21-callout warn">認住 <strong>100% Grass-finished</strong>（而非最後 90–120 日轉餵穀物嘅普通 Grass-fed）。細胞表皮更新約為 21 日周期。</div>
-                  <div class="p21-shop-grid" id="p21-shop-list">
-                    <div class="p21-mini-card">
-                      <h4>🥩 核心蛋白質</h4>
-                      <label class="p21-check-item"><input type="checkbox" value="p1"> <span>100% Grass-finished 牛肉（西營盤高街 55–57 號）</span></label>
-                      <label class="p21-check-item"><input type="checkbox" value="p2"> <span>急凍大西洋整條鯖魚 (200g)</span></label>
-                      <label class="p21-check-item"><input type="checkbox" value="p4"> <span>橄欖油浸沙甸魚（拒絕種子油浸）</span></label>
-                      <label class="p21-check-item"><input type="checkbox" value="p5"> <span>走地雞蛋 &amp; 有機走地雞</span></label>
-                    </div>
-                    <div class="p21-mini-card">
-                      <h4>🥑 優質油脂</h4>
-                      <label class="p21-check-item"><input type="checkbox" value="f1"> <span>特級初榨橄欖油 EVOO（黃金防禦彈）</span></label>
-                      <label class="p21-check-item"><input type="checkbox" value="f2"> <span>草飼牛油 Ghee / 牛脂 Tallow</span></label>
-                      <label class="p21-check-item"><input type="checkbox" value="f4"> <span>冷壓豬油</span></label>
-                      <label class="p21-check-item"><input type="checkbox" value="f6"> <span>C8 MCT 油 &amp; 初榨椰子油</span></label>
-                    </div>
-                    <div class="p21-mini-card">
-                      <h4>🧪 發酵與香料必需品</h4>
-                      <label class="p21-check-item"><input type="checkbox" value="fe1"> <span>冷凍納豆（週一/三/五）&amp; 無糖泡菜（週二/四/六）</span></label>
-                      <label class="p21-check-item"><input type="checkbox" value="fe3"> <span>有機蘋果醋 ACV（帶醋母）&amp; 無糖原味乳酪</span></label>
-                      <label class="p21-check-item"><input type="checkbox" value="s1"> <span>原條連皮新鮮生薑黃 + 原粒黑椒</span></label>
-                      <label class="p21-check-item"><input type="checkbox" value="s5"> <span>巴西堅果（每日 2 粒補充硒 Se）&amp; 南瓜籽</span></label>
-                    </div>
-                    <div class="p21-mini-card">
-                      <h4>🛡️ 認証選品 &amp; 中藥原材</h4>
-                      <label class="p21-check-item"><input type="checkbox" value="w1"> <span>LGBT 薑黃乳香原蜜 <a href="https://white-choice.com/products/lgbthoney" target="_blank" rel="noopener noreferrer" class="p21-ext-link">參考 ↗</a></span></label>
-                      <label class="p21-check-item"><input type="checkbox" value="w2"> <span>修理脾健脾祛濕粉 <a href="https://white-choice.com/products/%E4%BF%AE%E7%90%86%E8%84%BE" target="_blank" rel="noopener noreferrer" class="p21-ext-link">參考 ↗</a></span></label>
-                      <label class="p21-check-item"><input type="checkbox" value="w3"> <span>阿里山高硒烏龍茶 <a href="https://white-choice.com/products/%E9%98%BF%E9%87%8C%E5%B1%B1%E9%AB%98%E7%A1%92%E7%83%8F%E9%BE%8D" target="_blank" rel="noopener noreferrer" class="p21-ext-link">參考 ↗</a></span></label>
-                      <label class="p21-check-item"><input type="checkbox" value="w4"> <span>D3+K2 湯包 / 原力蠔湯 / 源益生菌</span></label>
-                      <label class="p21-check-item"><input type="checkbox" value="t9"> <span>乾薑、陳皮、白茯苓、炙甘草、食用級阿曼綠乳香</span></label>
-                    </div>
-                  </div>
-                  <h4 class="p21-subhead">// 食物加工等級 A–D 標籤法</h4>
-                  <div class="p21-grid-4">
-                    <div class="p21-mini-card"><h4 style="color:var(--p21-green)">Grade A · 原形全食</h4><p>100% 草飼牛、野生魚、冷壓豬油、淺焙豆，細胞膜直接原料。</p></div>
-                    <div class="p21-mini-card"><h4>Grade B · 簡單廚房加工</h4><p>冷壓油脂、無糖自然發酵泡菜、自煮骨湯。</p></div>
-                    <div class="p21-mini-card"><h4 style="color:var(--p21-amber)">Grade C · 謹慎評估</h4><p>成分明確之商業原味乳酪與一般橄欖油。</p></div>
-                    <div class="p21-mini-card"><h4 style="color:var(--p21-red)">Grade D · UPF 直接剔除</h4><p>含種子油、高果糖漿與合成乳化劑，直接 Delete。</p></div>
-                  </div>
-                </div>
-                <div class="p21-ch-foot"><span>PROTOCOL_ID: 21_DAY_RESET_SHOPPING</span><span>STORED IN LOCAL STORAGE</span></div>
-              </article>
-
-              <!-- CH_06 & CH_07 & CH_08 -->
-              <article class="p21-ch" id="p21-ch06" data-p21-group="core">
-                <div class="p21-ch-head">
-                  <div style="display: flex; align-items: center; gap: 10px">
-                    <span class="p21-ch-tag">CH_06 · CH_07</span>
-                    <strong>16:8 戰術時間表 × 黃金熄火彈 2.0 × 抗炎 5 杯懶人包</strong>
-                  </div>
-                  <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)">DAILY TIMING</span>
-                </div>
-                <div class="p21-ch-body">
-                  <div class="p21-hz-wrap">
-                    <div class="p21-hz-inner">
-                      <div class="p21-mini-card"><h4>[08:00] 空腹啟動</h4><p>300ml 40°C 暖水 + 1 茶匙 ACV + 薑片，執行黃金熄火彈 2.0。</p></div>
-                      <div class="p21-mini-card"><h4>[12:00–13:00] 開餐補丁</h4><p>跟餐服用脂溶性 D3 + K2 + Zinc + 甘氨酸鎂（確保油脂伴隨吸收）。</p></div>
-                      <div class="p21-mini-card"><h4>[16:00] 下午抗氧化</h4><p>2 粒巴西堅果（≈200mcg 天然硒）配阿里山高硒烏龍茶。</p></div>
-                      <div class="p21-mini-card"><h4>[20:00–22:00] 斷水休眠</h4><p>20:00 後斷水減輕腎臟夜間負荷；21:00 飛航模式兼溫水浸腳 20 分鐘。</p></div>
-                    </div>
-                  </div>
-                  <h4 class="p21-subhead">// 黃金熄火彈 2.0 + 抗炎 5 杯 (40°C 溫水沖泡)</h4>
-                  <div class="p21-grid-3">
-                    <div class="p21-mini-card"><h4>01 · 暖薑檸檬水</h4><p>新鮮薑片 + 半個檸檬汁 + 300ml 40°C 暖水（早午適用）。</p></div>
-                    <div class="p21-mini-card"><h4>02 · 生薑黃熄火飲</h4><p>原條連皮生薑黃切碎 + 8–10 粒原粒黑椒 + 1 湯匙 EVOO（吸收升 2000%）。</p></div>
-                    <div class="p21-mini-card"><h4>03 · 奇亞籽茴香茶</h4><p>奇亞籽 + 茴香籽 + 40°C 暖水，餐後 30 分鐘減輕胃脹。</p></div>
-                    <div class="p21-mini-card"><h4>04 · 冷萃生可可</h4><p>Raw Cacao 冷浸 2–4 小時保留多酚，穩定情緒與戒甜欲。</p></div>
-                    <div class="p21-mini-card"><h4>05 · 暖蘋果醋水</h4><p>有醋母 ACV + 40°C 暖水，餐前 15 分鐘穩住餐後血糖波動。</p></div>
-                    <div class="p21-mini-card"><h4>+1 · 丁香焗水 + D3 鐵三角</h4><p>睡前丁香 5–6 粒焗水降腸道炎；高劑量 D3 必配 K2 MK-7 與鎂，定期驗血鈣。</p></div>
-                  </div>
-                </div>
-                <div class="p21-ch-foot"><span>PROTOCOL_ID: 16-8_FASTING_5DRINKS</span><span>WATER_TEMP: 40°C STRICT</span></div>
-              </article>
-
-              <!-- CH_08 -->
-              <article class="p21-ch" id="p21-ch08" data-p21-group="core">
-                <div class="p21-ch-head">
-                  <div style="display: flex; align-items: center; gap: 10px">
-                    <span class="p21-ch-tag amber">CH_08</span>
-                    <strong>三階段生存計劃 — 21 日系統重啟 (Format → Restart → Lock)</strong>
-                  </div>
-                  <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)">3 PHASES</span>
-                </div>
-                <div class="p21-ch-body">
-                  <div class="p21-grid-3">
-                    <div class="p21-mini-card">
-                      <div class="font-mono-num" style="font-size:11px;color:var(--p21-red);font-weight:700">PHASE 01 · DAY 1–7</div>
-                      <h4>系統強制 Format</h4>
-                      <p>清零精製糖、麩質與種子油；執行黃金熄火彈 2.0、100% 草飼牛、淺焙濾壓咖啡與隔水蒸菜加生蘿蔔蓉。</p>
-                    </div>
-                    <div class="p21-mini-card">
-                      <div class="font-mono-num" style="font-size:11px;color:var(--p21-amber);font-weight:700">PHASE 02 · DAY 8–14</div>
-                      <h4>重啟脾胃馬達</h4>
-                      <p>整條蒸大西洋鯖魚（倒去盤底廢水淋 EVOO）、修脾理胃方祛濕、乳香蜂蜜雙路徑、桑葚桂圓縮尿與夜間斷水。</p>
-                    </div>
-                    <div class="p21-mini-card">
-                      <div class="font-mono-num" style="font-size:11px;color:var(--p21-green);font-weight:700">PHASE 03 · DAY 15–21</div>
-                      <h4>固本培元 鎖死能量</h4>
-                      <p>還魂湯 2.0、飯後深蹲 20–50 次、4-7-8 有氧呼吸、陽池穴曬太陽 20 分鐘 + 赤腳接地，鎖定真食物慣性。</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="p21-ch-foot"><span>PROTOCOL_ID: 21DAY_3PHASE_REBOOT</span><span>SKIN_TURNOVER: 21_DAYS</span></div>
-              </article>
-
-              <!-- CH_09 (Interactive 21-Day Tracker) -->
-              <article class="p21-ch" id="p21-ch09" data-p21-group="track">
-                <div class="p21-ch-head">
-                  <div style="display: flex; align-items: center; gap: 10px">
-                    <span class="p21-ch-tag green">CH_09</span>
-                    <strong>21日重啟追蹤器 (Interactive Tracker &amp; 24H Start)</strong>
-                  </div>
-                  <span class="font-mono-num" id="p21-prog-txt" style="font-size: 12px; font-weight: 700">0/21 COMPLETED</span>
-                </div>
-                <div class="p21-ch-body">
-                  <p style="margin:0 0 8px; font-size:13.5px">點擊方格記錄每日執行狀態（資料自動儲存於瀏覽器），並搭配今晚 20:00 物理斷水、明早黃金熄火彈與睡前浸腳 20 分鐘立即啟動。</p>
-                  <div class="p21-tracker-grid" id="p21-tracker-grid"></div>
-                  <div style="height:8px; border-radius:999px; background:var(--p21-line); overflow:hidden; margin-top:14px">
-                    <div id="p21-prog-bar" style="height:100%; width:0%; background:var(--p21-ink); transition:width 240ms ease"></div>
-                  </div>
-                </div>
-                <div class="p21-ch-foot"><span>LOCAL_STORAGE: maga_v53_tracker</span><span>DAILY EXECUTION CHECK-IN</span></div>
-              </article>
-
-              <!-- CH_10 & CH_11 -->
-              <article class="p21-ch" id="p21-ch10" data-p21-group="track">
-                <div class="p21-ch-head">
-                  <div style="display: flex; align-items: center; gap: 10px">
-                    <span class="p21-ch-tag">CH_10 · CH_11</span>
-                    <strong>深海軍火庫（4 款魚類陽化烹飪）× 核心營養補丁</strong>
-                  </div>
-                  <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)">OMEGA RATIO 3.6:1</span>
-                </div>
-                <div class="p21-ch-body">
-                  <div class="p21-grid-4">
-                    <div class="p21-mini-card"><h4>🐟 鯖魚 (消炎 MVP)</h4><p>加生薑蔥段大火蒸 8–10 分鐘，<strong>倒走盤底廢水</strong>後淋 EVOO；痛風者加芫茜連根。</p></div>
-                    <div class="p21-mini-card"><h4>🐟 沙甸魚 (連骨補鈣)</h4><p>優先玻璃樽或 BPA-Free 橄欖油浸（加陳皮理氣），避開種子油及含糖茄汁版。</p></div>
-                    <div class="p21-mini-card"><h4>🐟 鱈魚 (修胃黏膜)</h4><p>性偏寒，手腳凍及陽虛人士必須加肉桂或乾薑陽化防腹瀉。</p></div>
-                    <div class="p21-mini-card"><h4>🫙 鱈魚肝 (下午限定)</h4><p>高 D3 明目，但極寒嚴禁朝早食用，只宜下午配辛溫香料平衡。</p></div>
-                  </div>
-                  <h4 class="p21-subhead">// 系統補丁劑量對照 (Supplements Timing)</h4>
-                  <div class="p21-table-wrap">
-                    <table class="p21-table">
-                      <thead><tr><th>補丁</th><th>建議劑量</th><th>協同邏輯</th><th>原型食物來源</th></tr></thead>
-                      <tbody>
-                        <tr><td><strong>D3 + K2 (MK-7)</strong></td><td class="font-mono-num">D3 5k–10k IU / K2 100–200mcg</td><td>脂溶性跟餐，K2 導鈣入骨防血管鈣化</td><td>日光浴、納豆</td></tr>
-                        <tr><td><strong>甘氨酸鎂</strong></td><td class="font-mono-num">400–600 mg</td><td>啟動 D3 代謝酵素、鎮靜神經兼防抽筋</td><td>無鹽南瓜籽、生可可</td></tr>
-                        <tr><td><strong>鋅 &amp; 銅 / 硒 Se</strong></td><td class="font-mono-num">Zn 15–30mg : Cu 1–2mg / Se 200mcg</td><td>鋅銅維持比例修腸漏；每日 2 粒巴西堅果達標</td><td>南瓜籽、蠔湯、高硒烏龍</td></tr>
-                        <tr><td><strong>薑黃素 + 乳香</strong></td><td class="font-mono-num">Curcumin 500–1000mg + 黑椒</td><td>COX-2 + 5-LOX 雙路徑抗炎（術前兩週停薑黃）</td><td>連皮生薑黃、食用級阿曼綠乳香</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-                <div class="p21-ch-foot"><span>PROTOCOL_ID: OMEGA_WAR_SYSTEM_PATCH</span><a href="https://www.notion.so/318305d2497a80f58c9ac7ddff5afdb3?pvs=1" target="_blank" rel="noopener noreferrer" class="link-quiet">Notion: 魚類與乳香實證 ↗</a></div>
-              </article>
-
-              <!-- CH_12, CH_13, CH_14 -->
-              <article class="p21-ch" id="p21-ch12" data-p21-group="track">
-                <div class="p21-ch-head">
-                  <div style="display: flex; align-items: center; gap: 10px">
-                    <span class="p21-ch-tag red">CH_12 · CH_13 · CH_14</span>
-                    <strong>先排後補（還魂湯 / 痛風）× 執行心法 × 腫瘤 Hard Mode</strong>
-                  </div>
-                  <span class="font-mono-num" style="font-size: 11px; color: var(--p21-red)">DRAIN FIRST</span>
-                </div>
-                <div class="p21-ch-body">
-                  <div class="p21-grid-2">
-                    <div class="p21-mini-card">
-                      <h4>// 還魂湯 2.0（寒濕重啟）</h4>
-                      <p>乾薑 6g + 陳皮 6g + 白茯苓 15g + 炙甘草 3g + 麥冬 6–10g + 黃芪 15g，煮足 30 分鐘溫熱飲。肉桂僅能後放焗水「引火歸元」，切忌同煲。</p>
-                    </div>
-                    <div class="p21-mini-card">
-                      <h4>// 脾胃補丁 &amp; 尿酸排毒</h4>
-                      <p>芡實 + 茯苓 + 淮山 + 去芯蓮子小火煮 10–12 分鐘當餐後補丁；痛風期用有土種植連根芫茜配唐西芹清蒸，餐後加 30–50ml 鮮榨藍莓/紅石榴汁護腎排重金屬。</p>
-                    </div>
-                    <div class="p21-mini-card">
-                      <h4>// 排毒反覆期與執行現實 (CH_13)</h4>
-                      <p>減毒首週可先從每日嚴格執行「一餐」開始，第 2–4 日出現倦怠、頭暈或味覺變化屬排毒調整訊號，通常以 21 日為一個完整生理週期。</p>
-                    </div>
-                    <div class="p21-mini-card">
-                      <h4>// 腫瘤 Hard Mode (CH_14 · Warburg 對策)</h4>
-                      <p>徹底切斷精製果糖；每日 3 次 <strong>4-7-8 呼吸</strong>（吸 4 秒→憋 7 秒→呼 8 秒）配合目標心率 <code class="font-mono-num">208 − 0.7 × 年齡</code>（60–85% 區間有氧）打通缺氧微血管。</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="p21-ch-foot"><span>PROTOCOL_ID: KIDNEY_REBOOT_WARBURG_V1.0</span><span>SURGICAL_NOTE: STOP TURMERIC 2 WKS PRE-OP</span></div>
-              </article>
-            </div>
-
-            <!-- DATA VISUALIZATION + DISCLAIMER -->
-            <article class="p21-ch" id="p21-data-vis" data-p21-group="vis">
-              <div class="p21-ch-head">
-                <div style="display: flex; align-items: center; gap: 10px">
-                  <span class="p21-ch-tag">CH_VIS</span>
-                  <strong>數據對決 — 抗炎防線 vs 致炎毒素比例</strong>
-                </div>
-                <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)">CHARTJS LIVE</span>
-              </div>
-              <div class="p21-ch-body">
-                <div style="background: var(--p21-soft); border: 1px solid var(--p21-line); border-radius: 14px; padding: 16px">
-                  <canvas id="magaChart" style="max-height: 220px; width: 100%"></canvas>
-                </div>
-                <div class="p21-callout warn" style="margin-top: 16px; margin-bottom: 0; font-size: 12.5px">
-                  <strong>⚠️ 重要免責聲明：</strong>以上食材、補充劑及中藥成分僅為個人實戰方法與筆記分享，並非醫療診斷或處方。實施任何飲食或高劑量補充方案前，請先諮詢醫生或合資格專業人員。
-                  <div class="font-mono-num" id="p21-footer-slogan" style="margin-top: 8px; font-weight: 700; font-size: 14px; color: var(--p21-ink)">MAKE ANTI-INFLAMMATORY GREAT AGAIN</div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
+        <div class="p21-shell p21-locked p21-collapsed" id="p21-shell"></div>
       </section>
 
-      <!-- FREE 5: 互動小遊戲「舌密」× /gtao 3D Studio Stage -->
+      <!-- FREE 5: 互動小遊戲「舌密」× /gtao 3D Studio Stage + Interactive SVG Fallback -->
       <section id="sec-tongue-game" class="section-block">
         <div class="section-head">
           <div>
@@ -2747,6 +2539,45 @@
         <div class="tongue-split-grid">
           <div class="gtao-stage-box" id="gtao-tongue-stage">
             <canvas id="gtao-tongue-canvas" aria-label="Interactive 3D Tongue Zone Diagnostic Studio"></canvas>
+            <!-- Crisp Interactive Anatomical Tongue SVG Fallback (Shown cleanly if WebGL unavailable) -->
+            <svg id="tongue-svg-fallback" class="gtao-svg-fallback" viewBox="0 0 420 300" role="img" aria-label="Interactive Tongue Zone Diagram">
+              <defs>
+                <radialGradient id="tDish" cx="50%" cy="46%" r="52%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="78%" stop-color="#f2f0e8" />
+                  <stop offset="100%" stop-color="#dedad0" />
+                </radialGradient>
+                <linearGradient id="tBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#cf7e80" />
+                  <stop offset="55%" stop-color="#de9294" />
+                  <stop offset="100%" stop-color="#e59e9f" />
+                </linearGradient>
+              </defs>
+              <ellipse cx="210" cy="134" rx="132" ry="112" fill="url(#tDish)" stroke="#3a3a36" stroke-width="3" />
+              <ellipse cx="210" cy="134" rx="121" ry="102" fill="none" stroke="#d5d1c6" stroke-width="1.2" />
+              <!-- Anatomical Tongue Silhouette -->
+              <path d="M210 42 C256 42, 286 76, 280 128 C275 182, 242 224, 210 226 C178 224, 145 182, 140 128 C134 76, 164 42, 210 42 Z" fill="url(#tBody)" stroke="#9e5a5c" stroke-width="2" />
+              <path d="M210 64 L210 205" stroke="#b96d6f" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+              <!-- Clickable Diagnostic Zones -->
+              <g style="cursor:pointer" onclick="window.df18SelectTongueZone && window.df18SelectTongueZone('root')">
+                <circle id="tzone-svg-root" cx="210" cy="70" r="19" fill="#0f766e" fill-opacity="0.22" stroke="#0f766e" stroke-width="2.5" />
+                <text x="210" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#0f766e">ROOT</text>
+              </g>
+              <g style="cursor:pointer" onclick="window.df18SelectTongueZone && window.df18SelectTongueZone('sides')">
+                <circle id="tzone-svg-sides-l" cx="155" cy="130" r="16" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="2.2" />
+                <circle id="tzone-svg-sides-r" cx="265" cy="130" r="16" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="2.2" />
+                <text x="155" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#7c3aed">L</text>
+                <text x="265" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#7c3aed">R</text>
+              </g>
+              <g style="cursor:pointer" onclick="window.df18SelectTongueZone && window.df18SelectTongueZone('center')">
+                <circle id="tzone-svg-center" cx="210" cy="130" r="20" fill="#b45309" fill-opacity="0.2" stroke="#b45309" stroke-width="2.5" />
+                <text x="210" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#b45309">SPLEEN</text>
+              </g>
+              <g style="cursor:pointer" onclick="window.df18SelectTongueZone && window.df18SelectTongueZone('tip')">
+                <circle id="tzone-svg-tip" cx="210" cy="198" r="19" fill="#b91c1c" fill-opacity="0.28" stroke="#b91c1c" stroke-width="3" />
+                <text x="210" y="202" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#b91c1c">TIP</text>
+              </g>
+            </svg>
             <div class="gtao-overlay-bar no-print">
               <div style="display:flex; flex-wrap:wrap; gap:6px" id="tongue-zone-btns">
                 <button type="button" class="filter-btn active" data-tzone="tip" onclick="window.df18SelectTongueZone && window.df18SelectTongueZone('tip')">舌尖 · 心肺</button>
@@ -2875,33 +2706,37 @@
               <div class="carousel-dots no-print" id="carouselDots"></div>
             </div>
 
-            <!-- TAB 2: B1-2 早前 A1 實彈完整檔案 (#1-#17) -->
-            <div id="b1-feature-card-2" class="surface-box hidden">
-              <div class="meta-line font-mono-num" style="justify-content: space-between; margin-bottom: 14px">
-                <span class="meta-strong" id="b1-archive-label">早前 A1 實彈完整檔案 · 最新排序 #17 ➔ #1</span>
-                <span id="b1-archive-hint">點選編號切換閱讀完整存檔</span>
-              </div>
+            <!-- TAB 2: B1-2 早前 A1 實彈完整檔案 (#1-#17 · Uploaded Editorial Style + Top 5 Always On Top + Auto Pixel Art) -->
+            <div id="b1-feature-card-2" class="hidden">
+              <div class="b1a-shell">
+                <div class="b1a-head">
+                  <div>
+                    <div class="meta-line font-mono-num" id="b1-archive-label">早前 A1 實彈完整檔案 · 最新 5 篇置頂 (#17 ➔ #1)</div>
+                    <div>
+                      <span class="b1a-hl-line" id="b1a-heading-main">歷代 A1 實戰存檔庫</span>
+                    </div>
+                    <svg class="b1a-squiggle" viewBox="0 0 180 12" fill="none" aria-hidden="true">
+                      <path d="M4 8 C16 2, 28 11, 42 6 C56 1, 70 11, 84 6 C98 1, 112 11, 126 6 C140 1, 154 11, 176 6" stroke="#b79ced" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="b1a-controls no-print">
+                    <div class="b1a-seg-bar" role="tablist" aria-label="Archive View Filter">
+                      <button type="button" class="b1a-seg-btn active" id="b1a-tab-top5" onclick="setB1ArchiveMode('top5')">最新 5 篇</button>
+                      <button type="button" class="b1a-seg-btn" id="b1a-tab-all" onclick="setB1ArchiveMode('all')">全部 17 篇</button>
+                    </div>
+                    <input type="search" id="b1a-search-input" class="b1a-search" placeholder="搜尋 #1–#17 主題..." oninput="renderB1ArchiveList()" />
+                  </div>
+                </div>
 
-              <!-- 17 Unique Subtopic Selector Buttons (#17 -> #1) -->
-              <div class="subtopic-nav no-print" id="subtopic-nav">
-                <button type="button" class="subtopic-btn active" id="sub-a1-btn-17" onclick="switchOldA1SubTopic(17)">17. 第 1–17 日總覽精華 (Digest)</button>
-                <button type="button" class="subtopic-btn" id="sub-a1-btn-16" onclick="switchOldA1SubTopic(16)">16. 24h 清場與砂鍋入鹽 (PREM 27)</button>
-                <button type="button" class="subtopic-btn" id="sub-a1-btn-15" onclick="switchOldA1SubTopic(15)">15. 熱力吸收真相 (第17日 A1)</button>
-                <button type="button" class="subtopic-btn" id="sub-a1-btn-14" onclick="switchOldA1SubTopic(14)">14. 藍莓克菲爾標籤 (第16日 A1)</button>
-                <button type="button" class="subtopic-btn" id="sub-a1-btn-13" onclick="switchOldA1SubTopic(13)">13. 脾虛寒濕 × 發炎元兇 (第15日 A1)</button>
-                <button type="button" class="subtopic-btn" id="sub-a1-btn-12" onclick="switchOldA1SubTopic(12)">12. 純羅漢果減糖 (第14日 A1)</button>
-                <button type="button" class="subtopic-btn" id="sub-a1-btn-11" onclick="switchOldA1SubTopic(11)">11. 「健康嘢」營銷陷阱 (第12日 A1)</button>
-                <button type="button" class="subtopic-btn" id="sub-a1-btn-10" onclick="switchOldA1SubTopic(10)">10. 2.5萬Views × 補劑Timing</button>
-                <button type="button" class="subtopic-btn" id="sub-a1-btn-9" onclick="switchOldA1SubTopic(9)">9. 多系統病徵對照表 (第10日)</button>
-                <button type="button" class="subtopic-btn" id="sub-a1-btn-8" onclick="switchOldA1SubTopic(8)">8. 切斷 6 大化學入口</button>
-                <button type="button" class="subtopic-btn" id="sub-a1-btn-7" onclick="switchOldA1SubTopic(7)">7. Kefir 60秒腸道清淤</button>
-                <button type="button" class="subtopic-btn" id="sub-a1-btn-6" onclick="switchOldA1SubTopic(6)">6. 水毒破局＋紅銅 Hack</button>
-                <button type="button" class="subtopic-btn" id="sub-a1-btn-5" onclick="switchOldA1SubTopic(5)">5. 切斷基改與微塑膠</button>
-                <button type="button" class="subtopic-btn" id="sub-a1-btn-4" onclick="switchOldA1SubTopic(4)">4. PREM 20 唔飲奶真相</button>
-                <button type="button" class="subtopic-btn" id="sub-a1-btn-3" onclick="switchOldA1SubTopic(3)">3. 踢爆咖啡假能量</button>
-                <button type="button" class="subtopic-btn" id="sub-a1-btn-2" onclick="switchOldA1SubTopic(2)">2. 6 大生物數據分子</button>
-                <button type="button" class="subtopic-btn" id="sub-a1-btn-1" onclick="switchOldA1SubTopic(1)">1. 古法發酵轉化</button>
-              </div>
+                <!-- Dynamic Featured Dark Card + Top 5 Always-First Feed + Collapsible Older Stack -->
+                <div id="b1a-feed-root"></div>
+
+                <!-- Active Dossier Reader Container (Holds Complete #17 - #1 Full Panels) -->
+                <div class="b1a-reader" id="b1a-reader-box">
+                  <div class="meta-line font-mono-num" style="justify-content:space-between; margin-bottom:10px; border-bottom:1px solid var(--line); padding-bottom:8px">
+                    <span class="meta-strong" id="b1a-reader-badge">ACTIVE DOSSIER · #17</span>
+                    <button type="button" class="btn-outline no-print" style="padding:4px 10px; font-size:11px" onclick="document.getElementById('b1a-feed-root').scrollIntoView({behavior:'smooth', block:'start'})" id="b1a-back-top-btn">↑ 返回列表</button>
+                  </div>
 
               <!-- Sub #17: Merged Archive Digest Day 01–Day 17 -->
               <article id="sub-a1-topic-17" class="subtopic-panel active">
@@ -3235,6 +3070,8 @@
                   發酵係人類最古老嘅生物轉化科技——透過時間孕育出活性益生菌、短鏈脂肪酸與有機酸。每日適量攝取天然發酵泡菜（Sauerkraut）或活性發酵乳酪，直接填補腸道緊密連接漏洞，由源頭壓制內毒素 LPS 入血。
                 </p>
               </article>
+                </div><!-- /.b1a-reader -->
+              </div><!-- /.b1a-shell -->
             </div>
 
             <!-- Cellular Energy Formula Band -->
@@ -3566,10 +3403,33 @@
             <span class="font-mono-num" style="font-size: 12px; color: var(--ink-muted)">BUY 1 GIVE 1</span>
           </div>
 
-          <!-- Dual-Token Relay Pedestal Studio Stage -->
+          <!-- Dual-Token Relay Pedestal Studio Stage + SVG Fallback -->
           <div class="b1g1-gtao-wrap">
             <div class="gtao-stage-box" style="height:230px" id="gtao-b1g1-stage">
               <canvas id="gtao-b1g1-canvas" aria-label="Dual-Token Relay Pedestal 3D Studio Render"></canvas>
+              <svg id="b1g1-svg-fallback" class="gtao-svg-fallback" viewBox="0 0 640 230" role="img" aria-label="Dual-Token Relay Pedestal Diagram">
+                <defs>
+                  <linearGradient id="plinthGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#eceae2" />
+                    <stop offset="100%" stop-color="#dcd8cc" />
+                  </linearGradient>
+                </defs>
+                <!-- Architectural Pedestal Plinth -->
+                <polygon points="120,148 520,148 560,178 80,178" fill="url(#plinthGrad)" stroke="#c5c0b2" stroke-width="1.5" />
+                <rect x="195" y="138" width="250" height="12" rx="4" fill="#c7c3b7" stroke="#a6a193" stroke-width="1" />
+                <!-- Left Token: Obsidian YOU BUY -->
+                <ellipse cx="205" cy="144" rx="54" ry="18" fill="#18181b" />
+                <ellipse cx="205" cy="126" rx="54" ry="18" fill="#232329" stroke="#d97706" stroke-width="3" />
+                <text x="205" y="130" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#fef3c7">YOU BUY</text>
+                <!-- Curved Relay Arc -->
+                <path d="M 225 110 Q 320 24 415 96" fill="none" stroke="#b45309" stroke-width="3.5" stroke-dasharray="6 4" />
+                <circle cx="320" cy="64" r="6" fill="#d97706" />
+                <!-- Right Token: Frosted Sapphire NEXT ONE -->
+                <ellipse cx="435" cy="134" rx="54" ry="18" fill="#dad7cd" />
+                <ellipse cx="435" cy="112" rx="54" ry="18" fill="#ffffff" stroke="#7c3aed" stroke-width="3" />
+                <ellipse cx="435" cy="112" rx="30" ry="10" fill="none" stroke="#7c3aed" stroke-width="2.5" opacity="0.85" />
+                <text x="435" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#7c3aed">NEXT ONE</text>
+              </svg>
               <div class="gtao-overlay-bar no-print">
                 <span class="font-mono-num" style="font-size:11px; font-weight:700" id="b1g1-3d-badge">BUY 1 GIVE 1 · DUAL-TOKEN RELAY PEDESTAL</span>
                 <span class="font-mono-num" style="font-size:11px; color:var(--ink-muted)" id="b1g1-3d-hint">DRAG TO ORBIT · STUDIO AO</span>
@@ -4375,20 +4235,186 @@
         }
       }
 
-      function switchOldA1SubTopic(num) {
+      // B1-2 Complete Dossier Metadata (#17 -> #1) with Auto Pixel-Art Sprite Motifs
+      var A1_ARCHIVE_ITEMS = [
+        { num: 17, motif: 'digest', zhTag: 'DAY 01–17', enTag: 'DAY 01–17', zhTitle: '第 1 至 17 日精簡精華總覽', enTitle: 'Day 01–17 Core Archive Digest', zhSub: '一鍵定位歷代實彈焦點 · 併入存檔總覽', enSub: 'Quick digest across Issues 01–17 with instant jumps' },
+        { num: 16, motif: 'clock', zhTag: 'DAY 17 · PREM 27', enTag: 'DAY 17 · PREM 27', zhTitle: '每 30 分鐘企 2 分鐘重啟 LPL × 砂鍋關火入鹽', enTitle: 'Stand Every 30m for LPL × Clay-Pot Salt Timing', zhSub: '鈣鐵分隔 2 小時 · D3+K2+鎂鐵三角 24h 清場', enSub: '2h calcium-iron gap · D3+K2+Mg 24h clearout' },
+        { num: 15, motif: 'heat', zhTag: 'DAY 17 A1', enTag: 'DAY 17 A1', zhTitle: 'BIOAVA 熱力真相：「貨物喺度，司機炒晒魷魚」', enTitle: 'BIOAVA Heat Audit: Cargo Stays, Drivers Die', zhSub: '60–70°C 活菌失活 · 48h UPF 乳化劑腸漏警號', enSub: 'Live drivers die above 60–70°C · 48h UPF tight-junction alert' },
+        { num: 14, motif: 'milk', zhTag: 'DAY 16 A1', enTag: 'DAY 16 A1', zhTitle: '946ml 藍莓低脂克菲爾：四大商業字眼陷阱', enTitle: '946ml Blueberry 1% Kefir: 4 Label Traps', zhSub: '蔗糖第 2 位 (18g) · 零真果肉 · 1% 低脂吸收斷線', enSub: 'Cane sugar #2 (18g) · 0% real berries · 1% fat trap' },
+        { num: 13, motif: 'spleen', zhTag: 'DAY 15 A1', enTag: 'DAY 15 A1', zhTitle: '脾虛寒濕塞 ➔ 慢性低度發炎四大元兇', enTitle: 'Spleen Damp Stagnation to 4 Inflammation Drivers', zhSub: 'NOVA 4 · 久坐 LPL 停工 · IL-6 · 檢驗 HSCRP', enSub: 'NOVA 4 LPS · sedentary LPL stall · IL-6 · HSCRP test' },
+        { num: 12, motif: 'monk', zhTag: 'DAY 14 A1', enTag: 'DAY 14 A1', zhTitle: '純羅漢果萃取係「減糖工具」，唔係腸道補品', enTitle: 'Pure Monk Fruit: Sugar Tool, Not Gut Cure', zhSub: 'Mogroside V 受體機制 vs 赤藻糖醇滲透壓腹瀉', enSub: 'Mogroside V receptors vs erythritol osmotic bloating' },
+        { num: 11, motif: 'marketing', zhTag: 'DAY 12 A1', enTag: 'DAY 12 A1', zhTitle: '點解現代人更易病？拆穿「健康營銷」陷阱 + 影片', enTitle: 'Why People Get Sick Easier: Health Marketing Traps', zhSub: 'Control the Controllables · 反轉成分表拆彈', enSub: 'Check back labels · embedded video breakdown' },
+        { num: 10, motif: 'timing', zhTag: 'BIOHACK TIMING', enTag: 'BIOHACK TIMING', zhTitle: '2.5 萬 Views 專家技能 × 補劑吸收 Timing 時間表', enTitle: '25k Views Mastery × Supplement Absorption Timing', zhSub: 'D3/魚油配油脂 · 鐵質隔咖啡 · 鎂分次吸收', enSub: 'Fat pairing · coffee separation · magnesium split' },
+        { num: 9, motif: 'symptoms', zhTag: 'DAY 10 A1', enTag: 'DAY 10 A1', zhTitle: '濕疹、風癩、生痱滋：腸黏膜 LPS 漏電臨床對照表', enTitle: 'Eczema, Hives, Canker Sores: Gut LPS Leakage Map', zhSub: '產丁酸菌缺失 · Th2 偏向 · 黏膜修復介入', enSub: 'Butyrate deficit · Th2 skew · mucosal rebuild' },
+        { num: 8, motif: 'junk', zhTag: 'A1 CLEANSE', enTag: 'A1 CLEANSE', zhTitle: '切斷 6 大化學毒素垃圾入口 · 4 種天然成分法則', enTitle: 'Cut 6 Chemical Junk Entrances · 4-Ingredient Rule', zhSub: '清除 PFAS 爆谷、速熟麵粉、硝酸鹽冷切肉', enSub: 'Clear PFAS popcorn, refined flour, cured nitrates' },
+        { num: 7, motif: 'kefir', zhTag: 'KEFIR 60S', enTag: 'KEFIR 60S', zhTitle: 'Kefir 克菲爾 60 秒腸道大清淤 · 破除乳糖迷思', enTitle: 'Kefir 60-Second Gut Flush · Lactose Myth Audit', zhSub: '活性好菌修復 Tight Junctions · 第 1 週 60ml 起手', enSub: 'Live flora tight-junction repair · start 60ml/day' },
+        { num: 6, motif: 'water', zhTag: 'WATER HACK', enTag: 'WATER HACK', zhTitle: '水毒破局：自家物理濾水 ＋ 純紅銅容器靜置 Hack', enTitle: 'Water Toxin Hack: Physical Filter + Pure Copper Cup', zhSub: '零膠樽微塑膠 · 316 不鏽鋼與玻璃熱水壺', enSub: 'Zero PET microplastics · steel & glass kettles' },
+        { num: 5, motif: 'swap', zhTag: 'LIFE SWAP', enTag: 'LIFE SWAP', zhTitle: '切斷基因改造與微塑膠毒素：四大生活全面替換', enTitle: 'GMO & Microplastic Shield: 4 Daily Life Swaps', zhSub: '有核青檸 · 野生沙甸魚 · 鑄鐵鑊 · 100% 純棉麻', enSub: 'Seeded limes · wild sardines · cast iron · linen' },
+        { num: 4, motif: 'milk20', zhTag: 'PREM 20', enTag: 'PREM 20', zhTitle: '揭開腫瘤期唔飲商業奶真相：燕麥奶菜籽油陷阱', enTitle: 'Commercial Milk & Oat Milk Canola Emulsifier Audit', zhSub: '植物奶回歸「堅果＋水＋海鹽」三原料原則', enSub: 'Nuts + water + sea salt rule over industrial gums' },
+        { num: 3, motif: 'coffee', zhTag: 'CELLULAR ATP', enTag: 'CELLULAR ATP', zhTitle: '踢爆咖啡因假能量：腺苷阻斷 vs 真實線粒體燃脂', enTitle: 'Fake Coffee Energy: Adenosine Block vs True ATP', zhSub: '天然能量 5 步重塑 · 避免皮質醇透支', enSub: '5-step real ATP rebuild without cortisol debt' },
+        { num: 2, motif: 'biodata', zhTag: 'BIO-DATA', enTag: 'BIO-DATA', zhTitle: '食物係每日傳送畀細胞嘅 6 大生物指令分子', enTitle: '6 Biological Information Molecules Sent to Cells', zhSub: '葉酸 · 槲皮素 · 甜菜紅素 · D-檸檬烯 · 芹菜素', enSub: 'Folate · quercetin · betalains · limonene · apigenin' },
+        { num: 1, motif: 'ferment', zhTag: 'FOUNDATION', enTag: 'FOUNDATION', zhTitle: '古法發酵轉化 · 解鎖食材極致生物利用率', enTitle: 'Ancestral Fermentation · Unlocking Bioavailability', zhSub: '天然發酵泡菜與克菲爾 · 源頭封堵內毒素 LPS', enSub: 'Live sauerkraut & kefir blocking LPS from the root' },
+      ];
+
+      var PIXEL_MOTIFS = {
+        digest: { bg: '#ece8f8', p1: '#18181f', p2: '#7c3aed', p3: '#b79ced', rows: ['..1111..', '.133331.', '13222231', '13111131', '13223331', '13111331', '.133331.', '..1111..'] },
+        clock: { bg: '#fef3c7', p1: '#18181f', p2: '#b45309', p3: '#f59e0b', rows: ['..1111..', '.132231.', '13311331', '13312231', '13333331', '12333321', '.122221.', '..1111..'] },
+        heat: { bg: '#fee2e2', p1: '#18181f', p2: '#b91c1c', p3: '#f97316', rows: ['...22...', '..2332..', '.231132.', '23122132', '23233232', '.233332.', '..1221..', '..1111..'] },
+        milk: { bg: '#e0f2fe', p1: '#18181f', p2: '#1d4ed8', p3: '#93c5fd', rows: ['..1111..', '..1331..', '.122221.', '12333321', '12322321', '12333321', '11111111', '.11..11.'] },
+        spleen: { bg: '#f3e8ff', p1: '#18181f', p2: '#7c3aed', p3: '#d8b4fe', rows: ['.11..11.', '12311321', '13222231', '12333321', '.123321.', '..1221..', '..1331..', '...11...'] },
+        monk: { bg: '#dcfce7', p1: '#18181f', p2: '#15803d', p3: '#86efac', rows: ['...11...', '..1221..', '.123321.', '12311321', '12333321', '12233221', '.122221.', '..1111..'] },
+        marketing: { bg: '#fae8ff', p1: '#18181f', p2: '#be185d', p3: '#f472b6', rows: ['11111111', '13333331', '13122131', '13122131', '13333331', '.11..11.', '..1221..', '.111111.'] },
+        timing: { bg: '#fef9c3', p1: '#18181f', p2: '#a16207', p3: '#eab308', rows: ['11111111', '.132231.', '..1221..', '...11...', '..1331..', '.132231.', '12222221', '11111111'] },
+        symptoms: { bg: '#ffe4e6', p1: '#18181f', p2: '#be123c', p3: '#fda4af', rows: ['..2222..', '.233332.', '23122132', '23233232', '23333332', '.232232.', '..2332..', '...22...'] },
+        junk: { bg: '#f3f4f6', p1: '#18181f', p2: '#b91c1c', p3: '#9ca3af', rows: ['21....12', '.211112.', '.123321.', '..1221..', '.123321.', '21333312', '.111111.', '..1..1..'] },
+        kefir: { bg: '#ecfdf5', p1: '#18181f', p2: '#0f766e', p3: '#5eead4', rows: ['..1111..', '.133331.', '.122221.', '13233231', '13222231', '13333331', '.111111.', '........'] },
+        water: { bg: '#e0f2fe', p1: '#18181f', p2: '#0369a1', p3: '#38bdf8', rows: ['...11...', '..1331..', '.132231.', '13233231', '13222231', '13322331', '.133331.', '..1111..'] },
+        swap: { bg: '#f0fdf4', p1: '#18181f', p2: '#15803d', p3: '#4ade80', rows: ['..1221..', '.223322.', '211..112', '..3333..', '211..112', '.223322.', '..1221..', '........'] },
+        milk20: { bg: '#fdf4ff', p1: '#18181f', p2: '#9333ea', p3: '#e9d5ff', rows: ['11111111', '12333321', '13211231', '13122131', '13122131', '13211231', '12333321', '11111111'] },
+        coffee: { bg: '#fef3c7', p1: '#18181f', p2: '#78350f', p3: '#d97706', rows: ['..3..3..', '...33...', '.111111.', '12222211', '12233211', '1222221.', '.111111.', '11111111'] },
+        biodata: { bg: '#ede9fe', p1: '#18181f', p2: '#6d28d9', p3: '#a78bfa', rows: ['.13..31.', '12311321', '..1221..', '.132231.', '12311321', '.13..31.', '121..121', '.1....1.'] },
+        ferment: { bg: '#f7fee7', p1: '#18181f', p2: '#3f6212', p3: '#a3e635', rows: ['..1111..', '.132231.', '13233231', '12311321', '12333321', '13222231', '.111111.', '........'] },
+      };
+
+      // Auto-generates crisp deterministic pixel-art SVG thumbnails with zero manual uploads needed
+      function generateTopicPixelArtSvg(item) {
+        var spec = PIXEL_MOTIFS[item.motif];
+        if (!spec) {
+          var keys = Object.keys(PIXEL_MOTIFS);
+          var seed = Number(item.num || 1) + (item.zhTitle ? item.zhTitle.charCodeAt(0) : 7);
+          spec = PIXEL_MOTIFS[keys[seed % keys.length]];
+        }
+        var pal = { '1': spec.p1, '2': spec.p2, '3': spec.p3 };
+        var rects = '<rect width="10" height="10" fill="' + spec.bg + '"/>';
+        spec.rows.forEach(function (row, y) {
+          for (var x = 0; x < row.length; x++) {
+            var ch = row[x];
+            if (pal[ch]) {
+              rects += '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="1" height="1" fill="' + pal[ch] + '"/>';
+            }
+          }
+        });
+        return '<svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true">' + rects + '</svg>';
+      }
+
+      var B1_ARCHIVE_MODE = 'top5';
+      var ACTIVE_B1_ARCHIVE_NUM = 17;
+
+      function setB1ArchiveMode(mode) {
+        B1_ARCHIVE_MODE = mode === 'all' ? 'all' : 'top5';
+        var bTop = document.getElementById('b1a-tab-top5');
+        var bAll = document.getElementById('b1a-tab-all');
+        if (bTop) bTop.classList.toggle('active', B1_ARCHIVE_MODE === 'top5');
+        if (bAll) bAll.classList.toggle('active', B1_ARCHIVE_MODE === 'all');
+        renderB1ArchiveList();
+      }
+
+      function renderB1ArchiveList() {
+        var root = document.getElementById('b1a-feed-root');
+        if (!root) return;
+        var qEl = document.getElementById('b1a-search-input');
+        var q = (qEl ? qEl.value : '').trim().toLowerCase();
+
+        var filtered = A1_ARCHIVE_ITEMS.filter(function (item) {
+          if (!q) return true;
+          return (
+            String(item.num).indexOf(q) !== -1 ||
+            item.zhTitle.toLowerCase().indexOf(q) !== -1 ||
+            item.enTitle.toLowerCase().indexOf(q) !== -1 ||
+            item.zhSub.toLowerCase().indexOf(q) !== -1 ||
+            item.enSub.toLowerCase().indexOf(q) !== -1 ||
+            item.zhTag.toLowerCase().indexOf(q) !== -1
+          );
+        });
+
+        var top5 = filtered.slice(0, 5);
+        var older = filtered.slice(5);
+
+        function buildRowHtml(item) {
+          var isAct = item.num === ACTIVE_B1_ARCHIVE_NUM;
+          var t = LANG === 'zh' ? item.zhTitle : item.enTitle;
+          var s = LANG === 'zh' ? item.zhSub : item.enSub;
+          var tag = LANG === 'zh' ? item.zhTag : item.enTag;
+          return (
+            '<button type="button" class="b1a-row-card' + (isAct ? ' active' : '') + '" data-a1-num="' + item.num + '" onclick="switchOldA1SubTopic(' + item.num + ', true)">' +
+            '<span class="b1a-pixel-thumb">' + generateTopicPixelArtSvg(item) + '</span>' +
+            '<span>' +
+            '<div class="font-mono-num" style="font-size:10.5px; color:#6d5ca6; font-weight:700; margin-bottom:2px">#' + item.num + ' · ' + esc(tag) + '</div>' +
+            '<div class="b1a-row-title">' + esc(t) + '</div>' +
+            '<div class="b1a-row-sub">' + esc(s) + '</div>' +
+            '</span>' +
+            '<span class="b1a-row-chevron" aria-hidden="true">›</span>' +
+            '</button>'
+          );
+        }
+
+        var featItem = A1_ARCHIVE_ITEMS[0];
+        var featHtml =
+          '<div class="b1a-featured-dark" role="button" tabindex="0" onclick="switchOldA1SubTopic(' + featItem.num + ', true)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();switchOldA1SubTopic(' + featItem.num + ', true);}">' +
+          '<div>' +
+          '<div class="font-mono-num" style="font-size:11px; opacity:0.72; letter-spacing:0.06em; margin-bottom:4px">' + (LANG === 'zh' ? 'FEATURED ARCHIVE · 最新 5 篇永遠置頂' : 'FEATURED ARCHIVE · LATEST 5 PINNED TOP') + '</div>' +
+          '<div style="font-size:19px; font-weight:800; line-height:1.25">' + esc(LANG === 'zh' ? featItem.zhTitle : featItem.enTitle) + '</div>' +
+          '<div style="font-size:12.5px; opacity:0.78; margin-top:4px">' + esc(LANG === 'zh' ? featItem.zhSub : featItem.enSub) + '</div>' +
+          '</div>' +
+          '<div class="b1a-featured-num">' +
+          '<strong class="font-mono-num">' + filtered.length + '</strong>' +
+          '<span class="font-mono-num" style="font-size:11px; opacity:0.75">' + (LANG === 'zh' ? 'DOSSIERS' : 'ENTRIES') + '</span>' +
+          '</div>' +
+          '</div>';
+
+        var topSectionLabel =
+          '<div class="b1a-section-lbl">' +
+          '<span>' + (LANG === 'zh' ? '最新 5 篇 (#17 ➔ #13)' : 'Latest 5 Issues (#17 ➔ #13)') + '</span>' +
+          '<span class="font-mono-num" style="font-size:11px; color:#5a5965">' + (LANG === 'zh' ? '自動 Pixel-Art 縮圖已啟用' : 'Auto Pixel-Art Icons Active') + '</span>' +
+          '</div>';
+
+        var topHtml = top5.length
+          ? '<div class="b1a-feed">' + top5.map(buildRowHtml).join('') + '</div>'
+          : '<div style="padding:14px; font-size:13px; color:#5a5965">' + (LANG === 'zh' ? '找不到符合的存檔文章。' : 'No matching archive dossiers found.') + '</div>';
+
+        var olderHtml = '';
+        if (older.length) {
+          if (B1_ARCHIVE_MODE === 'all' || q) {
+            olderHtml =
+              '<div class="b1a-section-lbl" style="margin-top:16px"><span>' +
+              (LANG === 'zh' ? '歷代基礎檔案 (#12 ➔ #1)' : 'Earlier Foundational Dossiers (#12 ➔ #1)') +
+              '</span></div><div class="b1a-feed">' + older.map(buildRowHtml).join('') + '</div>';
+          } else {
+            var activeInOlder = ACTIVE_B1_ARCHIVE_NUM <= 12;
+            olderHtml =
+              '<details class="b1a-older-drawer"' + (activeInOlder ? ' open' : '') + '>' +
+              '<summary>' +
+              '<span>' + (LANG === 'zh' ? '▸ 展開較早實戰檔案 (#12 ➔ #1 · 共 ' + older.length + ' 篇)' : '▸ Expand Older Dossiers (#12 ➔ #1 · ' + older.length + ' entries)') + '</span>' +
+              '<span class="font-mono-num" style="font-size:11px; opacity:0.7">PIXELS AUTO</span>' +
+              '</summary>' +
+              '<div class="b1a-older-body">' + older.map(buildRowHtml).join('') + '</div>' +
+              '</details>';
+          }
+        }
+
+        root.innerHTML = featHtml + topSectionLabel + topHtml + olderHtml;
+      }
+
+      function switchOldA1SubTopic(num, scrollReader) {
+        ACTIVE_B1_ARCHIVE_NUM = num;
         for (var i = 1; i <= 17; i++) {
           var panel = document.getElementById('sub-a1-topic-' + i);
-          var btn = document.getElementById('sub-a1-btn-' + i);
           if (panel) panel.classList.toggle('active', i === num);
-          if (btn) btn.classList.toggle('active', i === num);
+        }
+        var badge = document.getElementById('b1a-reader-badge');
+        if (badge) {
+          badge.textContent = (LANG === 'zh' ? '正在檢視實戰檔案 · #' : 'ACTIVE DOSSIER · #') + num;
+        }
+        renderB1ArchiveList();
+        if (scrollReader) {
+          var reader = document.getElementById('b1a-reader-box');
+          if (reader) reader.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       }
 
       function openB1ArchiveTopic(num) {
         showB1FeatureCard(2);
-        switchOldA1SubTopic(num);
-        var el = document.getElementById('b1-feature-card-2');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        switchOldA1SubTopic(num, true);
       }
 
       function setCat(cat) {
@@ -4804,17 +4830,711 @@
 
         if (window.df18RefreshMapLang) window.df18RefreshMapLang();
         if (window.df18RefreshTongueLang) window.df18RefreshTongueLang();
+        var b1aMainEl = document.getElementById('b1a-heading-main');
+        var b1aTopBtn = document.getElementById('b1a-tab-top5');
+        var b1aAllBtn = document.getElementById('b1a-tab-all');
+        var b1aSearchEl = document.getElementById('b1a-search-input');
+        var b1aBackBtn = document.getElementById('b1a-back-top-btn');
+        var b1aReaderBadge = document.getElementById('b1a-reader-badge');
+        if (b1aMainEl) b1aMainEl.textContent = LANG === 'zh' ? '歷代 A1 實戰存檔庫' : 'Past A1 Field Dossiers';
+        if (b1aTopBtn) b1aTopBtn.textContent = LANG === 'zh' ? '最新 5 篇' : 'Latest 5';
+        if (b1aAllBtn) b1aAllBtn.textContent = LANG === 'zh' ? '全部 17 篇' : 'All 17';
+        if (b1aSearchEl) b1aSearchEl.placeholder = LANG === 'zh' ? '搜尋 #1–#17 主題...' : 'Search #1–#17 topics...';
+        if (b1aBackBtn) b1aBackBtn.textContent = LANG === 'zh' ? '↑ 返回列表' : '↑ Back to List';
+        if (b1aReaderBadge) b1aReaderBadge.textContent = (LANG === 'zh' ? '正在檢視實戰檔案 · #' : 'ACTIVE DOSSIER · #') + ACTIVE_B1_ARCHIVE_NUM;
+
         updatePkStatusMsg();
         renderDigest();
+        renderB1ArchiveList();
         renderCarousel();
         renderCatalog();
         renderPremDirectory();
+        renderP21Section();
       }
 
       /* ================================================================
-         21日抗炎基本原則 CONTROLLER (CH_01–CH_14, Tracker, Shop, ChartJS)
+         21日抗炎基本原則 UNCOMPRESSED BILINGUAL CONTROLLER (CH_01–CH_14)
+         - Starts collapsed (p21State.isCollapsed = true)
+         - Full independent CH_01–CH_14 with zero compression & no external doc links
       ================================================================ */
       var p21ChartInst = null;
+      var p21State = {
+        isCollapsed: true,
+        isDark: false,
+        activeTab: 'all',
+      };
+
+      function getP21DaysDone() {
+        var arr = [];
+        try {
+          var raw = localStorage.getItem('maga_v53_tracker');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length === 21) arr = parsed;
+          }
+        } catch (e) {}
+        return arr.length === 21 ? arr : new Array(21).fill(false);
+      }
+
+      function renderP21Section() {
+        var shell = document.getElementById('p21-shell');
+        if (!shell) return;
+        var en = LANG === 'en';
+
+        shell.classList.toggle('p21-collapsed', p21State.isCollapsed);
+        shell.classList.toggle('p21-dark', p21State.isDark);
+        shell.classList.toggle('p21-unlocked', !!isPasskeyUnlocked);
+        shell.classList.toggle('p21-locked', !isPasskeyUnlocked);
+
+        var daysArr = getP21DaysDone();
+        var doneCount = daysArr.filter(Boolean).length;
+        var donePct = Math.round((doneCount / 21) * 100);
+
+        var titleTxt = en ? '21-Day Anti-Inflammatory Principles' : '21日抗炎基本原則';
+        var collapseTxt = p21State.isCollapsed
+          ? (en ? '▾ Expand 21-Day Guide' : '▾ 展開 21 日全章')
+          : (en ? '▴ Collapse 21-Day Guide' : '▴ 收起 21 日全章');
+
+        var tabs = [
+          { id: 'all', label: en ? 'ALL (14)' : 'ALL (14)' },
+          { id: 'g1', label: en ? 'CH_01–03 Wakeup & Debug' : 'CH_01–03 覺醒 / 診斷' },
+          { id: 'gate', label: en ? 'LOCK_GATE' : 'LOCK_GATE 解鎖' },
+          { id: 'g2', label: en ? 'CH_04–08 List & 5 Drinks' : 'CH_04–08 清單 / 5杯' },
+          { id: 'g3', label: en ? 'CH_09–14 Tracker & Hard Mode' : 'CH_09–14 追蹤 / Hard Mode' },
+          { id: 'vis', label: en ? 'CH_VIS Data Duel' : 'CH_VIS 數據對決' },
+        ];
+
+        var ch01 =
+          '<article class="p21-ch" id="p21-ch01" data-p21-group="g1">' +
+          '<div class="p21-ch-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="p21-ch-tag">CH_01</span><strong style="font-size:16px">' + (en ? 'Survivor Awakening — NPC vs MAGA Sigma' : '生存者覺醒 — NPC vs MAGA Sigma') + '</strong></div><span class="font-mono-num" style="font-size:11px;color:var(--p21-muted)">FORMAT_PROTOCOL</span></div>' +
+          '<div class="p21-ch-body">' +
+          '<div class="p21-callout">' + (en
+            ? 'Big Pharma and Big Food want you to remain an NPC paying the "inflammation tax" forever. Surviving two direct battles with tumors was never luck—it came from a strict <strong>21-day forced formatting protocol</strong>. Stay an NPC, or become a Sigma Survivor?'
+            : '大藥廠同大食品公司最鍾意你做一世 NPC，乖乖地交「發炎稅」。2次同腫瘤「開片」，贏返轉頭唔係靠奇蹟，係靠一套<strong>21日強制格式化程序</strong>。你係想繼續做 NPC，定係成為 Sigma Survivor？') + '</div>' +
+          '<div class="p21-table-wrap"><table class="p21-table">' +
+          '<tr><th>' + (en ? 'Category' : '類別') + '</th><th style="color:var(--p21-red)">' + (en ? '🚫 NPC State' : '🚫 NPC 狀態') + '</th><th style="color:var(--p21-green)">' + (en ? '✅ MAGA Sigma' : '✅ MAGA Sigma') + '</th></tr>' +
+          (en
+            ? '<tr><td>Fats &amp; Oils</td><td style="color:var(--p21-red);font-weight:700">Seed oils — vascular oxidative glue</td><td style="color:var(--p21-green);font-weight:700">Ghee / Tallow / EVOO / White Choice Natural Peanut Oil / Cold-Pressed Lard</td></tr>' +
+              '<tr><td>Cookware</td><td style="color:var(--p21-red);font-weight:700">Teflon PFAS pans; microwave plastic boxes (phthalates)</td><td style="color:var(--p21-green);font-weight:700">Cast iron, stainless steel, glass containers</td></tr>' +
+              '<tr><td>Personal Care</td><td style="color:var(--p21-red);font-weight:700">Fluoride toothpaste (pineal calcification), aluminum deodorant</td><td style="color:var(--p21-green);font-weight:700">Fluoride-free toothpaste, natural pure soap</td></tr>' +
+              '<tr><td>Light Optics</td><td style="color:var(--p21-red);font-weight:700">Blue light after 21:00 = melatonin crushed to zero</td><td style="color:var(--p21-green);font-weight:700">Airplane mode / warm yellow bulbs / blue-blockers at 21:00</td></tr>' +
+              '<tr><td>Protein</td><td style="color:var(--p21-red);font-weight:700">Standard Grass-fed (grain-finished last 90–120 days, Omega-6 spikes)</td><td style="color:var(--p21-green);font-weight:700">100% Grass-finished / Iberian pork / pasture-raised chicken</td></tr>' +
+              '<tr><td>Drinks</td><td style="color:var(--p21-red);font-weight:700">Paper-filtered coffee (strips liver oils), sugary drinks</td><td style="color:var(--p21-green);font-weight:700">French Press + Ceylon cinnamon + C8 MCT; White Choice High-Selenium Oolong</td></tr>' +
+              '<tr><td>Seasoning</td><td style="color:var(--p21-red);font-weight:700">Industrial soy sauce (E211 preservatives); refined sugar</td><td style="color:var(--p21-green);font-weight:700">Naturally brewed soy sauce; pure sea salt; minimize chemical additives</td></tr>'
+            : '<tr><td>油脂</td><td style="color:var(--p21-red);font-weight:700">種子油 — 血管氧化膠水</td><td style="color:var(--p21-green);font-weight:700">Ghee / Tallow / EVOO / 白兵天然花生油 / 冷壓豬油</td></tr>' +
+              '<tr><td>廚具</td><td style="color:var(--p21-red);font-weight:700">鐵氟龍鑊 PFAS；塑膠叮叮盒鄰苯二甲酸酯</td><td style="color:var(--p21-green);font-weight:700">鑄鐵鑊、不鏽鋼、玻璃容器</td></tr>' +
+              '<tr><td>護理</td><td style="color:var(--p21-red);font-weight:700">含氟牙膏（鈣化松果體）、含鋁止汗劑</td><td style="color:var(--p21-green);font-weight:700">無氟牙膏、天然肥皂</td></tr>' +
+              '<tr><td>光學</td><td style="color:var(--p21-red);font-weight:700">21:00 後藍光 = 褪黑素歸零</td><td style="color:var(--p21-green);font-weight:700">21:00 飛航模式 / 暖黃燈 / 防藍光鏡片</td></tr>' +
+              '<tr><td>蛋白質</td><td style="color:var(--p21-red);font-weight:700">普通 Grass-fed（最後餵穀物，Omega-6 飆升）</td><td style="color:var(--p21-green);font-weight:700">100% Grass-finished / 伊比利亞豬 / 走地雞</td></tr>' +
+              '<tr><td>飲品</td><td style="color:var(--p21-red);font-weight:700">濾紙咖啡（濾走護肝油層）、含糖飲料</td><td style="color:var(--p21-green);font-weight:700">法式濾壓 + 錫蘭肉桂 + C8 MCT；白兵高硒茶</td></tr>' +
+              '<tr><td>調味</td><td style="color:var(--p21-red);font-weight:700">普通豉油（含防腐劑/E211）；精製糖</td><td style="color:var(--p21-green);font-weight:700">白兵釀製天然豉油（天然釀製）；海鹽；調味盡量減化學添加</td></tr>') +
+          '</table></div>' +
+          '<div class="p21-callout warn" style="margin-bottom:0">' + (en
+            ? '<strong>⚠️ 21-Day Baptism Preview:</strong> Day 1–7: sugar withdrawal, migraines (normal) → Day 8–14: brain fog lifts, Omega ratio rebalances → Day 15–21: skin renewal, Ghost Vision sharpens → Day 21+: cell membrane rebuilt, Sigma resilience.'
+            : '<strong>⚠️ 21日洗禮預覽：</strong> Day 1-7：糖癮戒斷、偏頭痛（正常）→ Day 8-14：腦霧消散、Omega 修正 → Day 15-21：皮膚改善、Ghost Vision 激活 → Day 21+：細胞膜重組，Sigma 氣場。') + '</div>' +
+          '</div>' +
+          '<div class="p21-ch-foot"><span>PROTOCOL_ID: NPC_VS_SIGMA_AWAKENING_V1.0</span><span>CH_01</span></div></article>';
+
+        var ch02 =
+          '<article class="p21-ch" id="p21-ch02" data-p21-group="g1">' +
+          '<div class="p21-ch-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="p21-ch-tag red">CH_02</span><strong style="font-size:16px">' + (en ? 'Symptom Scan: System Pre-Collapse Debug Signals' : '症狀掃描：系統崩潰前兆 (Debug Signals)') + '</strong></div><span class="font-mono-num" style="font-size:11px;color:var(--p21-muted)">INPUT: SYMPTOM_CHECK</span></div>' +
+          '<div class="p21-ch-body">' +
+          '<div class="p21-callout">' + (en
+            ? '<strong>Core Logic:</strong> Your body is a precision system. When gut tight junctions tear (leaky gut), endotoxins enter the bloodstream and drive systemic inflammation. Goal: <strong>patch system leaks, never mask alerts.</strong>'
+            : '<strong>核心邏輯：</strong> 身體係一套精密系統，當腸道屏障受損（腸漏），毒素入血，引發全身性慢性發炎。本方案目標：<strong>修復系統漏洞，唔係掩蓋症狀</strong>。') + '</div>' +
+          '<div class="p21-grid-3">' +
+          (en
+            ? '<div class="p21-mini-card"><h4>[ERR_01] Morning Heel Pain</h4><p>Cold-damp terrain (chassis leak). Internal fire extinguished; fluids pool in soles. First step out of bed feels like stepping on nails.</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_02] Sanyinjiao Pitting Edema</h4><p>Spleen dehumidifier offline. Pressing the inner lower leg leaves a dough-like pit that refuses to rebound—system fluid alarm.</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_03] Abnormal Tongue Coating</h4><p>Thick white = furnace extinguished (cold-damp); thick yellow = hepatobiliary overload (damp-heat). Photograph your tongue every morning.</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_04] "Cappuccino" Foamy Urine</h4><p>Foam lasting over 60 seconds signals renal filtration strain and protein leakage.</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_05] Interdigital Toe Blisters</h4><p>Trapped damp-heat toxins breaking out through extremities. Accompanied by bitter dry mouth = confirmed damp-heat stress.</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_06] Nocturia &gt;2x — Fix Kidneys First</h4><p>Lower-burner energy lock failure. <strong>Kidneys are your detox filter—fix filtration first before supplements work.</strong> Target: 5x down to 1x.</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_07] Brain Fog</h4><p>Gut-Brain Axis impairment. Sluggish recall and clouded thinking directly mirror gut microbiome dysbiosis.</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_08] Persistent Fatigue</h4><p>Mitochondrial failure. Still exhausted after 8 hours of sleep; oxidized seed oils shear the electron transport chain.</p></div>'
+            : '<div class="p21-mini-card"><h4>[ERR_01] 腳後跟劇痛</h4><p><strong>機理：</strong>寒濕體質（底盤滲漏）。體內爐火熄滅，水分沉積於腳底。朝早落床第一腳，好似踩咗釘，係強烈發炎訊號。</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_02] 三陰交凹陷不回彈</h4><p><strong>機理：</strong>脾胃「抽濕機」損壞。用手按小腿三陰交位，按落去有個坑彈唔返起（麵粉團感）。系統水腫警報。</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_03] 脷苔異常</h4><p><strong>機理：</strong>白厚 = 爐火熄滅（寒濕）；黃厚 = 肝膽解毒系統超載（濕熱），處於發炎沼澤狀態。每日起身第一件事：伸脷影相留檔。</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_04] "Cappuccino" 尿泡</h4><p><strong>機理：</strong>尿泡超過 1 分鐘唔散，腎臟過濾器壓力爆燈，蛋白嚴重流失，系統滲漏緊。</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_05] 腳趾罅生水泡</h4><p><strong>機理：</strong>濕熱毒素無處釋放，被迫於身體末端皮膚強行突破。口乾口苦伴隨出現 = 確認濕熱體質。</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_06] 夜尿頻繁 &gt;2次 — 腎臟必先處理</h4><p><strong>機理：</strong>下焦能量鎖死失敗。<strong>腎臟係全身排毒嘅過濾器，必先修復腎功能，補品先有用。</strong>目標：由 5 次減到 1 次。</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_07] Brain Fog 腦霧</h4><p><strong>機理：</strong>腸腦軸（Gut-Brain Axis）受影響。成日頭矇矇，諗唔到嘢，記性差。腸道菌叢失衡嘅直接反映。</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_08] 持續疲勞</h4><p><strong>機理：</strong>粒線體功能受損。瞓足 8 小時都係攰，起身更加攰。種子油氧化物直接破壞粒線體電子傳遞鏈。</p></div>') +
+          '</div>' +
+          '<h4 class="p21-subhead">// ' + (en ? 'Daily Tongue Coating Dashboard' : '舌苔每日儀表板') + '</h4>' +
+          '<div class="p21-table-wrap"><table class="p21-table">' +
+          '<tr><th>' + (en ? 'Coating State' : '脷苔狀態') + '</th><th>' + (en ? 'System Interpretation' : '系統解讀') + '</th><th>' + (en ? 'Immediate Action' : '即時行動指令') + '</th></tr>' +
+          (en
+            ? '<tr><td style="color:var(--p21-amber);font-weight:700">Thick Greasy Yellow</td><td>Heavy damp-heat swamp state</td><td>Escalate ACV protocol; cut all sugar and fried foods strictly</td></tr>' +
+              '<tr><td style="font-weight:700">Thick Greasy White</td><td>Heavy cold-damp; spleen battery empty</td><td>Add dried ginger &amp; warm cooked meals; zero iced drinks</td></tr>' +
+              '<tr><td style="color:var(--p21-muted)">Slightly Thin White</td><td>Transitioning; system clearing</td><td>Keep executing the protocol; do not quit</td></tr>' +
+              '<tr><td style="color:var(--p21-green);font-weight:700">Pale Pink, Thin White</td><td>Healthy; dehumidifier ONLINE ✅</td><td>Hold baseline and prepare for the 90-day rebuild</td></tr>'
+            : '<tr><td style="color:var(--p21-amber);font-weight:700">厚膩黃色</td><td>濕熱重，系統沼澤狀態</td><td>加強 ACV 協議，嚴格戒糖戒油炸</td></tr>' +
+              '<tr><td style="font-weight:700">厚膩白色</td><td>寒濕重，脾胃電池無電，爐火熄咗</td><td>加多乾薑、暖食，絕對走凍飲</td></tr>' +
+              '<tr><td style="color:var(--p21-muted)">略薄白色</td><td>過渡期，系統改善中</td><td>繼續執行，唔好停</td></tr>' +
+              '<tr><td style="color:var(--p21-green);font-weight:700">淡紅薄白</td><td>正常，抽濕機 Online ✅</td><td>維持狀態，準備進入 90 日硬件重組期</td></tr>') +
+          '</table></div>' +
+          '<div class="p21-callout warn" style="margin-bottom:0">' + (en
+            ? '<strong>⚠️ 3+ Signals Detected?</strong> Your terrain is Critical. Remember: roughly 95% of urban dwellers carry cold-damp depletion—supplementing the wrong direction backfires severely.'
+            : '<strong>⚠️ 收到 3 個 or 更多 signal？</strong> 你嘅系統已喺 Critical 狀態。記住：香港近 9.5 成人係「寒濕體質」，補錯方向會直接 SLDPK。') + '</div>' +
+          '</div>' +
+          '<div class="p21-ch-foot"><span>PROTOCOL_ID: SCAN_DEBUG_V1.0 // SYMPTOM_CHECK</span><span>CH_02</span></div></article>';
+
+        var ch03 =
+          '<article class="p21-ch" id="p21-ch03" data-p21-group="g1">' +
+          '<div class="p21-ch-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="p21-ch-tag">CH_03</span><strong style="font-size:16px">' + (en ? 'Biomarker Diagnostic Receipt (Survivor vs NPC)' : '生命數據對比矩陣 (Biomarker Diagnostic)') + '</strong></div><span class="font-mono-num" style="font-size:11px;color:var(--p21-muted)">OPTIMAL_RANGE</span></div>' +
+          '<div class="p21-ch-body">' +
+          '<div class="p21-callout">' + (en
+            ? 'Below are <strong>Survivor Targets</strong>, not sluggish NPC lab ranges. Standard "normal" only means not-yet-hospitalized. Aim for <code>OPTIMAL_RANGE</code>.'
+            : '以上係<strong>生存者目標</strong>，唔係 NPC 標準。香港大部分人化驗報告「正常」，但係係 NPC Level 嘅正常。Survivor 要追求嘅係 <code>OPTIMAL_RANGE</code>，唔係 <code>NOT_YET_SICK</code>。') + '</div>' +
+          '<div class="p21-receipt">' +
+          (en
+            ? '<div class="p21-receipt-row"><strong>Serum Uric Acid (M)</strong><span style="color:var(--p21-red)">&gt; 7.0 mg/dL (Inflammatory swamp)</span><span style="color:var(--p21-green);font-weight:700">&lt; 5.5 mg/dL (Survivor Target)</span></div>' +
+              '<div class="p21-receipt-row"><strong>Serum Uric Acid (F)</strong><span style="color:var(--p21-red)">&gt; 6.0 mg/dL (NPC Ceiling)</span><span style="color:var(--p21-green);font-weight:700">&lt; 4.4 mg/dL (Survivor Target)</span></div>' +
+              '<div class="p21-receipt-row"><strong>Vitamin D3 (25-OHD)</strong><span style="color:var(--p21-red)">&lt; 30 ng/mL (Depleted)</span><span style="color:var(--p21-green);font-weight:700">50–80 ng/mL (God-tier Zone)</span></div>' +
+              '<div class="p21-receipt-row"><strong>Omega 6:3 Ratio</strong><span style="color:var(--p21-red)">20:1 (NPC Average)</span><span style="color:var(--p21-green);font-weight:700">~ 3.6:1 (Ideal 2:1)</span></div>' +
+              '<div class="p21-receipt-row"><strong>Fasting Glucose</strong><span style="color:var(--p21-red)">&gt; 100 mg/dL (Insulin Resistance)</span><span style="color:var(--p21-green);font-weight:700">70–85 mg/dL (Metabolic Flex)</span></div>' +
+              '<div class="p21-receipt-row"><strong>CRP Inflammation</strong><span style="color:var(--p21-red)">&gt; 3 mg/L (Chronic Fire)</span><span style="color:var(--p21-green);font-weight:700">&lt; 1 mg/L (Optimal Calm)</span></div>' +
+              '<div class="p21-receipt-row"><strong>Cortisol Rhythm</strong><span style="color:var(--p21-red)">Flat Curve (Stress Burnout)</span><span style="color:var(--p21-green);font-weight:700">08:00 AM Peak, Night Low</span></div>'
+            : '<div class="p21-receipt-row"><strong>血清尿酸（男）</strong><span style="color:var(--p21-red)">&gt; 7.0 mg/dL（發炎沼澤）</span><span style="color:var(--p21-green);font-weight:700">男 &lt; 5.5 mg/dL（生存者目標）</span></div>' +
+              '<div class="p21-receipt-row"><strong>血清尿酸（女）</strong><span style="color:var(--p21-red)">&gt; 6.0 mg/dL（NPC 上限）</span><span style="color:var(--p21-green);font-weight:700">女 &lt; 4.4 mg/dL（生存者目標）</span></div>' +
+              '<div class="p21-receipt-row"><strong>維他命 D3 (25-OHD)</strong><span style="color:var(--p21-red)">&lt; 30 ng/mL（嚴重不足）</span><span style="color:var(--p21-green);font-weight:700">50–80 ng/mL（God-tier 境界）</span></div>' +
+              '<div class="p21-receipt-row"><strong>Omega 6:3 比例</strong><span style="color:var(--p21-red)">20:1（NPC 平均，嚴重發炎）</span><span style="color:var(--p21-green);font-weight:700">接近 3.6:1（理想 2:1）</span></div>' +
+              '<div class="p21-receipt-row"><strong>空腹血糖</strong><span style="color:var(--p21-red)">&gt; 100 mg/dL（胰島素阻抗）</span><span style="color:var(--p21-green);font-weight:700">70–85 mg/dL（代謝靈活）</span></div>' +
+              '<div class="p21-receipt-row"><strong>CRP（發炎指標）</strong><span style="color:var(--p21-red)">&gt; 3 mg/L（慢性發炎）</span><span style="color:var(--p21-green);font-weight:700">&lt; 1 mg/L（最優狀態）</span></div>' +
+              '<div class="p21-receipt-row"><strong>皮質醇節律</strong><span style="color:var(--p21-red)">平坦曲線（壓力破壞）</span><span style="color:var(--p21-green);font-weight:700">08:00 AM 峰值，夜間極低</span></div>') +
+          '</div>' +
+          '</div>' +
+          '<div class="p21-ch-foot"><span>PROTOCOL_ID: BIOMARKER_ANALYSIS_V1.1 // TRACK_MONTHLY</span><span>CH_03</span></div></article>';
+
+        var lockGate =
+          '<article class="p21-ch" id="p21-lock-gate" data-p21-group="gate" style="border:2px solid var(--p21-red)">' +
+          '<div class="p21-ch-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="p21-ch-tag red">LOCK_GATE</span><strong style="font-size:16px">' + (en ? 'Security Verification &amp; Free/Premium Resource Matrix' : '揭密控制台與資源清單 (Security Verification)') + '</strong></div><span class="font-mono-num" id="p21-lock-status-label" style="font-size:11px;font-weight:700">' + (isPasskeyUnlocked ? (en ? 'UNLOCKED · CH_04–CH_14 OPEN' : 'UNLOCKED · CH_04–CH_14 已開啟') : (en ? 'LOCKED · ENTER PASSKEY' : 'LOCKED · 輸入密碼解鎖 CH_04–CH_14')) + '</span></div>' +
+          '<div class="p21-ch-body">' +
+          '<div class="p21-locked-only">' +
+          '<div class="p21-callout danger">' + (en
+            ? '<strong>💥 Combat Notice:</strong> Want to know if your body is silently burning with chronic inflammation? Support &amp; exchange passkeys to unlock full chapters CH_04–CH_14 and the exact tumor-recovery sourcing chain.'
+            : '<strong>💥 實戰聲明：</strong>想知你個身體依家係咪慢性發炎緊？進入「後」附上「一Code解密」即可進入其他版面與實戰章節，內有食好我腫瘤的完整供應鏈。') + '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px">' +
+          '<a href="https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=Less20" target="_blank" rel="noopener noreferrer" class="btn-solid" style="background:var(--p21-red);border-color:var(--p21-red);color:#fff">' + (en ? '👉 Support &amp; Experience Exchange' : '👉 支持與經歷交換') + '</a>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+          '<input id="p21-passkey-input" type="password" placeholder="' + (en ? 'Enter Passkey' : '輸入 Code 解鎖') + '" onkeydown="if(event.key===\'Enter\') p21UnlockContent()" style="padding:8px 12px;border:1px solid var(--p21-line);border-radius:8px;background:var(--p21-soft);color:var(--p21-ink);font-family:IBM Plex Mono,monospace;width:170px"/>' +
+          '<button type="button" class="btn-outline" onclick="p21UnlockContent()">' + (en ? 'Unlock CH_04–14' : '解開其他文章') + '</button>' +
+          '</div></div>' +
+          '<div id="p21-passkey-error" style="display:none;color:var(--p21-red);font-family:IBM Plex Mono,monospace;font-size:12px;margin-bottom:10px">' + (en ? '❌ Invalid code. Try again.' : '❌ Code 不正確，請重試！') + '</div>' +
+          '</div>' +
+          '<h4 class="p21-subhead" style="margin-top:4px">// ' + (en ? 'Free Access Zone (Open Whole-Food Guides)' : '🟢 免費公開體驗區 (Free Access 02–04)') + '</h4>' +
+          '<div class="p21-grid-3">' +
+          '<a href="https://sites.google.com/view/magamap/7-action-7%E4%BB%B6%E4%BA%8B" target="_blank" rel="noopener noreferrer" class="p21-mini-card" style="display:block"><span class="font-mono-num" style="font-size:10.5px;color:var(--p21-green);font-weight:700">Free Access 02</span><h4 style="margin-top:4px">⚡ ' + (en ? '7 Action Daily Practice Guide' : '7 Action 7件事實踐指南') + '</h4><p>' + (en ? 'Hardcore cellular repair protocols ready for immediate daily rollout.' : '落地執行的硬核細胞修復動作，一鍵直達神級日常規劃。') + '</p></a>' +
+          '<a href="https://sites.google.com/view/magamap/7-action-7%E4%BB%B6%E4%BA%8B/coffee-%E6%B7%BA%E7%82%92%E5%92%96%E5%95%A1" target="_blank" rel="noopener noreferrer" class="p21-mini-card" style="display:block"><span class="font-mono-num" style="font-size:10.5px;color:var(--p21-green);font-weight:700">Free Access 03</span><h4 style="margin-top:4px">☕ ' + (en ? 'Light-Roast Coffee Anti-Inflam HACK 1' : 'Coffee 淺炒咖啡抗炎 HACK 1') + '</h4><p>' + (en ? 'Maximize polyphenols and protective coffee oils for morning cell care.' : '運用淺烘焙多酚最大化技術，透過每日第一杯咖啡修護細胞。') + '</p></a>' +
+          '<a href="https://sites.google.com/view/magamap/7-action-7%E4%BB%B6%E4%BA%8B/%E7%B6%AD%E4%BB%96%E5%91%BD-vitamin-d" target="_blank" rel="noopener noreferrer" class="p21-mini-card" style="display:block"><span class="font-mono-num" style="font-size:10.5px;color:var(--p21-green);font-weight:700">Free Access 04</span><h4 style="margin-top:4px">☀️ ' + (en ? 'Vitamin D Cellular Upgrade Source' : 'Vitamin 維他命 D 細胞升級源') + '</h4><p>' + (en ? 'Zero-cost midday sunlight and grounding frequencies.' : '大自然最狂免費補給插件，接地氣與陽光對流最佳頻率組合。') + '</p></a>' +
+          '</div>' +
+          '<div class="p21-mini-card" style="margin-top:12px;border-color:rgba(185,28,28,0.35)">' +
+          '<h4 style="color:var(--p21-red)">🔴 ' + (en ? 'Premium / Support Zone (8 Core Unlocked Pillars)' : '解鎖專屬區 (Premium/Support Zone · 8 大實彈模組)') + '</h4>' +
+          '<div class="p21-grid-2" style="font-size:12.5px;margin-top:8px">' +
+          (en
+            ? '<div>▪ <strong>Extra Virgin Olive Oil</strong> — Anti-inflammatory oil verification</div><div>▪ <strong>100% Grass-Finished Beef</strong> — True grass vs grain-finished audit</div><div>▪ <strong>Sardine + Fish Oil</strong> — Pure Omega-3 defense</div><div>▪ <strong>Fermented Blueberry SODA 1 &amp; Raw Honey</strong></div><div>▪ <strong>Fermented Blueberry SODA 2 &amp; Raw Honey</strong></div><div>▪ <strong>Coffee Green Tea HACK 2</strong> — Catechins + Chlorogenic synergy</div><div>▪ <strong>25x Gingerol Activation</strong> — Aged ginger turmeric soda</div><div>▪ <strong>Kidney Reboot Requires Spleen Prep</strong> — Drain first, supplement second</div>'
+            : '<div>▪ <strong>特級初榨橄欖油 Extra Virgin Olive Oil</strong> — 橄欖油 EVOO</div><div>▪ <strong>Grass-Finished</strong> — 草飼牛不是草飼牛</div><div>▪ <strong>Sardine Oil</strong> — 沙甸魚＋魚油</div><div>▪ <strong>發酵藍莓 SODA 1 與 RAW 蜂蜜</strong></div><div>▪ <strong>發酵藍莓 SODA 2 與 RAW 蜂蜜</strong></div><div>▪ <strong>Coffee 抗炎咖啡綠茶 HACK 2</strong></div><div>▪ <strong>25 倍生薑酚活性化秘密</strong> — 老薑薑黃 SODA</div><div>▪ <strong>腎臟重啟就要攪好脾胃</strong> — 先排後補</div>') +
+          '</div></div>' +
+          '</div>' +
+          '<div class="p21-ch-foot"><span>SECURITY_GATEWAY_V1.3</span><span>LOCK_GATE</span></div></article>';
+
+        var ch04 =
+          '<article class="p21-ch" id="p21-ch04" data-p21-group="g2">' +
+          '<div class="p21-ch-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="p21-ch-tag red">CH_04</span><strong style="font-size:16px">' + (en ? 'Error Codes: Red Firewall Blocklist' : '錯誤代碼：防火牆紅色警戒 (Firewall Blocklist)') + '</strong></div><span class="font-mono-num" style="font-size:11px;color:var(--p21-muted)">ZERO_TOLERANCE</span></div>' +
+          '<div class="p21-ch-body">' +
+          '<div class="p21-callout danger">⚠️ ' + (en ? '<strong>Zero Tolerance Rule:</strong> One slip within 21 days wipes out an entire week of metabolic recovery.' : '<strong>Zero Tolerance 政策：</strong>21 日內一次「破戒」等於成個星期都白做。一邊補補充劑，一邊踩地雷，效果完全抵消。') + '</div>' +
+          '<div class="p21-grid-2">' +
+          (en
+            ? '<div class="p21-mini-card"><h4>[ERR_SUGAR] Refined Sugar / High-Sugar Fruit</h4><p>Fructose locks off fat oxidation, drives fatty liver, and glycates <strong>10× faster</strong> than glucose—fueling tumor proliferation and uric acid congestion.</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_GLUTEN] Wheat Gluten</h4><p>Bread, noodles, dumplings, and refined flours shear gut tight junctions, triggering leaky gut and autoimmune misfires.</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_SEED_OIL] Industrial Seed Oils</h4><p>Sunflower, soybean, and canola oils flood membranes with Omega-6 vascular glue (strong 0.85 correlation with chronic inflammation).</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_UPF] Ultra-Processed Foods / Toxic Cookware</h4><p>Teflon pans leach PFAS forever chemicals; microwave plastics leach phthalates directly into hot fats.</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_FLUORIDE] Fluoride Toothpaste</h4><p>Calcifies the pineal gland and blunts nocturnal melatonin signals. Switching to fluoride-free boosts sleep depth.</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_BLUE_LIGHT] Night Blue-Light Pollution</h4><p>Post-21:00 screens and harsh white LEDs crash melatonin synthesis; switch to amber bulbs and blue-light blockers.</p></div>'
+            : '<div class="p21-mini-card"><h4>[ERR_SUGAR] 精製糖 / 高糖水果</h4><p>發炎嘅火種。果糖鎖死燃脂開關，引發脂肪肝。果糖糖化反應比葡萄糖快 <strong>10 倍</strong>，係癌細胞分裂嘅最強催化劑，同時塞住尿酸排泄出口。</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_GLUTEN] 麩質 (Gluten)</h4><p>麵包、麵條、餃子、任何麵粉製品。撕裂腸道屏障（tight junction），導致「腸漏症」，毒素大量入血，觸發自體免疫錯誤。</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_SEED_OIL] 工業種子油</h4><p>葵花籽油、大豆油、菜籽油（Canola）。Omega-6 極高，黏附血管嘅化學膠水。2026 年數據：慢性病與種子油攝取呈 <strong>0.85 強正相關</strong>。</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_UPF] 超加工食品 / 毒素廚具</h4><p>鐵氟龍鑊加熱釋放 PFAS 永久化學物質；塑膠叮叮盒熱力令鄰苯二甲酸酯溶入食物。零食、即食麵、罐頭醬料全部係「代謝黑客」。</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_FLUORIDE] 含氟牙膏</h4><p>氟化物令松果體鈣化，睡眠訊號中斷，褪黑素分泌下降。改用椰子油或無氟牙膏後，75% 使用者報告睡眠深度顯著提升。</p></div>' +
+              '<div class="p21-mini-card"><h4>[ERR_BLUE_LIGHT] 藍光污染</h4><p>21:00 後手機/平板藍光直接破壞褪黑素分泌。更嚴重嘅係屋企 LED 白光燈。建議全屋換暖黃燈或戴防藍光鏡片。</p></div>') +
+          '</div>' +
+          '<h4 class="p21-subhead">// ' + (en ? 'NPC Ecology vs MAGA Sigma Matrix' : 'NPC 生態 vs MAGA Sigma 對比') + '</h4>' +
+          '<div class="p21-table-wrap"><table class="p21-table">' +
+          '<tr><th>' + (en ? 'Category' : '類別') + '</th><th style="color:var(--p21-red)">' + (en ? '🚫 Banned (NPC)' : '🚫 禁絕 (NPC 生態)') + '</th><th style="color:var(--p21-green)">' + (en ? '✅ Embraced (Sigma)' : '✅ 擁護 (MAGA Sigma)') + '</th></tr>' +
+          (en
+            ? '<tr><td>Fats</td><td style="color:var(--p21-red)">Seed oils, oat/plant milks w/ canola</td><td style="color:var(--p21-green)">Grass-fed Ghee, Tallow, EVOO, Cold-Pressed Lard</td></tr>' +
+              '<tr><td>Cookware</td><td style="color:var(--p21-red)">Teflon non-stick pans, plastic lunchboxes</td><td style="color:var(--p21-green)">Cast iron, stainless steel, borosilicate glass</td></tr>' +
+              '<tr><td>Hygiene</td><td style="color:var(--p21-red)">Fluoride toothpaste, aluminum deodorants</td><td style="color:var(--p21-green)">Fluoride-free paste, pure castile/natural soap</td></tr>' +
+              '<tr><td>Optics</td><td style="color:var(--p21-red)">Late blue light, late-night scrolling</td><td style="color:var(--p21-green)">21:00 Airplane mode, warm amber lighting</td></tr>' +
+              '<tr><td>Protein</td><td style="color:var(--p21-red)">Conventional grain-finished grass-fed</td><td style="color:var(--p21-green)">100% Grass-finished pasture beef</td></tr>' +
+              '<tr><td>Coffee</td><td style="color:var(--p21-red)">Paper-filtered coffee &amp; sugary lattes</td><td style="color:var(--p21-green)">French Press preserving Cafestol &amp; Kahweol</td></tr>'
+            : '<tr><td>油脂</td><td style="color:var(--p21-red)">種子油、植物奶（含 Canola）</td><td style="color:var(--p21-green)">草飼牛油 Ghee、牛脂 Tallow、EVOO、冷榨豬油</td></tr>' +
+              '<tr><td>廚具</td><td style="color:var(--p21-red)">鐵氟龍不粘鑊、塑膠叮叮盒</td><td style="color:var(--p21-green)">鑄鐵鑊、不鏽鋼、玻璃容器</td></tr>' +
+              '<tr><td>護理</td><td style="color:var(--p21-red)">含氟牙膏、含鋁止汗劑</td><td style="color:var(--p21-green)">無氟牙膏、天然肥皂</td></tr>' +
+              '<tr><td>光學</td><td style="color:var(--p21-red)">21:00 後藍光、深夜刷手機</td><td style="color:var(--p21-green)">21:00 飛航模式、暖黃燈</td></tr>' +
+              '<tr><td>蛋白質</td><td style="color:var(--p21-red)">普通 Grass-fed（最後餵穀物）</td><td style="color:var(--p21-green)">100% Grass-finished（純草飼完熟）</td></tr>' +
+              '<tr><td>飲品</td><td style="color:var(--p21-red)">濾紙咖啡（濾走護肝油層）、含糖飲料</td><td style="color:var(--p21-green)">法式濾壓咖啡（保留 Cafestol &amp; Kahweol）</td></tr>') +
+          '</table></div>' +
+          '</div>' +
+          '<div class="p21-ch-foot"><span>PROTOCOL_ID: FIREWALL_RULES_V1.1</span><span>CH_04</span></div></article>';
+
+        var ch05 =
+          '<article class="p21-ch" id="p21-ch05" data-p21-group="g2">' +
+          '<div class="p21-ch-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="p21-ch-tag">CH_05</span><strong style="font-size:16px">' + (en ? 'Tumor-Starving Sourcing Chain (Zero Affiliate Disclosure)' : '食好我腫瘤的供應鏈 — 無利益關係個人實戰清單') + '</strong></div><span class="font-mono-num" style="font-size:11px;color:var(--p21-muted)">LOCAL_STORAGE CHECKLIST</span></div>' +
+          '<div class="p21-ch-body">' +
+          '<div class="p21-callout warn">' + (en
+            ? 'Verify <strong>100% Grass-Finished</strong> rather than generic grass-fed (grain-finished in last 90–120 days). Skin and mucosal turnover takes 21 days—stay consistent!'
+            : '認住 <strong>100% Grass-finished</strong> 而非普通 Grass-fed（後者最後 90-120 日仍被餵穀物，Omega-6 飆升）。皮膚更替週期 21 天，堅持執行先見效。') + '</div>' +
+          '<div class="p21-shop-grid" id="p21-shop-list">' +
+          '<div class="p21-mini-card"><h4>🥩 ' + (en ? 'Core Proteins' : '核心蛋白質') + '</h4>' +
+          '<label class="p21-check-item"><input type="checkbox" value="p1"><span>' + (en ? '100% Grass-Finished Beef (High St #55+57)' : '100% Grass-finished 牛肉（西營盤高街 55+57 號）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="p2"><span>' + (en ? 'Whole Frozen Atlantic Mackerel 200g' : '大西洋鯖魚（急凍整條 200g // Omega-3 最高）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="p4"><span>' + (en ? 'Olive-Oil Packed Sardines (Zero seed oil)' : '沙甸魚（橄欖油浸，唔要種子油）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="p5"><span>' + (en ? 'Pasture-Raised Free-Range Eggs' : '走地雞蛋') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="p6"><span>' + (en ? 'Organic Pasture Chicken' : '有機走地雞') + '</span></label></div>' +
+          '<div class="p21-mini-card"><h4>🥑 ' + (en ? 'Clean Fats &amp; Oils' : '優質油脂') + '</h4>' +
+          '<label class="p21-check-item"><input type="checkbox" value="f1"><span>' + (en ? 'Authentic EVOO (Golden Bomb fuel)' : '初榨橄欖油 EVOO（黃金防禦彈）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="f2"><span>' + (en ? 'Grass-Fed Ghee' : '草飼牛油 Ghee（替代種子油）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="f3"><span>' + (en ? 'Beef Tallow' : '牛脂 Tallow') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="f4"><span>' + (en ? 'Cold-Pressed Artisanal Lard' : '冷壓豬油') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="f5"><span>' + (en ? 'Extra Virgin Coconut Oil' : '椰子油（初榨）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="f6"><span>' + (en ? 'C8 MCT Oil (For anti-inflam coffee)' : 'C8 MCT Oil（用於抗炎咖啡）') + '</span></label></div>' +
+          '<div class="p21-mini-card"><h4>🧪 ' + (en ? 'Fermented Staples' : '發酵食品') + '</h4>' +
+          '<label class="p21-check-item"><input type="checkbox" value="fe1"><span>' + (en ? 'Frozen Natto (Mon/Wed/Fri)' : '納豆冷凍裝（週一/三/五主食）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="fe2"><span>' + (en ? 'Sugar-Free Kimchi / Kraut (Tue/Thu/Sat)' : '無糖泡菜（週二/四/六主食）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="fe3"><span>' + (en ? 'Raw Apple Cider Vinegar w/ Mother' : '蘋果醋 ACV（帶醋母）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="fe4"><span>' + (en ? 'Unsweetened Plain Yogurt / Kefir' : '無糖原味乳酪 / 克菲爾') + '</span></label></div>' +
+          '<div class="p21-mini-card"><h4>🌿 ' + (en ? 'Spices &amp; Essentials' : '香料 &amp; 必需品') + '</h4>' +
+          '<label class="p21-check-item"><input type="checkbox" value="s1"><span>' + (en ? 'Fresh Whole Turmeric w/ Skin (or LGBT Honey)' : '原條連皮生薑黃（或白兵 LGBT蜜）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="s2"><span>' + (en ? 'Whole Black Peppercorns (8–10 per serve)' : '原粒黑椒（8–10 粒配薑黃）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="s3"><span>' + (en ? 'True Ceylon Cinnamon (not Cassia)' : '錫蘭肉桂粉 Ceylon（非 Cassia）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="s4"><span>' + (en ? 'Raw Unprocessed Cacao Powder' : '生可可粉 Raw Cacao') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="s5"><span>' + (en ? 'Brazil Nuts (2–8 nuts = 200mcg Se)' : '巴西堅果（每日 2–8 粒 = 200mcg 硒）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="s6"><span>' + (en ? 'Raw Pumpkin Seeds (Zinc source)' : '南瓜籽（天然鋅來源）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="s7"><span>' + (en ? 'Raw Organic Honey (use below 34°C)' : '有機真蜂蜜（34°C 以下）') + '</span></label></div>' +
+          '<div class="p21-mini-card"><h4>🛡️ ' + (en ? 'Curated Clean Provisions' : '認證優質原材食品') + '</h4>' +
+          '<label class="p21-check-item"><input type="checkbox" value="w1"><span>' + (en ? 'White Choice LGBT Honey' : '白兵 LGBT蜜（黃金防禦）') + ' <a href="https://white-choice.com/products/lgbthoney" target="_blank" rel="noopener noreferrer" class="p21-ext-link">Shop ↗</a></span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="w2"><span>' + (en ? 'White Choice Spleen Repair Mix' : '白兵修理脾（健脾祛濕）') + ' <a href="https://white-choice.com/products/%E4%BF%AE%E7%90%86%E8%84%BE" target="_blank" rel="noopener noreferrer" class="p21-ext-link">Shop ↗</a></span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="w3"><span>' + (en ? 'Alishan High-Selenium Oolong' : '白兵高硒茶（阿里山烏龍+珠露）') + ' <a href="https://white-choice.com/products/%E9%98%BF%E9%87%8C%E5%B1%B1%E9%AB%98%E7%A1%92%E7%83%8F%E9%BE%8D" target="_blank" rel="noopener noreferrer" class="p21-ext-link">Shop ↗</a></span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="w4"><span>' + (en ? 'Vitamin D3+K2 Soup Pack' : '白兵湯有維（維他命 D3+K2）') + ' <a href="https://white-choice.com/products/good-soup" target="_blank" rel="noopener noreferrer" class="p21-ext-link">Shop ↗</a></span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="w5"><span>' + (en ? 'Oyster Soup Natural Zinc' : '白兵蠔湯（天然鋅）') + ' <a href="https://white-choice.com/products/%E5%8E%9F%E5%8A%9B%E8%A0%94%E6%B9%AF" target="_blank" rel="noopener noreferrer" class="p21-ext-link">Shop ↗</a></span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="w6"><span>' + (en ? 'Live Whey Probiotics' : '白兵益生菌（乳清益生菌）') + ' <a href="https://white-choice.com/products/%E6%BA%90%E7%9B%8A%E7%94%9F%E8%8F%8C" target="_blank" rel="noopener noreferrer" class="p21-ext-link">Shop ↗</a></span></label></div>' +
+          '<div class="p21-mini-card"><h4>🌱 ' + (en ? 'TCM Botanicals' : '中藥材') + '</h4>' +
+          '<label class="p21-check-item"><input type="checkbox" value="t1"><span>' + (en ? 'Dried Ginger (Revival Broth)' : '乾薑（還魂湯 2.0）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="t2"><span>' + (en ? 'Aged Tangerine Peel' : '陳皮') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="t3"><span>' + (en ? 'White Poria (Fu Ling)' : '白茯苓') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="t4"><span>' + (en ? 'Honey-Fried Licorice' : '炙乾草') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="t5"><span>' + (en ? 'Ophiopogon Root' : '麥冬') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="t6"><span>' + (en ? 'Astragalus Root' : '黃芪') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="t7"><span>' + (en ? 'Dried Mulberries (Kidney support)' : '桑葚乾（補腎縮尿）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="t8"><span>' + (en ? 'Dried Longan' : '桂圓') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="t9"><span>' + (en ? 'Food-Grade Green Frankincense' : '食用級乳香（阿曼 / B. serrata · 上環）') + '</span></label></div>' +
+          '<div class="p21-mini-card"><h4>💊 ' + (en ? 'Core Supplements' : '營養補充') + '</h4>' +
+          '<label class="p21-check-item"><input type="checkbox" value="su1"><span>D3 + K2 MK-7</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="su2"><span>' + (en ? 'Magnesium Glycinate' : '甘氨酸鎂 Mg Glycinate') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="su3"><span>' + (en ? 'Zinc + Copper (1–2mg)' : '鋅補充劑（含銅 1-2mg）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="su4"><span>' + (en ? 'Curcumin w/ Piperine' : '薑黃素（含黑椒 Piperine）') + '</span></label></div>' +
+          '<div class="p21-mini-card"><h4>🔧 ' + (en ? 'Hardware &amp; Recovery Tools' : '修復工具') + '</h4>' +
+          '<label class="p21-check-item"><input type="checkbox" value="r1b"><span>' + (en ? 'Herbal Foot Soak Tub (20m pre-sleep)' : '浸腳包連桶（睡前溫水浸腳 20 分鐘）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="r2"><span>' + (en ? 'Blue-Light Glasses (after 21:00)' : '防藍光眼鏡（21:00 後）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="r3"><span>' + (en ? 'Cast Iron Pan (replace Teflon)' : '鑄鐵鑊（代替鐵氟龍）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="r4"><span>' + (en ? 'Fluoride-Free Toothpaste' : '無氟牙膏（保護松果體）') + '</span></label>' +
+          '<label class="p21-check-item"><input type="checkbox" value="r5"><span>' + (en ? 'French Press (retains Cafestol oils)' : '法式濾壓壺（保留護肝油層）') + '</span></label></div>' +
+          '</div>' +
+          '<h4 class="p21-subhead">// ' + (en ? 'HK Real-Food Supply Network (4 Verified Pillars)' : '香港 MAGA 供應鏈（4 個實戰採購點）') + '</h4>' +
+          '<div class="p21-grid-4">' +
+          '<div class="p21-mini-card"><h4>🏪 ' + (en ? 'High St 55+57, Sai Ying Pun' : '西營盤高街 55+57 號') + '</h4><p>' + (en ? 'One Stop Food Supply + Little Pinch · 100% Grass-finished Australian/Argentine beef, frozen mackerel, Portuguese olive-oil sardines, Tallow.' : 'One Stop Food Supply + Little Pinch · 100% 草飼澳洲有機及阿根廷冠軍牛、急凍鯖魚、葡萄牙橄欖油沙甸魚、牛脂。') + '</p><a href="https://www.instagram.com/onestop_foodsupply" target="_blank" rel="noopener noreferrer" class="p21-ext-link" style="margin-top:8px;margin-left:0">Instagram ↗</a></div>' +
+          '<div class="p21-mini-card"><h4>🏪 ' + (en ? 'Kwun Tong / Online' : '觀塘 / 線上') + '</h4><p>' + (en ? 'LGBT Honey, Alishan High-Selenium Oolong, Live Whey Probiotics, Cold-Pressed Lard, Oyster Zinc.' : '白兵 LGBT蜜、高硒烏龍、乳清益生菌、冷壓豬油、原力蠔湯鋅。') + '</p><a href="https://white-choice.com" target="_blank" rel="noopener noreferrer" class="p21-ext-link" style="margin-top:8px;margin-left:0">White Choice ↗</a></div>' +
+          '<div class="p21-mini-card"><h4>🏪 ' + (en ? 'Bonham Strand West, Sheung Wan' : '上環文咸西街') + '</h4><p>' + (en ? 'Yuen Hing Herbalists · Food-grade Oman Royal Green Frankincense resin, dried ginger, aged peel, poria, astragalus, dried mulberries.' : '源興參茸藥材街 · 食用級阿曼皇家綠乳香樹脂、乾薑、陳皮、白茯苓、麥冬、黃芪、桑葚乾。') + '</p></div>' +
+          '<div class="p21-mini-card"><h4>🏪 ' + (en ? 'Specialty Roastery' : '精品 Roastery') + '</h4><p>' + (en ? '@normallyclosed_ · Ultra-light Nordic Roast Ethiopian beans calibrated for French Press Cafestol &amp; Kahweol protection.' : '@normallyclosed_ · 極淺焙 Nordic Roast 埃塞俄比亞豆，法式濾壓保留護肝油層。') + '</p><a href="https://www.instagram.com/normallyclosed_" target="_blank" rel="noopener noreferrer" class="p21-ext-link" style="margin-top:8px;margin-left:0">Instagram ↗</a></div>' +
+          '</div>' +
+          '<h4 class="p21-subhead">// ' + (en ? 'MAGA Food Processing Tier Classification' : 'MAGA 食物加工等級標籤法 (Grade A–D)') + '</h4>' +
+          '<div class="p21-grid-4">' +
+          '<div class="p21-mini-card" style="border-top:3px solid var(--p21-green)"><h4>Grade A · Real Foods</h4><p>' + (en ? 'Single-ingredient raw/whole foods: grass-finished beef, lard, wild fish, light-roast coffee beans.' : '原形全食、產地直送。100% 草飼牛、冷壓豬油、野生魚、淺焙豆，細胞膜原材料。') + '</p></div>' +
+          '<div class="p21-mini-card"><h4>Grade B · Simply Processed</h4><p>' + (en ? 'Kitchen-recognizable prep: cold-pressed oils, homemade fermented kraut, slow bone broth.' : '廚房見得到嘅加工。冷壓油、天然發酵泡菜、自製骨頭湯，仍然可接受。') + '</p></div>' +
+          '<div class="p21-mini-card" style="border-top:3px solid var(--p21-amber)"><h4>Grade C · Processed</h4><p>' + (en ? 'Minimal clear additives such as commercial plain yogurt or blended EVOO—select carefully.' : '有添加物但成分清晰（如商業乳酪、普通橄欖油），需謹慎挑選。') + '</p></div>' +
+          '<div class="p21-mini-card" style="border-top:3px solid var(--p21-red)"><h4>Grade D · UPF Virus</h4><p>' + (en ? 'Seed oils, HFCS, synthetic emulsifiers, instant noodles—system virus, instant delete.' : '含種子油、果糖漿、化學乳化劑。即食麵、零食、超市醬料，系統病毒直接 Delete。') + '</p></div>' +
+          '</div>' +
+          '</div>' +
+          '<div class="p21-ch-foot"><span>PROTOCOL_ID: 21_DAY_RESET_SHOPPING</span><span>CH_05</span></div></article>';
+
+        var ch06 =
+          '<article class="p21-ch" id="p21-ch06" data-p21-group="g2">' +
+          '<div class="p21-ch-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="p21-ch-tag">CH_06</span><strong style="font-size:16px">' + (en ? '16:8 Intermittent Fasting — 24H Tactical Timeline' : '16:8 間歇性斷食 — 24H 戰術時間表') + '</strong></div><span class="font-mono-num" style="font-size:11px;color:var(--p21-muted)">FASTING >= 16H</span></div>' +
+          '<div class="p21-ch-body">' +
+          '<div class="p21-callout warn">' + (en
+            ? '<strong>7-Day Weak-Spleen Prep Kit:</strong> Pre-portion all 5 dry blends and steep in strictly <strong>40°C warm water</strong> (never boiling). Zero dairy, zero sugar, zero ice.'
+            : '<strong>懶人 7 日包（脾胃虛弱版）：</strong> 5 杯飲品一次過分裝，每日開水沖（<strong>40°C</strong> 嚴格控溫，唔係滾水）。全部零奶、零糖、零冰。雪櫃保存 OK，但濕重人士忌凍飲。') + '</div>' +
+          '<div class="p21-hz-timeline"><div class="p21-hz-stage">' +
+          '<div class="p21-hz-mk top" style="left:0%">08:00</div>' +
+          '<div class="p21-hz-mk top" style="left:14.28%">10:00</div>' +
+          '<div class="p21-hz-mk top" style="left:35.71%">13:00</div>' +
+          '<div class="p21-hz-mk top" style="left:57.14%">16:00</div>' +
+          '<div class="p21-hz-mk top" style="left:85.71%">20:00</div>' +
+          '<div class="p21-hz-mk top" style="left:100%">22:00</div>' +
+          '<div class="p21-hz-track">' +
+          '<div class="p21-bar-fast"><span>FASTING // REPAIR MODE</span><span style="font-size:9.5px;color:var(--p21-red)">' + (en ? '⚠ ZERO SOLIDS' : '⚠ 斷食期禁固體') + '</span></div>' +
+          '<div class="p21-bar-eat"><span>EATING WINDOW 12:00–20:00</span><span style="font-size:9.5px;opacity:0.8">' + (en ? '⚠ FLUID CUTOFF AFTER 20:00' : '⚠ 20:00 後斷水') + '</span></div>' +
+          '<div class="p21-bar-night"></div></div>' +
+          '<div class="p21-hz-note" style="left:0%;width:190px"><strong>[08:00] ' + (en ? 'Wakeup' : '起床') + '</strong>' + (en ? '300ml 40°C water + 1 tsp ACV + ginger. Golden Fire Bomb 2.0 fasted.' : '300ml 40°C 暖水 + 1茶匙 ACV + 薑片。黃金熄火彈 2.0 空腹執行。') + '</div>' +
+          '<div class="p21-hz-note" style="left:28%;width:185px"><strong>[12:00–13:00] ' + (en ? 'First Meal' : '開餐 + 補丁') + '</strong>' + (en ? 'Take fat-soluble D3, K2, Zinc, Mg strictly with whole fats.' : '餐後服脂溶性 D3、K2、Zinc、Mg（必須跟餐油脂）。') + '</div>' +
+          '<div class="p21-hz-note" style="left:55%;width:180px"><strong>[16:00] ' + (en ? 'Afternoon Patch' : '下午補丁') + '</strong>' + (en ? '2 Brazil nuts + High-Selenium Oolong (200mcg natural Se).' : '2 粒巴西堅果 + 高硒茶（Selenium 200mcg 天然來源）。') + '</div>' +
+          '<div class="p21-hz-note" style="left:78%;width:195px"><strong>[21:00–22:00] ' + (en ? 'Digital Sunset' : '數位斷食') + '</strong>' + (en ? 'Airplane mode + 20m warm foot soak. Zero water after 20:00.' : '飛航模式 + 溫水浸腳 20 分鐘。20:00 後完全斷水。') + '</div>' +
+          '</div></div>' +
+          '<h4 class="p21-subhead">// ' + (en ? 'Golden Fire Bomb 2.0 — Daily 08:00 Fasted Protocol' : '黃金熄火彈 2.0 — 每日 08:00 空腹執行') + '</h4>' +
+          '<div class="p21-table-wrap"><table class="p21-table">' +
+          (en
+            ? '<tr><th style="width:24%">Ingredients</th><td>Chopped <strong>fresh raw unpeeled turmeric root</strong> (live enzymes intact) + <strong>8–10 whole black peppercorns</strong> + <strong>1 tbsp EVOO</strong> + 300ml 40°C warm water.</td></tr>' +
+              '<tr><th>Tumor Protocol</th><td>Scale daily raw turmeric quantity to the size of <strong>half an apple</strong> to modulate bioavailability.</td></tr>' +
+              '<tr><th>Biochemistry</th><td>Black pepper piperine boosts curcumin absorption by <strong style="color:var(--p21-red)">2000%</strong>, with EVOO acting as the lipid carrier. Skipping black pepper wastes the dose.</td></tr>' +
+              '<tr><th>Execution</th><td>Drink fasted before blood-sugar or digestive noise enters the system.</td></tr>'
+            : '<tr><th style="width:24%">材料</th><td>原條<strong>連皮生薑黃</strong>切碎粒（保留活酵素，唔好磨粉）+ <strong>8-10 粒原粒黑椒</strong> + <strong>1 湯匙 EVOO</strong> + 300ml 暖水 (40°C)。</td></tr>' +
+              '<tr><th>腫瘤人士</th><td>必須加入<strong>半個蘋果份量</strong>嚟調節生物利用率。</td></tr>' +
+              '<tr><th>核心科學</th><td>黑椒入面嘅 Piperine 令薑黃素吸收率提升 <strong style="color:var(--p21-red)">2000%</strong>。EVOO 係脂溶性載體。唔加黑椒 = 等於白飲。</td></tr>' +
+              '<tr><th>指令</th><td>空腹飲落，喺系統未被雜訊干擾前，直接將抗炎指令寫入細胞膜。</td></tr>') +
+          '</table></div>' +
+          '</div>' +
+          '<div class="p21-ch-foot"><span>PROTOCOL_ID: 16-8_FASTING_V1.2 + YELLOW_FIRE_BOMB_2.0</span><span>CH_06</span></div></article>';
+
+        var ch07 =
+          '<article class="p21-ch" id="p21-ch07" data-p21-group="g2">' +
+          '<div class="p21-ch-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="p21-ch-tag">CH_07</span><strong style="font-size:16px">' + (en ? '5 Anti-Inflammatory Brews + D3 &amp; Curcumin Dynamic Dosing' : '抗炎 5 杯懶人包 × 微生態循環 × D3 與薑黃素動態劑量') + '</strong></div><span class="font-mono-num" style="font-size:11px;color:var(--p21-muted)">PHASE_02 // 40°C STEEP</span></div>' +
+          '<div class="p21-ch-body">' +
+          '<div class="p21-callout ok">' + (en
+            ? '<strong>Core Rule:</strong> Steep—never boil. Control water strictly at <strong>40°C</strong>. Zero dairy, zero sugar, zero ice; bring refrigerated jars back up to 40°C before drinking.'
+            : '<strong>操作精髓：</strong>唔係「煮」，係「沖」。一次過分裝好，每日開水沖（嚴格控制 <strong>40°C</strong>）。全部零奶、零糖、零冰。脾胃虛弱人士必須回溫至 40°C 先飲。') + '</div>' +
+          '<div class="p21-grid-3">' +
+          (en
+            ? '<div class="p21-mini-card"><h4>01 · Warm Ginger Lemon</h4><p>Fresh ginger slices + half lemon + 300ml 40°C water. Morning to midday cold-damp flush.</p></div>' +
+              '<div class="p21-mini-card"><h4>02 · ASMR Raw Turmeric Water</h4><p>Chopped unpeeled raw turmeric + whole peppercorns + EVOO + 40°C water (morning fasted).</p></div>' +
+              '<div class="p21-mini-card"><h4>03 · Chia Fennel Tea</h4><p>Chia seeds + fennel seeds in 40°C water 30 mins after meals to stop bloating and steady hormones.</p></div>' +
+              '<div class="p21-mini-card"><h4>04 · Cold-Steeped Raw Cacao</h4><p>Steep raw cacao 2–4h in cool water (14:00–16:00) for clean polyphenols without gastric acid shock.</p></div>' +
+              '<div class="p21-mini-card"><h4>05 · Warm ACV Drink</h4><p>Raw ACV with mother in 40°C water 15–20 mins before meals to flatten post-meal glucose spikes by 30%.</p></div>' +
+              '<div class="p21-mini-card" style="border-color:var(--p21-amber)"><h4>+1 · Clove Night Infusion</h4><p>5–6 whole cloves steeped in hot water, cooled to 40°C before bed for sky-high ORAC gut calm.</p></div>'
+            : '<div class="p21-mini-card"><h4>01 · 🍋 暖薑檸檬水</h4><p>新鮮薑片 + 半個檸檬汁 + 300ml 40°C 暖水（朝早至中午）。暖胃排炎，全身最強寒濕清除。</p></div>' +
+              '<div class="p21-mini-card"><h4>02 · 🌿 ASMR 薑黃暖水</h4><p>原條連皮生薑黃切碎粒 + 原粒黑椒 + EVOO + 40°C 暖水（朝早空腹配合熄火彈）。</p></div>' +
+              '<div class="p21-mini-card"><h4>03 · 🌱 奇亞籽茴香茶</h4><p>奇亞籽 + 茴香籽 + 40°C 暖水（飯後 30 分鐘）。即時去脹、穩荷爾蒙、解決腹脹。</p></div>' +
+              '<div class="p21-mini-card"><h4>04 · ☕ 冷萃 Cacao 可可</h4><p>生可可粉冷水浸泡 2-4 小時（下午 2-4 點）。保留最高濃度多酚，醒腦不傷胃、熄甜癮。</p></div>' +
+              '<div class="p21-mini-card"><h4>05 · 🍎 暖蘋果醋水 (ACV)</h4><p>有機 ACV（帶醋母）+ 40°C 暖水（餐前 15-20 分鐘）。活化胃蛋白酶，降血糖飆升 30%。</p></div>' +
+              '<div class="p21-mini-card" style="border-color:var(--p21-amber)"><h4>+1 · 🔴 丁香焗水（加碼）</h4><p>丁香 5-6 粒水焗 10 分鐘降至 40°C 睡前飲。極高 ORAC 值，精準打擊腸道炎症。</p></div>') +
+          '</div>' +
+          '<h4 class="p21-subhead">// ' + (en ? 'Weekly Microbiome Cycle' : '每週微生態循環') + '</h4>' +
+          '<div class="p21-table-wrap"><table class="p21-table">' +
+          (en
+            ? '<tr><th style="width:26%">Natto Days (Mon/Wed/Fri)</th><td>Natural K2 MK-7 + Nattokinase to dissolve micro-clots and steer calcium into bone. Pair w/ grass-finished meat + cooked seasonal greens.</td></tr>' +
+              '<tr><th>Kimchi Days (Tue/Thu/Sat)</th><td>Zero-sugar kimchi (napa cabbage + 2% sea salt + julienned ginger + garlic, ZERO sugar, glass-jar fermented 24–48h) + mackerel/sardines + avocado.</td></tr>' +
+              '<tr><th>Maintenance (Sun)</th><td>18–24h fast (or clear bone broth only) to trigger cellular autophagy and repair gut lining. Zero sugary drinks.</td></tr>'
+            : '<tr><th style="width:26%">納豆日（週一/三/五）</th><td>補充天然 K2 (MK-7) 與納豆激酶。溶解微血栓，引導游離鈣質入骨。配草飼牛/雞 + 大量時令熟菜。</td></tr>' +
+              '<tr><th>泡菜日（週二/四/六）</th><td>無糖發酵泡菜（大白菜 + 2%海鹽 + 薑絲 + 蒜片，唔加糖，玻璃樽發酵24-48小時）。配鯖魚/沙甸魚 + 牛油果。</td></tr>' +
+              '<tr><th>維護日（週日）</th><td>斷食 18-24 小時（或僅清湯）。啟動細胞自噬反應 (Autophagy)，強制修復腸黏膜。</td></tr>') +
+          '</table></div>' +
+          '<h4 class="p21-subhead">// ' + (en ? 'Vitamin D3 3-Tier Matrix (Sun + K2 + Mg Mandatory)' : '維他命 D3 三個等級（必須配合曬太陽 + K2 + 鎂）') + '</h4>' +
+          '<div class="p21-table-wrap"><table class="p21-table">' +
+          '<tr><th>' + (en ? 'Tier' : '等級') + '</th><th>' + (en ? 'Daily Dose' : '劑量') + '</th><th>' + (en ? 'Clinical Context' : '適用情況') + '</th></tr>' +
+          (en
+            ? '<tr><td><strong>Maintenance</strong></td><td class="font-mono-num">5,000–10,000 IU</td><td>Daily baseline + minimum 20 mins Yangchi wrist sun exposure.</td></tr>' +
+              '<tr><td><strong>Therapeutic</strong></td><td class="font-mono-num">20,000–40,000 IU</td><td>Acute flares—<strong>MUST pair K2 MK-7 200mcg + Mg 600mg</strong>; monitor serum calcium monthly.</td></tr>' +
+              '<tr><td style="color:var(--p21-red)"><strong>Hard Mode (SGS Bunker Soup)</strong></td><td class="font-mono-num">40,000 IU++</td><td>Oncology adjunct—<strong>must be physician-supervised with bi-weekly calcium &amp; 25-OHD labs.</strong></td></tr>'
+            : '<tr><td><strong>維持級</strong></td><td class="font-mono-num">5,000–10,000 IU/日</td><td>日常維持，配合每日最少 20 分鐘陽池穴曬太陽。</td></tr>' +
+              '<tr><td><strong>治療級</strong></td><td class="font-mono-num">20,000–40,000 IU/日</td><td>發炎急性期，<strong>必須同時服 K2 MK-7 200mcg + 鎂 600mg</strong>，每月監測血鈣。</td></tr>' +
+              '<tr><td style="color:var(--p21-red)"><strong>Hard Mode（地堡維他命D3湯包 · SGS認證）</strong></td><td class="font-mono-num">40,000 IU++/日</td><td>腫瘤輔助期。<strong style="color:var(--p21-red)">必須由醫生監督，每 2 週驗血鈣及 25-OHD 水平。</strong></td></tr>') +
+          '</table></div>' +
+          '<h4 class="p21-subhead">// ' + (en ? 'Curcumin Dynamic Blood-Marker Tapering + Zn / Se Protocol' : '薑黃素動態劑量協議 + 鋅 / 硒認證規格') + '</h4>' +
+          '<div class="p21-table-wrap"><table class="p21-table">' +
+          (en
+            ? '<tr><th style="width:28%">Tapering Principle</th><td><strong>1,000–4,000 mg/day</strong> (therapeutic) w/ 15mg Piperine + 1 tbsp EVOO. <strong>Start at peak dosage and taper down strictly by bloodwork results as tumor markers drop—never blindly copy book numbers.</strong></td></tr>' +
+              '<tr><th>LGBT Honey Taper</th><td>Peak: 2 tsp × 3 meals = <strong>6 tsp/day</strong> → Markers fall: 1 tsp × 3 = <strong>3 tsp/day</strong> → Maintenance: morning + noon = <strong>2 tsp/day</strong> across 6–9 months.</td></tr>' +
+              '<tr><th>Raw Turmeric Taper</th><td>Start: 2 roots × 3 meals = <strong>6 roots/day</strong> → Step down: 1 root × 3 = <strong>3 roots/day</strong> following the same blood-guided curve.</td></tr>' +
+              '<tr><th>Zinc 15–90mg</th><td>Maintenance: 15–30mg (+ Copper 1–2mg); Short-term therapeutic: 50–90mg (max 4 weeks, track copper).</td></tr>' +
+              '<tr><th>Selenium (Se)</th><td>High-selenium Alishan Oolong (1–2 cups ≈ 100–200mcg organic Se) OR 2 whole Brazil nuts/day = 200mcg.</td></tr>'
+            : '<tr><th style="width:28%">劑量原則</th><td><strong>1,000–4,000 mg/日</strong>（治療級）— 必配原粒黑椒 Piperine 15mg + EVOO 1 湯匙。<strong>最初由高峰期高劑量開始，直到抽血後癌指數回落逐步減少（以抽血結果為準）。</strong></td></tr>' +
+              '<tr><th>白兵 LGBT蜜 遞減例</th><td>起步：每餐 2 茶匙×3餐 = <strong>每日 6 茶匙</strong> → 回落後：每餐 1 茶匙×3 = <strong>3 茶匙</strong> → 再減：早+午 = <strong>每日 2 茶匙</strong>（歷時 6–9 個月）。</td></tr>' +
+              '<tr><th>生薑黃遞減例</th><td>起步：每餐 2 條×3餐 = <strong>每日 6 條</strong> → 每餐 1 條×3餐 = <strong>每日 3 條</strong>，遞減邏輯同上。</td></tr>' +
+              '<tr><th>鋅 Zn 15–90mg</th><td>維持：15–30mg（配銅 1–2mg）；治療：50–90mg（最多 4 週，需監測銅水平）。</td></tr>' +
+              '<tr><th>硒 Se 天然來源</th><td>白兵活性高硒茶（阿里山烏龍+珠露 SGS認證）每日 1–2 杯 ≈ 100–200mcg；替代：每日 2 粒巴西堅果 = 200mcg。</td></tr>') +
+          '</table></div>' +
+          '</div>' +
+          '<div class="p21-ch-foot"><span>PROTOCOL_ID: 5_DRINKS_V2.1</span><span>CH_07</span></div></article>';
+
+        var ch08 =
+          '<article class="p21-ch" id="p21-ch08" data-p21-group="g2">' +
+          '<div class="p21-ch-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="p21-ch-tag amber">CH_08</span><strong style="font-size:16px">' + (en ? 'Three-Phase Survival Plan — 21-Day System Reboot' : '三階段生存計劃 — 21日系統重啟') + '</strong></div><span class="font-mono-num" style="font-size:11px;color:var(--p21-muted)">FORMAT &gt; RESTART &gt; LOCK</span></div>' +
+          '<div class="p21-ch-body">' +
+          '<div class="p21-phase-flow">' +
+          '<div class="p21-pf-step"><div class="p21-pf-circle" style="border-color:var(--p21-red);color:var(--p21-red)">1</div><div class="font-mono-num" style="font-size:11px;font-weight:700;color:var(--p21-red)">PHASE 1</div><div style="font-size:12px">Day 1–7 · FORMAT</div></div><div class="p21-pf-line"></div>' +
+          '<div class="p21-pf-step"><div class="p21-pf-circle" style="border-color:var(--p21-amber);color:var(--p21-amber)">2</div><div class="font-mono-num" style="font-size:11px;font-weight:700;color:var(--p21-amber)">PHASE 2</div><div style="font-size:12px">Day 8–14 · RESTART</div></div><div class="p21-pf-line"></div>' +
+          '<div class="p21-pf-step"><div class="p21-pf-circle" style="border-color:var(--p21-green);color:var(--p21-green)">3</div><div class="font-mono-num" style="font-size:11px;font-weight:700;color:var(--p21-green)">PHASE 3</div><div style="font-size:12px">Day 15–21 · LOCK</div></div>' +
+          '</div>' +
+          '<div class="p21-grid-3">' +
+          (en
+            ? '<div class="p21-phase-card" style="border-top:4px solid var(--p21-red)"><div class="p21-phase-hdr"><div class="p21-phase-bg-num">1</div><div class="font-mono-num" style="font-size:10.5px;color:var(--p21-red);font-weight:700">// PHASE 01</div><div style="font-weight:800">Forced Format (Day 1–7)</div></div><div class="p21-phase-body"><div class="p21-phase-item"><strong>// Golden Fire Bomb 2.0</strong>Raw turmeric + peppercorns + EVOO daily fasted</div><div class="p21-phase-item"><strong>// Protein Sovereignty</strong>100% Grass-finished beef only</div><div class="p21-phase-item"><strong>// French Press Coffee</strong>Ceylon cinnamon + C8 MCT, zero sugar</div><div class="p21-phase-item"><strong>// Crucifer + Daikon</strong>Steamed veggies topped w/ raw grated daikon</div><div class="p21-phase-item"><strong>// Hard Delete Zone</strong>Zero refined sugar, seed oils, fructose, gluten</div><div class="p21-phase-goal" style="color:var(--p21-red);border-color:rgba(185,28,28,0.28)">TARGET: STOP_BLEEDING</div></div></div>' +
+              '<div class="p21-phase-card" style="border-top:4px solid var(--p21-amber)"><div class="p21-phase-hdr"><div class="p21-phase-bg-num">2</div><div class="font-mono-num" style="font-size:10.5px;color:var(--p21-amber);font-weight:700">// PHASE 02</div><div style="font-weight:800">Spleen Motor Reboot (Day 8–14)</div></div><div class="p21-phase-body"><div class="p21-phase-item"><strong>// Atlantic Mackerel 200g</strong>Steam, pour off pooling grease water, drizzle EVOO</div><div class="p21-phase-item"><strong>// Spleen Repair Mix</strong>Drain stagnant dampness instead of heavy sweet soups</div><div class="p21-phase-item"><strong>// Frankincense Honey Blend</strong>Boswellia + EVOO + raw turmeric + pepper + raw honey</div><div class="p21-phase-item"><strong>// Kidney &amp; Nocturia Reset</strong>Chew dried mulberries + longan daily (nocturia 5→1)</div><div class="p21-phase-item"><strong>// Fluid Cutoff</strong>Limit after 15:00; zero fluids after 20:00</div><div class="p21-phase-goal" style="color:var(--p21-amber);border-color:rgba(161,98,7,0.28)">TARGET: OMEGA 3:1 // SPLEEN ONLINE</div></div></div>' +
+              '<div class="p21-phase-card" style="border-top:4px solid var(--p21-green)"><div class="p21-phase-hdr"><div class="p21-phase-bg-num">3</div><div class="font-mono-num" style="font-size:10.5px;color:var(--p21-green);font-weight:700">// PHASE 03</div><div style="font-weight:800">Lock Energy (Day 15–21)</div></div><div class="p21-phase-body"><div class="p21-phase-item"><strong>// Revival Broth 2.0</strong>Dried ginger + peel + poria + licorice + ophiopogon + astragalus</div><div class="p21-phase-item"><strong>// Spleen Patch (Phase 3)</strong>Euryale + poria + yam + de-cored lotus seed simmer 10–12m</div><div class="p21-phase-item"><strong>// Squat Protocol</strong>20–50 deep squats 1h post-meal</div><div class="p21-phase-item"><strong>// 4-7-8 Oxygen Breathwork</strong>Inhale 4s, hold 7s, exhale 8s</div><div class="p21-phase-item"><strong>// REAL FOOD Baseline</strong>Clean chicken steak, grass-finished beef, sardines, natural soy/lard/EVOO</div><div class="p21-phase-goal" style="color:var(--p21-green);border-color:rgba(21,128,61,0.28)">TARGET: LOCK_ENERGY</div></div></div>'
+            : '<div class="p21-phase-card" style="border-top:4px solid var(--p21-red)"><div class="p21-phase-hdr"><div class="p21-phase-bg-num">1</div><div class="font-mono-num" style="font-size:10.5px;color:var(--p21-red);font-weight:700">// PHASE 01</div><div style="font-weight:800">系統強制 Format (Day 1–7)</div></div><div class="p21-phase-body"><div class="p21-phase-item"><strong>// 黃金熄火彈 2.0</strong>生薑黃 + 原粒黑椒 + EVOO，每日空腹執行</div><div class="p21-phase-item"><strong>// 蛋白質主權</strong>只食 100% Grass-finished 牛肉，煮完隔走多餘油脂</div><div class="p21-phase-item"><strong>// 超級抗炎咖啡</strong>法式濾壓 + 錫蘭肉桂 + C8 MCT油，絕對唔准加糖</div><div class="p21-phase-item"><strong>// 十字花科防線</strong>大量隔水蒸蔬菜，必加生蘿蔔蓉啟動黑芥子酶</div><div class="p21-phase-item"><strong>// 21日禁區 Delete</strong>精製糖、種子油、果糖、麩質全部清除</div><div class="p21-phase-goal" style="color:var(--p21-red);border-color:rgba(185,28,28,0.28)">TARGET: STOP_BLEEDING // 熄滅發炎火種</div></div></div>' +
+              '<div class="p21-phase-card" style="border-top:4px solid var(--p21-amber)"><div class="p21-phase-hdr"><div class="p21-phase-bg-num">2</div><div class="font-mono-num" style="font-size:10.5px;color:var(--p21-amber);font-weight:700">// PHASE 02</div><div style="font-weight:800">重啟脾胃馬達 (Day 8–14)</div></div><div class="p21-phase-body"><div class="p21-phase-item"><strong>// 深海軍火庫</strong>大西洋鯖魚整條 200g，蒸好倒走廢水淋 EVOO</div><div class="p21-phase-item"><strong>// 地堡修脾理胃方</strong>取代傳統四神羹，抽走體內死水</div><div class="p21-phase-item"><strong>// 乳香蜂蜜電劑</strong>乳香粉 + EVOO + 生薑黃 + 黑椒 + 有機原蜜</div><div class="p21-phase-item"><strong>// 補腎縮尿</strong>桑葚乾 + 桂圓每日朝早嚼食，夜尿 5→1</div><div class="p21-phase-item"><strong>// 斷水流</strong>下午 3 點後限水，晚上 8 點後絕對斷水</div><div class="p21-phase-goal" style="color:var(--p21-amber);border-color:rgba(161,98,7,0.28)">TARGET: Omega 3:1 // 脾胃 ONLINE</div></div></div>' +
+              '<div class="p21-phase-card" style="border-top:4px solid var(--p21-green)"><div class="p21-phase-hdr"><div class="p21-phase-bg-num">3</div><div class="font-mono-num" style="font-size:10.5px;color:var(--p21-green);font-weight:700">// PHASE 03</div><div style="font-weight:800">固本培元 鎖死能量 (Day 15–21)</div></div><div class="p21-phase-body"><div class="p21-phase-item"><strong>// 還魂湯 2.0</strong>乾薑 + 陳皮 + 白茯苓 + 炙乾草 + 麥冬 + 黃芪</div><div class="p21-phase-item"><strong>// 地堡修脾理胃方 Phase 3</strong>芡實 + 茯苓 + 淮山 + 蓮子（去芯），小火 10-12 分</div><div class="p21-phase-item"><strong>// 深蹲 &amp; 4-7-8 呼吸</strong>每日 20-50 次深蹲（飯後 1 小時）+ 4-7-8 呼吸法</div><div class="p21-phase-item"><strong>// 曬陽池 + 接地</strong>每日 20 分鐘陽池穴曬太陽 + 15 分鐘赤腳接地</div><div class="p21-phase-item"><strong>// REAL FOOD 原材食物</strong>揀真正食物如無添加雞排、草飼牛、沙甸魚、走地雞蛋；調味用地堡天然豉油，油用 EVOO / 豬油 / 天然花生油</div><div class="p21-phase-goal" style="color:var(--p21-green);border-color:rgba(21,128,61,0.28)">TARGET: LOCK_ENERGY // 細胞主權</div></div></div>') +
+          '</div>' +
+          '<h4 class="p21-subhead">// ' + (en ? '21-Day Physiological Timeline' : '21日洗禮生理進程') + '</h4>' +
+          '<div class="p21-table-wrap"><table class="p21-table">' +
+          '<tr><th>' + (en ? 'Stage' : '階段') + '</th><th>' + (en ? 'Physiological Shift' : '生理轉變') + '</th><th>' + (en ? 'Expected Response' : '預期心理狀態') + '</th></tr>' +
+          (en
+            ? '<tr><td class="font-mono-num" style="color:var(--p21-red)">Day 1 Scorched Earth</td><td>Physically purge seed oils, UPFs, Teflon cookware</td><td>Determined yet transitional</td></tr>' +
+              '<tr><td class="font-mono-num" style="color:var(--p21-amber)">Day 1–7 Withdrawal</td><td>Sugar detox, mitochondria shifting to fat oxidation, CRP starts dropping</td><td>Cravings &amp; transient headaches (normal detox)</td></tr>' +
+              '<tr><td class="font-mono-num">Day 8–14 Hardware Upgrade</td><td>Omega ratio rebalances, spleen battery charges, microbiome diversifies</td><td>Sharper intuition, steady daily output</td></tr>' +
+              '<tr><td class="font-mono-num" style="color:var(--p21-green)">Day 15–21 Stabilization</td><td>Brain fog clears, retinal and skin inflammation subsides</td><td>Ghost Vision online, metabolic flexibility restored</td></tr>' +
+              '<tr><td class="font-mono-num" style="color:var(--p21-green)">Day 21+ REBORN</td><td>21-day epidermal/membrane turnover complete; D3 firewall set</td><td>Sigma resilience—spotting UPFs effortlessly</td></tr>'
+            : '<tr><td class="font-mono-num" style="color:var(--p21-red)">Day 1 焦土行動</td><td>物理清除發炎源，丟棄種子油、加工肉、鐵氟龍廚具</td><td>決心與不適並存</td></tr>' +
+              '<tr><td class="font-mono-num" style="color:var(--p21-amber)">Day 1-7 戒斷戰</td><td>糖癮戒斷、粒線體轉向脂肪供能、CRP 開始下降</td><td>糖癮渴望、潛在偏頭痛（正常現象）</td></tr>' +
+              '<tr><td class="font-mono-num">Day 8-14 硬件升級</td><td>Omega 比例修正，脾胃電池充電，腸道菌叢多樣性恢復</td><td>直覺逐漸清晰，能量開始穩定</td></tr>' +
+              '<tr><td class="font-mono-num" style="color:var(--p21-green)">Day 15-21 固本</td><td>Brain Fog 消散，視網膜發炎退散，皮膚發炎訊號減弱</td><td>Ghost Vision 激活，代謝靈活性恢復</td></tr>' +
+              '<tr><td class="font-mono-num" style="color:var(--p21-green)">Day 21+ REBORN</td><td>細胞膜重組完成（皮膚更替週期），D3 抗氧化前線建立</td><td>Sigma 氣場，識破 UPF 物質</td></tr>') +
+          '</table></div>' +
+          '</div>' +
+          '<div class="p21-ch-foot"><span>PROTOCOL_ID: 21DAY_3PHASE_REBOOT // SKIN_TURNOVER: 21_DAYS</span><span>CH_08</span></div></article>';
+
+        var ch09 =
+          '<article class="p21-ch" id="p21-ch09" data-p21-group="g3">' +
+          '<div class="p21-ch-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="p21-ch-tag">CH_09</span><strong style="font-size:16px">' + (en ? '21-Day Reboot Tracker &amp; 24H Quickstart' : '21日重啟追蹤器 (Tracker) × 24H 原型驗證') + '</strong></div><span class="font-mono-num" style="font-size:11px;color:var(--p21-muted)" id="p21-prog-txt">' + doneCount + '/21 COMPLETED</span></div>' +
+          '<div class="p21-ch-body">' +
+          '<p style="margin:0 0 10px;font-size:13.5px">' + (en ? 'Cellular &amp; epidermal turnover requires <strong>21 days</strong>. Tap each tile daily—one slip resets a full week.' : '細胞更替週期為 <strong>21 天</strong>。點擊格仔記錄每日執行進度：一次破戒等於成個星期白做。') + '</p>' +
+          '<div class="p21-tracker-grid" id="p21-tracker-grid"></div>' +
+          '<div style="height:8px;background:var(--p21-soft);border:1px solid var(--p21-line);border-radius:999px;overflow:hidden;margin-top:12px"><div id="p21-prog-bar" style="height:100%;width:' + donePct + '%;background:var(--p21-ink);transition:width 220ms ease"></div></div>' +
+          '<h4 class="p21-subhead">// ' + (en ? '24H Rapid Validation — Start Tonight' : '24H 原型驗證 — 今晚開始，唔洗等') + '</h4>' +
+          '<div class="p21-grid-3">' +
+          (en
+            ? '<div class="p21-mini-card"><h4>STEP 1 — Tonight 20:00</h4><p>Physical fluid cutoff. Zero liquids after 20:00 to rest kidney filters + Airplane mode for sleep.</p></div>' +
+              '<div class="p21-mini-card"><h4>STEP 2 — Tomorrow Morning</h4><p>Drink <strong>Golden Fire Bomb 2.0</strong> (chopped raw turmeric + peppercorns + EVOO + 300ml 40°C water) fasted.</p></div>' +
+              '<div class="p21-mini-card"><h4>STEP 3 — Warm Foot Soak</h4><p>20-min warm foot soak (38–40°C) to move lower cold-damp &amp; calm sympathetic nerves. Log tongue photo.</p></div>'
+            : '<div class="p21-mini-card"><h4>STEP 1 — 今晚 8 點</h4><p>物理性斷水。8 點後唔好飲任何嘢，保護腎臟過濾器唔好過載，今晚開飛航模式睡覺。</p></div>' +
+              '<div class="p21-mini-card"><h4>STEP 2 — 明早起身</h4><p>空腹執行<strong>黃金熄火彈 2.0</strong>（生薑黃切碎粒 + 原粒黑胡椒 + EVOO + 300ml 40°C 暖水）。</p></div>' +
+              '<div class="p21-mini-card"><h4>STEP 3 — 睡前浸腳</h4><p>溫水浸腳（38–40°C）20 分鐘促進下肢循環排寒濕，放鬆神經並伸脷影相留檔。</p></div>') +
+          '</div>' +
+          '</div>' +
+          '<div class="p21-ch-foot"><span>PROTOCOL_ID: 21_DAY_RESET_TRACKER // LOCAL_STORAGE</span><span>CH_09</span></div></article>';
+
+        var ch10 =
+          '<article class="p21-ch" id="p21-ch10" data-p21-group="g3">' +
+          '<div class="p21-ch-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="p21-ch-tag">CH_10</span><strong style="font-size:16px">' + (en ? 'Deep-Sea Arsenal — 4 Fish &amp; Warming Preparation' : '深海軍火庫 — 4 款魚類屬性 × 酵素蒸菜 × 乳香電劑') + '</strong></div><span class="font-mono-num" style="font-size:11px;color:var(--p21-muted)">TARGET OMEGA 3.6:1</span></div>' +
+          '<div class="p21-ch-body">' +
+          '<div class="p21-callout">' + (en
+            ? '<strong>Omega Ratio Key:</strong> Simply eating more fish isn’t enough—pull Omega-6:3 down from the NPC <strong>20:1</strong> swamp to <strong>3.6:1 (ideal 2:1)</strong>. Deep-sea fish are energetically cold and must be balanced with warming spices.'
+            : '<strong>Omega-6:3 比例實戰 Key：</strong>魚唔係食多就贏，將體內比例由 NPC 嘅 <strong>20:1</strong> 拉返去 <strong>3.6:1（理想 2:1）</strong>先係關鍵。深海魚屬性偏寒，必須配合辛溫香料陽化烹飪。') + '</div>' +
+          '<div class="p21-grid-4">' +
+          (en
+            ? '<div class="p21-mini-card"><h4>🐟 Atlantic Mackerel (MVP)</h4><p>Steam whole 200g fish w/ ginger &amp; scallion 8–10m. <strong>Discard pooled pan water</strong>, then drizzle EVOO. (High-purine gout caution: pair ginger, peppercorns &amp; rooted coriander).</p></div>' +
+              '<div class="p21-mini-card"><h4>🐟 Sardines (Pure King)</h4><p>Ultra-low mercury, edible bones for calcium. Pair w/ aged peel.</p><details class="p21-toggle-list"><summary>Buying Guide (Jar vs Can)</summary><div style="margin-top:6px;line-height:1.5"><strong>👑 Glass Jar:</strong> Zero BPA, EVOO packed.<br><strong>✅ BPA-Free Cans:</strong> King Oscar, MW Polar, Bela (olive-oil packed; rinse salt w/ hot water).<br><strong>🚫 Avoid:</strong> Seed oils, MSG, sugary tomato sauce.</div></details></div>' +
+              '<div class="p21-mini-card"><h4>🐟 Atlantic Cod</h4><p>Top choice for soothing gastric mucosa. Mildly cooling—yang-deficient individuals MUST add cinnamon or dried ginger.</p></div>' +
+              '<div class="p21-mini-card" style="border-color:var(--p21-red)"><h4>🫙 Cod Liver</h4><p>Dense vitamin D3 for vision. <strong>Strictly cold in nature—NEVER eat in morning; afternoon only w/ warming ginger/cinnamon.</strong></p></div>'
+            : '<div class="p21-mini-card"><h4>🐟 鯖魚 (消炎 MVP)</h4><p>大西洋鯖魚整條 200g 加生薑蔥段大火蒸 8–10 分鐘，<strong>盤底廢水一定要倒走</strong>後淋 EVOO。痛風者必加生薑、黑椒與連根芫茜。</p></div>' +
+              '<div class="p21-mini-card"><h4>🐟 沙甸魚 (純淨之王)</h4><p>零重金屬風險、可連骨補鈣、加陳皮理氣化濕。</p><details class="p21-toggle-list"><summary>選購指南（玻璃樽 vs 罐頭）</summary><div style="margin-top:6px;line-height:1.5"><strong>👑 玻璃樽裝：</strong>無 BPA，揀橄欖油浸。<br><strong>✅ 罐頭可選：</strong>King Oscar (挪威)、MW Polar、Bela (葡萄牙) BPA-free 橄欖油浸，先用滾水沖洗走多餘鹽分。<br><strong>🚫 絕對避開：</strong>植物油 / 大豆油、MSG、含糖茄汁版。</div></details></div>' +
+              '<div class="p21-mini-card"><h4>🐟 鱈魚 (修復胃黏膜)</h4><p>嫩滑易消化首選。性平偏寒，手腳凍、大便黏人士必須加<strong>肉桂或乾薑</strong>陽化。</p></div>' +
+              '<div class="p21-mini-card" style="border-color:var(--p21-red)"><h4>🫙 鱈魚肝 (明目神物)</h4><p>D3 含量極高。<strong>極寒陰物，嚴禁朝早食用！必須加辛溫藥材（肉桂/乾薑）於下午食用。</strong></p></div>') +
+          '</div>' +
+          '<h4 class="p21-subhead">// ' + (en ? 'Steamed Vegetable Enzyme Patch + Dual-Pathway Frankincense Honey' : '蒸蔬菜酵素催化補丁 × 乳香蜂蜜雙路徑電劑') + '</h4>' +
+          '<div class="p21-grid-2">' +
+          '<div class="p21-table-wrap"><table class="p21-table">' +
+          (en
+            ? '<tr><th style="width:32%">Steaming Rule</th><td>Always steam veggies gently—never stir-fry in high-heat seed oils.</td></tr>' +
+              '<tr><th>Myrosinase Switch</th><td>Top warm crucifers w/ <strong>raw grated daikon radish</strong>—live myrosinase unlocks sulforaphane cancer defense.</td></tr>' +
+              '<tr><th>Grade A Greens</th><td>Broccoli, cauliflower, kale, arugula, beets, cooked tomatoes (lycopene).</td></tr>'
+            : '<tr><th style="width:32%">核心指令</th><td>蔬菜必須隔水蒸，禁止種子油高溫炒。</td></tr>' +
+              '<tr><th>酵素啟動補丁</th><td>蒸好後必加<strong>生蘿蔔蓉</strong>，啟動黑芥子酶（Myrosinase）釋放蘿蔔硫素抗癌開關。</td></tr>' +
+              '<tr><th>Grade A 蔬菜</th><td>西蘭花、椰菜花、羽衣甘藍、火箭菜、紅菜頭、熟番茄（茄紅素＋脂溶性更佳）。</td></tr>') +
+          '</table></div>' +
+          '<div class="p21-table-wrap"><table class="p21-table">' +
+          (en
+            ? '<tr><th style="width:32%">Dual-Pathway Mix</th><td>Edible frankincense resin powder + EVOO + raw unpeeled turmeric + black pepper + raw honey (&lt;34°C).</td></tr>' +
+              '<tr><th>Mechanism</th><td>Curcumin blocks <strong>COX-2</strong>; boswellic acids inhibit <strong>5-LOX</strong>—locking cartilage protection.</td></tr>' +
+              '<tr><th>Sourcing</th><td>Edible Oman Royal Green Hojari / B. serrata on Bonham Strand West, Sheung Wan.</td></tr>'
+            : '<tr><th style="width:32%">乳香蜂蜜電劑</th><td>頂級食用乳香粉 + EVOO + 連皮生薑黃碎 + 原粒黑椒 + 有機原蜜（34°C 以下）。</td></tr>' +
+              '<tr><th>雙路徑藥理</th><td>薑黃素封鎖 <strong>COX-2</strong>；乳香酸抑制 <strong>5-LOX</strong>，雙路徑保護關節軟骨。</td></tr>' +
+              '<tr><th>採購點</th><td>上環文咸西街食用級阿曼皇家綠乳香或印度 B. serrata。</td></tr>') +
+          '</table></div>' +
+          '</div>' +
+          '</div>' +
+          '<div class="p21-ch-foot"><span>PROTOCOL_ID: OMEGA_WAR_PHASE2_V1.0</span><span>CH_10</span></div></article>';
+
+        var ch11 =
+          '<article class="p21-ch" id="p21-ch11" data-p21-group="g3">' +
+          '<div class="p21-ch-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="p21-ch-tag">CH_11</span><strong style="font-size:16px">' + (en ? 'System Patch Inventory — Drivers &amp; Supplements (8 Pillars)' : '系統補丁清單 — 驅動程式 (Supplements 完整 8 項)') + '</strong></div><span class="font-mono-num" style="font-size:11px;color:var(--p21-muted)">BIO_DRIVERS</span></div>' +
+          '<div class="p21-ch-body">' +
+          '<div class="p21-callout warn">⚠️ ' + (en ? 'Consult your doctor. Monitor serum calcium on high-dose D3. <strong>Pause turmeric 2 weeks prior to surgery.</strong>' : '建議先諮詢醫生。發作期提高 D3 需監測血鈣。<strong>外科手術前兩星期暫停薑黃。</strong>') + '</div>' +
+          '<div class="p21-table-wrap"><table class="p21-table">' +
+          '<tr><th>' + (en ? 'Supplement' : '補充劑') + '</th><th>' + (en ? 'Dosage' : '劑量') + '</th><th>' + (en ? 'Mechanism &amp; Timing' : '服用邏輯') + '</th><th>' + (en ? 'Whole-Food Source' : '天然來源') + '</th></tr>' +
+          (en
+            ? '<tr><td><strong>Vitamin D3</strong></td><td class="font-mono-num">5,000–10,000 IU (Hard Mode 40k)</td><td>Fat-soluble, take strictly w/ meals. Target serum 50–80 ng/mL.</td><td>Midday sun + grass-finished fats</td></tr>' +
+              '<tr><td><strong>Vitamin K2 (MK-7)</strong></td><td class="font-mono-num">100–200 mcg</td><td>Traffic cop directing D3-mobilized calcium into bones, out of arteries.</td><td>Natto (top natural source)</td></tr>' +
+              '<tr><td><strong>Magnesium Glycinate</strong></td><td class="font-mono-num">400–600 mg</td><td>Activates D3 enzymes, lowers cortisol, calms nervous cramps.</td><td>Pumpkin seeds, raw cacao</td></tr>' +
+              '<tr><td><strong>Zinc &amp; Copper</strong></td><td class="font-mono-num">Zn 15–30mg / Cu 1–2mg</td><td>Keep ratio intact—high zinc alone depletes copper. Seals gut mucosa.</td><td>Pumpkin seeds, Oyster soup zinc</td></tr>' +
+              '<tr><td><strong>Selenium (Se)</strong></td><td class="font-mono-num">200 mcg</td><td>Glutathione thyroid antioxidant cofactor—zero pill needed.</td><td>2 Brazil nuts/day or High-Se Oolong</td></tr>' +
+              '<tr><td><strong>Curcumin</strong></td><td class="font-mono-num">500–1,000 mg</td><td>Must include <strong style="color:var(--p21-red)">5–10mg whole Piperine</strong> or bioavailability collapses.</td><td>Fresh raw turmeric + honey + olive oil</td></tr>' +
+              '<tr><td><strong>Probiotics</strong></td><td class="font-mono-num">20–50B CFU</td><td>Prioritize L. rhamnosus strains; live fermented foods outperform dry pills.</td><td>Natto + zero-sugar kimchi</td></tr>' +
+              '<tr><td><strong>Boswellia</strong></td><td class="font-mono-num">Per label</td><td>Combines with curcumin to block both COX-2 + 5-LOX pain cascades.</td><td>Edible Oman/Indian frankincense resin</td></tr>'
+            : '<tr><td><strong>維他命 D3</strong></td><td class="font-mono-num">5,000–10,000 IU (Hard Mode 40k)</td><td>脂溶性，<strong>必須跟餐服用</strong>，目標血清值 50–80 ng/mL，拒絕 NPC 低標 600 IU。</td><td>日光浴 + 草飼動物脂肪</td></tr>' +
+              '<tr><td><strong>維他命 K2 (MK-7)</strong></td><td class="font-mono-num">100–200 mcg</td><td>導鈣入骨交通警，防止鈣質沉澱血管硬化，D3 必配。</td><td>納豆（最高天然來源）</td></tr>' +
+              '<tr><td><strong>甘氨酸鎂</strong></td><td class="font-mono-num">400–600 mg</td><td>神經鎮靜、降皮質醇、啟動 D3 代謝酵素，改善失眠抽筋。</td><td>南瓜籽、生可可</td></tr>' +
+              '<tr><td><strong>鋅 &amp; 銅</strong></td><td class="font-mono-num">Zn 15–30mg / Cu 1–2mg</td><td>必須保持銅比例，防單補鋅傷銅，修補腸漏與皮膚炎。</td><td>南瓜籽、地堡鋅蠔湯</td></tr>' +
+              '<tr><td><strong>硒 (Selenium)</strong></td><td class="font-mono-num">200 mcg</td><td>強力抗氧化與甲狀腺輔因子，Bio-hack 免買藥丸。</td><td>每日 2 粒巴西堅果或地堡高硒茶</td></tr>' +
+              '<tr><td><strong>薑黃素 Curcumin</strong></td><td class="font-mono-num">500–1,000 mg</td><td>必加 <strong style="color:var(--p21-red)">5–10mg 原粒黑椒 Piperine</strong>，否則吸收近零。</td><td>LGBT蜜 / 生薑黃+黑椒+EVOO</td></tr>' +
+              '<tr><td><strong>益生菌</strong></td><td class="font-mono-num">200–500億 CFU</td><td>L. rhamnosus 優先，天然發酵食材性價比更強。</td><td>納豆 + 無糖泡菜 + 活性克菲爾</td></tr>' +
+              '<tr><td><strong>乳香 Boswellia</strong></td><td class="font-mono-num">依包裝指示</td><td>與薑黃素同時封鎖 COX-2 與 5-LOX 雙路徑消炎。</td><td>上環食用級阿曼/印度乳香</td></tr>') +
+          '</table></div>' +
+          '</div>' +
+          '<div class="p21-ch-foot"><span>PROTOCOL_ID: SYSTEM_PATCH_V2.0</span><span>CH_11</span></div></article>';
+
+        var ch12 =
+          '<article class="p21-ch" id="p21-ch12" data-p21-group="g3">' +
+          '<div class="p21-ch-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="p21-ch-tag red">CH_12</span><strong style="font-size:16px">' + (en ? 'Drain First, Supplement Second — Kidneys, TCM &amp; Gout Purge' : '先排後補 — 腎臟重啟 × 還魂湯 2.0 × 痛風 / 重金屬特攻') + '</strong></div><span class="font-mono-num" style="font-size:11px;color:var(--p21-muted)">DRAIN_FIRST</span></div>' +
+          '<div class="p21-ch-body">' +
+          '<div class="p21-callout">' + (en
+            ? 'If kidney drainage is stalled, loading tonics only traps toxins inside ("closing the gate on the burglar"). <strong>Clear drainage first, rebuild second.</strong>'
+            : '排水系統（腎臟）唔通，食幾多補品都係「閉門留寇」，只會令毒素越補越壯。<strong>先排後補</strong>係生存者黃金原則。') + '</div>' +
+          '<div class="p21-grid-2">' +
+          '<div class="p21-mini-card"><h4>// ' + (en ? 'Revival Broth 2.0 (Cold-Damp Reset)' : '還魂湯 2.0（寒濕重啟版）') + '</h4>' +
+          (en
+            ? '<p><strong>Formula:</strong> Dried ginger 6g + aged peel 6g + white poria 15g + honey-licorice 3g + ophiopogon 6–10g + astragalus 15g.<br><strong>Simmer:</strong> Bring 500–800ml water to boil, then simmer low <strong>strictly 30 mins</strong>. Gut rumbling/gas = system back online! Drink hot only.</p>'
+            : '<p><strong>配方：</strong>乾薑 6g + 陳皮 6g + 白茯苓 15g + 炙乾草 3g + 麥冬 6–10g + 黃芪 15g。<br><strong>煮法：</strong>500–800ml 大火開後轉細火<strong>煮足 30 分鐘</strong>。飲後肚鳴放屁 = 系統上線，必須溫熱飲。</p>') + '</div>' +
+          '<div class="p21-mini-card"><h4>// ' + (en ? 'Spleen-Stomach Repair Patch (Post-Meal)' : '修脾理胃方（餐後補丁 — 非正餐）') + '</h4>' +
+          (en
+            ? '<p><strong>Formula:</strong> Euryale + poria + yam + de-cored lotus seeds simmered 10–12 mins until textured. Serve warm between/after meals as a sump pump for stagnant dampness—never iced!</p>'
+            : '<p><strong>配方：</strong>芡實（固腎）+ 茯苓（吸濕）+ 淮山（補脾）+ 蓮子去芯（安神）小火煮 10–12 分。僅作餐後抽水補丁，嚴禁凍食！</p>') + '</div>' +
+          '</div>' +
+          '<div class="p21-callout danger" style="margin-top:12px">' + (en
+            ? '<strong>⚠️ Cinnamon "Steep-Last" Protocol:</strong> NEVER boil cinnamon! Steep separately afterwards so volatile oils guide floating false-heat back to the core to warm cold hands and feet.'
+            : '<strong>⚠️ 肉桂「後放」協議：</strong>絕對唔可以一齊煲！只能<strong>後放焗水</strong>（焗一日可咬食），保住揮發油「引火歸元」，醫好手腳冰冷；一齊煲會喪失藥力。') + '</div>' +
+          '<div class="p21-grid-2">' +
+          '<div class="p21-table-wrap"><table class="p21-table">' +
+          (en
+            ? '<tr><th colspan="2">Cold-Terrain Build (White Tongue Coating)</th></tr>' +
+              '<tr><td>Formula</td><td>Atractylodes + Poria + Astragalus (halve if hot) + Ophiopogon + 10–15 Goji + Aged Peel (+ 1–2g fresh/dried ginger).</td></tr>' +
+              '<tr><td>Nocturia Pair</td><td>Chew dried mulberries (3× faster kidney tonifying than goji) + warming longan daily.</td></tr>'
+            : '<tr><th colspan="2">陰寒體質專用 Build（白色脷苔限定）</th></tr>' +
+              '<tr><td>配方 + 薑補丁</td><td>白術 + 茯苓 + 黃芪 + 麥冬 + 杞子 10–15 粒 + 果皮，加 1–2g 生薑 / 2 片乾薑防系統「Load 唔郁」。</td></tr>' +
+              '<tr><td>補腎縮尿</td><td>朝早直接嚼食桑葚乾（補腎快杞子 3 倍）+ 溫性桂圓。</td></tr>') +
+          '</table></div>' +
+          '<div class="p21-table-wrap"><table class="p21-table">' +
+          (en
+            ? '<tr><th colspan="2">High-Purine / Gout &amp; Heavy-Metal Detox</th></tr>' +
+              '<tr><td>Soil Coriander + Celery</td><td><strong>MUST be soil-grown rooted coriander</strong> + Chinese celery steamed together post-meal—hydroponic fails to chelate metals.</td></tr>' +
+              '<tr><td>30–50ml Fresh Juice</td><td>Freshly blended purple blueberry or pomegranate juice (30–50ml) neutralizes uric crystals and helps clear Pb/Hg/Cd/As. (Pause mackerel/natto during acute gout flares.)</td></tr>'
+            : '<tr><th colspan="2">普林高 / 痛風與重金屬螯合協議</th></tr>' +
+              '<tr><td>有土連根芫茜 + 唐西芹</td><td><strong>必須非水耕有土連根版本</strong>一齊隔水蒸飯後食（水耕無效），天然螯合鉛/水銀/鎘/砷並排尿酸。</td></tr>' +
+              '<tr><td>30–50ml 鮮榨汁</td><td>飯後飲鮮打藍莓或紅石榴汁 30–50ml 修護腎臟過濾損傷。（痛風急性發作期先停鯖魚與納豆。）</td></tr>') +
+          '</table></div>' +
+          '</div>' +
+          '<div class="p21-grid-2" style="margin-top:10px">' +
+          '<div class="p21-mini-card" style="border-top:3px solid var(--p21-green)"><h4>' + (en ? 'Deep Squats (20–50 Reps/day)' : '深蹲協議 (每日 20–50 次)') + '</h4><p>' + (en ? '1h after meals; inhale deep and hold pelvic lock 5–10s to seal lower-burner energy and curb nocturia.' : '飯後 1 小時深吸氣收縮下盤憋住 5–10 秒，鎖死下焦減少夜尿與前列腺壓力。') + '</p></div>' +
+          '<div class="p21-mini-card" style="border-top:3px solid var(--p21-green)"><h4>' + (en ? 'Evening Fluid Cutoff' : '斷水流協議 (晚上 8 點後)') + '</h4><p>' + (en ? 'Zero fluids after 20:00 so kidney filtration recovers during sleep (4–5x down to 1x).' : '晚上 8 點後絕對斷水，防止腎臟夜間過載，將夜尿 4–5 次降至 1 次。') + '</p></div>' +
+          '</div>' +
+          '</div>' +
+          '<div class="p21-ch-foot"><span>PROTOCOL_ID: KIDNEY_REBOOT_TCM_V1.0</span><span>CH_12</span></div></article>';
+
+        var ch13 =
+          '<article class="p21-ch" id="p21-ch13" data-p21-group="g3">' +
+          '<div class="p21-ch-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="p21-ch-tag">CH_13</span><strong style="font-size:16px">' + (en ? 'Execution Reality &amp; Detox Transition Truth' : '執行心法與排毒必經真相 (Execution Reality)') + '</strong></div><span class="font-mono-num" style="font-size:11px;color:var(--p21-muted)">21_DAY_CYCLE</span></div>' +
+          '<div class="p21-ch-body">' +
+          '<div class="p21-callout">' + (en
+            ? '<strong>Start With "One Clean Meal":</strong> Eating strictly clean overnight can feel monotonous. Anchor at least <strong>ONE clean meal daily</strong> during Week 1 to rewire habits before scaling to all 3 meals.'
+            : '<strong>唔一定即刻一刀切：</strong>一開始食得太清會悶，每日最少<strong>「一餐」</strong>跟足指引，先用一星期建立習慣（三餐全跟當然更快見效）。') + '</div>' +
+          '<div class="p21-callout danger">' + (en
+            ? '<strong>⚠️ Cost of One Cheat Meal:</strong> Even one ultra-processed fast-food meal erases a full week of immune calm—biochemistry follows Zero Tolerance.'
+            : '<strong>⚠️ 破戒代價：</strong>哪怕只食一餐垃圾快餐（例如麥當勞），<strong>等於成個星期白做</strong>！Zero Tolerance 係生物化學現實。') + '</div>' +
+          '<h4 class="p21-subhead">// ' + (en ? 'Normal Detox Dip (Oscillation Before Breakthrough)' : '排毒必經「衰退期」— 身體好誠實') + '</h4>' +
+          '<div class="p21-grid-2">' +
+          '<div class="p21-mini-card"><ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.7">' +
+          (en
+            ? '<li>Changes in stool frequency and darker detox output</li><li>Fluctuating sleep and brief waves of fatigue</li><li>Appetite shifts, breath odor, or sudden cold sweats</li><li>Sugar-withdrawal headaches peaking around Days 2–4</li>'
+            : '<li>排毒次數與大便顏色轉深</li><li>睡眠與精神短暫起伏加劇</li><li>胃口轉變、口氣或甚至飆冷汗</li><li>糖癮戒斷偏頭痛（第 2–4 日最強烈）</li>') +
+          '</ul></div>' +
+          '<div class="p21-mini-card" style="background:var(--p21-ink);color:var(--p21-card)">' +
+          '<h4 style="color:var(--p21-card)">⚓ ' + (en ? 'Core Daily Conviction' : '最終的信仰與底線：') + '</h4>' +
+          '<p style="color:rgba(255,255,255,0.86)">' + (en
+            ? 'Every single day without exception: the <strong>"Half-Apple Portion Raw Turmeric Protocol"</strong>. Take care ❤️ — longevity without agonizing flares starts in these 21 days. <strong>MAGA: Make Anti-inflammatory Great Again.</strong>'
+            : '而我必定每日堅持嘅係<strong>「半個蘋果份量嘅薑黃食法」</strong>，絕不改變。Take care ❤️ — 由健康變成長壽減病痛。<strong>MAGA: Make Anti-inflammatory Great Again.</strong> 行動啦。') + '</p></div>' +
+          '</div>' +
+          '</div>' +
+          '<div class="p21-ch-foot"><span>PROTOCOL_ID: SYSTEM_MINDSET_REALITY_V1.0</span><span>CH_13</span></div></article>';
+
+        var ch14 =
+          '<article class="p21-ch" id="p21-ch14" data-p21-group="g3">' +
+          '<div class="p21-ch-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="p21-ch-tag red">CH_14</span><strong style="font-size:16px">' + (en ? 'Tumor Hard Mode — Warburg Reversal &amp; 4-7-8 Oxygen Protocol' : '腫瘤 Hard Mode — 代謝守門人協議 (Warburg + 4-7-8)') + '</strong></div><span class="font-mono-num" style="font-size:11px;color:var(--p21-muted)">WARBURG_COUNTER</span></div>' +
+          '<div class="p21-ch-body">' +
+          '<div class="p21-callout danger">⚠️ ' + (en ? '<strong>Surgical Alert:</strong> Curcumin slows blood clotting—<strong>stop turmeric 2 weeks before/after surgery</strong>. Monitor serum calcium under high-dose D3.' : '<strong>外科手術警告：</strong>薑黃可能延緩凝血，<strong>手術或損傷前後兩星期必須暫停</strong>；高劑量 D3 需監測血鈣。') + '</div>' +
+          '<div class="p21-grid-2">' +
+          '<div class="p21-mini-card"><h4>' + (en ? 'Starve Anaerobic Glycolysis' : '斷糧指令 — 餓死癌細胞') + '</h4><p>' + (en ? 'Tumors thrive on aerobic sugar fermentation; fructose glycates 10× faster than glucose. Delete refined sugars &amp; HFCS completely.' : '癌細胞靠有氧糖酵解生存，果糖糖化反應比葡萄糖快 10 倍，必須徹底清除精製糖與果糖漿。') + '</p></div>' +
+          '<div class="p21-mini-card"><h4>' + (en ? '4-7-8 Breathwork + Capillary Zone' : '4-7-8 補氧呼吸法') + '</h4><p>' + (en ? 'Inhale 4s → Hold 7s → Exhale 8s (4 cycles, 3×/day) to oxygenate hypoxic pockets alongside rhythmic brisk walking/jogging.' : '吸氣 4 秒 → 憋氣 7 秒 → 呼氣 8 秒（每日 3 次 × 4 循環），配合慢跑生長微血管打通「缺氧死角」。') + '</p></div>' +
+          '</div>' +
+          '<div class="p21-mini-card" style="margin-top:12px">' +
+          '<div class="p21-breath-meter"><span class="p21-bm-step" style="color:var(--p21-green)">' + (en ? 'Inhale 4s' : '吸氣 4 秒') + '</span><span>→</span><span class="p21-bm-step" style="color:var(--p21-amber)">' + (en ? 'Hold 7s' : '憋氣 7 秒') + '</span><span>→</span><span class="p21-bm-step" style="color:var(--p21-red)">' + (en ? 'Exhale 8s' : '呼氣 8 秒') + '</span><span class="font-mono-num" style="font-size:11.5px;color:var(--p21-muted)">| ' + (en ? 'Max HR = 208 − (0.7 × Age) · Fat Burn 60% · Capillaries 85%' : '最大心率 = 208 − (0.7 × 年齡) · 燃脂 60% · 微血管新生 85%') + '</span></div>' +
+          '<p style="margin-top:8px">' + (en
+            ? '<strong>No Watch Needed (Talk Test):</strong> Full sentence w/ light pant = 60–70% | Short phrases = 70–85% | Cannot speak = over 85% (slow down). <strong>Example (Age 45):</strong> Max 177 bpm → 60% = 106 bpm, 85% = 150 bpm.'
+            : '<strong>唔使戴錶估算法：</strong>邊跑邊講一句完整句子（講到微喘 = 60–70% / 只講短句喘氣 = 70–85% / 講唔到嘢 = 超 85% 減速）。<strong>45 歲例子：</strong>Max 177 bpm → 燃脂 106 bpm / 有氧強化 150 bpm。') + '</p></div>' +
+          '<h4 class="p21-subhead">// ' + (en ? 'Survivor 6-Point Clinical Checklist + Field Proof Turmeric Table' : 'Survivor 必做清單 × 薑黃終極實證協議') + '</h4>' +
+          '<div class="p21-grid-3" style="margin-bottom:12px">' +
+          (en
+            ? '<div class="p21-mini-card"><h4>1. Request Labs</h4><p>Ask doctors proactively for blood pH &amp; HSCRP.</p></div><div class="p21-mini-card"><h4>2. Cut Refined Sugar</h4><p>Tumors burn glucose, not clean animal fats.</p></div><div class="p21-mini-card"><h4>3. 16:8 / 23:1 Fasting</h4><p>Clear insulin debt &amp; trigger autophagy.</p></div><div class="p21-mini-card"><h4>4. Se / Zn / Mg Triad</h4><p>Selenium 200mcg, Zn 30–50mg, Mg 400–600mg unlock D3.</p></div><div class="p21-mini-card"><h4>5. Daily 4-7-8</h4><p>Maintain high systemic oxygenation.</p></div><div class="p21-mini-card"><h4>6. Zero-Cost Sunlight</h4><p>Yangchi wrist sun + 15m barefoot grounding.</p></div>'
+            : '<div class="p21-mini-card"><h4>1. 覆診主動問</h4><p>主動要求檢驗血液 pH 及 CRP 指標。</p></div><div class="p21-mini-card"><h4>2. 斷絕精製糖</h4><p>癌細胞主要靠糖酵解而非潔淨油脂。</p></div><div class="p21-mini-card"><h4>3. 168 / 231 斷食</h4><p>減胰島素債並定期啟動細胞自噬。</p></div><div class="p21-mini-card"><h4>4. 免疫輔因子</h4><p>D3 + 硒 200mcg + 鋅 30–50mg + 鎂 400–600mg。</p></div><div class="p21-mini-card"><h4>5. 4-7-8 呼吸</h4><p>每日維持高氧環境壓制厭氧瘤細胞。</p></div><div class="p21-mini-card"><h4>6. 免費陽光接地</h4><p>陽池穴曬太陽 ＋ 赤腳接地清靜電發炎。</p></div>') +
+          '</div>' +
+          '<div class="p21-table-wrap"><table class="p21-table">' +
+          (en
+            ? '<tr><th style="width:24%">Protocol</th><td>Eat <strong>unpeeled fresh turmeric</strong> daily every morning w/ 5–6 whole peppercorns + raw honey (&lt;34°C).</td></tr>' +
+              '<tr><th>Oncology Dosage</th><td>Daily raw turmeric mass equal to <strong>half an apple</strong>.</td></tr>' +
+              '<tr><th>N=1 Proof</th><td>30+ days consistency—<strong>in my own lab history, eating a half-apple portion daily cut tumor markers in half.</strong></td></tr>'
+            : '<tr><th style="width:24%">執行細節</th><td>新鮮薑黃<strong>唔好去皮</strong>連皮咬，配原粒黑椒 5–6 粒 + 有機真蜂蜜（34°C 以下）。</td></tr>' +
+              '<tr><th>腫瘤加強版</th><td>每日份量相當於<strong>半個蘋果大細</strong>嘅生薑黃。</td></tr>' +
+              '<tr><th>實證紀錄</th><td>持續 30 日以上，<strong>以我為例實證癌指數減半</strong>。</td></tr>') +
+          '</table></div>' +
+          '</div>' +
+          '<div class="p21-ch-foot"><span>PROTOCOL_ID: TUMOR_HARD_MODE_V1.0</span><span>CH_14</span></div></article>';
+
+        var chVis =
+          '<article class="p21-ch" id="p21-data-vis" data-p21-group="vis">' +
+          '<div class="p21-ch-head"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="p21-ch-tag">CH_VIS</span><strong style="font-size:16px">' + (en ? 'Data Duel: Anti-Inflam Defense vs Inflammatory Toxins' : '數據對決：抗炎防線 vs 致炎毒素 &amp; 倒轉金字塔比例') + '</strong></div><span class="font-mono-num" style="font-size:11px;color:var(--p21-muted)">CHARTJS_LIVE</span></div>' +
+          '<div class="p21-ch-body">' +
+          '<div style="background:var(--p21-soft);border:1px solid var(--p21-line);border-radius:14px;padding:16px;height:230px"><canvas id="magaChart"></canvas></div>' +
+          '<div class="p21-callout danger" style="margin-top:14px;margin-bottom:0"><strong>' + (en ? 'Important Disclaimer:' : '重要免責聲明：') + '</strong> ' + (en ? 'All foods, supplements, and TCM herbs listed represent my personal protocol only—not medical diagnosis or clinical prescription.' : '以上所有食材、補充劑及中藥材均為本人個人食用方法實錄，僅供參考，並非醫療診斷或處方。') + ' <strong class="font-mono-num" style="display:block;margin-top:6px">MAKE ANTI-INFLAMMATORY GREAT AGAIN · DON’T JUST LIVE, OPTIMIZE.</strong></div>' +
+          '</div>' +
+          '<div class="p21-ch-foot"><span>DATA_DASHBOARD_V1.1</span><span>CH_VIS</span></div></article>';
+
+        var tabBarHtml = tabs.map(function (tb) {
+          return '<button type="button" class="p21-tab-btn' + (p21State.activeTab === tb.id ? ' active' : '') + '" data-p21-tab="' + tb.id + '" onclick="p21SetTab(\'' + tb.id + '\')">' + esc(tb.label) + '</button>';
+        }).join('');
+
+        shell.innerHTML =
+          '<div class="p21-hero">' +
+          '<div>' +
+          '<div class="meta-line font-mono-num" style="margin-bottom:4px">PROTOCOL V5.3 / SYSTEM RESET · 21-DAY ANTI-INFLAMMATORY FOUNDATION</div>' +
+          '<h2 class="p21-hl-title">' + esc(titleTxt) + '</h2>' +
+          '<svg class="p21-squiggle" viewBox="0 0 210 14" fill="none" aria-hidden="true"><path d="M4 9 C22 2, 38 12, 58 7 C78 2, 94 12, 114 7 C134 2, 152 12, 174 7 C188 4, 198 6, 206 8" stroke="#b79ced" stroke-width="4" stroke-linecap="round"/></svg>' +
+          '</div>' +
+          '<div class="p21-hero-actions no-print">' +
+          '<div class="p21-scallop-badge" title="21-Day Completion">' +
+          '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#111115" d="M32 3L38.2 7.5L45.8 6.4L49.1 13.3L56.7 15.1L57.1 22.8L63 27.9L60.2 35L63 42.1L57.1 47.2L56.7 54.9L49.1 56.7L45.8 63.6L38.2 62.5L32 67L25.8 62.5L18.2 63.6L14.9 56.7L7.3 54.9L6.9 47.2L1 42.1L3.8 35L1 27.9L6.9 22.8L7.3 15.1L14.9 13.3L18.2 6.4L25.8 7.5Z"/></svg>' +
+          '<span id="p21-badge-count">' + doneCount + '/21</span>' +
+          '</div>' +
+          '<div class="p21-seg-bar" role="group" aria-label="Protocol Theme Switch">' +
+          '<button type="button" class="p21-seg-btn' + (!p21State.isDark ? ' active' : '') + '" id="p21-theme-light" onclick="p21SetDark(false)">' + (en ? '☀ Light' : '☀ 亮白') + '</button>' +
+          '<button type="button" class="p21-seg-btn' + (p21State.isDark ? ' active' : '') + '" id="p21-theme-dark" onclick="p21SetDark(true)">' + (en ? '🌙 Dark' : '🌙 暗黑') + '</button>' +
+          '</div>' +
+          '<button type="button" class="btn-outline" id="p21-collapse-btn" onclick="p21ToggleShell()">' + esc(collapseTxt) + '</button>' +
+          '</div></div>' +
+          '<div class="p21-app-tabs no-print">' + tabBarHtml + '</div>' +
+          '<div class="p21-banner-strip">' +
+          '<span><strong>' + (en ? '💥 Notice:' : '💥 實戰聲明：') + '</strong> ' + (en ? 'Zero commercial supplier ties—personal experience log for educational reference only.' : '公開抗炎經歷令更多人受惠，個人實證非醫療處方；「食好我腫瘤的供應鏈」與供應商零利益關係。') + '</span>' +
+          '<a href="https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=Less20" target="_blank" rel="noopener noreferrer" class="btn-solid" style="padding:5px 12px;font-size:11.5px">' + (en ? '🛒 Exchange Passkey Access ↗' : '🛒「經歷交換」解鎖全部版面 ↗') + '</a>' +
+          '</div>' +
+          '<div class="p21-body">' +
+          ch01 + ch02 + ch03 + lockGate +
+          '<div class="p21-premium-blur" style="display:flex;flex-direction:column;gap:18px">' +
+          ch04 + ch05 + ch06 + ch07 + ch08 + ch09 + ch10 + ch11 + ch12 + ch13 + ch14 +
+          '</div>' +
+          chVis +
+          '</div>';
+
+        p21SetTab(p21State.activeTab);
+        initP21Interactive();
+      }
 
       function p21ApplyUnlocked(unlocked) {
         var shell = document.getElementById('p21-shell');
@@ -4826,8 +5546,8 @@
         }
         if (statusEl) {
           statusEl.textContent = unlocked
-            ? 'UNLOCKED · CH_04–CH_14 已同步開啟'
-            : 'LOCKED · 輸入密碼解鎖 CH_04–CH_14';
+            ? (LANG === 'en' ? 'UNLOCKED · CH_04–CH_14 OPEN' : 'UNLOCKED · CH_04–CH_14 已開啟')
+            : (LANG === 'en' ? 'LOCKED · ENTER PASSKEY' : 'LOCKED · 輸入密碼解鎖 CH_04–CH_14');
         }
         if (errEl && unlocked) errEl.style.display = 'none';
       }
@@ -4841,55 +5561,52 @@
           p21ApplyUnlocked(true);
           updatePkStatusMsg();
           renderPremDirectory();
-        } else {
-          if (errEl) errEl.style.display = 'block';
+        } else if (errEl) {
+          errEl.style.display = 'block';
         }
       }
 
-      function p21LockContent() {
-        isPasskeyUnlocked = false;
-        var inp = document.getElementById('p21-passkey-input');
-        if (inp) inp.value = '';
-        p21ApplyUnlocked(false);
-        updatePkStatusMsg();
-        renderPremDirectory();
-      }
-
       function p21ToggleShell() {
+        p21State.isCollapsed = !p21State.isCollapsed;
         var shell = document.getElementById('p21-shell');
         var btn = document.getElementById('p21-collapse-btn');
-        if (!shell) return;
-        var collapsed = shell.classList.toggle('p21-collapsed');
-        if (btn) btn.textContent = collapsed ? '▾ 展開 21 日全章' : '▴ 收起 21 日全章';
+        if (shell) shell.classList.toggle('p21-collapsed', p21State.isCollapsed);
+        if (btn) {
+          btn.textContent = p21State.isCollapsed
+            ? (LANG === 'en' ? '▾ Expand 21-Day Guide' : '▾ 展開 21 日全章')
+            : (LANG === 'en' ? '▴ Collapse 21-Day Guide' : '▴ 收起 21 日全章');
+        }
+        if (!p21State.isCollapsed) renderP21Chart();
       }
 
       function p21SetDark(on) {
+        p21State.isDark = !!on;
         var shell = document.getElementById('p21-shell');
         var bL = document.getElementById('p21-theme-light');
         var bD = document.getElementById('p21-theme-dark');
-        if (shell) shell.classList.toggle('p21-dark', !!on);
-        if (bL) bL.classList.toggle('active', !on);
-        if (bD) bD.classList.toggle('active', !!on);
+        if (shell) shell.classList.toggle('p21-dark', p21State.isDark);
+        if (bL) bL.classList.toggle('active', !p21State.isDark);
+        if (bD) bD.classList.toggle('active', p21State.isDark);
         renderP21Chart();
       }
 
       function p21SetTab(tab) {
+        p21State.activeTab = tab || 'all';
         document.querySelectorAll('.p21-tab-btn').forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-p21-tab') === tab);
+          b.classList.toggle('active', b.getAttribute('data-p21-tab') === p21State.activeTab);
         });
         document.querySelectorAll('.p21-shell [data-p21-group]').forEach(function (ch) {
           var grp = ch.getAttribute('data-p21-group');
-          ch.classList.toggle('p21-hidden-tab', tab !== 'all' && grp !== tab);
+          ch.classList.toggle('p21-hidden-tab', p21State.activeTab !== 'all' && grp !== p21State.activeTab);
         });
       }
 
       function renderP21Chart() {
         var canvas = document.getElementById('magaChart');
         if (!canvas || typeof Chart === 'undefined') return;
-        var shell = document.getElementById('p21-shell');
-        var isDark = shell && shell.classList.contains('p21-dark');
-        var inkCol = isDark ? '#f3f2ee' : '#111115';
-        var gridCol = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(17,17,25,0.08)';
+        var en = LANG === 'en';
+        var inkCol = p21State.isDark ? '#f3f2ee' : '#111115';
+        var gridCol = p21State.isDark ? 'rgba(255,255,255,0.1)' : 'rgba(17,17,25,0.08)';
         if (p21ChartInst) {
           p21ChartInst.destroy();
           p21ChartInst = null;
@@ -4897,10 +5614,12 @@
         p21ChartInst = new Chart(canvas.getContext('2d'), {
           type: 'bar',
           data: {
-            labels: ['21日修復協議 vs 發炎陷阱'],
+            labels: en
+              ? ['Anti-Inflam Defense vs Toxins', 'Inverted Food Pyramid Ideal Ratio']
+              : ['抗炎防線 vs 致炎毒素', '倒轉飲食金字塔理想比例'],
             datasets: [
-              { label: '高勝率抗炎防線 (%)', data: [84], backgroundColor: '#15803d', borderRadius: 6 },
-              { label: '加工糖/種子油/慢性漏電 (%)', data: [16], backgroundColor: '#b91c1c', borderRadius: 6 },
+              { label: en ? 'Anti-Inflam Core (EVOO / Grass-Finished Fats / Active Patches) %' : '抗炎核心 (EVOO / 草飼脂肪 / 活性補丁) %', data: [75, 80], backgroundColor: '#15803d', borderRadius: 6 },
+              { label: en ? 'Inflammatory Toxins (Seed Oils / Refined Sugar / UPF) %' : '致炎毒素 (工業種子油 / 精製糖 / 超加工) %', data: [25, 20], backgroundColor: '#b91c1c', borderRadius: 6 },
             ],
           },
           options: {
@@ -4919,11 +5638,10 @@
       }
 
       function initP21Interactive() {
-        // Shopping Checklist Persistence
         document.querySelectorAll('#p21-shop-list input[type="checkbox"]').forEach(function (cb) {
           var key = 'maga_v53_shop_' + cb.value;
           try {
-            if (localStorage.getItem(key) === '1') {
+            if (localStorage.getItem(key) === '1' || localStorage.getItem(key) === 'true') {
               cb.checked = true;
               if (cb.parentElement) cb.parentElement.classList.add('done');
             }
@@ -4934,22 +5652,11 @@
           });
         });
 
-        // 21-Day Tracker Grid
         var gridEl = document.getElementById('p21-tracker-grid');
         var barEl = document.getElementById('p21-prog-bar');
         var txtEl = document.getElementById('p21-prog-txt');
         var badgeEl = document.getElementById('p21-badge-count');
-        var daysDone = [];
-        try {
-          var raw = localStorage.getItem('maga_v53_tracker');
-          if (raw) {
-            var parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length === 21) daysDone = parsed;
-          }
-        } catch (e) {}
-        if (daysDone.length !== 21) {
-          daysDone = new Array(21).fill(false);
-        }
+        var daysDone = getP21DaysDone();
 
         function syncTrackerUi() {
           var cnt = daysDone.filter(Boolean).length;
@@ -4978,13 +5685,10 @@
           }
           syncTrackerUi();
         }
-
         renderP21Chart();
       }
 
       renderAll();
-      initP21Interactive();
-
       var navCatEl = document.getElementById('nav-catalog');
       if (navCatEl) {
         navCatEl.addEventListener('click', function () {
@@ -5208,6 +5912,24 @@
             b.classList.toggle('active', k === zone);
             b.textContent = lang === 'zh' ? btnLabelsZh[k] : btnLabelsEn[k];
           });
+
+          // Highlight SVG zone rings (kept clean for fallback mode)
+          var svgMap = {
+            tip: ['tzone-svg-tip'],
+            center: ['tzone-svg-center'],
+            sides: ['tzone-svg-sides-l', 'tzone-svg-sides-r'],
+            root: ['tzone-svg-root'],
+          };
+          Object.entries(svgMap).forEach(function (pair) {
+            var on = pair[0] === zone;
+            pair[1].forEach(function (cid) {
+              var c = document.getElementById(cid);
+              if (c) {
+                c.setAttribute('fill-opacity', on ? '0.45' : '0.16');
+                c.setAttribute('stroke-width', on ? '3.5' : '2');
+              }
+            });
+          });
         }
 
         window.df18SelectTongueZone = function (zone) {
@@ -5308,7 +6030,6 @@
         } catch {
           return;
         }
-        if (svgFallback) svgFallback.style.display = 'none';
 
         const scene = new THREE.Scene();
         const pmrem = new THREE.PMREMGenerator(renderer);
@@ -5470,6 +6191,11 @@
         ro.observe(wrap);
         handleResize();
 
+        canvas.addEventListener('webglcontextlost', () => {
+          if (svgFallback) svgFallback.style.display = 'block';
+        });
+
+        let firstRendered = false;
         let curTeardown = 0.18;
         let curFocusY = 0.15;
         const clock = new THREE.Clock();
@@ -5502,7 +6228,15 @@
           controls.target.y = curFocusY;
           rigGroup.rotation.y += dt * 0.14;
           controls.update();
-          renderer.render(scene, camera);
+          try {
+            renderer.render(scene, camera);
+            if (!firstRendered) {
+              firstRendered = true;
+              if (svgFallback) svgFallback.style.display = 'none';
+            }
+          } catch {
+            if (svgFallback) svgFallback.style.display = 'block';
+          }
         }
         animate();
       }
@@ -5671,15 +6405,16 @@
           }
         });
 
+        const svgFallback = document.getElementById('tongue-svg-fallback');
         let composer = null;
         let gtaoPass = null;
         if (!isSoftwareGl) {
           composer = new EffectComposer(renderer);
+          composer.setPixelRatio(renderer.getPixelRatio());
           composer.addPass(new RenderPass(scene, camera));
           gtaoPass = new GTAOPass(scene, camera, stage.clientWidth || 400, stage.clientHeight || 300);
           gtaoPass.output = GTAOPass.OUTPUT.Default;
-          gtaoPass.blendIntensity = 0.72;
-          gtaoPass.updateGtaoMaterial({ radius: 0.45, samples: 12, distanceExponent: 1.5, thickness: 1.2 });
+          gtaoPass.blendIntensity = 0.65;
           composer.addPass(gtaoPass);
           composer.addPass(new OutputPass());
         }
@@ -5692,12 +6427,16 @@
           camera.updateProjectionMatrix();
           renderer.setSize(w, h, false);
           if (composer) composer.setSize(w, h);
-          if (gtaoPass) gtaoPass.setSize(w, h);
         }
         const ro = new ResizeObserver(handleResize);
         ro.observe(stage);
         handleResize();
 
+        canvas.addEventListener('webglcontextlost', () => {
+          if (svgFallback) svgFallback.style.display = 'block';
+        });
+
+        let firstRendered = false;
         const clock = new THREE.Clock();
         function animate() {
           requestAnimationFrame(animate);
@@ -5711,8 +6450,25 @@
             mesh.material.emissiveIntensity = THREE.MathUtils.damp(mesh.material.emissiveIntensity, on ? 0.72 : 0.12, 8, dt);
           });
           controls.update();
-          if (composer) composer.render();
-          else renderer.render(scene, camera);
+          try {
+            if (composer) composer.render();
+            else renderer.render(scene, camera);
+            if (!firstRendered) {
+              firstRendered = true;
+              if (svgFallback) svgFallback.style.display = 'none';
+            }
+          } catch {
+            composer = null;
+            try {
+              renderer.render(scene, camera);
+              if (!firstRendered) {
+                firstRendered = true;
+                if (svgFallback) svgFallback.style.display = 'none';
+              }
+            } catch {
+              if (svgFallback) svgFallback.style.display = 'block';
+            }
+          }
         }
         animate();
       }
@@ -5791,13 +6547,13 @@
         tokenLeft.add(obsDisc, brassCollarL);
         pedestalGroup.add(tokenLeft);
 
-        // Token 2: Elevated Frosted Sapphire/Porcelain Token ("NEXT ONE GETS")
+        // Token 2: Elevated Porcelain Token ("NEXT ONE GETS") — avoids transmission pass inside GTAOPass
         const tokenRight = new THREE.Group();
         tokenRight.position.set(1.02, 0.34, 0);
         const frostDisc = new THREE.Mesh(
           new THREE.CylinderGeometry(0.56, 0.6, 0.24, 64),
           new THREE.MeshPhysicalMaterial({
-            color: 0xffffff, roughness: 0.14, metalness: 0.05, transmission: 0.42, thickness: 0.5, ior: 1.48,
+            color: 0xf7f8fc, roughness: 0.14, metalness: 0.08, clearcoat: 1.0, sheen: 0.55, sheenColor: 0xc4b5fd,
           }),
         );
         const crownRing = new THREE.Mesh(
@@ -5821,15 +6577,16 @@
         );
         pedestalGroup.add(arcMesh);
 
+        const svgFallback = document.getElementById('b1g1-svg-fallback');
         let composer = null;
         let gtaoPass = null;
         if (!isSoftwareGl) {
           composer = new EffectComposer(renderer);
+          composer.setPixelRatio(renderer.getPixelRatio());
           composer.addPass(new RenderPass(scene, camera));
           gtaoPass = new GTAOPass(scene, camera, stage.clientWidth || 640, stage.clientHeight || 230);
           gtaoPass.output = GTAOPass.OUTPUT.Default;
-          gtaoPass.blendIntensity = 0.72;
-          gtaoPass.updateGtaoMaterial({ radius: 0.42, samples: 12, distanceExponent: 1.4, thickness: 1.0 });
+          gtaoPass.blendIntensity = 0.65;
           composer.addPass(gtaoPass);
           composer.addPass(new OutputPass());
         }
@@ -5842,12 +6599,16 @@
           camera.updateProjectionMatrix();
           renderer.setSize(w, h, false);
           if (composer) composer.setSize(w, h);
-          if (gtaoPass) gtaoPass.setSize(w, h);
         }
         const ro = new ResizeObserver(handleResize);
         ro.observe(stage);
         handleResize();
 
+        canvas.addEventListener('webglcontextlost', () => {
+          if (svgFallback) svgFallback.style.display = 'block';
+        });
+
+        let firstRendered = false;
         const clock = new THREE.Clock();
         function animate() {
           requestAnimationFrame(animate);
@@ -5855,8 +6616,25 @@
           pedestalGroup.rotation.y = Math.sin(t * 0.35) * 0.14;
           tokenRight.position.y = 0.34 + Math.sin(t * 1.4) * 0.035;
           controls.update();
-          if (composer) composer.render();
-          else renderer.render(scene, camera);
+          try {
+            if (composer) composer.render();
+            else renderer.render(scene, camera);
+            if (!firstRendered) {
+              firstRendered = true;
+              if (svgFallback) svgFallback.style.display = 'none';
+            }
+          } catch {
+            composer = null;
+            try {
+              renderer.render(scene, camera);
+              if (!firstRendered) {
+                firstRendered = true;
+                if (svgFallback) svgFallback.style.display = 'none';
+              }
+            } catch {
+              if (svgFallback) svgFallback.style.display = 'block';
+            }
+          }
         }
         animate();
       }
