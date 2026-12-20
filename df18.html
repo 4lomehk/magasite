@@ -3,26 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>抗炎日報 Daily Flow · 第 18 日 | 體制壓制與完整身體主權</title>
+    <title>抗炎之路 Daily Flow · 第 18 日 | 體制壓制與完整身體主權</title>
     <meta
       name="description"
-      content="抗炎日報 Daily Flow 第 18 日極簡版：拆解體制壓制與「有科學根據」盲點、Holistic 實景相片運鏡與 SVG 透視拆解、Free Resource 05 舌密即時儀表板、DF14 12大戰術輪播、歷代 A1 實彈檔案 #1–#17、2D 港台採購地圖與 PREM 01–28 分類權限庫。">
-    <link rel="icon" type="image/ring-face.svg" href="https://magasite.pages.dev/images/df18holistic.jpg">
-    <meta property="og:title" content="抗炎日報 DAILY FLOW 第 18 日 · 體制壓制與完整身體主權">
-    <meta property="og:description" content="保留完整身體與自癒本錢，匯集第1–18日實戰檔案、舌密即時儀表板、Holistic 動態圖層演繹與 PREM 01–28 分類資料庫。">
-    <meta property="og:type" content="article">
-    <meta property="og:image" content="https://magasite.pages.dev/images/df18holistic.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="900">
-    <meta property="og:image:alt" content="抗炎日報 DAILY FLOW 第18日 · DON'T GET PLAYED · 咪亂切！留番條命">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://magasite.pages.dev/images/df18holistic.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      content="抗炎之路 Daily Flow 第 18 日極簡版：拆解體制壓制與「有科學根據」盲點、21日抗炎基本原則、Free Resource 05 GTAO 舌密自檢儀、B1 Anatomy 戰術解剖輪播、放大版港台 2D 採購地圖與 PREM 01–28 分類權限庫。"
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/ring-face1.svg" />
+    <meta property="og:title" content="抗炎之路 DAILY FLOW 第 18 日 · 體制壓制與完整身體主權" />
+    <meta property="og:description" content="保留完整身體與自癒本錢，匯集 21日抗炎基本原則、舌密 GTAO 儀表板、Anatomy 戰術層次拆解與 PREM 01–28 分類資料庫。" />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://magasite.pages.dev/images/df18holistic.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content="抗炎之路 DAILY FLOW 第18日 · DON'T GET PLAYED · 咪亂切！留番條命" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://magasite.pages.dev/images/df18holistic.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
       rel="stylesheet"
     />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
       :root {
         --bg: #fafafa;
@@ -778,7 +788,7 @@
 
       .map-stage-2d {
         width: 100%;
-        padding: 14px;
+        padding: 18px;
         background: var(--bg);
         display: flex;
         align-items: center;
@@ -787,9 +797,60 @@
 
       .map-stage-2d svg {
         width: 100%;
-        max-height: 360px;
+        min-height: 360px;
+        max-height: 580px;
         height: auto;
         display: block;
+      }
+
+      .map-theater-hero {
+        border: 1.5px solid var(--line-strong);
+        box-shadow: 0 12px 30px rgba(17, 17, 17, 0.04);
+      }
+
+      .map-studio-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--line-strong);
+        background: var(--surface);
+      }
+
+      .map-studio-title {
+        font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+        margin: 4px 0 0;
+      }
+
+      .map-pin-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .map-pin-pill {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
+        padding: 6px 11px;
+        border-radius: 6px;
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 140ms ease;
+      }
+
+      .map-pin-pill.active,
+      .map-pin-pill:hover {
+        background: var(--ink);
+        color: var(--surface);
+        border-color: var(--ink);
       }
 
       @keyframes dashFlow {
@@ -1383,6 +1444,670 @@
         gap: 16px;
       }
 
+      /* ----------------------------------------------------------------
+         PNG MOBILE-EDITORIAL UI: 21日抗炎基本原則 (.p21-*)
+      ---------------------------------------------------------------- */
+      .p21-shell {
+        --p21-bg: linear-gradient(155deg, #fbfaf8 0%, #f5f3fb 55%, #edeef9 100%);
+        --p21-card: #ffffff;
+        --p21-soft: #f6f5fa;
+        --p21-ink: #131318;
+        --p21-muted: #5a5965;
+        --p21-line: #e2e0ec;
+        --p21-strong: #17171f;
+        --p21-lav: #b79ced;
+        --p21-red: #b91c1c;
+        --p21-amber: #a16207;
+        --p21-green: #15803d;
+        background: var(--p21-bg);
+        color: var(--p21-ink);
+        border: 1px solid var(--line-strong);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 18px 42px rgba(20, 18, 36, 0.06);
+      }
+
+      .p21-shell.p21-dark {
+        --p21-bg: linear-gradient(155deg, #111218 0%, #161722 60%, #1b1a28 100%);
+        --p21-card: #1c1d26;
+        --p21-soft: #242632;
+        --p21-ink: #f4f4f8;
+        --p21-muted: #a6a4b5;
+        --p21-line: #2d2e3d;
+        --p21-strong: #f4f4f8;
+        --p21-lav: #c4b5fd;
+        --p21-red: #f87171;
+        --p21-amber: #fbbf24;
+        --p21-green: #4ade80;
+      }
+
+      .p21-hero {
+        padding: 30px 28px 22px;
+        border-bottom: 1px solid var(--p21-line);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        position: relative;
+      }
+
+      .p21-hl-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        margin: 8px 0 4px;
+      }
+
+      .p21-hl-line {
+        display: inline-block;
+        background: #ffffff;
+        color: #111115;
+        padding: 4px 14px;
+        border-radius: 8px;
+        font-size: clamp(1.4rem, 2.8vw, 2.15rem);
+        font-weight: 900;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        box-shadow: 0 2px 10px rgba(17, 17, 25, 0.05);
+      }
+
+      .p21-shell.p21-dark .p21-hl-line {
+        background: #272936;
+        color: #ffffff;
+      }
+
+      .p21-squiggle {
+        width: 210px;
+        height: 14px;
+        display: block;
+        margin-top: 2px;
+      }
+
+      .p21-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .p21-scallop-badge {
+        position: relative;
+        width: 54px;
+        height: 54px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        flex-shrink: 0;
+      }
+
+      .p21-scallop-badge svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .p21-scallop-badge span {
+        position: relative;
+        z-index: 1;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .p21-seg-bar {
+        display: inline-flex;
+        background: var(--p21-card);
+        border: 1px solid var(--p21-line);
+        border-radius: 12px;
+        padding: 3px;
+        gap: 4px;
+      }
+
+      .p21-seg-btn {
+        border: 0;
+        background: transparent;
+        color: var(--p21-muted);
+        padding: 7px 14px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 150ms ease;
+      }
+
+      .p21-seg-btn.active {
+        background: var(--p21-ink);
+        color: var(--p21-card);
+      }
+
+      .p21-app-tabs {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        overflow-x: auto;
+        padding: 0 22px;
+        background: var(--p21-card);
+        border-bottom: 1px solid var(--p21-line);
+        scrollbar-width: none;
+      }
+
+      .p21-app-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .p21-tab-btn {
+        border: 0;
+        background: transparent;
+        color: var(--p21-muted);
+        padding: 13px 14px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        cursor: pointer;
+        white-space: nowrap;
+        border-bottom: 2.5px solid transparent;
+        transition: color 150ms ease, border-color 150ms ease;
+      }
+
+      .p21-tab-btn:hover {
+        color: var(--p21-ink);
+      }
+
+      .p21-tab-btn.active {
+        color: var(--p21-ink);
+        border-bottom-color: var(--p21-ink);
+      }
+
+      .p21-banner-strip {
+        background: var(--p21-soft);
+        border-bottom: 1px solid var(--p21-line);
+        padding: 12px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12.5px;
+      }
+
+      .p21-body {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .p21-shell.p21-collapsed .p21-body,
+      .p21-shell.p21-collapsed .p21-app-tabs,
+      .p21-shell.p21-collapsed .p21-banner-strip {
+        display: none;
+      }
+
+      .p21-ch {
+        background: var(--p21-card);
+        border: 1px solid var(--p21-line);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(17, 17, 25, 0.03);
+      }
+
+      .p21-ch.p21-hidden-tab {
+        display: none;
+      }
+
+      .p21-ch-head {
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--p21-line);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: var(--p21-card);
+      }
+
+      .p21-ch-tag {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 7px;
+        background: var(--p21-ink);
+        color: var(--p21-card);
+        letter-spacing: 0.05em;
+      }
+
+      .p21-ch-tag.red {
+        background: var(--p21-red);
+        color: #ffffff;
+      }
+
+      .p21-ch-tag.amber {
+        background: var(--p21-amber);
+        color: #ffffff;
+      }
+
+      .p21-ch-tag.green {
+        background: var(--p21-green);
+        color: #ffffff;
+      }
+
+      .p21-ch-body {
+        padding: 22px;
+      }
+
+      .p21-ch-body h3 {
+        margin: 0 0 12px;
+        font-size: 1.25rem;
+        line-height: 1.35;
+      }
+
+      .p21-ch-body h4.p21-subhead {
+        margin: 18px 0 10px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 13px;
+        color: var(--p21-muted);
+      }
+
+      .p21-ch-foot {
+        padding: 9px 22px;
+        border-top: 1px solid var(--p21-line);
+        background: var(--p21-soft);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11px;
+        color: var(--p21-muted);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .p21-callout {
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 1px solid var(--p21-line);
+        background: var(--p21-soft);
+        font-size: 13.5px;
+        line-height: 1.65;
+        margin-bottom: 14px;
+      }
+
+      .p21-callout.danger {
+        border-color: rgba(185, 28, 28, 0.35);
+        background: rgba(185, 28, 28, 0.05);
+        color: var(--p21-red);
+      }
+
+      .p21-callout.warn {
+        border-color: rgba(161, 98, 7, 0.35);
+        background: rgba(161, 98, 7, 0.05);
+        color: var(--p21-amber);
+      }
+
+      .p21-callout.ok {
+        border-color: rgba(21, 128, 61, 0.35);
+        background: rgba(21, 128, 61, 0.06);
+        color: var(--p21-green);
+      }
+
+      .p21-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .p21-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .p21-grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .p21-mini-card {
+        background: var(--p21-soft);
+        border: 1px solid var(--p21-line);
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+
+      .p21-mini-card h4 {
+        margin: 0 0 6px;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--p21-ink);
+      }
+
+      .p21-mini-card p {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--p21-muted);
+        line-height: 1.55;
+      }
+
+      /* Receipt / Perforated Card (from PNG Screenshot 5) */
+      .p21-receipt {
+        position: relative;
+        background: var(--p21-soft);
+        border: 1px solid var(--p21-line);
+        border-radius: 14px;
+        padding: 18px;
+        margin-top: 12px;
+        background-image: radial-gradient(circle at 0 50%, var(--p21-card) 6px, transparent 6.5px), radial-gradient(circle at 100% 50%, var(--p21-card) 6px, transparent 6.5px);
+      }
+
+      .p21-receipt-row {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr 1.3fr;
+        gap: 12px;
+        padding: 10px 4px;
+        border-bottom: 1px dashed var(--p21-line);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 12.5px;
+        align-items: center;
+      }
+
+      .p21-receipt-row:last-child {
+        border-bottom: 0;
+      }
+
+      .p21-table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--p21-line);
+        border-radius: 14px;
+        margin: 12px 0;
+      }
+
+      .p21-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        background: var(--p21-card);
+      }
+
+      .p21-table th,
+      .p21-table td {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--p21-line);
+        border-right: 1px solid var(--p21-line);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .p21-table th:last-child,
+      .p21-table td:last-child {
+        border-right: 0;
+      }
+
+      .p21-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .p21-table th {
+        background: var(--p21-soft);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11.5px;
+        color: var(--p21-muted);
+      }
+
+      /* 21-Day Tracker & Shop Checklists */
+      .p21-tracker-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .p21-day-box {
+        border: 1px solid var(--p21-line);
+        background: var(--p21-soft);
+        border-radius: 12px;
+        height: 54px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: 'IBM Plex Mono', monospace;
+        cursor: pointer;
+        user-select: none;
+        transition: all 150ms ease;
+      }
+
+      .p21-day-box.done {
+        background: var(--p21-ink);
+        color: var(--p21-card);
+        border-color: var(--p21-ink);
+      }
+
+      .p21-shop-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+
+      .p21-check-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 13px;
+        margin-bottom: 8px;
+        cursor: pointer;
+      }
+
+      .p21-check-item.done {
+        text-decoration: line-through;
+        opacity: 0.52;
+      }
+
+      .p21-ext-link {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: rgba(183, 156, 237, 0.18);
+        border: 1px solid rgba(183, 156, 237, 0.45);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--p21-ink);
+        margin-left: 4px;
+      }
+
+      /* Lock Blur Gate inside P21 */
+      .p21-shell.p21-locked .p21-premium-blur {
+        filter: blur(7px) grayscale(0.45);
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .p21-shell.p21-unlocked .p21-locked-only {
+        display: none !important;
+      }
+
+      .p21-shell.p21-locked .p21-unlocked-only {
+        display: none !important;
+      }
+
+      /* Timeline 16:8 visual track inside CH_06 */
+      .p21-hz-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--p21-line);
+        border-radius: 14px;
+        background: var(--p21-soft);
+        padding: 20px;
+      }
+
+      .p21-hz-inner {
+        min-width: 760px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      /* ----------------------------------------------------------------
+         /anatomy AI STAGE + /gtao 3D VIEWPORTS + CAT 01-04 PIXEL SPRITES
+      ---------------------------------------------------------------- */
+      .anatomy-stage-card {
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        background: var(--bg);
+        overflow: hidden;
+        margin-bottom: 18px;
+      }
+
+      .anatomy-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+      }
+
+      .anatomy-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 0.9fr;
+        gap: 0;
+      }
+
+      .anatomy-canvas-wrap {
+        position: relative;
+        height: 350px;
+        background: radial-gradient(circle at 50% 42%, #ffffff 0%, #efeee9 100%);
+        border-right: 1px solid var(--line);
+        overflow: hidden;
+      }
+
+      .anatomy-canvas-wrap canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .anatomy-hud-bar {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        z-index: 4;
+      }
+
+      .anatomy-panel {
+        padding: 16px;
+        background: var(--surface);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .anatomy-layer-btn {
+        width: 100%;
+        text-align: left;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
+        padding: 9px 11px;
+        border-radius: 7px;
+        cursor: pointer;
+        transition: all 140ms ease;
+      }
+
+      .anatomy-layer-btn.active,
+      .anatomy-layer-btn:hover {
+        background: var(--ink);
+        color: var(--surface);
+        border-color: var(--ink);
+      }
+
+      .gtao-stage-box {
+        position: relative;
+        width: 100%;
+        height: 300px;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        background: radial-gradient(circle at 50% 40%, #f9f8f4 0%, #ebe9e1 100%);
+        overflow: hidden;
+      }
+
+      .gtao-stage-box canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .gtao-overlay-bar {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--line);
+        z-index: 4;
+      }
+
+      .tongue-split-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 20px;
+        align-items: stretch;
+        margin-top: 18px;
+      }
+
+      .b1g1-gtao-wrap {
+        border-bottom: 1px solid var(--line-strong);
+        background: #f4f3ed;
+        padding: 16px 24px;
+      }
+
+      .prem-cat-pixel {
+        width: 48px;
+        height: 48px;
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        background: var(--bg);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        padding: 5px;
+      }
+
+      .prem-cat-pixel svg {
+        width: 100%;
+        height: 100%;
+        shape-rendering: crispEdges;
+      }
+
       @media (max-width: 900px) {
         .nav-links {
           display: none;
@@ -1397,8 +2122,25 @@
         .check-grid,
         .subtopic-grid,
         .prem-grid,
-        .b1g1-grid {
+        .b1g1-grid,
+        .p21-grid-2,
+        .p21-grid-3,
+        .p21-grid-4,
+        .anatomy-grid,
+        .tongue-split-grid {
           grid-template-columns: 1fr;
+        }
+        .anatomy-canvas-wrap {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+          height: 280px;
+        }
+        .p21-tracker-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .p21-receipt-row {
+          grid-template-columns: 1fr;
+          gap: 4px;
         }
         .matrix-cell {
           border-right: 0;
@@ -1432,13 +2174,19 @@
     <header class="no-print">
       <div class="wrap topbar">
         <a href="/index.html" class="brand" id="brand-link">
-          <span id="brand-text">抗炎日報 Daily Flow</span>
+          <svg viewBox="0 0 100 100" width="22" height="22" aria-hidden="true">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="8"/>
+            <circle cx="38" cy="44" r="4.5" fill="currentColor"/>
+            <circle cx="55" cy="43" r="4.5" fill="currentColor"/>
+          </svg>
+          <span id="brand-text">抗炎之路 Daily Flow</span>
         </a>
         <nav class="nav-links" aria-label="Primary Navigation">
           <a href="#sec-a1" id="nav-a1">第18日 A1</a>
-          <a href="#sec-tongue-game" id="nav-tongue">舌密即時儀表板</a>
+          <a href="#sec-21day-principles" id="nav-p21">21日抗炎原則</a>
+          <a href="#sec-tongue-game" id="nav-tongue">舌密儀表板</a>
           <a href="#sec-b1" id="nav-b1">B1 戰術與舊A1</a>
-          <a href="#merged-catalog-drawer" id="nav-catalog">日報與選品索引</a>
+          <a href="#merged-catalog-drawer" id="nav-catalog">選品索引</a>
           <a href="#sec-prem" id="nav-prem">PREM 權限區</a>
         </nav>
         <a href="/index.html" class="top-cta" id="hub-cta">返回 MAGASite 主頁</a>
@@ -1502,14 +2250,487 @@
         </aside>
       </section>
 
-      <!-- FREE 5: 互動小遊戲「舌密」與即時儀表板 SVG 超連結 -->
+      <!-- 21日抗炎基本原則 (PNG Mobile-Editorial Aesthetic · CH_01–CH_14 + Lock Gate + Chart) -->
+      <section id="sec-21day-principles" class="section-block">
+        <div class="p21-shell p21-locked" id="p21-shell">
+          <!-- Hero Header with White Highlighter Text + Lavender Squiggle + Scalloped Badge -->
+          <div class="p21-hero">
+            <div>
+              <div class="meta-line font-mono-num" style="margin-bottom: 6px">
+                <span class="meta-strong">PROTOCOL V5.3</span>
+                <span>/</span>
+                <span>SYSTEM RESET · 21-DAY ANTI-INFLAMMATORY FOUNDATION</span>
+              </div>
+              <div class="p21-hl-stack">
+                <div class="p21-hl-line">21日抗炎基本原則</div>
+                <div class="p21-hl-line" style="font-size: clamp(1rem, 1.8vw, 1.35rem)">臨床生存實踐架構 · CH_01 — CH_14</div>
+              </div>
+              <svg class="p21-squiggle" viewBox="0 0 210 14" fill="none" aria-hidden="true">
+                <path d="M4 9 C18 2, 32 13, 46 7 C60 1, 74 13, 88 7 C102 1, 116 13, 130 7 C144 1, 158 13, 172 7 C186 2, 198 11, 206 6" stroke="#b79ced" stroke-width="4.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="p21-hero-actions no-print">
+              <div class="p21-seg-bar" role="group" aria-label="21 Day Display Controls">
+                <button type="button" class="p21-seg-btn active" id="p21-theme-light" onclick="p21SetDark(false)">日間模式</button>
+                <button type="button" class="p21-seg-btn" id="p21-theme-dark" onclick="p21SetDark(true)">🌙 夜間</button>
+              </div>
+              <button type="button" class="btn-outline" id="p21-collapse-btn" onclick="p21ToggleShell()">▴ 收起 21 日全章</button>
+              <div class="p21-scallop-badge" title="21-Day Tracker Progress">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <path fill="#111115" d="M32 3 L38 7 L45 5 L49 11 L56 12 L57 19 L62 24 L59 31 L62 38 L56 43 L56 50 L49 52 L45 58 L38 56 L32 61 L26 56 L19 58 L15 52 L8 50 L8 43 L2 38 L5 31 L2 24 L7 19 L8 12 L15 11 L19 5 L26 7 Z"/>
+                </svg>
+                <span id="p21-badge-count">0/21</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Highlight Strip -->
+          <div class="p21-banner-strip">
+            <div>
+              <strong>💥 實戰聲明：</strong>「你寧願用幾百蚊買 supplement，定想知你個身體依家係咪慢性發炎緊？」公開抗炎經歷令更多人受惠，個人實證僅供參考，並非醫療診斷。沒有與任何供應商有利益關係。
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+              <a href="https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=Less20" target="_blank" rel="noopener noreferrer" class="btn-solid" style="padding: 6px 12px; font-size: 12px">🛒「經歷交換」解鎖全部版面 ↗</a>
+            </div>
+          </div>
+
+          <!-- Minimalist Mobile-App Tab Bar -->
+          <nav class="p21-app-tabs no-print" aria-label="21 Day Chapter Filter">
+            <button type="button" class="p21-tab-btn active" data-p21-tab="all" onclick="p21SetTab('all')">ALL CHAPTERS (14)</button>
+            <button type="button" class="p21-tab-btn" data-p21-tab="diag" onclick="p21SetTab('diag')">HOME · CH_01–03 診斷</button>
+            <button type="button" class="p21-tab-btn" data-p21-tab="lock" onclick="p21SetTab('lock')">🔒 解鎖控制台</button>
+            <button type="button" class="p21-tab-btn" data-p21-tab="core" onclick="p21SetTab('core')">CALENDAR · CH_04–08 執行</button>
+            <button type="button" class="p21-tab-btn" data-p21-tab="track" onclick="p21SetTab('track')">STATS · CH_09–14 追蹤與實戰</button>
+            <button type="button" class="p21-tab-btn" data-p21-tab="vis" onclick="p21SetTab('vis')">DATA · 對決圖表</button>
+          </nav>
+
+          <div class="p21-body">
+            <!-- CH_01 -->
+            <article class="p21-ch" id="p21-ch01" data-p21-group="diag">
+              <div class="p21-ch-head">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span class="p21-ch-tag">CH_01</span>
+                  <strong>生存者覺醒 — NPC vs MAGA Sigma</strong>
+                </div>
+                <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)">FREE DIAGNOSTIC</span>
+              </div>
+              <div class="p21-ch-body">
+                <div class="p21-callout">
+                  大藥廠同大食品公司最鍾意你做一世 NPC，乖乖交「發炎稅」。兩次同腫瘤交手並贏返轉頭唔係靠奇蹟，係靠一套<strong>21 日強制格式化程序</strong>。你係想繼續做 NPC，定係成為 Sigma Survivor？
+                </div>
+                <div class="p21-table-wrap">
+                  <table class="p21-table">
+                    <thead><tr><th>類別</th><th>🚫 NPC 狀態</th><th>✅ 抗炎實踐 (Sigma)</th></tr></thead>
+                    <tbody>
+                      <tr><td>油脂</td><td style="color:var(--p21-red);font-weight:600">種子油 — 血管氧化膠水</td><td style="color:var(--p21-green);font-weight:600">Ghee / Tallow / EVOO / 天然花生油 / 冷壓豬油</td></tr>
+                      <tr><td>廚具</td><td style="color:var(--p21-red);font-weight:600">鐵氟龍鑊 PFAS；塑膠加熱盒鄰苯二甲酸酯</td><td style="color:var(--p21-green);font-weight:600">鑄鐵鑊、不鏽鋼、玻璃容器</td></tr>
+                      <tr><td>護理</td><td style="color:var(--p21-red);font-weight:600">含氟牙膏（鈣化松果體）、含鋁止汗劑</td><td style="color:var(--p21-green);font-weight:600">無氟牙膏、天然肥皂</td></tr>
+                      <tr><td>光學</td><td style="color:var(--p21-red);font-weight:600">21:00 後藍光 = 褪黑素歸零</td><td style="color:var(--p21-green);font-weight:600">21:00 飛航模式 / 暖黃燈 / 防藍光鏡片</td></tr>
+                      <tr><td>蛋白質</td><td style="color:var(--p21-red);font-weight:600">普通 Grass-fed（最後階段餵穀物，Omega-6 飆升）</td><td style="color:var(--p21-green);font-weight:600">100% Grass-finished / 伊比利亞豬 / 走地雞</td></tr>
+                      <tr><td>飲品</td><td style="color:var(--p21-red);font-weight:600">濾紙咖啡（濾走護肝油層）、含糖飲品</td><td style="color:var(--p21-green);font-weight:600">法式濾壓 + 錫蘭肉桂 + C8 MCT；高硒茶</td></tr>
+                      <tr><td>調味</td><td style="color:var(--p21-red);font-weight:600">普通豉油（含防腐劑 E211）；精製糖</td><td style="color:var(--p21-green);font-weight:600">天然釀製豉油；海鹽；盡量減化學添加</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="p21-callout warn" style="margin-bottom:0">
+                  <strong>⚠️ 21 日洗禮預覽：</strong>Day 1–7 糖癮戒斷、偏頭痛（正常現象）➔ Day 8–14 腦霧消散、Omega 比例修正 ➔ Day 15–21 皮膚更新、專注回復 ➔ Day 21+ 細胞膜重組完成。
+                </div>
+              </div>
+              <div class="p21-ch-foot">
+                <span>PROTOCOL_ID: NPC_VS_SIGMA_AWAKENING_V1.0</span>
+                <a href="https://www.notion.so/323305d2497a805e9496ee15c708dfdb?pvs=1" target="_blank" rel="noopener noreferrer" class="link-quiet">Notion: MAGA Evidence 實證 ↗</a>
+              </div>
+            </article>
+
+            <!-- CH_02 -->
+            <article class="p21-ch" id="p21-ch02" data-p21-group="diag">
+              <div class="p21-ch-head">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span class="p21-ch-tag red">CH_02</span>
+                  <strong>症狀掃描：系統崩潰前兆 (8 Debug Signals)</strong>
+                </div>
+                <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)">TONGUE &amp; BODY CHECK</span>
+              </div>
+              <div class="p21-ch-body">
+                <div class="p21-callout">
+                  <strong>核心邏輯：</strong>身體係一套精密系統，當腸道屏障受損（腸漏），內毒素入血，引發全身性慢性發炎。本方案目標：<strong>修復系統漏洞，唔係掩蓋症狀</strong>。
+                </div>
+                <div class="p21-grid-4">
+                  <div class="p21-mini-card"><h4>[ERR_01] 腳後跟劇痛</h4><p>寒濕體質底盤滲漏。朝早落床第一腳痛如踩釘，係強烈發炎訊號。</p></div>
+                  <div class="p21-mini-card"><h4>[ERR_02] 三陰交凹陷不回彈</h4><p>脾胃抽濕失靈。按小腿內側三陰交凹陷難彈起（麵粉團感），提示系統水腫。</p></div>
+                  <div class="p21-mini-card"><h4>[ERR_03] 脷苔異常</h4><p>白厚＝爐火熄滅（寒濕）；黃厚＝肝膽超載（濕熱）。每日起身先伸脷拍照記錄。</p></div>
+                  <div class="p21-mini-card"><h4>[ERR_04] 泡沫尿不散</h4><p>尿泡超過 1 分鐘不散，提示腎臟過濾器壓力爆燈、蛋白流失與微循環滲漏。</p></div>
+                  <div class="p21-mini-card"><h4>[ERR_05] 腳趾罅水泡</h4><p>濕熱毒素無處釋放，迫於末端皮膚突破；若伴口乾口苦屬濕熱發炎表現。</p></div>
+                  <div class="p21-mini-card"><h4>[ERR_06] 夜尿頻繁 &gt;2 次</h4><p style="color:var(--p21-red)">腎臟為全身過濾排毒核心，必先修復腎功能，否則補品無法吸收。目標 5→1 次。</p></div>
+                  <div class="p21-mini-card"><h4>[ERR_07] 腦霧 Brain Fog</h4><p>腸腦軸受擾導致記性跌、專注差，反映腸道微生態嚴重失衡。</p></div>
+                  <div class="p21-mini-card"><h4>[ERR_08] 持續疲勞</h4><p>瞓足 8 小時依然極倦，主因種子油氧化副產物持續破壞粒線體電子傳遞鏈。</p></div>
+                </div>
+                <h4 class="p21-subhead">// 舌苔每日儀表板</h4>
+                <div class="p21-table-wrap">
+                  <table class="p21-table">
+                    <thead><tr><th>脷苔狀態</th><th>系統解讀</th><th>即時行動指令</th></tr></thead>
+                    <tbody>
+                      <tr><td style="color:var(--p21-amber);font-weight:700">厚膩黃色</td><td>濕熱重，發炎沼澤狀態</td><td>加強溫水蘋果醋協議，嚴格戒糖戒油炸</td></tr>
+                      <tr><td style="font-weight:700">厚膩白色</td><td>寒濕重，脾胃引擎電池耗盡</td><td>加多乾薑、溫熱飲食，徹底走凍飲</td></tr>
+                      <tr><td style="color:var(--p21-muted)">略薄白色</td><td>過渡期，系統逐步清淤中</td><td>繼續維持每日協議切勿中斷</td></tr>
+                      <tr><td style="color:var(--p21-green);font-weight:700">淡紅薄白</td><td>正常 · 脾胃抽濕 Online ✓</td><td>保持節奏，進入 90 日細胞膜重組期</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="p21-callout warn" style="margin-bottom:0">
+                  <strong>⚠️ 收到 3 個以上訊號？</strong>香港逾九成人偏「寒濕底」，未清淤前亂補高熱燥補品容易反效果。
+                </div>
+              </div>
+              <div class="p21-ch-foot"><span>PROTOCOL_ID: SCAN_DEBUG_V1.0</span><span>SYMPTOM_AUDIT_ACTIVE</span></div>
+            </article>
+
+            <!-- CH_03 (Receipt / Ticket Card Styling from PNG Screenshot 5) -->
+            <article class="p21-ch" id="p21-ch03" data-p21-group="diag">
+              <div class="p21-ch-head">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span class="p21-ch-tag">CH_03</span>
+                  <strong>生命數據對比矩陣 (Biomarker Receipt)</strong>
+                </div>
+                <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)">OPTIMAL_RANGE vs NPC_NORM</span>
+              </div>
+              <div class="p21-ch-body">
+                <div class="p21-callout">
+                  多數人化驗報告「在參考區間內」，只是統計學上的 NPC 平均數。生存者追蹤的是 <strong>OPTIMAL_RANGE</strong>，而非「暫時未確診」。
+                </div>
+                <div class="p21-receipt">
+                  <div class="p21-receipt-row"><strong>血清尿酸（男）</strong><span style="color:var(--p21-red)">&gt; 7.0 mg/dL (發炎沼澤)</span><span style="color:var(--p21-green);font-weight:700">&lt; 5.5 mg/dL (目標)</span></div>
+                  <div class="p21-receipt-row"><strong>血清尿酸（女）</strong><span style="color:var(--p21-red)">&gt; 6.0 mg/dL (上限警報)</span><span style="color:var(--p21-green);font-weight:700">&lt; 4.4 mg/dL (目標)</span></div>
+                  <div class="p21-receipt-row"><strong>維他命 D3 (25-OHD)</strong><span style="color:var(--p21-red)">&lt; 30 ng/mL (嚴重不足)</span><span style="color:var(--p21-green);font-weight:700">50–80 ng/mL (最佳區間)</span></div>
+                  <div class="p21-receipt-row"><strong>Omega 6 : 3 比例</strong><span style="color:var(--p21-red)">20 : 1 (平均發炎值)</span><span style="color:var(--p21-green);font-weight:700">3.6 : 1 (理想 2 : 1)</span></div>
+                  <div class="p21-receipt-row"><strong>空腹血糖</strong><span style="color:var(--p21-red)">&gt; 100 mg/dL (阻抗前兆)</span><span style="color:var(--p21-green);font-weight:700">70–85 mg/dL (代謝靈活)</span></div>
+                  <div class="p21-receipt-row"><strong>hs-CRP 發炎蛋白</strong><span style="color:var(--p21-red)">&gt; 3.0 mg/L (慢性發炎)</span><span style="color:var(--p21-green);font-weight:700">&lt; 1.0 mg/L (最優狀態)</span></div>
+                  <div class="p21-receipt-row"><strong>皮質醇晝夜節律</strong><span style="color:var(--p21-red)">平坦曲線 (長期消耗)</span><span style="color:var(--p21-green);font-weight:700">08:00 AM 峰值 · 夜間極低</span></div>
+                </div>
+              </div>
+              <div class="p21-ch-foot"><span>PROTOCOL_ID: BIOMARKER_ANALYSIS_V1.1</span><span>TRACK_MONTHLY</span></div>
+            </article>
+
+            <!-- LOCK GATE + FREE ACCESS 02-04 -->
+            <article class="p21-ch" id="p21-lock-gate" data-p21-group="lock" style="border: 1.5px solid var(--p21-strong)">
+              <div class="p21-ch-head">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span class="p21-ch-tag red">LOCK_GATE</span>
+                  <strong>21日實戰全章解鎖控制台 × Free Access 02–04</strong>
+                </div>
+                <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)" id="p21-lock-status-label">LOCKED · 輸入密碼解鎖 CH_04–CH_14</span>
+              </div>
+              <div class="p21-ch-body">
+                <div class="p21-locked-only">
+                  <div class="p21-callout danger">
+                    <strong>💥 實戰揭密入口：</strong>輸入解鎖碼可同步解鎖下方 CH_04 至 CH_14 供應鏈名單、16:8 執行時間表、還魂湯/修脾配方與腫瘤 Hard Mode 協議，並同步解鎖頁尾 PREM 01–28 檔案庫。
+                  </div>
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border: 1px solid var(--p21-line); border-radius: 14px; background: var(--p21-soft); margin-bottom: 18px">
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1">
+                      <input type="password" id="p21-passkey-input" class="passkey-input font-mono-num" placeholder="輸入解鎖 Code（與 PREM 通行碼同步）" autocomplete="off" onkeydown="if(event.key==='Enter') p21UnlockContent()" />
+                      <button type="button" class="btn-solid" onclick="p21UnlockContent()">驗證解鎖 CH_04–CH_14</button>
+                    </div>
+                    <a href="https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=Less20" target="_blank" rel="noopener noreferrer" class="btn-outline">👉 支持與經歷交換 ↗</a>
+                  </div>
+                  <div id="p21-passkey-error" class="font-mono-num" style="display: none; color: var(--p21-red); font-size: 12px; margin-bottom: 14px">❌ Code 不正確，請重試。</div>
+                </div>
+
+                <div class="p21-unlocked-only">
+                  <div class="p21-callout ok" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+                    <div><strong>✓ CH_04–CH_14 已解鎖</strong> · 歡迎完整瀏覽供應鏈清單、24H 時間表與中醫固本方。</div>
+                    <div style="display: flex; gap: 8px">
+                      <a href="https://sites.google.com/view/magamap/magasite" target="_blank" rel="noopener noreferrer" class="btn-solid" style="padding: 6px 12px; font-size: 12px">Bookmark 完整站點 ↗</a>
+                      <button type="button" class="btn-outline" onclick="p21LockContent()">重新鎖上</button>
+                    </div>
+                  </div>
+                </div>
+
+                <h4 class="p21-subhead">// 免費公開體驗區 FREE ACCESS 02–04（毋須密碼）</h4>
+                <div class="p21-grid-3">
+                  <a href="https://sites.google.com/view/magamap/7-action-7%E4%BB%B6%E4%BA%8B" target="_blank" rel="noopener noreferrer" class="p21-mini-card" style="display:flex;flex-direction:column;justify-content:space-between">
+                    <div>
+                      <div class="font-mono-num" style="font-size:11px;color:var(--p21-green);font-weight:700">FREE ACCESS 02</div>
+                      <h4 style="margin-top:4px">⚡ 7 Action 7 件實戰修復指南</h4>
+                      <p>落地執行硬核細胞修復動作，直達日常規劃。</p>
+                    </div>
+                    <div class="font-mono-num" style="margin-top:10px;font-size:11.5px;font-weight:700">LAUNCH ↗</div>
+                  </a>
+                  <a href="https://sites.google.com/view/magamap/7-action-7%E4%BB%B6%E4%BA%8B/coffee-%E6%B7%BA%E7%82%92%E5%92%96%E5%95%A1" target="_blank" rel="noopener noreferrer" class="p21-mini-card" style="display:flex;flex-direction:column;justify-content:space-between">
+                    <div>
+                      <div class="font-mono-num" style="font-size:11px;color:var(--p21-green);font-weight:700">FREE ACCESS 03</div>
+                      <h4 style="margin-top:4px">☕ 淺炒咖啡抗炎 HACK 1</h4>
+                      <p>保留淺焙多酚與護肝雙萜油層，修正晨間第一杯燃料。</p>
+                    </div>
+                    <div class="font-mono-num" style="margin-top:10px;font-size:11.5px;font-weight:700">LAUNCH ↗</div>
+                  </a>
+                  <a href="https://sites.google.com/view/magamap/7-action-7%E4%BB%B6%E4%BA%8B/%E7%B6%AD%E4%BB%96%E5%91%BD-vitamin-d" target="_blank" rel="noopener noreferrer" class="p21-mini-card" style="display:flex;flex-direction:column;justify-content:space-between">
+                    <div>
+                      <div class="font-mono-num" style="font-size:11px;color:var(--p21-green);font-weight:700">FREE ACCESS 04</div>
+                      <h4 style="margin-top:4px">☀️ 維他命 D3 細胞升級源</h4>
+                      <p>曬陽池穴日照與接地氣對流最佳頻率組合。</p>
+                    </div>
+                    <div class="font-mono-num" style="margin-top:10px;font-size:11.5px;font-weight:700">LAUNCH ↗</div>
+                  </a>
+                </div>
+              </div>
+              <div class="p21-ch-foot"><span>SECURITY_GATEWAY_V1.3</span><span>SYNC_WITH_PREM_01_28</span></div>
+            </article>
+
+            <!-- PREMIUM BLUR CONTAINER FOR CH_04 – CH_14 -->
+            <div class="p21-premium-blur" style="display:flex; flex-direction:column; gap:18px">
+              <!-- CH_04 -->
+              <article class="p21-ch" id="p21-ch04" data-p21-group="core">
+                <div class="p21-ch-head">
+                  <div style="display: flex; align-items: center; gap: 10px">
+                    <span class="p21-ch-tag red">CH_04</span>
+                    <strong>防火牆紅色警戒 (Firewall Blocklist)</strong>
+                  </div>
+                  <span class="font-mono-num" style="font-size: 11px; color: var(--p21-red)">ZERO TOLERANCE</span>
+                </div>
+                <div class="p21-ch-body">
+                  <div class="p21-callout danger"><strong>⚠️ 零容忍規則：</strong>21 日內破戒一次往往抵消一星期清淤進度。先停地雷，後談進補。</div>
+                  <div class="p21-grid-3">
+                    <div class="p21-mini-card"><h4>[ERR_SUGAR] 精製糖 / 高果糖</h4><p>果糖糖化速度比葡萄糖快 10 倍，促發炎兼阻礙尿酸排出。</p></div>
+                    <div class="p21-mini-card"><h4>[ERR_GLUTEN] 麩質麵粉</h4><p>破壞腸道緊密連接蛋白（Tight Junction），引發腸漏與免疫錯亂。</p></div>
+                    <div class="p21-mini-card"><h4>[ERR_SEED_OIL] 工業種子油</h4><p>大豆油、粟米油、菜籽油含極高易氧化 Omega-6，黏附細胞膜。</p></div>
+                    <div class="p21-mini-card"><h4>[ERR_UPF] 廚具 &amp; 超加工食品</h4><p>停用塗層易潔鑊 PFAS 與塑膠加熱盒，轉用不鏽鋼、鑄鐵與玻璃器皿。</p></div>
+                    <div class="p21-mini-card"><h4>[ERR_FLUORIDE] 含氟口腔護理</h4><p>改用無氟天然護理，減低松果體鈣化與夜間睡眠質素干擾。</p></div>
+                    <div class="p21-mini-card"><h4>[ERR_BLUE_LIGHT] 夜間藍光</h4><p>21:00 後轉暖黃光並減少近距離冷白光，護住夜間褪黑激素修復窗口。</p></div>
+                  </div>
+                </div>
+                <div class="p21-ch-foot"><span>PROTOCOL_ID: FIREWALL_RULES_V1.1</span><span>AUTOIMMUNE_BLOCKADE</span></div>
+              </article>
+
+              <!-- CH_05 -->
+              <article class="p21-ch" id="p21-ch05" data-p21-group="core">
+                <div class="p21-ch-head">
+                  <div style="display: flex; align-items: center; gap: 10px">
+                    <span class="p21-ch-tag">CH_05</span>
+                    <strong>食好腫瘤供應鏈與採購勾選清單（無利益關係實測）</strong>
+                  </div>
+                  <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)">LOCAL CHECKLIST</span>
+                </div>
+                <div class="p21-ch-body">
+                  <div class="p21-callout warn">認住 <strong>100% Grass-finished</strong>（而非最後 90–120 日轉餵穀物嘅普通 Grass-fed）。細胞表皮更新約為 21 日周期。</div>
+                  <div class="p21-shop-grid" id="p21-shop-list">
+                    <div class="p21-mini-card">
+                      <h4>🥩 核心蛋白質</h4>
+                      <label class="p21-check-item"><input type="checkbox" value="p1"> <span>100% Grass-finished 牛肉（西營盤高街 55–57 號）</span></label>
+                      <label class="p21-check-item"><input type="checkbox" value="p2"> <span>急凍大西洋整條鯖魚 (200g)</span></label>
+                      <label class="p21-check-item"><input type="checkbox" value="p4"> <span>橄欖油浸沙甸魚（拒絕種子油浸）</span></label>
+                      <label class="p21-check-item"><input type="checkbox" value="p5"> <span>走地雞蛋 &amp; 有機走地雞</span></label>
+                    </div>
+                    <div class="p21-mini-card">
+                      <h4>🥑 優質油脂</h4>
+                      <label class="p21-check-item"><input type="checkbox" value="f1"> <span>特級初榨橄欖油 EVOO（黃金防禦彈）</span></label>
+                      <label class="p21-check-item"><input type="checkbox" value="f2"> <span>草飼牛油 Ghee / 牛脂 Tallow</span></label>
+                      <label class="p21-check-item"><input type="checkbox" value="f4"> <span>冷壓豬油</span></label>
+                      <label class="p21-check-item"><input type="checkbox" value="f6"> <span>C8 MCT 油 &amp; 初榨椰子油</span></label>
+                    </div>
+                    <div class="p21-mini-card">
+                      <h4>🧪 發酵與香料必需品</h4>
+                      <label class="p21-check-item"><input type="checkbox" value="fe1"> <span>冷凍納豆（週一/三/五）&amp; 無糖泡菜（週二/四/六）</span></label>
+                      <label class="p21-check-item"><input type="checkbox" value="fe3"> <span>有機蘋果醋 ACV（帶醋母）&amp; 無糖原味乳酪</span></label>
+                      <label class="p21-check-item"><input type="checkbox" value="s1"> <span>原條連皮新鮮生薑黃 + 原粒黑椒</span></label>
+                      <label class="p21-check-item"><input type="checkbox" value="s5"> <span>巴西堅果（每日 2 粒補充硒 Se）&amp; 南瓜籽</span></label>
+                    </div>
+                    <div class="p21-mini-card">
+                      <h4>🛡️ 認証選品 &amp; 中藥原材</h4>
+                      <label class="p21-check-item"><input type="checkbox" value="w1"> <span>LGBT 薑黃乳香原蜜 <a href="https://white-choice.com/products/lgbthoney" target="_blank" rel="noopener noreferrer" class="p21-ext-link">參考 ↗</a></span></label>
+                      <label class="p21-check-item"><input type="checkbox" value="w2"> <span>修理脾健脾祛濕粉 <a href="https://white-choice.com/products/%E4%BF%AE%E7%90%86%E8%84%BE" target="_blank" rel="noopener noreferrer" class="p21-ext-link">參考 ↗</a></span></label>
+                      <label class="p21-check-item"><input type="checkbox" value="w3"> <span>阿里山高硒烏龍茶 <a href="https://white-choice.com/products/%E9%98%BF%E9%87%8C%E5%B1%B1%E9%AB%98%E7%A1%92%E7%83%8F%E9%BE%8D" target="_blank" rel="noopener noreferrer" class="p21-ext-link">參考 ↗</a></span></label>
+                      <label class="p21-check-item"><input type="checkbox" value="w4"> <span>D3+K2 湯包 / 原力蠔湯 / 源益生菌</span></label>
+                      <label class="p21-check-item"><input type="checkbox" value="t9"> <span>乾薑、陳皮、白茯苓、炙甘草、食用級阿曼綠乳香</span></label>
+                    </div>
+                  </div>
+                  <h4 class="p21-subhead">// 食物加工等級 A–D 標籤法</h4>
+                  <div class="p21-grid-4">
+                    <div class="p21-mini-card"><h4 style="color:var(--p21-green)">Grade A · 原形全食</h4><p>100% 草飼牛、野生魚、冷壓豬油、淺焙豆，細胞膜直接原料。</p></div>
+                    <div class="p21-mini-card"><h4>Grade B · 簡單廚房加工</h4><p>冷壓油脂、無糖自然發酵泡菜、自煮骨湯。</p></div>
+                    <div class="p21-mini-card"><h4 style="color:var(--p21-amber)">Grade C · 謹慎評估</h4><p>成分明確之商業原味乳酪與一般橄欖油。</p></div>
+                    <div class="p21-mini-card"><h4 style="color:var(--p21-red)">Grade D · UPF 直接剔除</h4><p>含種子油、高果糖漿與合成乳化劑，直接 Delete。</p></div>
+                  </div>
+                </div>
+                <div class="p21-ch-foot"><span>PROTOCOL_ID: 21_DAY_RESET_SHOPPING</span><span>STORED IN LOCAL STORAGE</span></div>
+              </article>
+
+              <!-- CH_06 & CH_07 & CH_08 -->
+              <article class="p21-ch" id="p21-ch06" data-p21-group="core">
+                <div class="p21-ch-head">
+                  <div style="display: flex; align-items: center; gap: 10px">
+                    <span class="p21-ch-tag">CH_06 · CH_07</span>
+                    <strong>16:8 戰術時間表 × 黃金熄火彈 2.0 × 抗炎 5 杯懶人包</strong>
+                  </div>
+                  <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)">DAILY TIMING</span>
+                </div>
+                <div class="p21-ch-body">
+                  <div class="p21-hz-wrap">
+                    <div class="p21-hz-inner">
+                      <div class="p21-mini-card"><h4>[08:00] 空腹啟動</h4><p>300ml 40°C 暖水 + 1 茶匙 ACV + 薑片，執行黃金熄火彈 2.0。</p></div>
+                      <div class="p21-mini-card"><h4>[12:00–13:00] 開餐補丁</h4><p>跟餐服用脂溶性 D3 + K2 + Zinc + 甘氨酸鎂（確保油脂伴隨吸收）。</p></div>
+                      <div class="p21-mini-card"><h4>[16:00] 下午抗氧化</h4><p>2 粒巴西堅果（≈200mcg 天然硒）配阿里山高硒烏龍茶。</p></div>
+                      <div class="p21-mini-card"><h4>[20:00–22:00] 斷水休眠</h4><p>20:00 後斷水減輕腎臟夜間負荷；21:00 飛航模式兼溫水浸腳 20 分鐘。</p></div>
+                    </div>
+                  </div>
+                  <h4 class="p21-subhead">// 黃金熄火彈 2.0 + 抗炎 5 杯 (40°C 溫水沖泡)</h4>
+                  <div class="p21-grid-3">
+                    <div class="p21-mini-card"><h4>01 · 暖薑檸檬水</h4><p>新鮮薑片 + 半個檸檬汁 + 300ml 40°C 暖水（早午適用）。</p></div>
+                    <div class="p21-mini-card"><h4>02 · 生薑黃熄火飲</h4><p>原條連皮生薑黃切碎 + 8–10 粒原粒黑椒 + 1 湯匙 EVOO（吸收升 2000%）。</p></div>
+                    <div class="p21-mini-card"><h4>03 · 奇亞籽茴香茶</h4><p>奇亞籽 + 茴香籽 + 40°C 暖水，餐後 30 分鐘減輕胃脹。</p></div>
+                    <div class="p21-mini-card"><h4>04 · 冷萃生可可</h4><p>Raw Cacao 冷浸 2–4 小時保留多酚，穩定情緒與戒甜欲。</p></div>
+                    <div class="p21-mini-card"><h4>05 · 暖蘋果醋水</h4><p>有醋母 ACV + 40°C 暖水，餐前 15 分鐘穩住餐後血糖波動。</p></div>
+                    <div class="p21-mini-card"><h4>+1 · 丁香焗水 + D3 鐵三角</h4><p>睡前丁香 5–6 粒焗水降腸道炎；高劑量 D3 必配 K2 MK-7 與鎂，定期驗血鈣。</p></div>
+                  </div>
+                </div>
+                <div class="p21-ch-foot"><span>PROTOCOL_ID: 16-8_FASTING_5DRINKS</span><span>WATER_TEMP: 40°C STRICT</span></div>
+              </article>
+
+              <!-- CH_08 -->
+              <article class="p21-ch" id="p21-ch08" data-p21-group="core">
+                <div class="p21-ch-head">
+                  <div style="display: flex; align-items: center; gap: 10px">
+                    <span class="p21-ch-tag amber">CH_08</span>
+                    <strong>三階段生存計劃 — 21 日系統重啟 (Format → Restart → Lock)</strong>
+                  </div>
+                  <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)">3 PHASES</span>
+                </div>
+                <div class="p21-ch-body">
+                  <div class="p21-grid-3">
+                    <div class="p21-mini-card">
+                      <div class="font-mono-num" style="font-size:11px;color:var(--p21-red);font-weight:700">PHASE 01 · DAY 1–7</div>
+                      <h4>系統強制 Format</h4>
+                      <p>清零精製糖、麩質與種子油；執行黃金熄火彈 2.0、100% 草飼牛、淺焙濾壓咖啡與隔水蒸菜加生蘿蔔蓉。</p>
+                    </div>
+                    <div class="p21-mini-card">
+                      <div class="font-mono-num" style="font-size:11px;color:var(--p21-amber);font-weight:700">PHASE 02 · DAY 8–14</div>
+                      <h4>重啟脾胃馬達</h4>
+                      <p>整條蒸大西洋鯖魚（倒去盤底廢水淋 EVOO）、修脾理胃方祛濕、乳香蜂蜜雙路徑、桑葚桂圓縮尿與夜間斷水。</p>
+                    </div>
+                    <div class="p21-mini-card">
+                      <div class="font-mono-num" style="font-size:11px;color:var(--p21-green);font-weight:700">PHASE 03 · DAY 15–21</div>
+                      <h4>固本培元 鎖死能量</h4>
+                      <p>還魂湯 2.0、飯後深蹲 20–50 次、4-7-8 有氧呼吸、陽池穴曬太陽 20 分鐘 + 赤腳接地，鎖定真食物慣性。</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="p21-ch-foot"><span>PROTOCOL_ID: 21DAY_3PHASE_REBOOT</span><span>SKIN_TURNOVER: 21_DAYS</span></div>
+              </article>
+
+              <!-- CH_09 (Interactive 21-Day Tracker) -->
+              <article class="p21-ch" id="p21-ch09" data-p21-group="track">
+                <div class="p21-ch-head">
+                  <div style="display: flex; align-items: center; gap: 10px">
+                    <span class="p21-ch-tag green">CH_09</span>
+                    <strong>21日重啟追蹤器 (Interactive Tracker &amp; 24H Start)</strong>
+                  </div>
+                  <span class="font-mono-num" id="p21-prog-txt" style="font-size: 12px; font-weight: 700">0/21 COMPLETED</span>
+                </div>
+                <div class="p21-ch-body">
+                  <p style="margin:0 0 8px; font-size:13.5px">點擊方格記錄每日執行狀態（資料自動儲存於瀏覽器），並搭配今晚 20:00 物理斷水、明早黃金熄火彈與睡前浸腳 20 分鐘立即啟動。</p>
+                  <div class="p21-tracker-grid" id="p21-tracker-grid"></div>
+                  <div style="height:8px; border-radius:999px; background:var(--p21-line); overflow:hidden; margin-top:14px">
+                    <div id="p21-prog-bar" style="height:100%; width:0%; background:var(--p21-ink); transition:width 240ms ease"></div>
+                  </div>
+                </div>
+                <div class="p21-ch-foot"><span>LOCAL_STORAGE: maga_v53_tracker</span><span>DAILY EXECUTION CHECK-IN</span></div>
+              </article>
+
+              <!-- CH_10 & CH_11 -->
+              <article class="p21-ch" id="p21-ch10" data-p21-group="track">
+                <div class="p21-ch-head">
+                  <div style="display: flex; align-items: center; gap: 10px">
+                    <span class="p21-ch-tag">CH_10 · CH_11</span>
+                    <strong>深海軍火庫（4 款魚類陽化烹飪）× 核心營養補丁</strong>
+                  </div>
+                  <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)">OMEGA RATIO 3.6:1</span>
+                </div>
+                <div class="p21-ch-body">
+                  <div class="p21-grid-4">
+                    <div class="p21-mini-card"><h4>🐟 鯖魚 (消炎 MVP)</h4><p>加生薑蔥段大火蒸 8–10 分鐘，<strong>倒走盤底廢水</strong>後淋 EVOO；痛風者加芫茜連根。</p></div>
+                    <div class="p21-mini-card"><h4>🐟 沙甸魚 (連骨補鈣)</h4><p>優先玻璃樽或 BPA-Free 橄欖油浸（加陳皮理氣），避開種子油及含糖茄汁版。</p></div>
+                    <div class="p21-mini-card"><h4>🐟 鱈魚 (修胃黏膜)</h4><p>性偏寒，手腳凍及陽虛人士必須加肉桂或乾薑陽化防腹瀉。</p></div>
+                    <div class="p21-mini-card"><h4>🫙 鱈魚肝 (下午限定)</h4><p>高 D3 明目，但極寒嚴禁朝早食用，只宜下午配辛溫香料平衡。</p></div>
+                  </div>
+                  <h4 class="p21-subhead">// 系統補丁劑量對照 (Supplements Timing)</h4>
+                  <div class="p21-table-wrap">
+                    <table class="p21-table">
+                      <thead><tr><th>補丁</th><th>建議劑量</th><th>協同邏輯</th><th>原型食物來源</th></tr></thead>
+                      <tbody>
+                        <tr><td><strong>D3 + K2 (MK-7)</strong></td><td class="font-mono-num">D3 5k–10k IU / K2 100–200mcg</td><td>脂溶性跟餐，K2 導鈣入骨防血管鈣化</td><td>日光浴、納豆</td></tr>
+                        <tr><td><strong>甘氨酸鎂</strong></td><td class="font-mono-num">400–600 mg</td><td>啟動 D3 代謝酵素、鎮靜神經兼防抽筋</td><td>無鹽南瓜籽、生可可</td></tr>
+                        <tr><td><strong>鋅 &amp; 銅 / 硒 Se</strong></td><td class="font-mono-num">Zn 15–30mg : Cu 1–2mg / Se 200mcg</td><td>鋅銅維持比例修腸漏；每日 2 粒巴西堅果達標</td><td>南瓜籽、蠔湯、高硒烏龍</td></tr>
+                        <tr><td><strong>薑黃素 + 乳香</strong></td><td class="font-mono-num">Curcumin 500–1000mg + 黑椒</td><td>COX-2 + 5-LOX 雙路徑抗炎（術前兩週停薑黃）</td><td>連皮生薑黃、食用級阿曼綠乳香</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="p21-ch-foot"><span>PROTOCOL_ID: OMEGA_WAR_SYSTEM_PATCH</span><a href="https://www.notion.so/318305d2497a80f58c9ac7ddff5afdb3?pvs=1" target="_blank" rel="noopener noreferrer" class="link-quiet">Notion: 魚類與乳香實證 ↗</a></div>
+              </article>
+
+              <!-- CH_12, CH_13, CH_14 -->
+              <article class="p21-ch" id="p21-ch12" data-p21-group="track">
+                <div class="p21-ch-head">
+                  <div style="display: flex; align-items: center; gap: 10px">
+                    <span class="p21-ch-tag red">CH_12 · CH_13 · CH_14</span>
+                    <strong>先排後補（還魂湯 / 痛風）× 執行心法 × 腫瘤 Hard Mode</strong>
+                  </div>
+                  <span class="font-mono-num" style="font-size: 11px; color: var(--p21-red)">DRAIN FIRST</span>
+                </div>
+                <div class="p21-ch-body">
+                  <div class="p21-grid-2">
+                    <div class="p21-mini-card">
+                      <h4>// 還魂湯 2.0（寒濕重啟）</h4>
+                      <p>乾薑 6g + 陳皮 6g + 白茯苓 15g + 炙甘草 3g + 麥冬 6–10g + 黃芪 15g，煮足 30 分鐘溫熱飲。肉桂僅能後放焗水「引火歸元」，切忌同煲。</p>
+                    </div>
+                    <div class="p21-mini-card">
+                      <h4>// 脾胃補丁 &amp; 尿酸排毒</h4>
+                      <p>芡實 + 茯苓 + 淮山 + 去芯蓮子小火煮 10–12 分鐘當餐後補丁；痛風期用有土種植連根芫茜配唐西芹清蒸，餐後加 30–50ml 鮮榨藍莓/紅石榴汁護腎排重金屬。</p>
+                    </div>
+                    <div class="p21-mini-card">
+                      <h4>// 排毒反覆期與執行現實 (CH_13)</h4>
+                      <p>減毒首週可先從每日嚴格執行「一餐」開始，第 2–4 日出現倦怠、頭暈或味覺變化屬排毒調整訊號，通常以 21 日為一個完整生理週期。</p>
+                    </div>
+                    <div class="p21-mini-card">
+                      <h4>// 腫瘤 Hard Mode (CH_14 · Warburg 對策)</h4>
+                      <p>徹底切斷精製果糖；每日 3 次 <strong>4-7-8 呼吸</strong>（吸 4 秒→憋 7 秒→呼 8 秒）配合目標心率 <code class="font-mono-num">208 − 0.7 × 年齡</code>（60–85% 區間有氧）打通缺氧微血管。</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="p21-ch-foot"><span>PROTOCOL_ID: KIDNEY_REBOOT_WARBURG_V1.0</span><span>SURGICAL_NOTE: STOP TURMERIC 2 WKS PRE-OP</span></div>
+              </article>
+            </div>
+
+            <!-- DATA VISUALIZATION + DISCLAIMER -->
+            <article class="p21-ch" id="p21-data-vis" data-p21-group="vis">
+              <div class="p21-ch-head">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span class="p21-ch-tag">CH_VIS</span>
+                  <strong>數據對決 — 抗炎防線 vs 致炎毒素比例</strong>
+                </div>
+                <span class="font-mono-num" style="font-size: 11px; color: var(--p21-muted)">CHARTJS LIVE</span>
+              </div>
+              <div class="p21-ch-body">
+                <div style="background: var(--p21-soft); border: 1px solid var(--p21-line); border-radius: 14px; padding: 16px">
+                  <canvas id="magaChart" style="max-height: 220px; width: 100%"></canvas>
+                </div>
+                <div class="p21-callout warn" style="margin-top: 16px; margin-bottom: 0; font-size: 12.5px">
+                  <strong>⚠️ 重要免責聲明：</strong>以上食材、補充劑及中藥成分僅為個人實戰方法與筆記分享，並非醫療診斷或處方。實施任何飲食或高劑量補充方案前，請先諮詢醫生或合資格專業人員。
+                  <div class="font-mono-num" id="p21-footer-slogan" style="margin-top: 8px; font-weight: 700; font-size: 14px; color: var(--p21-ink)">MAKE ANTI-INFLAMMATORY GREAT AGAIN</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FREE 5: 互動小遊戲「舌密」× /gtao 3D Studio Stage -->
       <section id="sec-tongue-game" class="section-block">
         <div class="section-head">
           <div>
             <div class="meta-line font-mono-num" id="tongue-kicker">FREE RESOURCE 05 · 互動小遊戲 · 身體很誠實自檢儀</div>
             <h2 class="font-editorial" id="tongue-title">舌密「漏電」與舌頭即時儀表板</h2>
             <p class="section-sub" id="tongue-sub">
-              點擊按鈕前往身體很誠實舌密儀表板，查閱 14 舌象對照指南（中醫 + 阿育吠陀 · 70+ 食材建議）。
+              結合立體環繞光影（GTAO Studio）分區自檢模型與 14 種舌象即時指南，快速對應臟腑濕熱寒凝訊號與 70+ 真食物替換方案。
             </p>
           </div>
           <a
@@ -1521,6 +2742,35 @@
           >
             前往身體很誠實舌密儀表板 ↗
           </a>
+        </div>
+
+        <div class="tongue-split-grid">
+          <div class="gtao-stage-box" id="gtao-tongue-stage">
+            <canvas id="gtao-tongue-canvas" aria-label="Interactive 3D Tongue Zone Diagnostic Studio"></canvas>
+            <div class="gtao-overlay-bar no-print">
+              <div style="display:flex; flex-wrap:wrap; gap:6px" id="tongue-zone-btns">
+                <button type="button" class="filter-btn active" data-tzone="tip" onclick="window.df18SelectTongueZone && window.df18SelectTongueZone('tip')">舌尖 · 心肺</button>
+                <button type="button" class="filter-btn" data-tzone="center" onclick="window.df18SelectTongueZone && window.df18SelectTongueZone('center')">舌中 · 脾胃</button>
+                <button type="button" class="filter-btn" data-tzone="sides" onclick="window.df18SelectTongueZone && window.df18SelectTongueZone('sides')">舌邊 · 肝膽</button>
+                <button type="button" class="filter-btn" data-tzone="root" onclick="window.df18SelectTongueZone && window.df18SelectTongueZone('root')">舌根 · 腎與腸道</button>
+              </div>
+              <span class="font-mono-num" style="font-size:11px; color:var(--ink-muted)">DRAG / CLICK ZONES</span>
+            </div>
+          </div>
+
+          <div class="surface-box" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px">
+            <div>
+              <div class="meta-line font-mono-num" id="tongue-zone-code">ZONE 01 · TONGUE TIP (HEART / LUNG)</div>
+              <h3 style="margin:6px 0 8px; font-size:1.2rem" id="tongue-zone-title">舌尖紅赤 / 刺點：心肺上焦火旺訊號</h3>
+              <p style="margin:0; font-size:13.5px; color:var(--ink-muted); line-height:1.65" id="tongue-zone-desc">
+                常伴失眠淺睡、21:00 後藍光過度刺激或咖啡因攝取過急。建議檢查皮質醇晝夜節律、停用種子油外食並於餐後補鎂。
+              </p>
+            </div>
+            <div style="border-top:1px solid var(--line); padding-top:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px">
+              <span class="font-mono-num" style="font-size:11.5px; color:var(--ink-muted)" id="tongue-zone-swap">對照動作：4-7-8 呼吸 + 無氟護齒 + 暖薑水減燥</span>
+              <a href="https://sites.google.com/view/magamap/tongue-zh" target="_blank" rel="noopener noreferrer" class="btn-solid" style="padding:7px 14px; font-size:12px">開啟 14 舌象總表 ↗</a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1548,6 +2798,67 @@
 
             <!-- TAB 1: B1-1 12 大戰術輪播 -->
             <div id="b1-feature-card-1" class="surface-box">
+              <!-- Interactive High-Poly Isometric Cutaway Rig -->
+              <div class="anatomy-stage-card" id="b1-anatomy-stage">
+                <div class="anatomy-head">
+                  <div>
+                    <div class="meta-line font-mono-num" id="anatomy-kicker">ISOMETRIC ANATOMY RIG · 4-LAYER BIOLOGICAL CUTAWAY</div>
+                    <strong style="font-size:15px" id="anatomy-heading">抗炎解剖透視儀 × 12 大戰術聯動</strong>
+                  </div>
+                  <div class="no-print" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+                    <label for="anatomy-teardown-slider" class="font-mono-num" style="font-size:11px; color:var(--ink-muted)">
+                      TEARDOWN: <strong id="anatomy-teardown-pct" style="color:var(--ink)">18%</strong>
+                    </label>
+                    <input type="range" id="anatomy-teardown-slider" min="0" max="100" value="18" style="width:140px; accent-color:var(--ink)" aria-label="Exploded anatomy teardown progress" />
+                  </div>
+                </div>
+                <div class="anatomy-grid">
+                  <div class="anatomy-canvas-wrap" id="b1-anatomy-canvas-wrap">
+                    <canvas id="b1-anatomy-canvas" aria-label="Interactive 4-layer anti-inflammatory anatomy cutaway"></canvas>
+                    <!-- Lightweight Isometric SVG Fallback if WebGL unavailable -->
+                    <svg id="anatomy-svg-fallback" viewBox="0 0 480 300" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0.92" aria-hidden="true">
+                      <g transform="translate(240,150)">
+                        <polygon points="0,42 125,84 0,126 -125,84" fill="#d8d6ce" stroke="#111" stroke-width="1.5"/>
+                        <polygon points="0,-2 125,40 0,82 -125,40" fill="#e6e4dc" stroke="#111" stroke-width="1.5"/>
+                        <polygon points="0,-46 125,-4 0,38 -125,-4" fill="#f1efe9" stroke="#111" stroke-width="1.5"/>
+                        <polygon points="0,-90 125,-48 0,-6 -125,-48" fill="#ffffff" stroke="#111" stroke-width="1.8"/>
+                        <circle cx="0" cy="-48" r="10" fill="#b45309"/>
+                      </g>
+                    </svg>
+                    <div class="anatomy-hud-bar no-print">
+                      <span class="font-mono-num" style="font-size:11px; font-weight:700" id="anatomy-hud-layer">LAYER 01 · D3+K2 &amp; CELL MEMBRANE</span>
+                      <span class="font-mono-num" style="font-size:11px; color:var(--ink-muted)" id="anatomy-hud-sync">SYNC: TACTIC 01</span>
+                    </div>
+                  </div>
+                  <div class="anatomy-panel">
+                    <div style="display:flex; flex-direction:column; gap:7px" id="anatomy-layer-btns">
+                      <button type="button" class="anatomy-layer-btn active" data-anatomy-layer="0" onclick="window.df18SelectAnatomyLayer && window.df18SelectAnatomyLayer(0, true)">
+                        <div class="font-mono-num" style="font-size:10.5px; opacity:0.75">LAYER 01 · TACTICS 01 / 08 / 12</div>
+                        <div style="font-weight:700; font-size:13px">陽光 D3+K2 × 細胞膜防線</div>
+                      </button>
+                      <button type="button" class="anatomy-layer-btn" data-anatomy-layer="1" onclick="window.df18SelectAnatomyLayer && window.df18SelectAnatomyLayer(1, true)">
+                        <div class="font-mono-num" style="font-size:10.5px; opacity:0.75">LAYER 02 · TACTICS 02 / 03 / 04 / 05</div>
+                        <div style="font-weight:700; font-size:13px">腸道黏膜修復 × 斷食免疫重置</div>
+                      </button>
+                      <button type="button" class="anatomy-layer-btn" data-anatomy-layer="2" onclick="window.df18SelectAnatomyLayer && window.df18SelectAnatomyLayer(2, true)">
+                        <div class="font-mono-num" style="font-size:10.5px; opacity:0.75">LAYER 03 · TACTICS 06 / 07</div>
+                        <div style="font-weight:700; font-size:13px">舊傷瘢痕阻斷 × 膽管清淤軸</div>
+                      </button>
+                      <button type="button" class="anatomy-layer-btn" data-anatomy-layer="3" onclick="window.df18SelectAnatomyLayer && window.df18SelectAnatomyLayer(3, true)">
+                        <div class="font-mono-num" style="font-size:10.5px; opacity:0.75">LAYER 04 · TACTICS 09 / 10 / 11</div>
+                        <div style="font-weight:700; font-size:13px">Omega-3/6 重塑 × 肝臟鐵過載屏蔽</div>
+                      </button>
+                    </div>
+                    <div style="border-top:1px solid var(--line); padding-top:10px">
+                      <div class="font-mono-num" style="font-size:10.5px; color:var(--ink-muted); margin-bottom:4px">ACTIVE LAYER FOCUS</div>
+                      <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55" id="anatomy-active-detail">
+                        以 D3+K2 取代合成皮質醇抗炎並導鈣入骨，從細胞膜源頭截斷發炎訊號。
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               <div class="carousel-bar no-print">
                 <button type="button" class="btn-outline" onclick="prevSlide()" id="btn-prev-slide">← 上一項</button>
                 <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
@@ -1704,7 +3015,7 @@
                   </div>
                 </div>
                 <p style="margin-top: 12px; font-size: 13px">
-                  <a href="https://magasite.pages.dev/df15" target="_blank" rel="noopener noreferrer" class="link-quiet">閱讀抗炎日報 DailyFlow 第 15 日存檔 ↗</a>
+                  <a href="https://magasite.pages.dev/df15" target="_blank" rel="noopener noreferrer" class="link-quiet">閱讀抗炎之路 DailyFlow 第 15 日存檔 ↗</a>
                 </p>
               </article>
 
@@ -1959,96 +3270,114 @@
               </button>
 
               <div class="merged-hub-body">
-                <!-- 1. 2D Animated Route Map (No Three.js) -->
+                <!-- 1. Enlarged 2D Animated Route Map (Strictly 2D SVG, No Three.js) -->
                 <details class="merged-drawer" id="merged-map-drawer" open>
                   <summary>
                     <div>
                       <div class="meta-line font-mono-num" style="margin-bottom: 2px">
                         LOCAL PROVISIONS · HK + TAIWAN SOURCING STUDIO
                       </div>
-                      <strong id="map-title" style="font-size: 15px">香港 × 台灣 小店抗炎採購 2D 動態路線圖</strong>
+                      <strong id="map-title" style="font-size: 16.5px">香港 × 台灣 小店抗炎採購 2D 動態路線圖（放大檢視版）</strong>
                     </div>
                     <span class="merged-drawer-caret font-mono-num" style="font-size: 12px; font-weight: 600"></span>
                   </summary>
                   <div class="merged-drawer-body">
-                    <div class="map-theater">
+                    <div class="map-theater map-theater-hero">
+                      <div class="map-studio-banner">
+                        <div>
+                          <div class="meta-line font-mono-num" id="map-studio-eyebrow">LOCAL PROVISIONS · HK + TAIWAN SOURCING STUDIO</div>
+                          <h3 class="map-studio-title font-editorial" id="map-studio-heading">香港 × 台灣 實戰真食物 2D 動態採購網絡</h3>
+                        </div>
+                        <div class="map-pin-pills no-print">
+                          <button type="button" class="map-pin-pill" data-map-pin="hk-highst">西營盤高街</button>
+                          <button type="button" class="map-pin-pill active" data-map-pin="hk-kwuntong">觀塘選品</button>
+                          <button type="button" class="map-pin-pill" data-map-pin="hk-craft">發酵 / EVOO</button>
+                          <button type="button" class="map-pin-pill" data-map-pin="hk-market">本地街市</button>
+                          <button type="button" class="map-pin-pill" data-map-pin="tw-nantou">台灣南投</button>
+                        </div>
+                      </div>
+
                       <div class="map-stage-2d">
                         <svg
                           id="provisions-2d-plan"
-                          viewBox="0 0 920 340"
+                          viewBox="0 0 960 400"
                           role="img"
                           aria-label="Hong Kong and Taiwan Real Food Provisions 2D Route Map"
                         >
                           <defs>
                             <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
-                              <stop offset="0%" stop-color="#f7f7f4" />
-                              <stop offset="100%" stop-color="#ecebe3" />
+                              <stop offset="0%" stop-color="#f9f8f4" />
+                              <stop offset="100%" stop-color="#eae8df" />
                             </linearGradient>
-                            <marker id="routeArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <marker id="routeArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                               <path d="M 0 1 L 8 5 L 0 9 z" fill="#b45309" />
                             </marker>
                           </defs>
-                          <rect x="0" y="0" width="920" height="340" rx="10" fill="url(#seaGrad)" stroke="#d6d3cb" />
-                          <!-- Subtle architectural coordinate grid -->
-                          <g stroke="#e4e2da" stroke-width="1">
-                            <line x1="180" y1="0" x2="180" y2="340" />
-                            <line x1="360" y1="0" x2="360" y2="340" />
-                            <line x1="540" y1="0" x2="540" y2="340" />
-                            <line x1="720" y1="0" x2="720" y2="340" />
-                            <line x1="0" y1="115" x2="920" y2="115" />
-                            <line x1="0" y1="225" x2="920" y2="225" />
+                          <rect x="0" y="0" width="960" height="400" rx="12" fill="url(#seaGrad)" stroke="#d6d3cb" />
+                          <!-- Architectural coordinate grid -->
+                          <g stroke="#e2dfd5" stroke-width="1">
+                            <line x1="160" y1="0" x2="160" y2="400" />
+                            <line x1="320" y1="0" x2="320" y2="400" />
+                            <line x1="480" y1="0" x2="480" y2="400" />
+                            <line x1="640" y1="0" x2="640" y2="400" />
+                            <line x1="800" y1="0" x2="800" y2="400" />
+                            <line x1="0" y1="100" x2="960" y2="100" />
+                            <line x1="0" y1="200" x2="960" y2="200" />
+                            <line x1="0" y1="300" x2="960" y2="300" />
                           </g>
+                          <line x1="560" y1="24" x2="560" y2="376" stroke="#c8c5ba" stroke-width="1.2" stroke-dasharray="4 6" />
 
                           <!-- Region Outlines: Hong Kong (Left) & Taiwan (Right) -->
-                          <path d="M52 246 C82 184 140 162 212 164 C282 166 364 134 432 166 C482 190 486 248 430 276 C355 304 220 302 128 292 C78 286 40 270 52 246 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" />
-                          <text x="68" y="42" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#525252">ZONE 01 · HONG KONG SOURCING CORRIDOR</text>
+                          <path d="M46 286 C82 212 146 184 228 186 C306 188 394 148 470 186 C524 214 528 286 468 320 C384 352 232 348 132 338 C76 332 34 312 46 286 Z" fill="#ffffff" stroke="#111111" stroke-width="1.75" />
+                          <text x="56" y="42" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#42423e">ZONE 01 · HONG KONG SOURCING CORRIDOR (22.28°N, 114.16°E)</text>
 
-                          <path d="M685 76 C735 50 806 60 834 108 C860 156 840 248 796 292 C754 316 704 282 686 226 C666 168 654 96 685 76 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" />
-                          <text x="626" y="42" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#525252">ZONE 02 · TAIWAN NATURAL FARM</text>
+                          <path d="M710 82 C768 50 848 64 880 122 C910 180 888 288 838 340 C790 368 732 328 712 260 C688 192 674 106 710 82 Z" fill="#ffffff" stroke="#111111" stroke-width="1.75" />
+                          <text x="646" y="42" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#42423e">ZONE 02 · TAIWAN NATURAL FARM (23.81°N, 120.79°E)</text>
 
                           <!-- Animated Sourcing Flow Routes -->
-                          <path d="M126 248 Q224 206 322 224" fill="none" stroke="#111111" stroke-width="1.5" stroke-opacity="0.25" />
-                          <path d="M126 248 Q224 206 322 224" class="route-flow" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#routeArrow)" />
-                          <path d="M322 224 Q370 176 410 198" fill="none" stroke="#111111" stroke-width="1.5" stroke-opacity="0.25" />
-                          <path d="M322 224 Q370 176 410 198" class="route-flow" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#routeArrow)" />
-                          <path d="M322 224 Q245 142 204 128" class="route-flow" fill="none" stroke="#0f766e" stroke-width="2" />
-                          <path d="M410 198 C518 118 618 122 752 178" fill="none" stroke="#111111" stroke-width="1.5" stroke-opacity="0.2" />
-                          <path d="M410 198 C518 118 618 122 752 178" class="route-flow" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#routeArrow)" />
+                          <path d="M132 282 Q242 234 344 252" fill="none" stroke="#111111" stroke-width="1.6" stroke-opacity="0.2" />
+                          <path d="M132 282 Q242 234 344 252" class="route-flow" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#routeArrow)" />
+                          <path d="M344 252 Q396 196 446 222" fill="none" stroke="#111111" stroke-width="1.6" stroke-opacity="0.2" />
+                          <path d="M344 252 Q396 196 446 222" class="route-flow" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#routeArrow)" />
+                          <path d="M344 252 Q262 156 214 142" class="route-flow" fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#routeArrow)" />
+                          <path d="M446 222 C568 122 652 126 786 198" fill="none" stroke="#111111" stroke-width="1.6" stroke-opacity="0.18" />
+                          <path d="M446 222 C568 122 652 126 786 198" class="route-flow" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#routeArrow)" />
+                          <text x="580" y="138" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#b45309">CROSS-STRAIT REAL FOOD ROUTE ↗</text>
 
                           <!-- Interactive 2D Pins -->
-                          <g class="svg-pin" data-map-pin="hk-highst" transform="translate(126, 248)">
-                            <circle r="11" fill="#ffffff" stroke="#111111" stroke-width="2" />
-                            <circle r="4.5" fill="#b45309" />
-                            <text x="0" y="-18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">西營盤高街 One Stop</text>
-                            <text x="0" y="25" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#525252">Grass-Finished / Sardine</text>
+                          <g class="svg-pin" data-map-pin="hk-highst" transform="translate(132, 282)">
+                            <circle r="13" fill="#ffffff" stroke="#111111" stroke-width="2.2" />
+                            <circle r="5.5" fill="#b45309" />
+                            <text x="0" y="-21" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">西營盤高街 One Stop</text>
+                            <text x="0" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#525252">Grass-Finished / Sardine</text>
                           </g>
 
-                          <g class="svg-pin active" data-map-pin="hk-kwuntong" transform="translate(322, 224)">
-                            <circle r="12" fill="#ffffff" stroke="#111111" stroke-width="2.5" />
-                            <circle r="5" fill="#b45309" />
-                            <text x="0" y="-19" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">觀塘 White Choice</text>
-                            <text x="0" y="27" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#525252">EVOO / Zinc / Oolong</text>
+                          <g class="svg-pin active" data-map-pin="hk-kwuntong" transform="translate(344, 252)">
+                            <circle r="14" fill="#ffffff" stroke="#111111" stroke-width="2.6" />
+                            <circle r="6" fill="#b45309" />
+                            <text x="0" y="-22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111111">觀塘 White Choice</text>
+                            <text x="0" y="30" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#525252">EVOO / Zinc / Oolong</text>
                           </g>
 
-                          <g class="svg-pin" data-map-pin="hk-craft" transform="translate(410, 198)">
-                            <circle r="11" fill="#ffffff" stroke="#111111" stroke-width="2" />
-                            <circle r="4.5" fill="#0f766e" />
-                            <text x="0" y="-18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">手工發酵 Kefir / DEAFBrew</text>
-                            <text x="0" y="25" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#525252">Live Probiotics / EVOO Notes</text>
+                          <g class="svg-pin" data-map-pin="hk-craft" transform="translate(446, 222)">
+                            <circle r="13" fill="#ffffff" stroke="#111111" stroke-width="2.2" />
+                            <circle r="5.5" fill="#0f766e" />
+                            <text x="0" y="-21" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">手工發酵 Kefir / DEAFBrew</text>
+                            <text x="0" y="29" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#525252">Live Probiotics / EVOO Notes</text>
                           </g>
 
-                          <g class="svg-pin" data-map-pin="hk-market" transform="translate(204, 128)">
-                            <circle r="10" fill="#ffffff" stroke="#111111" stroke-width="2" />
-                            <circle r="4" fill="#15803d" />
-                            <text x="0" y="-16" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">本地街市原型食材</text>
-                            <text x="0" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#525252">Ginger / Coriander / Brassicas</text>
+                          <g class="svg-pin" data-map-pin="hk-market" transform="translate(214, 142)">
+                            <circle r="12" fill="#ffffff" stroke="#111111" stroke-width="2.2" />
+                            <circle r="5" fill="#15803d" />
+                            <text x="0" y="-19" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">本地街市原型食材</text>
+                            <text x="0" y="26" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#525252">Ginger / Coriander / Brassicas</text>
                           </g>
 
-                          <g class="svg-pin" data-map-pin="tw-nantou" transform="translate(752, 178)">
-                            <circle r="12" fill="#ffffff" stroke="#111111" stroke-width="2" />
-                            <circle r="5" fill="#b45309" />
-                            <text x="0" y="-19" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">台灣南投／阿里山</text>
-                            <text x="0" y="26" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#525252">Amla / High-Se Oolong</text>
+                          <g class="svg-pin" data-map-pin="tw-nantou" transform="translate(786, 198)">
+                            <circle r="14" fill="#ffffff" stroke="#111111" stroke-width="2.2" />
+                            <circle r="6" fill="#b45309" />
+                            <text x="0" y="-22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111111">台灣南投／阿里山</text>
+                            <text x="0" y="30" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#525252">Amla / High-Se Oolong</text>
                           </g>
                         </svg>
                       </div>
@@ -2062,8 +3391,8 @@
                         </div>
                         <div class="map-dock-body">
                           <div>
-                            <div style="font-weight: 700; font-size: 15px" id="map-active-title">觀塘 · White Choice 天然選品辦館</div>
-                            <div style="font-size: 13px; color: var(--ink-muted); margin-top: 2px" id="map-active-desc">
+                            <div style="font-weight: 700; font-size: 15.5px" id="map-active-title">觀塘 · White Choice 天然選品辦館</div>
+                            <div style="font-size: 13.5px; color: var(--ink-muted); margin-top: 2px" id="map-active-desc">
                               特級初榨橄欖油 / 冷榨豬油 / 維他命 D / 蠔湯鋅 / 阿里山高硒烏龍與乳清蛋白益生菌。
                             </div>
                           </div>
@@ -2224,22 +3553,42 @@
         </div>
       </section>
 
-      <!-- HELP THE NEXT ONE (Buy 1 Give 1) -->
+      <!-- HELP THE NEXT ONE (Buy 1 Give 1 + High-Poly Dual-Token Relay Pedestal) -->
       <section id="help-next-box" class="section-block">
         <div class="b1g1-box">
           <div class="b1g1-head">
             <div>
               <div class="meta-line font-mono-num" id="b1g1-kicker">HELP THE NEXT ONE · 幫助下一位計劃</div>
               <h2 class="font-editorial" style="margin: 4px 0 0; font-size: 22px" id="b1g1-title">
-                「抗炎日報」，幫多個想抗炎嘅人圓夢 · 抗炎之路，每日都做
+                「抗炎之路」，幫多個想抗炎嘅人圓夢 · 抗炎之路，每日都做
               </h2>
             </div>
             <span class="font-mono-num" style="font-size: 12px; color: var(--ink-muted)">BUY 1 GIVE 1</span>
           </div>
 
+          <!-- Dual-Token Relay Pedestal Studio Stage -->
+          <div class="b1g1-gtao-wrap">
+            <div class="gtao-stage-box" style="height:230px" id="gtao-b1g1-stage">
+              <canvas id="gtao-b1g1-canvas" aria-label="Dual-Token Relay Pedestal 3D Studio Render"></canvas>
+              <div class="gtao-overlay-bar no-print">
+                <span class="font-mono-num" style="font-size:11px; font-weight:700" id="b1g1-3d-badge">BUY 1 GIVE 1 · DUAL-TOKEN RELAY PEDESTAL</span>
+                <span class="font-mono-num" style="font-size:11px; color:var(--ink-muted)" id="b1g1-3d-hint">DRAG TO ORBIT · STUDIO AO</span>
+              </div>
+            </div>
+          </div>
+
           <div class="b1g1-grid">
             <div class="b1g1-col">
-              <div class="font-editorial" style="font-size: 28px; font-weight: 700" id="b1g1-you">你 · YOU BUY</div>
+              <div style="display:flex; align-items:center; gap:12px">
+                <svg viewBox="0 0 256 256" width="38" height="38" aria-label="Daily Flow Cloud Blob Icon" style="flex-shrink:0">
+                  <path
+                    fill="#141414"
+                    fill-rule="evenodd"
+                    d="M 128 60 C 145 60, 156 68, 162 78 C 172 88, 186 86, 194 82 C 202 88, 206 104, 198 118 C 208 130, 206 150, 192 162 C 188 176, 176 182, 166 180 C 152 194, 126 196, 110 186 C 90 190, 72 178, 70 162 C 56 152, 56 130, 66 118 C 62 98, 76 76, 98 76 C 104 65, 116 60, 128 60 Z M 98 110 A 9 14 0 1 0 98.01 110 Z M 136 112 A 13 9 0 1 0 136.01 112 Z"
+                  />
+                </svg>
+                <div class="font-editorial" style="font-size: 28px; font-weight: 700" id="b1g1-you">你 · YOU BUY</div>
+              </div>
               <p style="margin: 0; font-size: 13.5px; color: var(--ink-muted)" id="b1g1-you-desc">
                 支持計劃獲取密碼，解鎖 PREM 01–28 實戰資料，一次投入支持公開抗炎記錄。
               </p>
@@ -2248,7 +3597,10 @@
             <div class="b1g1-arrow">→</div>
 
             <div class="b1g1-col b1g1-dark">
-              <div class="font-editorial" style="font-size: 28px; font-weight: 700" id="b1g1-next">下一位 · NEXT ONE GETS</div>
+              <div style="display:flex; align-items:center; gap:12px">
+                <span style="width:36px; height:36px; border-radius:999px; border:1.5px solid #ffffff; display:inline-flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace; font-weight:700; font-size:18px; flex-shrink:0" aria-hidden="true">?</span>
+                <div class="font-editorial" style="font-size: 28px; font-weight: 700" id="b1g1-next">下一位 · NEXT ONE GETS</div>
+              </div>
               <p style="margin: 0; font-size: 13.5px; color: #d4d4cf" id="b1g1-next-desc">
                 額外送出多一個專屬訪問權限，幫助正尋找康復出路嘅同行者踏出第一步，唔需額外收費。
               </p>
@@ -2271,6 +3623,21 @@
           </div>
         </div>
       </section>
+
+      <!-- PREM 01-28 UNIFIED CATEGORIZED COLLAPSIBLE DIRECTORY -->
+      <section id="sec-prem" class="section-block">
+        <div class="section-head">
+          <div>
+            <div class="meta-line font-mono-num" id="prem-kicker">PREMIUM ARCHIVE · PREM 01–28（分類折疊總庫 · 單一檔案整合）</div>
+            <h2 class="font-editorial" id="prem-title">PREM 01–28 分類實戰檔案庫</h2>
+            <p class="section-sub" id="prem-sub">
+              統整 PREM 01–28（未輸入密碼即刻鎖上；PREM 21–28 亦可逐篇進入解鎖），按四大實戰主題分類並支援一鍵展開或收起，方便單檔匯出檢視。
+            </p>
+          </div>
+          <button type="button" class="btn-outline no-print" id="prem-export-btn" onclick="exportSingleFileHtml()">
+            匯出完整單一 HTML（AI Agent）↓
+          </button>
+        </div>
 
         <!-- Passkey Verification Card -->
         <div class="passkey-panel">
@@ -2320,7 +3687,7 @@
     <footer>
       <div class="footer-inner">
         <div>
-          <strong style="color: var(--ink)" id="footer-brand">抗炎日報 Daily Flow · Issue 18 · Minimalist Edition</strong>
+          <strong style="color: var(--ink)" id="footer-brand">抗炎之路 Daily Flow · Issue 18 · Minimalist Edition</strong>
           <div style="margin-top: 4px" id="footer-note">
             抗炎之路，每日都做 · 內容僅供個人營養及生活實證參考，並非醫療診斷。如有疑問，請諮詢值得信賴或肯講人話之專業醫師。
           </div>
@@ -2492,16 +3859,16 @@
           ref: 'MAGASite Hub',
           zh: 'MAGASite 首頁 · 免費及解鎖專區',
           en: 'MAGASite Home · Free & Unlock Zone',
-          descZh: '完整抗炎日報首頁，涵蓋免費入門、21 日行動及營養時機表。',
+          descZh: '完整抗炎之路首頁，涵蓋免費入門、21 日行動及營養時機表。',
           descEn: 'Main hub covering Free 01–06, 21-Day Action plan, and daily supplement timing.',
           url: 'https://magasite.pages.dev/',
         },
         {
           cat: 'dailyflow',
           ref: 'DailyFlow Archive',
-          zh: '抗炎日報 DailyFlow',
-          en: '抗炎日報 DailyFlow (df15 Edition)',
-          descZh: '完整保留第 15 日報紙架構：舌密自檢、12 大戰術輪播、舊 A1 實彈檔案及逆轉金字塔。',
+          zh: '抗炎之路 DailyFlow',
+          en: 'DailyFlow (df15 Edition)',
+          descZh: '完整保留第 15 日架構：舌密自檢、12 大戰術輪播、舊 A1 實彈檔案及逆轉金字塔。',
           descEn: 'Full Daily Flow Day 15 edition featuring tongue secret check, 12-tactic carousel, and Food Pyramid.',
           url: 'https://magasite.pages.dev/df15',
         },
@@ -2701,11 +4068,12 @@
 
       var I18N = {
         zh: {
-          brandText: '抗炎日報 Daily Flow',
+          brandText: '抗炎之路 Daily Flow',
           navA1: '第18日 A1',
-          navTongue: '舌密即時儀表板',
+          navP21: '21日抗炎原則',
+          navTongue: '舌密儀表板',
           navB1: 'B1 戰術與舊A1',
-          navCatalog: '日報與選品索引',
+          navCatalog: '選品索引',
           navPrem: 'PREM 權限區',
           hubCta: '返回 MAGASite 主頁',
           hubHref: '/index.html',
@@ -2729,14 +4097,17 @@
           handoffHref: 'https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=PREM_28',
           tongueKicker: 'FREE RESOURCE 05 · 互動小遊戲 · 身體很誠實自檢儀',
           tongueTitle: '舌密「漏電」與舌頭即時儀表板',
-          tongueSub: '點擊按鈕前往身體很誠實舌密儀表板，查閱 14 舌象對照指南（中醫 + 阿育吠陀 · 70+ 食材建議）。',
+          tongueSub: '結合立體環繞光影分區自檢模型與 14 種舌象即時指南，快速對應臟腑濕熱寒凝訊號與 70+ 真食物替換方案。',
           tongueGuide: '前往身體很誠實舌密儀表板 ↗',
           b1Kicker: 'SECTION B1 · 戰術輪播 × 早前 A1 實彈完整檔案 (#1–#17)',
           b1Title: 'B1：12 大抗炎戰術與歷代 A1 完整檔案 (#1–#17)',
-          b1Sub: '每日輪換執行減法修復，完整收錄第 1 至第 17 日 A1 精華存檔，並於公式下方整合港台 2D 採購地圖與日報選品索引。',
+          b1Sub: '每日輪換執行減法修復，完整收錄第 1 至第 17 日 A1 精華存檔，並於公式下方整合港台 2D 採購地圖與選品索引。',
+          anatomyKicker: 'ISOMETRIC ANATOMY RIG · 4-LAYER BIOLOGICAL CUTAWAY',
+          anatomyHeading: '抗炎解剖透視儀 × 12 大戰術聯動',
           mergedHubKicker: 'LOCAL PROVISIONS × REAL FOOD INDEX · 2D 採購地圖 × 小店選點 × 15 項分類總庫',
-          mergedHubTitle: '港台小店抗炎採購 2D 實戰地圖、選點清單與日報選品索引',
-          mapTitle: '香港 × 台灣 小店抗炎採購 2D 動態路線圖',
+          mergedHubTitle: '港台小店抗炎採購 2D 實戰地圖、選點清單與選品索引',
+          mapTitle: '香港 × 台灣 小店抗炎採購 2D 動態路線圖（放大檢視版）',
+          mapStudioHeading: '香港 × 台灣 實戰真食物 2D 動態採購網絡',
           mapDockHint: '2D ROUTE MAP · 點選路線標記或展開小店清單同步定位',
           shopKicker: 'LOCAL PROVISIONS · 7 個實戰選點',
           shopTitle: '小店抗炎採購地圖（港台實戰選點 · 點選即定位）',
@@ -2745,7 +4116,7 @@
           archiveLabel: '早前 A1 實彈完整檔案 · 最新排序 #17 ➔ #1',
           prevBtn: '← 上一項',
           nextBtn: '下一項 →',
-          tactic06: '⭐ 鎖定檢視：戰術 06 舊傷瘢痕',
+          tactic06: '鎖定檢視：戰術 06 舊傷瘢痕',
           b2Kicker: 'DAILY REMINDER · 今日提醒 × 逆轉食物金字塔',
           b2Title: 'DAILY REMINDER：今日提醒 × 腸道屏障修復核心',
           reminderKicker: 'DAILY REMINDER · 每日進食前自問',
@@ -2757,15 +4128,15 @@
           b2Cell2T: '② 重建微生態（Restore Flora）',
           b2Cell2B: '配合活性無糖克菲爾、傳統發酵泡菜與 100% 草飼完熟脂肪，為免疫監視回復充足燃料。',
           catEyebrow: 'DAILY FLOW EDITIONS & REAL FOOD INDEX · 15 項分層整理',
-          catHeading: '日報專題 · 真食物選品 · 實測指南',
+          catHeading: '抗炎之路專題 · 真食物選品 · 實測指南',
           catSub: '精簡圖卡分四層收起，點擊各層即可展開；支援即時關鍵字過濾。',
-          searchPh: '搜尋選品、日報或關鍵字...',
+          searchPh: '搜尋選品、專題或關鍵字...',
           catAll: '全部 (15)',
-          catDf: '日報 (2)',
+          catDf: '抗炎之路 (2)',
           catProv: '真食物選品 (4)',
           catGuides: '實測指南 (4)',
           catComm: '社群與支持 (5)',
-          b1g1Title: '「抗炎日報」，幫多個想抗炎嘅人圓夢 · 抗炎之路，每日都做',
+          b1g1Title: '「抗炎之路」，幫多個想抗炎嘅人圓夢 · 抗炎之路，每日都做',
           b1g1You: '你 · YOU BUY',
           b1g1YouD: '支持計劃獲取密碼，解鎖 PREM 01–28 實戰資料，一次投入支持公開抗炎記錄。',
           b1g1Next: '下一位 · NEXT ONE GETS',
@@ -2787,12 +4158,13 @@
           premSearchPh: '搜尋 PREM 編號或主題...',
           expandAll: '全部展開',
           collapseAll: '全部收起',
-          footerBrand: '抗炎日報 Daily Flow · Issue 18 · Minimalist Edition',
+          footerBrand: '抗炎之路 Daily Flow · Issue 18 · Minimalist Edition',
           footerNote: '抗炎之路，每日都做 · 內容僅供個人營養及生活實證參考，並非醫療診斷。如有疑問，請諮詢值得信賴或肯講人話之專業醫師。',
         },
         en: {
           brandText: 'Daily Flow',
           navA1: 'Day 18 A1',
+          navP21: '21-Day Protocol',
           navTongue: 'Tongue Secret',
           navB1: 'B1 Tactics & A1',
           navCatalog: 'Editions & Index',
@@ -2819,14 +4191,17 @@
           handoffHref: 'https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=PREM_28',
           tongueKicker: 'FREE RESOURCE 05 · INTERACTIVE GAME · TONGUE SECRET',
           tongueTitle: 'Tongue Secret: Live Dashboard & Visual Guide',
-          tongueSub: 'Click "Open Tongue Secret Dashboard ↗" to access the live Tongue Secret guide (14 patterns · TCM & Ayurveda · 70+ clean food swaps).',
+          tongueSub: 'Explore the interactive 4-zone diagnostic stage alongside the 14-pattern Tongue Secret guide (TCM & Ayurveda · 70+ clean food swaps).',
           tongueGuide: 'Open Tongue Secret Dashboard ↗',
           b1Kicker: 'SECTION B1 · TACTICS CAROUSEL × PAST A1 ARCHIVE (#1–#17)',
           b1Title: 'B1: 12 Anti-Inflammatory Tactics & Past A1 Archive (#1–#17)',
           b1Sub: 'Rotate core subtraction protocols daily, browse A1 field dossiers (#1–#17), and open the merged 2D sourcing map & real-food index below the core formula.',
+          anatomyKicker: 'ISOMETRIC ANATOMY RIG · 4-LAYER BIOLOGICAL CUTAWAY',
+          anatomyHeading: 'Biological Cutaway Rig × 12 Tactics Sync',
           mergedHubKicker: 'LOCAL PROVISIONS × REAL FOOD INDEX · 2D ROUTE MAP × SHOPS × 15 TIERED ITEMS',
           mergedHubTitle: 'HK × Taiwan 2D Sourcing Route Map, Shop List & Tiered Real Food Index',
           mapTitle: 'Hong Kong × Taiwan Independent Real-Food 2D Animated Route Map',
+          mapStudioHeading: 'HK × Taiwan Independent Real-Food 2D Animated Network',
           mapDockHint: '2D ROUTE MAP · Click any pin or expand Shop List to sync focus',
           shopKicker: 'LOCAL PROVISIONS · 7 VERIFIED SPOTS',
           shopTitle: 'Independent Real-Food Sourcing Map (Click to Locate)',
@@ -2835,7 +4210,7 @@
           archiveLabel: 'Past A1 Dossiers · Reverse Order #17 ➔ #1',
           prevBtn: '← Prev',
           nextBtn: 'Next →',
-          tactic06: '⭐ Jump to Tactic 06: Scar Inflammation',
+          tactic06: 'Jump to Tactic 06: Scar Inflammation',
           b2Kicker: 'DAILY REMINDER · ASK BEFORE EATING × INVERTED PYRAMID',
           b2Title: 'DAILY REMINDER: Ask Before Eating × Gut Barrier Core',
           reminderKicker: 'DAILY REMINDER · BEFORE EVERY MEAL',
@@ -2880,6 +4255,14 @@
           footerBrand: 'Daily Flow · Issue 18 · Minimalist Edition',
           footerNote: 'Educational wellness reference only, not medical diagnosis. Consult trusted practitioners before clinical decisions.',
         },
+      };
+
+      // Pixel-Art Replacement Sprites (crisp 16x16 grid SVGs) for CAT 01–04
+      var CAT_PIXEL_ICONS = {
+        gut: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="2" width="8" height="2" fill="#111111"/><rect x="3" y="4" width="10" height="2" fill="#b79ced"/><rect x="3" y="6" width="10" height="7" fill="#ede9fe"/><rect x="3" y="6" width="1" height="7" fill="#111111"/><rect x="12" y="6" width="1" height="7" fill="#111111"/><rect x="4" y="13" width="8" height="1" fill="#111111"/><rect x="5" y="8" width="2" height="2" fill="#15803d"/><rect x="9" y="9" width="2" height="2" fill="#7c3aed"/><rect x="6" y="11" width="3" height="1" fill="#15803d"/></svg>',
+        food: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="2" width="4" height="2" fill="#b45309"/><rect x="4" y="4" width="8" height="3" fill="#d97706"/><rect x="3" y="7" width="10" height="5" fill="#fbbf24"/><rect x="4" y="12" width="8" height="2" fill="#b45309"/><rect x="5" y="8" width="2" height="2" fill="#fffbeb"/><rect x="10" y="6" width="1" height="4" fill="#78350f"/></svg>',
+        timing: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="2" width="10" height="2" fill="#111111"/><rect x="3" y="12" width="10" height="2" fill="#111111"/><rect x="4" y="4" width="8" height="2" fill="#f59e0b"/><rect x="6" y="6" width="4" height="2" fill="#111111"/><rect x="5" y="8" width="6" height="2" fill="#fef3c7"/><rect x="4" y="10" width="8" height="2" fill="#b45309"/></svg>',
+        strategy: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="2" width="10" height="2" fill="#111111"/><rect x="2" y="4" width="12" height="5" fill="#b91c1c"/><rect x="4" y="9" width="8" height="3" fill="#991b1b"/><rect x="6" y="12" width="4" height="2" fill="#111111"/><rect x="7" y="4" width="2" height="6" fill="#ffffff"/><rect x="5" y="6" width="6" height="2" fill="#ffffff"/></svg>',
       };
 
       var currentSlideIndex = 0;
@@ -2953,6 +4336,9 @@
           dotsEl.innerHTML = TACTICS.map(function (p, idx) {
             return '<button type="button" class="dot-btn font-mono-num' + (idx === currentSlideIndex ? ' active' : '') + '" onclick="goToSlide(' + idx + ')">' + esc(p.num) + '</button>';
           }).join('');
+        }
+        if (window.df18SyncAnatomy) {
+          window.df18SyncAnatomy(currentSlideIndex);
         }
       }
 
@@ -3105,10 +4491,12 @@
         var msgEl = document.getElementById('df18-pk-msg');
         if (input === 'cc00' || input === '4lome') {
           isPasskeyUnlocked = true;
+          p21ApplyUnlocked(true);
           updatePkStatusMsg();
           renderPremDirectory();
         } else {
           isPasskeyUnlocked = false;
+          p21ApplyUnlocked(false);
           if (msgEl) {
             msgEl.textContent = LANG === 'zh'
               ? '🔒 密碼無效，PREM 01–28 保持鎖上。'
@@ -3122,6 +4510,7 @@
         isPasskeyUnlocked = false;
         var inputEl = document.getElementById('df18-passkey-input');
         if (inputEl) inputEl.value = '';
+        p21ApplyUnlocked(false);
         updatePkStatusMsg();
         renderPremDirectory();
       }
@@ -3223,14 +4612,17 @@
             );
           }).join('');
 
+          var pixelSprite = CAT_PIXEL_ICONS[cat.id] || '';
           return (
             '<div class="prem-cat-group' + (isOpen ? ' is-open' : '') + '">' +
             '<button type="button" class="prem-cat-header" onclick="togglePremCat(\'' + cat.id + '\')" aria-expanded="' + isOpen + '">' +
+            '<div style="display:flex; align-items:center; gap:14px">' +
+            (pixelSprite ? '<span class="prem-cat-pixel">' + pixelSprite + '</span>' : '') +
             '<div>' +
             '<div class="meta-line font-mono-num"><span class="meta-strong">' + esc(cat.code) + '</span><span>·</span><span>' + items.length + (LANG === 'zh' ? ' 篇檔案（已解鎖 ' : ' items (Unlocked ') + unlockedCount + '/' + items.length + (LANG === 'zh' ? '）' : ')') + '</span></div>' +
             '<div style="font-size:17px; font-weight:700; margin-top:2px">' + esc(LANG === 'zh' ? cat.zhTitle : cat.enTitle) + '</div>' +
             '<div style="font-size:12.5px; color:var(--ink-muted); margin-top:2px">' + esc(LANG === 'zh' ? cat.zhSub : cat.enSub) + '</div>' +
-            '</div>' +
+            '</div></div>' +
             '<span class="font-mono-num" style="font-size:12px; font-weight:600">' + (isOpen ? (LANG === 'zh' ? '▴ 收起分類' : '▴ Collapse') : (LANG === 'zh' ? '▾ 展開分類' : '▾ Expand')) + '</span>' +
             '</button>' +
             '<div class="prem-cat-body"><div class="prem-grid">' + cardsHtml + '</div></div>' +
@@ -3293,6 +4685,8 @@
         document.getElementById('brand-text').textContent = c.brandText;
         document.getElementById('brand-link').setAttribute('href', c.hubHref);
         document.getElementById('nav-a1').textContent = c.navA1;
+        var navP21El = document.getElementById('nav-p21');
+        if (navP21El) navP21El.textContent = c.navP21;
         document.getElementById('nav-tongue').textContent = c.navTongue;
         document.getElementById('nav-b1').textContent = c.navB1;
         document.getElementById('nav-catalog').textContent = c.navCatalog;
@@ -3337,12 +4731,16 @@
         document.getElementById('b1-kicker').textContent = c.b1Kicker;
         setTaggedHeading('b1-title', c.b1Title);
         document.getElementById('b1-sub').textContent = c.b1Sub;
+        var akEl = document.getElementById('anatomy-kicker');
+        if (akEl) akEl.textContent = c.anatomyKicker;
+        setTaggedHeading('anatomy-heading', c.anatomyHeading);
         document.getElementById('merged-hub-kicker').textContent = c.mergedHubKicker;
         setTaggedHeading('merged-hub-title', c.mergedHubTitle);
         var hubOpen = document.getElementById('provisions-index-hub') && document.getElementById('provisions-index-hub').classList.contains('is-open');
         var hubCaret = document.getElementById('merged-hub-caret');
         if (hubCaret) hubCaret.textContent = hubOpen ? (LANG === 'zh' ? '▴ 收起整區' : '▴ Collapse Section') : (LANG === 'zh' ? '▾ 展開整區' : '▾ Expand Section');
         setTaggedHeading('map-title', c.mapTitle);
+        setTaggedHeading('map-studio-heading', c.mapStudioHeading);
         document.getElementById('map-dock-hint').textContent = c.mapDockHint;
         document.getElementById('shop-kicker').textContent = c.shopKicker;
         setTaggedHeading('shop-title', c.shopTitle);
@@ -3405,6 +4803,7 @@
         document.getElementById('footer-note').textContent = c.footerNote;
 
         if (window.df18RefreshMapLang) window.df18RefreshMapLang();
+        if (window.df18RefreshTongueLang) window.df18RefreshTongueLang();
         updatePkStatusMsg();
         renderDigest();
         renderCarousel();
@@ -3412,7 +4811,179 @@
         renderPremDirectory();
       }
 
+      /* ================================================================
+         21日抗炎基本原則 CONTROLLER (CH_01–CH_14, Tracker, Shop, ChartJS)
+      ================================================================ */
+      var p21ChartInst = null;
+
+      function p21ApplyUnlocked(unlocked) {
+        var shell = document.getElementById('p21-shell');
+        var statusEl = document.getElementById('p21-lock-status-label');
+        var errEl = document.getElementById('p21-passkey-error');
+        if (shell) {
+          shell.classList.toggle('p21-unlocked', !!unlocked);
+          shell.classList.toggle('p21-locked', !unlocked);
+        }
+        if (statusEl) {
+          statusEl.textContent = unlocked
+            ? 'UNLOCKED · CH_04–CH_14 已同步開啟'
+            : 'LOCKED · 輸入密碼解鎖 CH_04–CH_14';
+        }
+        if (errEl && unlocked) errEl.style.display = 'none';
+      }
+
+      function p21UnlockContent() {
+        var inp = document.getElementById('p21-passkey-input');
+        var errEl = document.getElementById('p21-passkey-error');
+        var val = (inp ? inp.value : '').trim().toLowerCase();
+        if (val === 'cc00' || val === '4lome') {
+          isPasskeyUnlocked = true;
+          p21ApplyUnlocked(true);
+          updatePkStatusMsg();
+          renderPremDirectory();
+        } else {
+          if (errEl) errEl.style.display = 'block';
+        }
+      }
+
+      function p21LockContent() {
+        isPasskeyUnlocked = false;
+        var inp = document.getElementById('p21-passkey-input');
+        if (inp) inp.value = '';
+        p21ApplyUnlocked(false);
+        updatePkStatusMsg();
+        renderPremDirectory();
+      }
+
+      function p21ToggleShell() {
+        var shell = document.getElementById('p21-shell');
+        var btn = document.getElementById('p21-collapse-btn');
+        if (!shell) return;
+        var collapsed = shell.classList.toggle('p21-collapsed');
+        if (btn) btn.textContent = collapsed ? '▾ 展開 21 日全章' : '▴ 收起 21 日全章';
+      }
+
+      function p21SetDark(on) {
+        var shell = document.getElementById('p21-shell');
+        var bL = document.getElementById('p21-theme-light');
+        var bD = document.getElementById('p21-theme-dark');
+        if (shell) shell.classList.toggle('p21-dark', !!on);
+        if (bL) bL.classList.toggle('active', !on);
+        if (bD) bD.classList.toggle('active', !!on);
+        renderP21Chart();
+      }
+
+      function p21SetTab(tab) {
+        document.querySelectorAll('.p21-tab-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-p21-tab') === tab);
+        });
+        document.querySelectorAll('.p21-shell [data-p21-group]').forEach(function (ch) {
+          var grp = ch.getAttribute('data-p21-group');
+          ch.classList.toggle('p21-hidden-tab', tab !== 'all' && grp !== tab);
+        });
+      }
+
+      function renderP21Chart() {
+        var canvas = document.getElementById('magaChart');
+        if (!canvas || typeof Chart === 'undefined') return;
+        var shell = document.getElementById('p21-shell');
+        var isDark = shell && shell.classList.contains('p21-dark');
+        var inkCol = isDark ? '#f3f2ee' : '#111115';
+        var gridCol = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(17,17,25,0.08)';
+        if (p21ChartInst) {
+          p21ChartInst.destroy();
+          p21ChartInst = null;
+        }
+        p21ChartInst = new Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: ['21日修復協議 vs 發炎陷阱'],
+            datasets: [
+              { label: '高勝率抗炎防線 (%)', data: [84], backgroundColor: '#15803d', borderRadius: 6 },
+              { label: '加工糖/種子油/慢性漏電 (%)', data: [16], backgroundColor: '#b91c1c', borderRadius: 6 },
+            ],
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { stacked: true, max: 100, ticks: { color: inkCol }, grid: { color: gridCol } },
+              y: { stacked: true, ticks: { color: inkCol }, grid: { display: false } },
+            },
+            plugins: {
+              legend: { labels: { color: inkCol, font: { family: 'IBM Plex Mono, monospace', size: 11 } } },
+            },
+          },
+        });
+      }
+
+      function initP21Interactive() {
+        // Shopping Checklist Persistence
+        document.querySelectorAll('#p21-shop-list input[type="checkbox"]').forEach(function (cb) {
+          var key = 'maga_v53_shop_' + cb.value;
+          try {
+            if (localStorage.getItem(key) === '1') {
+              cb.checked = true;
+              if (cb.parentElement) cb.parentElement.classList.add('done');
+            }
+          } catch (e) {}
+          cb.addEventListener('change', function () {
+            try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+            if (cb.parentElement) cb.parentElement.classList.toggle('done', cb.checked);
+          });
+        });
+
+        // 21-Day Tracker Grid
+        var gridEl = document.getElementById('p21-tracker-grid');
+        var barEl = document.getElementById('p21-prog-bar');
+        var txtEl = document.getElementById('p21-prog-txt');
+        var badgeEl = document.getElementById('p21-badge-count');
+        var daysDone = [];
+        try {
+          var raw = localStorage.getItem('maga_v53_tracker');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length === 21) daysDone = parsed;
+          }
+        } catch (e) {}
+        if (daysDone.length !== 21) {
+          daysDone = new Array(21).fill(false);
+        }
+
+        function syncTrackerUi() {
+          var cnt = daysDone.filter(Boolean).length;
+          var pct = Math.round((cnt / 21) * 100);
+          if (barEl) barEl.style.width = pct + '%';
+          if (txtEl) txtEl.textContent = cnt + '/21 COMPLETED';
+          if (badgeEl) badgeEl.textContent = cnt + '/21';
+        }
+
+        if (gridEl) {
+          gridEl.innerHTML = '';
+          for (var i = 0; i < 21; i++) {
+            (function (idx) {
+              var box = document.createElement('button');
+              box.type = 'button';
+              box.className = 'p21-day-box' + (daysDone[idx] ? ' done' : '');
+              box.innerHTML = '<span style="font-size:10px;opacity:0.75">DAY</span><strong style="font-size:13px">' + (idx + 1 < 10 ? '0' + (idx + 1) : idx + 1) + '</strong>';
+              box.addEventListener('click', function () {
+                daysDone[idx] = !daysDone[idx];
+                box.classList.toggle('done', daysDone[idx]);
+                try { localStorage.setItem('maga_v53_tracker', JSON.stringify(daysDone)); } catch (e) {}
+                syncTrackerUi();
+              });
+              gridEl.appendChild(box);
+            })(i);
+          }
+          syncTrackerUi();
+        }
+
+        renderP21Chart();
+      }
+
       renderAll();
+      initP21Interactive();
 
       var navCatEl = document.getElementById('nav-catalog');
       if (navCatEl) {
@@ -3486,6 +5057,813 @@
         window.df18RefreshMapLang = function () { selectPin(activePinId); };
         selectPin(activePinId);
       })();
+    </script>
+
+    <!-- Inlined Module 3: Anatomy Sync & Tongue Secret Clinical Zone Controller (Works With or Without WebGL) -->
+    <script>
+      (function initDiagnosticControllers() {
+        var ANATOMY_LAYERS = [
+          {
+            hud: 'LAYER 01 · D3+K2 & CELL MEMBRANE',
+            repSlide: 0,
+            zhDetail: '以高劑量 D3+K2 頂替合成皮質醇抗炎並導鈣入骨，配合陽光曝曬與乾淨脂肪重建細胞膜防線（戰術 01 / 08 / 12）。',
+            enDetail: 'High-dose D3+K2 replaces synthetic steroids while directing calcium into bone, stabilizing cell membranes (Tactics 01 / 08 / 12).',
+          },
+          {
+            hud: 'LAYER 02 · GUT MUCOSA & FASTING RESET',
+            repSlide: 3,
+            zhDetail: '零容忍切斷麩質與工業種子油，結合 16/8 斷食、Zinc L-carnosine 與活性泡菜修復腸道緊密連接（戰術 02–05）。',
+            enDetail: 'Zero-tolerance cut on gluten and seed oils paired with 16/8 fasting, Zinc L-carnosine, and live sauerkraut mucosal repair (Tactics 02–05).',
+          },
+          {
+            hud: 'LAYER 03 · SCAR BLOCKADE & BILIARY FLUSH',
+            repSlide: 5,
+            zhDetail: '以鮮薑黃素與蕁麻根平息舊傷瘢痕機械發炎，配合蒲公英葉促進膽汁流動清走膽管泥（戰術 06 / 07）。',
+            enDetail: 'Fresh curcumin and stinging nettle calm old scar-tissue inflammation while dandelion leaf flushes stagnant biliary sludge (Tactics 06 / 07).',
+          },
+          {
+            hud: 'LAYER 04 · OMEGA REBALANCE & IRON SHIELD',
+            repSlide: 8,
+            zhDetail: '沙甸魚與 EVOO 重塑 Omega-3/6 比例、無塑啟動自噬並禁用塗層鑊避免遊離鐵質觸發肝纖維化（戰術 09–11）。',
+            enDetail: 'Wild sardines + EVOO rebalance Omega-3/6, plastic-free autophagy purges toxins, and iron-overload liver strain is blocked (Tactics 09–11).',
+          },
+        ];
+
+        var TACTIC_TO_LAYER = [0, 1, 1, 1, 1, 2, 2, 0, 3, 3, 3, 0];
+        window.__df18AnatomyState = { activeLayer: 0, teardown: 0.18, slideIndex: 0 };
+
+        function getLang() {
+          return document.documentElement.lang === 'en' ? 'en' : 'zh';
+        }
+
+        function updateAnatomyUi(layerIdx, slideIdx) {
+          var lang = getLang();
+          var info = ANATOMY_LAYERS[layerIdx] || ANATOMY_LAYERS[0];
+          var hudLayer = document.getElementById('anatomy-hud-layer');
+          var hudSync = document.getElementById('anatomy-hud-sync');
+          var detailEl = document.getElementById('anatomy-active-detail');
+          if (hudLayer) hudLayer.textContent = info.hud;
+          if (hudSync) {
+            var n = (typeof slideIdx === 'number' ? slideIdx : window.__df18AnatomyState.slideIndex) + 1;
+            hudSync.textContent = 'SYNC: TACTIC ' + (n < 10 ? '0' + n : n);
+          }
+          if (detailEl) detailEl.textContent = lang === 'zh' ? info.zhDetail : info.enDetail;
+          document.querySelectorAll('#anatomy-layer-btns .anatomy-layer-btn').forEach(function (btn) {
+            btn.classList.toggle('active', Number(btn.getAttribute('data-anatomy-layer')) === layerIdx);
+          });
+        }
+
+        window.df18SyncAnatomy = function (slideIdx) {
+          var layerIdx = TACTIC_TO_LAYER[slideIdx] !== undefined ? TACTIC_TO_LAYER[slideIdx] : 0;
+          window.__df18AnatomyState.slideIndex = slideIdx;
+          window.__df18AnatomyState.activeLayer = layerIdx;
+          updateAnatomyUi(layerIdx, slideIdx);
+        };
+
+        window.df18SelectAnatomyLayer = function (layerIdx, jumpCarousel) {
+          var info = ANATOMY_LAYERS[layerIdx] || ANATOMY_LAYERS[0];
+          window.__df18AnatomyState.activeLayer = layerIdx;
+          if (jumpCarousel && typeof goToSlide === 'function') {
+            goToSlide(info.repSlide);
+          } else {
+            updateAnatomyUi(layerIdx, window.__df18AnatomyState.slideIndex);
+          }
+        };
+
+        var sliderEl = document.getElementById('anatomy-teardown-slider');
+        var pctEl = document.getElementById('anatomy-teardown-pct');
+        if (sliderEl) {
+          sliderEl.addEventListener('input', function () {
+            var val = Math.max(0, Math.min(100, Number(sliderEl.value) || 0));
+            window.__df18AnatomyState.teardown = val / 100;
+            if (pctEl) pctEl.textContent = val + '%';
+          });
+        }
+
+        // Tongue Secret Clinical Zone State
+        var TONGUE_ZONES = {
+          tip: {
+            zhCode: 'ZONE 01 · 舌尖 (心 / 肺)',
+            enCode: 'ZONE 01 · TONGUE TIP (HEART / LUNG)',
+            zhTitle: '舌尖紅赤 / 刺點：心肺上焦火旺訊號',
+            enTitle: 'Red Tip / Raised Papillae: Upper-Burner Stress Signal',
+            zhDesc: '常伴失眠淺睡、21:00 後藍光過度刺激或咖啡因攝取過急。建議檢查皮質醇晝夜節律、停用種子油外食並於餐後補鎂。',
+            enDesc: 'Linked with shallow sleep, late blue-light exposure, or caffeine cortisol spikes. Reset circadian warmth after 21:00 and split magnesium dosing.',
+            zhSwap: '對照動作：4-7-8 呼吸 + 無氟護齒 + 暖薑水減燥',
+            enSwap: 'Action Swap: 4-7-8 breathing + fluoride-free oral care + warm ginger water',
+          },
+          center: {
+            zhCode: 'ZONE 02 · 舌中 (脾 / 胃)',
+            enCode: 'ZONE 02 · TONGUE CENTER (SPLEEN / STOMACH)',
+            zhTitle: '白厚膩苔 / 裂紋：脾胃寒濕積滯警報',
+            enTitle: 'Thick Coating / Fissures: Spleen-Stomach Damp Stagnation',
+            zhDesc: '多由凍飲、UPF 乳化劑、精製麵粉與工業種子油引發腸道緊密連接滲漏（腸漏）。需先戒糖斷油，再補活性發酵食物。',
+            enDesc: 'Triggered by iced drinks, UPF emulsifiers, wheat gluten, and seed oils straining gut tight junctions. Eliminate trigger oils before loading supplements.',
+            zhSwap: '對照動作：16/8 斷食 + 生薑黃黑椒 EVOO + 活性克菲爾',
+            enSwap: 'Action Swap: 16/8 fasting + raw turmeric/pepper EVOO + live unsweetened kefir',
+          },
+          sides: {
+            zhCode: 'ZONE 03 · 舌邊 (肝 / 膽)',
+            enCode: 'ZONE 03 · TONGUE SIDES (LIVER / GALLBLADDER)',
+            zhTitle: '雙側齒痕 / 紫暗：肝膽解毒超載與氣滯',
+            enTitle: 'Scalloped Edges / Dusky Borders: Hepatobiliary Overload',
+            zhDesc: '反映膽汁淤滯、塑膠微粒及過多鐵質氧化壓力（Ferritin 偏高）。減少化學外食，促進膽道清淤與雙階段肝臟解毒。',
+            enDesc: 'Signals biliary sludge buildup, plasticizer burden, and iron-driven oxidative stress. Cut coated pans and accelerate bile-flow clearance.',
+            zhSwap: '對照動作：蒲公英葉茶 + 十字花科 + 無塑玻璃煮食',
+            enSwap: 'Action Swap: Dandelion leaf tea + steamed crucifers + glass/stainless cookware',
+          },
+          root: {
+            zhCode: 'ZONE 04 · 舌根 (腎 / 下焦腸道)',
+            enCode: 'ZONE 04 · TONGUE ROOT (KIDNEY / LOWER GUT)',
+            zhTitle: '舌根厚黃苔 / 凹陷：腎虛夜尿與下焦毒素滯留',
+            enTitle: 'Thick Root Coat: Kidney Filtration & Lower-Gut Burden',
+            zhDesc: '對應夜尿超過 2 次、泡沫尿或早晨腳後跟酸痛。需配合夜間 20:00 斷水減壓、高劑量 D3+K2 與天然海鹽礦物質重建。',
+            enDesc: 'Matches nocturia (>2x/night), foamy urine, or morning heel soreness. Stop fluids after 20:00, soak feet warmly, and pair D3+K2 with trace minerals.',
+            zhSwap: '對照動作：20:00 斷水 + 溫水浸腳 20 分鐘 + 砂鍋關火入海鹽',
+            enSwap: 'Action Swap: 20:00 fluid cutoff + 20-min warm foot soak + salt-after-flame clay pot',
+          },
+        };
+
+        var activeTongueZone = 'tip';
+        window.__df18TongueZone = 'tip';
+
+        function applyTongueZone(zone) {
+          var z = TONGUE_ZONES[zone] || TONGUE_ZONES.tip;
+          var lang = getLang();
+          activeTongueZone = zone;
+          window.__df18TongueZone = zone;
+          var codeEl = document.getElementById('tongue-zone-code');
+          var titleEl = document.getElementById('tongue-zone-title');
+          var descEl = document.getElementById('tongue-zone-desc');
+          var swapEl = document.getElementById('tongue-zone-swap');
+          if (codeEl) codeEl.textContent = lang === 'zh' ? z.zhCode : z.enCode;
+          if (titleEl) titleEl.textContent = lang === 'zh' ? z.zhTitle : z.enTitle;
+          if (descEl) descEl.textContent = lang === 'zh' ? z.zhDesc : z.enDesc;
+          if (swapEl) swapEl.textContent = lang === 'zh' ? z.zhSwap : z.enSwap;
+
+          var btnLabelsZh = { tip: '舌尖 · 心肺', center: '舌中 · 脾胃', sides: '舌邊 · 肝膽', root: '舌根 · 腎與腸道' };
+          var btnLabelsEn = { tip: 'Tip · Heart/Lung', center: 'Center · Gut/Spleen', sides: 'Sides · Liver/Bile', root: 'Root · Kidney' };
+          document.querySelectorAll('#tongue-zone-btns [data-tzone]').forEach(function (b) {
+            var k = b.getAttribute('data-tzone');
+            b.classList.toggle('active', k === zone);
+            b.textContent = lang === 'zh' ? btnLabelsZh[k] : btnLabelsEn[k];
+          });
+        }
+
+        window.df18SelectTongueZone = function (zone) {
+          applyTongueZone(zone);
+        };
+        window.df18RefreshTongueLang = function () {
+          applyTongueZone(activeTongueZone);
+          updateAnatomyUi(window.__df18AnatomyState.activeLayer, window.__df18AnatomyState.slideIndex);
+        };
+
+        applyTongueZone('tip');
+        updateAnatomyUi(0, 0);
+      })();
+    </script>
+
+    <!-- Inlined Module 4: Unified High-Poly Three.js Engine (Anatomy Isometric Cutaway + GTAO Studio Stages) -->
+    <script type="module">
+      import * as THREE from 'three';
+      import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+      import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+      import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+      import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+      import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+      import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+      import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+      function detectSoftwareGl(renderer) {
+        try {
+          const gl = renderer.getContext();
+          const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+          if (!dbg) return false;
+          const r = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '');
+          return /SwiftShader|llvmpipe|Software Rasterizer/i.test(r);
+        } catch {
+          return false;
+        }
+      }
+
+      function createStudioRenderer(canvas, useAlpha = true) {
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: useAlpha, powerPreference: 'high-performance' });
+        const soft = detectSoftwareGl(renderer);
+        renderer.setPixelRatio(soft ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.05;
+        renderer.shadowMap.enabled = !soft;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        return { renderer, isSoftwareGl: soft };
+      }
+
+      function setupProceduralBump(size = 256, scale = 0.08) {
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext('2d');
+        const img = ctx.createImageData(size, size);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const v = 128 + (Math.random() - 0.5) * 255 * scale;
+          img.data[i] = v;
+          img.data[i + 1] = v;
+          img.data[i + 2] = v;
+          img.data[i + 3] = 255;
+        }
+        ctx.putImageData(img, 0, 0);
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        return tex;
+      }
+
+      function createBeveledStratumShape(w, d, r) {
+        const hw = w / 2;
+        const hd = d / 2;
+        const s = new THREE.Shape();
+        s.moveTo(-hw + r, -hd);
+        s.lineTo(hw - r, -hd);
+        s.quadraticCurveTo(hw, -hd, hw, -hd + r);
+        s.lineTo(hw, hd - r);
+        s.quadraticCurveTo(hw, hd, hw - r, hd);
+        s.lineTo(-hw + r, hd);
+        s.quadraticCurveTo(-hw, hd, -hw, hd - r);
+        s.lineTo(-hw, -hd + r);
+        s.quadraticCurveTo(-hw, -hd, -hw + r, -hd);
+        return s;
+      }
+
+      /* ----------------------------------------------------------------
+         SCENE 1: HIGH-POLY ISOMETRIC ANATOMY CUTAWAY RIG (#b1-anatomy-canvas)
+      ---------------------------------------------------------------- */
+      function initAnatomyRig() {
+        const canvas = document.getElementById('b1-anatomy-canvas');
+        const wrap = document.getElementById('b1-anatomy-canvas-wrap');
+        const svgFallback = document.getElementById('anatomy-svg-fallback');
+        if (!canvas || !wrap) return;
+
+        let renderer;
+        let isSoftwareGl = false;
+        try {
+          ({ renderer, isSoftwareGl } = createStudioRenderer(canvas, true));
+        } catch {
+          return;
+        }
+        if (svgFallback) svgFallback.style.display = 'none';
+
+        const scene = new THREE.Scene();
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environmentIntensity = 0.68;
+        pmrem.dispose();
+
+        const camera = new THREE.PerspectiveCamera(34, 1.4, 0.1, 60);
+        camera.position.set(4.5, 3.6, 5.1);
+
+        const controls = new OrbitControls(camera, canvas);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.06;
+        controls.enableZoom = false;
+        controls.target.set(0, 0.15, 0);
+        controls.minPolarAngle = Math.PI * 0.16;
+        controls.maxPolarAngle = Math.PI * 0.48;
+
+        const hemi = new THREE.HemisphereLight(0xfffdf8, 0xdedad0, 0.9);
+        scene.add(hemi);
+        const keyLight = new THREE.DirectionalLight(0xfff6ea, 1.65);
+        keyLight.position.set(4.2, 7.5, 4.8);
+        keyLight.castShadow = !isSoftwareGl;
+        scene.add(keyLight);
+        const rimLight = new THREE.DirectionalLight(0xc7d2fe, 0.65);
+        rimLight.position.set(-5, 3, -4);
+        scene.add(rimLight);
+
+        const bioBump = setupProceduralBump(256, 0.16);
+        const rigGroup = new THREE.Group();
+        scene.add(rigGroup);
+
+        // Layer colors & anatomical strata geometry (High-Poly beveled ExtrudeGeometry + Lathe/Tube channels)
+        const layerSpecs = [
+          { yBase: 0.72, w: 2.3, d: 1.75, color: 0xfbf8f1, accent: 0xd97706, name: 'Membrane' },
+          { yBase: 0.24, w: 2.42, d: 1.84, color: 0xede7f8, accent: 0x7c3aed, name: 'Mucosa' },
+          { yBase: -0.24, w: 2.52, d: 1.92, color: 0xf7efe4, accent: 0xb45309, name: 'Biliary' },
+          { yBase: -0.72, w: 2.62, d: 2.0, color: 0xe6ece8, accent: 0x15803d, name: 'Hepatic' },
+        ];
+
+        const layerGroups = [];
+        const accentMatPool = [];
+
+        layerSpecs.forEach((spec, idx) => {
+          const g = new THREE.Group();
+          g.position.y = spec.yBase;
+
+          const shape = createBeveledStratumShape(spec.w, spec.d, 0.24);
+          const geo = new THREE.ExtrudeGeometry(shape, {
+            depth: 0.14,
+            bevelEnabled: true,
+            bevelThickness: 0.045,
+            bevelSize: 0.045,
+            bevelSegments: 6,
+            curveSegments: 32,
+          });
+          geo.rotateX(Math.PI / 2);
+
+          const slabMat = new THREE.MeshStandardMaterial({
+            color: spec.color,
+            roughness: 0.34,
+            metalness: 0.06,
+            bumpMap: bioBump,
+            bumpScale: 0.012,
+          });
+          const slab = new THREE.Mesh(geo, slabMat);
+          slab.castShadow = !isSoftwareGl;
+          slab.receiveShadow = true;
+          g.add(slab);
+
+          // Chamfered accent collar frame
+          const accentMat = new THREE.MeshStandardMaterial({
+            color: spec.accent,
+            roughness: 0.25,
+            metalness: 0.25,
+            emissive: spec.accent,
+            emissiveIntensity: idx === 0 ? 0.35 : 0.04,
+          });
+          accentMatPool.push(accentMat);
+
+          // Anatomical features unique to each layer
+          if (idx === 0) {
+            // Layer 0: D3 Solar Dome + Calcium-K2 Lattice Rings
+            const domeGeo = new THREE.LatheGeometry([
+              new THREE.Vector2(0.01, 0.16),
+              new THREE.Vector2(0.32, 0.13),
+              new THREE.Vector2(0.55, 0.04),
+              new THREE.Vector2(0.62, 0.0),
+            ], 64);
+            const dome = new THREE.Mesh(domeGeo, new THREE.MeshPhysicalMaterial({
+              color: 0xfef3c7, roughness: 0.15, transmission: 0.45, thickness: 0.4, ior: 1.45,
+            }));
+            dome.position.set(0, 0.06, 0);
+            g.add(dome);
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.032, 24, 64), accentMat);
+            ring.rotation.x = Math.PI / 2;
+            ring.position.y = 0.07;
+            g.add(ring);
+          } else if (idx === 1) {
+            // Layer 1: Tight-Junction Mucosa Tube & Villus Pillars
+            const curve = new THREE.CatmullRomCurve3([
+              new THREE.Vector3(-0.78, 0.07, -0.35),
+              new THREE.Vector3(-0.22, 0.09, 0.32),
+              new THREE.Vector3(0.35, 0.08, -0.25),
+              new THREE.Vector3(0.82, 0.07, 0.3),
+            ]);
+            const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, 0.065, 24, false), accentMat);
+            g.add(tube);
+            for (let k = -2; k <= 2; k++) {
+              const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 0.14, 32), slabMat);
+              cap.position.set(k * 0.32, 0.09, (k % 2 === 0 ? 0.34 : -0.34));
+              g.add(cap);
+            }
+          } else if (idx === 2) {
+            // Layer 2: Curcumin Scar Node + Biliary Vessel Y-Branch
+            const node = new THREE.Mesh(new THREE.RoundedBoxGeometry(0.54, 0.16, 0.54, 5, 0.06), accentMat);
+            node.position.set(-0.32, 0.06, 0.05);
+            g.add(node);
+            const duct = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 1.35, 48), accentMat);
+            duct.rotation.z = Math.PI / 2;
+            duct.position.set(0.28, 0.07, -0.18);
+            g.add(duct);
+          } else {
+            // Layer 3: Omega-3 Lipid Drops + Hepatic Shield Disk
+            const disk = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.62, 0.1, 48), accentMat);
+            disk.position.set(0, 0.07, 0);
+            g.add(disk);
+            [-0.78, 0.78].forEach((px) => {
+              const capsule = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.22, 16, 32), new THREE.MeshPhysicalMaterial({
+                color: 0xf59e0b, roughness: 0.12, metalness: 0.0, clearcoat: 1.0,
+              }));
+              capsule.rotation.z = Math.PI / 3;
+              capsule.position.set(px, 0.08, 0.35);
+              g.add(capsule);
+            });
+          }
+
+          rigGroup.add(g);
+          layerGroups.push(g);
+        });
+
+        // Guide Rails along 4 corners for clean exploded-stack visual
+        const railMat = new THREE.MeshStandardMaterial({ color: 0x333330, metalness: 0.7, roughness: 0.3 });
+        [[-1.02, -0.74], [1.02, -0.74], [-1.02, 0.74], [1.02, 0.74]].forEach(([rx, rz]) => {
+          const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 2.35, 24), railMat);
+          rod.position.set(rx, -0.05, rz);
+          rigGroup.add(rod);
+        });
+
+        function handleResize() {
+          const rect = wrap.getBoundingClientRect();
+          const w = Math.max(260, Math.round(rect.width));
+          const h = Math.max(240, Math.round(rect.height));
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        }
+        const ro = new ResizeObserver(handleResize);
+        ro.observe(wrap);
+        handleResize();
+
+        let curTeardown = 0.18;
+        let curFocusY = 0.15;
+        const clock = new THREE.Clock();
+
+        function animate() {
+          requestAnimationFrame(animate);
+          const dt = Math.min(clock.getDelta(), 0.05);
+          const st = window.__df18AnatomyState || { activeLayer: 0, teardown: 0.18 };
+          curTeardown = THREE.MathUtils.damp(curTeardown, st.teardown, 6, dt);
+
+          const spread = 0.24 + curTeardown * 0.62;
+          const active = st.activeLayer;
+
+          layerGroups.forEach((g, idx) => {
+            const centerOffset = 1.5 - idx;
+            const targetY = centerOffset * spread + (idx === active ? 0.06 : 0);
+            g.position.y = THREE.MathUtils.damp(g.position.y, targetY, 7, dt);
+            const targetScale = idx === active ? 1.035 : 0.985;
+            g.scale.x = THREE.MathUtils.damp(g.scale.x, targetScale, 7, dt);
+            g.scale.z = THREE.MathUtils.damp(g.scale.z, targetScale, 7, dt);
+            accentMatPool[idx].emissiveIntensity = THREE.MathUtils.damp(
+              accentMatPool[idx].emissiveIntensity,
+              idx === active ? 0.45 : 0.05,
+              7,
+              dt,
+            );
+          });
+
+          curFocusY = THREE.MathUtils.damp(curFocusY, (1.5 - active) * spread * 0.55, 5, dt);
+          controls.target.y = curFocusY;
+          rigGroup.rotation.y += dt * 0.14;
+          controls.update();
+          renderer.render(scene, camera);
+        }
+        animate();
+      }
+
+      /* ----------------------------------------------------------------
+         SCENE 2: FREE RESOURCE 05 TONGUE SECRET GTAO STAGE (#gtao-tongue-canvas)
+      ---------------------------------------------------------------- */
+      function initGtaoTongue() {
+        const canvas = document.getElementById('gtao-tongue-canvas');
+        const stage = document.getElementById('gtao-tongue-stage');
+        if (!canvas || !stage) return;
+
+        let renderer;
+        let isSoftwareGl = false;
+        try {
+          ({ renderer, isSoftwareGl } = createStudioRenderer(canvas, false));
+        } catch {
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xf4f3ed);
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environmentIntensity = 0.72;
+        pmrem.dispose();
+
+        const camera = new THREE.PerspectiveCamera(32, 1.3, 0.1, 40);
+        camera.position.set(0, 3.3, 3.2);
+
+        const controls = new OrbitControls(camera, canvas);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.06;
+        controls.enableZoom = false;
+        controls.target.set(0, 0.15, 0);
+        controls.minPolarAngle = Math.PI * 0.15;
+        controls.maxPolarAngle = Math.PI * 0.46;
+
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xe2dfd5, 0.95));
+        const dirLight = new THREE.DirectionalLight(0xfffaf2, 1.6);
+        dirLight.position.set(3, 6, 4);
+        dirLight.castShadow = !isSoftwareGl;
+        scene.add(dirLight);
+
+        // Lathe clinical porcelain inspection dish (64 radial segments)
+        const dishPts = [
+          new THREE.Vector2(0.0, 0.0),
+          new THREE.Vector2(1.38, 0.0),
+          new THREE.Vector2(1.52, 0.08),
+          new THREE.Vector2(1.58, 0.18),
+          new THREE.Vector2(1.48, 0.18),
+          new THREE.Vector2(1.34, 0.06),
+          new THREE.Vector2(0.0, 0.06),
+        ];
+        const dish = new THREE.Mesh(
+          new THREE.LatheGeometry(dishPts, 64),
+          new THREE.MeshStandardMaterial({ color: 0xfbfaf7, roughness: 0.28, metalness: 0.04 }),
+        );
+        dish.receiveShadow = true;
+        scene.add(dish);
+
+        // Brushed optical bezel ring
+        const bezel = new THREE.Mesh(
+          new THREE.TorusGeometry(1.54, 0.032, 24, 64),
+          new THREE.MeshStandardMaterial({ color: 0x3a3a36, roughness: 0.25, metalness: 0.85 }),
+        );
+        bezel.rotation.x = Math.PI / 2;
+        bezel.position.y = 0.18;
+        scene.add(bezel);
+
+        // Sculpted High-Poly Anatomical Tongue Surface
+        const tongueShape = new THREE.Shape();
+        tongueShape.moveTo(0, -1.08);
+        tongueShape.bezierCurveTo(0.75, -1.02, 0.96, -0.3, 0.82, 0.35);
+        tongueShape.bezierCurveTo(0.68, 0.92, 0.28, 1.24, 0, 1.24);
+        tongueShape.bezierCurveTo(-0.28, 1.24, -0.68, 0.92, -0.82, 0.35);
+        tongueShape.bezierCurveTo(-0.96, -0.3, -0.75, -1.02, 0, -1.08);
+
+        const tongueGeo = new THREE.ExtrudeGeometry(tongueShape, {
+          depth: 0.22,
+          bevelEnabled: true,
+          bevelThickness: 0.12,
+          bevelSize: 0.1,
+          bevelSegments: 8,
+          curveSegments: 48,
+        });
+        tongueGeo.rotateX(Math.PI / 2);
+
+        const bioBump = setupProceduralBump(256, 0.28);
+        const tongueMesh = new THREE.Mesh(
+          tongueGeo,
+          new THREE.MeshPhysicalMaterial({
+            color: 0xd98a8c,
+            roughness: 0.42,
+            metalness: 0.0,
+            clearcoat: 0.55,
+            clearcoatRoughness: 0.28,
+            bumpMap: bioBump,
+            bumpScale: 0.018,
+          }),
+        );
+        tongueMesh.position.y = 0.28;
+        tongueMesh.castShadow = !isSoftwareGl;
+        tongueMesh.receiveShadow = true;
+        scene.add(tongueMesh);
+
+        // Subtle central sulcus groove
+        const sulcus = new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.025, 1.35, 12, 24),
+          new THREE.MeshStandardMaterial({ color: 0xba6b6e, roughness: 0.6 }),
+        );
+        sulcus.rotation.x = Math.PI / 2;
+        sulcus.position.set(0, 0.37, 0.02);
+        scene.add(sulcus);
+
+        // 4 Interactive Diagnostic Zone Pucks (tip, center, sides, root)
+        const zoneConfigs = {
+          tip: { pos: new THREE.Vector3(0, 0.42, 0.95), color: 0xb91c1c },
+          center: { pos: new THREE.Vector3(0, 0.42, 0.08), color: 0xb45309 },
+          sides: { pos: new THREE.Vector3(0.68, 0.39, 0.06), color: 0x7c3aed },
+          root: { pos: new THREE.Vector3(0, 0.41, -0.78), color: 0x0f766e },
+        };
+
+        const zoneMeshes = {};
+        const clickable = [];
+        Object.entries(zoneConfigs).forEach(([key, cfg]) => {
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(0.18, 0.032, 20, 48),
+            new THREE.MeshStandardMaterial({
+              color: cfg.color,
+              emissive: cfg.color,
+              emissiveIntensity: 0.25,
+              roughness: 0.25,
+              metalness: 0.3,
+            }),
+          );
+          ring.rotation.x = Math.PI / 2;
+          ring.position.copy(cfg.pos);
+          ring.userData.zone = key;
+          scene.add(ring);
+          zoneMeshes[key] = ring;
+          clickable.push(ring);
+        });
+
+        // Symmetrical left-side puck for Liver/Gallbladder
+        const sideLeft = new THREE.Mesh(
+          new THREE.TorusGeometry(0.16, 0.026, 20, 48),
+          zoneMeshes.sides.material,
+        );
+        sideLeft.rotation.x = Math.PI / 2;
+        sideLeft.position.set(-0.68, 0.39, 0.06);
+        sideLeft.userData.zone = 'sides';
+        scene.add(sideLeft);
+        clickable.push(sideLeft);
+
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+        canvas.addEventListener('pointerdown', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObjects(clickable, false);
+          if (hits.length && hits[0].object.userData.zone && window.df18SelectTongueZone) {
+            window.df18SelectTongueZone(hits[0].object.userData.zone);
+          }
+        });
+
+        let composer = null;
+        let gtaoPass = null;
+        if (!isSoftwareGl) {
+          composer = new EffectComposer(renderer);
+          composer.addPass(new RenderPass(scene, camera));
+          gtaoPass = new GTAOPass(scene, camera, stage.clientWidth || 400, stage.clientHeight || 300);
+          gtaoPass.output = GTAOPass.OUTPUT.Default;
+          gtaoPass.blendIntensity = 0.72;
+          gtaoPass.updateGtaoMaterial({ radius: 0.45, samples: 12, distanceExponent: 1.5, thickness: 1.2 });
+          composer.addPass(gtaoPass);
+          composer.addPass(new OutputPass());
+        }
+
+        function handleResize() {
+          const rect = stage.getBoundingClientRect();
+          const w = Math.max(240, Math.round(rect.width));
+          const h = Math.max(220, Math.round(rect.height));
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+          if (composer) composer.setSize(w, h);
+          if (gtaoPass) gtaoPass.setSize(w, h);
+        }
+        const ro = new ResizeObserver(handleResize);
+        ro.observe(stage);
+        handleResize();
+
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const dt = Math.min(clock.getDelta(), 0.05);
+          const activeZone = window.__df18TongueZone || 'tip';
+          Object.entries(zoneMeshes).forEach(([key, mesh]) => {
+            const on = key === activeZone;
+            const s = on ? 1.22 : 0.92;
+            mesh.scale.x = THREE.MathUtils.damp(mesh.scale.x, s, 8, dt);
+            mesh.scale.y = THREE.MathUtils.damp(mesh.scale.y, s, 8, dt);
+            mesh.material.emissiveIntensity = THREE.MathUtils.damp(mesh.material.emissiveIntensity, on ? 0.72 : 0.12, 8, dt);
+          });
+          controls.update();
+          if (composer) composer.render();
+          else renderer.render(scene, camera);
+        }
+        animate();
+      }
+
+      /* ----------------------------------------------------------------
+         SCENE 3: HELP THE NEXT ONE DUAL-TOKEN RELAY PEDESTAL (#gtao-b1g1-canvas)
+      ---------------------------------------------------------------- */
+      function initGtaoB1G1() {
+        const canvas = document.getElementById('gtao-b1g1-canvas');
+        const stage = document.getElementById('gtao-b1g1-stage');
+        if (!canvas || !stage) return;
+
+        let renderer;
+        let isSoftwareGl = false;
+        try {
+          ({ renderer, isSoftwareGl } = createStudioRenderer(canvas, false));
+        } catch {
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xf4f3ed);
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environmentIntensity = 0.78;
+        pmrem.dispose();
+
+        const camera = new THREE.PerspectiveCamera(30, 2.2, 0.1, 40);
+        camera.position.set(0, 2.35, 4.4);
+
+        const controls = new OrbitControls(camera, canvas);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.06;
+        controls.enableZoom = false;
+        controls.target.set(0, 0.25, 0);
+
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xdad6cb, 0.88));
+        const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.7);
+        keyLight.position.set(4, 6, 4.5);
+        keyLight.castShadow = !isSoftwareGl;
+        scene.add(keyLight);
+
+        const pedestalGroup = new THREE.Group();
+        scene.add(pedestalGroup);
+
+        // Matte stone base plinth (RoundedBoxGeometry with smooth chamfer)
+        const plinth = new THREE.Mesh(
+          new RoundedBoxGeometry(3.8, 0.34, 1.85, 6, 0.07),
+          new THREE.MeshStandardMaterial({ color: 0xe6e3da, roughness: 0.55, metalness: 0.05 }),
+        );
+        plinth.position.y = -0.17;
+        plinth.receiveShadow = true;
+        pedestalGroup.add(plinth);
+
+        // Machined relay channel bar connecting You Buy -> Next One
+        const rail = new THREE.Mesh(
+          new RoundedBoxGeometry(2.3, 0.07, 0.24, 4, 0.02),
+          new THREE.MeshStandardMaterial({ color: 0xc2beb3, roughness: 0.24, metalness: 0.8 }),
+        );
+        rail.position.set(0, 0.02, 0);
+        pedestalGroup.add(rail);
+
+        // Token 1: Foreground Obsidian Pass Token ("YOU BUY")
+        const tokenLeft = new THREE.Group();
+        tokenLeft.position.set(-1.02, 0.22, 0);
+        const obsDisc = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.56, 0.6, 0.22, 64),
+          new THREE.MeshPhysicalMaterial({ color: 0x141416, roughness: 0.22, metalness: 0.25, clearcoat: 0.9 }),
+        );
+        const brassCollarL = new THREE.Mesh(
+          new THREE.TorusGeometry(0.58, 0.025, 20, 64),
+          new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.2, metalness: 0.88 }),
+        );
+        brassCollarL.rotation.x = Math.PI / 2;
+        brassCollarL.position.y = 0.09;
+        tokenLeft.add(obsDisc, brassCollarL);
+        pedestalGroup.add(tokenLeft);
+
+        // Token 2: Elevated Frosted Sapphire/Porcelain Token ("NEXT ONE GETS")
+        const tokenRight = new THREE.Group();
+        tokenRight.position.set(1.02, 0.34, 0);
+        const frostDisc = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.56, 0.6, 0.24, 64),
+          new THREE.MeshPhysicalMaterial({
+            color: 0xffffff, roughness: 0.14, metalness: 0.05, transmission: 0.42, thickness: 0.5, ior: 1.48,
+          }),
+        );
+        const crownRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.32, 0.032, 24, 64),
+          new THREE.MeshStandardMaterial({ color: 0x7c3aed, roughness: 0.22, metalness: 0.5, emissive: 0x7c3aed, emissiveIntensity: 0.22 }),
+        );
+        crownRing.rotation.x = Math.PI / 2;
+        crownRing.position.y = 0.18;
+        tokenRight.add(frostDisc, crownRing);
+        pedestalGroup.add(tokenRight);
+
+        // Curved Relay Arc bridging the two tokens
+        const arcCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.7, 0.26, 0),
+          new THREE.Vector3(0, 0.72, 0),
+          new THREE.Vector3(0.7, 0.36, 0),
+        ]);
+        const arcMesh = new THREE.Mesh(
+          new THREE.TubeGeometry(arcCurve, 48, 0.026, 20, false),
+          new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.22, metalness: 0.85 }),
+        );
+        pedestalGroup.add(arcMesh);
+
+        let composer = null;
+        let gtaoPass = null;
+        if (!isSoftwareGl) {
+          composer = new EffectComposer(renderer);
+          composer.addPass(new RenderPass(scene, camera));
+          gtaoPass = new GTAOPass(scene, camera, stage.clientWidth || 640, stage.clientHeight || 230);
+          gtaoPass.output = GTAOPass.OUTPUT.Default;
+          gtaoPass.blendIntensity = 0.72;
+          gtaoPass.updateGtaoMaterial({ radius: 0.42, samples: 12, distanceExponent: 1.4, thickness: 1.0 });
+          composer.addPass(gtaoPass);
+          composer.addPass(new OutputPass());
+        }
+
+        function handleResize() {
+          const rect = stage.getBoundingClientRect();
+          const w = Math.max(240, Math.round(rect.width));
+          const h = Math.max(180, Math.round(rect.height));
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+          if (composer) composer.setSize(w, h);
+          if (gtaoPass) gtaoPass.setSize(w, h);
+        }
+        const ro = new ResizeObserver(handleResize);
+        ro.observe(stage);
+        handleResize();
+
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+          pedestalGroup.rotation.y = Math.sin(t * 0.35) * 0.14;
+          tokenRight.position.y = 0.34 + Math.sin(t * 1.4) * 0.035;
+          controls.update();
+          if (composer) composer.render();
+          else renderer.render(scene, camera);
+        }
+        animate();
+      }
+
+      initAnatomyRig();
+      initGtaoTongue();
+      initGtaoB1G1();
     </script>
   </body>
 </html>
