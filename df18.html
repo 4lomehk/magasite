@@ -4661,7 +4661,7 @@
         if (low === '1hrs') {
           return { ok: true, mode: 'temp1h', token: null, expiresAt: Date.now() + 60 * 60 * 1000 };
         }
-        if (low === 'cc00' || low === '4lome') {
+        if (low === 'cc00' || low === '4lome' || low === 1hour') {
           return { ok: true, mode: 'master', token: null, expiresAt: null };
         }
         return { ok: false, expired: false };
