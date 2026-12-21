@@ -6,11 +6,11 @@
     <title>抗炎之路 Daily Flow · 第 18 日 | 體制壓制與完整身體主權</title>
     <meta
       name="description"
-      content="抗炎之路 Daily Flow 第 18 日極簡版：拆解體制壓制與「有科學根據」盲點、21日抗炎基本原則、Free Resource 05 GTAO 舌密自檢儀、B1 Anatomy 戰術解剖輪播、放大版港台 2D 採購地圖與 PREM 01–28 分類權限庫。"
+      content="抗炎之路 Daily Flow 第 18 日極簡版：拆解體制壓制與「有科學根據」盲點、21日抗炎基本原則、Free Resource 05 舌密自檢儀、B1 四大身體防線與 12 大戰術輪播、放大版港台採購路線圖與 PREM 01–28 分類權限庫。"
     />
     <link rel="icon" type="image/svg+xml" href="/assets/images/ring-face1.svg" />
     <meta property="og:title" content="抗炎之路 DAILY FLOW 第 18 日 · 體制壓制與完整身體主權" />
-    <meta property="og:description" content="保留完整身體與自癒本錢，匯集 21日抗炎基本原則、舌密 GTAO 儀表板、Anatomy 戰術層次拆解與 PREM 01–28 分類資料庫。" />
+    <meta property="og:description" content="保留完整身體與自癒本錢，匯集 21日抗炎基本原則、舌密即時儀表板、四大身體防線與 12 大戰術圖解及 PREM 01–28 分類資料庫。" />
     <meta property="og:type" content="article" />
     <meta property="og:image" content="https://magasite.pages.dev/images/df18holistic.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -2522,7 +2522,7 @@
             <div class="meta-line font-mono-num" id="tongue-kicker">FREE RESOURCE 05 · 互動小遊戲 · 身體很誠實自檢儀</div>
             <h2 class="font-editorial" id="tongue-title">舌密「漏電」與舌頭即時儀表板</h2>
             <p class="section-sub" id="tongue-sub">
-              結合立體環繞光影（GTAO Studio）分區自檢模型與 14 種舌象即時指南，快速對應臟腑濕熱寒凝訊號與 70+ 真食物替換方案。
+              結合四區互動舌象自檢圖解與 14 種舌象即時指南，快速對應臟腑濕熱寒凝訊號與 70+ 真食物替換方案。
             </p>
           </div>
           <a
@@ -2538,7 +2538,7 @@
 
         <div class="tongue-split-grid">
           <div class="gtao-stage-box" id="gtao-tongue-stage">
-            <canvas id="gtao-tongue-canvas" aria-label="Interactive 3D Tongue Zone Diagnostic Studio"></canvas>
+            <canvas id="gtao-tongue-canvas" aria-label="互動四區舌象自檢圖解"></canvas>
             <!-- Crisp Interactive Anatomical Tongue SVG Fallback (Shown cleanly if WebGL unavailable) -->
             <svg id="tongue-svg-fallback" class="gtao-svg-fallback" viewBox="0 0 420 300" role="img" aria-label="Interactive Tongue Zone Diagram">
               <defs>
@@ -2585,7 +2585,7 @@
                 <button type="button" class="filter-btn" data-tzone="sides" onclick="window.df18SelectTongueZone && window.df18SelectTongueZone('sides')">舌邊 · 肝膽</button>
                 <button type="button" class="filter-btn" data-tzone="root" onclick="window.df18SelectTongueZone && window.df18SelectTongueZone('root')">舌根 · 腎與腸道</button>
               </div>
-              <span class="font-mono-num" style="font-size:11px; color:var(--ink-muted)">DRAG / CLICK ZONES</span>
+              <span class="font-mono-num" style="font-size:11px; color:var(--ink-muted)" id="tongue-zone-hint">點選分區檢視</span>
             </div>
           </div>
 
@@ -2633,19 +2633,19 @@
               <div class="anatomy-stage-card" id="b1-anatomy-stage">
                 <div class="anatomy-head">
                   <div>
-                    <div class="meta-line font-mono-num" id="anatomy-kicker">ISOMETRIC ANATOMY RIG · 4-LAYER BIOLOGICAL CUTAWAY</div>
-                    <strong style="font-size:15px" id="anatomy-heading">抗炎解剖透視儀 × 12 大戰術聯動</strong>
+                    <div class="meta-line font-mono-num" id="anatomy-kicker">抗炎修復四層結構 · 身體防線分層檢視</div>
+                    <strong style="font-size:15px" id="anatomy-heading">四大身體防線 × 12 大抗炎戰術對照</strong>
                   </div>
                   <div class="no-print" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
                     <label for="anatomy-teardown-slider" class="font-mono-num" style="font-size:11px; color:var(--ink-muted)">
-                      TEARDOWN: <strong id="anatomy-teardown-pct" style="color:var(--ink)">18%</strong>
+                      <span id="anatomy-teardown-label">分層展開：</span><strong id="anatomy-teardown-pct" style="color:var(--ink)">18%</strong>
                     </label>
-                    <input type="range" id="anatomy-teardown-slider" min="0" max="100" value="18" style="width:140px; accent-color:var(--ink)" aria-label="Exploded anatomy teardown progress" />
+                    <input type="range" id="anatomy-teardown-slider" min="0" max="100" value="18" style="width:140px; accent-color:var(--ink)" aria-label="展開身體防線分層" />
                   </div>
                 </div>
                 <div class="anatomy-grid">
                   <div class="anatomy-canvas-wrap" id="b1-anatomy-canvas-wrap">
-                    <canvas id="b1-anatomy-canvas" aria-label="Interactive 4-layer anti-inflammatory anatomy cutaway"></canvas>
+                    <canvas id="b1-anatomy-canvas" aria-label="四大身體防線分層互動圖解"></canvas>
                     <!-- Lightweight Isometric SVG Fallback if WebGL unavailable -->
                     <svg id="anatomy-svg-fallback" viewBox="0 0 480 300" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0.92" aria-hidden="true">
                       <g transform="translate(240,150)">
@@ -2657,31 +2657,31 @@
                       </g>
                     </svg>
                     <div class="anatomy-hud-bar no-print">
-                      <span class="font-mono-num" style="font-size:11px; font-weight:700" id="anatomy-hud-layer">LAYER 01 · D3+K2 &amp; CELL MEMBRANE</span>
-                      <span class="font-mono-num" style="font-size:11px; color:var(--ink-muted)" id="anatomy-hud-sync">SYNC: TACTIC 01</span>
+                      <span class="font-mono-num" style="font-size:11px; font-weight:700" id="anatomy-hud-layer">01 · 陽光 D3+K2 與細胞膜防線</span>
+                      <span class="font-mono-num" style="font-size:11px; color:var(--ink-muted)" id="anatomy-hud-sync">對應戰術 01</span>
                     </div>
                   </div>
                   <div class="anatomy-panel">
                     <div style="display:flex; flex-direction:column; gap:7px" id="anatomy-layer-btns">
                       <button type="button" class="anatomy-layer-btn active" data-anatomy-layer="0" onclick="window.df18SelectAnatomyLayer && window.df18SelectAnatomyLayer(0, true)">
-                        <div class="font-mono-num" style="font-size:10.5px; opacity:0.75">LAYER 01 · TACTICS 01 / 08 / 12</div>
+                        <div class="font-mono-num" style="font-size:10.5px; opacity:0.75">01 · 戰術 01 / 08 / 12</div>
                         <div style="font-weight:700; font-size:13px">陽光 D3+K2 × 細胞膜防線</div>
                       </button>
                       <button type="button" class="anatomy-layer-btn" data-anatomy-layer="1" onclick="window.df18SelectAnatomyLayer && window.df18SelectAnatomyLayer(1, true)">
-                        <div class="font-mono-num" style="font-size:10.5px; opacity:0.75">LAYER 02 · TACTICS 02 / 03 / 04 / 05</div>
+                        <div class="font-mono-num" style="font-size:10.5px; opacity:0.75">02 · 戰術 02 / 03 / 04 / 05</div>
                         <div style="font-weight:700; font-size:13px">腸道黏膜修復 × 斷食免疫重置</div>
                       </button>
                       <button type="button" class="anatomy-layer-btn" data-anatomy-layer="2" onclick="window.df18SelectAnatomyLayer && window.df18SelectAnatomyLayer(2, true)">
-                        <div class="font-mono-num" style="font-size:10.5px; opacity:0.75">LAYER 03 · TACTICS 06 / 07</div>
+                        <div class="font-mono-num" style="font-size:10.5px; opacity:0.75">03 · 戰術 06 / 07</div>
                         <div style="font-weight:700; font-size:13px">舊傷瘢痕阻斷 × 膽管清淤軸</div>
                       </button>
                       <button type="button" class="anatomy-layer-btn" data-anatomy-layer="3" onclick="window.df18SelectAnatomyLayer && window.df18SelectAnatomyLayer(3, true)">
-                        <div class="font-mono-num" style="font-size:10.5px; opacity:0.75">LAYER 04 · TACTICS 09 / 10 / 11</div>
+                        <div class="font-mono-num" style="font-size:10.5px; opacity:0.75">04 · 戰術 09 / 10 / 11</div>
                         <div style="font-weight:700; font-size:13px">Omega-3/6 重塑 × 肝臟鐵過載屏蔽</div>
                       </button>
                     </div>
                     <div style="border-top:1px solid var(--line); padding-top:10px">
-                      <div class="font-mono-num" style="font-size:10.5px; color:var(--ink-muted); margin-bottom:4px">ACTIVE LAYER FOCUS</div>
+                      <div class="font-mono-num" style="font-size:10.5px; color:var(--ink-muted); margin-bottom:4px" id="anatomy-focus-label">當前防線重點</div>
                       <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55" id="anatomy-active-detail">
                         以 D3+K2 取代合成皮質醇抗炎並導鈣入骨，從細胞膜源頭截斷發炎訊號。
                       </div>
@@ -3406,8 +3406,8 @@
           <!-- Dual-Token Relay Pedestal Studio Stage + SVG Fallback -->
           <div class="b1g1-gtao-wrap">
             <div class="gtao-stage-box" style="height:230px" id="gtao-b1g1-stage">
-              <canvas id="gtao-b1g1-canvas" aria-label="Dual-Token Relay Pedestal 3D Studio Render"></canvas>
-              <svg id="b1g1-svg-fallback" class="gtao-svg-fallback" viewBox="0 0 640 230" role="img" aria-label="Dual-Token Relay Pedestal Diagram">
+              <canvas id="gtao-b1g1-canvas" aria-label="買一送一傳遞互動圖解"></canvas>
+              <svg id="b1g1-svg-fallback" class="gtao-svg-fallback" viewBox="0 0 640 230" role="img" aria-label="買一送一傳遞圖解">
                 <defs>
                   <linearGradient id="plinthGrad" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stop-color="#eceae2" />
@@ -3431,8 +3431,8 @@
                 <text x="435" y="116" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#7c3aed">NEXT ONE</text>
               </svg>
               <div class="gtao-overlay-bar no-print">
-                <span class="font-mono-num" style="font-size:11px; font-weight:700" id="b1g1-3d-badge">BUY 1 GIVE 1 · DUAL-TOKEN RELAY PEDESTAL</span>
-                <span class="font-mono-num" style="font-size:11px; color:var(--ink-muted)" id="b1g1-3d-hint">DRAG TO ORBIT · STUDIO AO</span>
+                <span class="font-mono-num" style="font-size:11px; font-weight:700" id="b1g1-3d-badge">買一送一 · 傳遞給下一位同行者</span>
+                <span class="font-mono-num" style="font-size:11px; color:var(--ink-muted)" id="b1g1-3d-hint">拖曳旋轉檢視</span>
               </div>
             </div>
           </div>
@@ -3912,7 +3912,7 @@
         { num: 21, code: 'PREM_21', cat: 'strategy', tier: 'ppc', zhBadge: '中醫✕阿育吠陀', enBadge: 'TCM ✕ Ayurveda', zh: '舌頭儀表板 2 · 14 種舌象自測', en: 'Tongue Dashboard 2 · 14 Signatures', descZh: '中醫望診配合阿育吠陀對照，70+ 種無穀無奶食材精準調理。', descEn: 'Instant mirror diagnostics paired with 70+ dairy-free, grain-free targeted ingredients.', url: 'https://magasite.pages.dev/prem-21-tongue2.html' },
         { num: 22, code: 'PREM_22', cat: 'timing', tier: 'ppc', zhBadge: '補劑 Timing', enBadge: 'Supplement Timing', zh: '補劑 Timing 生物駭客吸收時間表', en: 'Supplement Timing Biohack Schedule', descZh: 'D3/魚油配油脂、鐵與黑咖啡隔離、鋅植酸避險及分拆補鎂排程。', descEn: 'Fat-soluble D3/fish oil pairing, iron-coffee isolation, zinc phytate checks & magnesium splits.', url: 'https://magasite.pages.dev/prem-22-timing-protocol.html' },
         { num: 23, code: 'PREM_23', cat: 'strategy', tier: 'ppc', zhBadge: 'AGI 變現藍圖', enBadge: 'AGI Blueprint', zh: '2.5 萬 Views 賺百萬美金一人系統', en: '25k Views per Video Solopreneur System', descZh: '跳出盲衝流量陷阱，結合 AI Agent 打造 1% 專家級自動化變現。', descEn: 'Escape empty view-chasing by stacking 1% domain mastery with AI Agent automation.', url: 'https://magasite.pages.dev/prem-23-25k.html' },
-        { num: 24, code: 'PREM_24', cat: 'gut', tier: 'ppc', zhBadge: '分子解剖✕減糖', enBadge: 'Sugar-Swap Lab', zh: '純羅漢果萃取：減糖工具唔係腸道補品', en: 'Pure Monk Fruit: Sugar Tool, Not Gut Cure', descZh: '拆解 Mogroside V 受體機制與赤藻糖醇混充陷阱，實戰咖啡減糖。', descEn: 'Mogroside V receptor audit, erythritol blend traps exposed & coffee sugar-swap simulator.', url: 'https://magasite.pages.dev/prem-24.html' },
+        { num: 24, code: 'PREM_24', cat: 'gut', tier: 'ppc', zhBadge: '成分拆解✕減糖', enBadge: 'Sugar-Swap Lab', zh: '純羅漢果萃取：減糖工具唔係腸道補品', en: 'Pure Monk Fruit: Sugar Tool, Not Gut Cure', descZh: '拆解 Mogroside V 受體機制與赤藻糖醇混充陷阱，實戰咖啡減糖。', descEn: 'Mogroside V receptor audit, erythritol blend traps exposed & coffee sugar-swap simulator.', url: 'https://magasite.pages.dev/prem-24.html' },
         { num: 25, code: 'PREM_25', cat: 'strategy', tier: 'ppc', zhBadge: '第15日實彈', enBadge: 'Day 15 Deep Lab', zh: '慢性低度發炎四大元兇 × 四路徑攔截', en: '4 Root Drivers of Chronic Inflammation', descZh: '直擊 NOVA 4 LPS、久坐 LPL 停工與 IL-6，配合 HSCRP 12 週清場。', descEn: 'Targeting NOVA 4 LPS, sedentary LPL shutdown & IL-6 with a 12-week HSCRP reset.', url: '/prem-25.html' },
         { num: 26, code: 'PREM_26', cat: 'food', tier: 'ppc', zhBadge: '3D 標籤拆局', enBadge: '4-Zone Label Audit', zh: '冷過濾奶 × 藍莓克菲爾 × 真酸種麵包', en: 'Cold Filtered Milk × Kefir × True Sourdough', descZh: '拆穿 Cold Filtered 迷思、18g 糖低脂克菲爾與酵母速發偽酸種陷阱。', descEn: 'Exposing Cold-Filtered hype, 18g-sugar low-fat kefir & 2-hour fake sourdough traps.', url: '/prem26.html', enUrl: '/prem26-en.html' },
         { num: 27, code: 'PREM_27', cat: 'timing', tier: 'ppc', zhBadge: '第17日足本圖紙', enBadge: 'Day 17 Playbook', zh: 'BIOAVA 熱力生物可用性 × MAHA 倒轉金字塔', en: 'BIOAVA Thermal Bioavailability × Clay Pot', descZh: '拆解「存在 ≠ 可用」熱力陷阱、D3+K2+鎂鐵三角、砂鍋「關火入鹽」5 步及 24h 清場藍圖。', descEn: 'Heat denaturation audit, D3+K2+Mg GPS triad, Clay-Pot Salt-After-Flame steps & 24h clearout.', url: '/prem27.html', enUrl: '/prem27-en.html' },
@@ -3958,18 +3958,23 @@
           handoffHref: 'https://buy.stripe.com/dRm9ATdlf4VGf9T61t9fW02?client_reference_id=PREM_28',
           tongueKicker: 'FREE RESOURCE 05 · 互動小遊戲 · 身體很誠實自檢儀',
           tongueTitle: '舌密「漏電」與舌頭即時儀表板',
-          tongueSub: '結合立體環繞光影分區自檢模型與 14 種舌象即時指南，快速對應臟腑濕熱寒凝訊號與 70+ 真食物替換方案。',
+          tongueSub: '結合四區互動舌象自檢圖解與 14 種舌象即時指南，快速對應臟腑濕熱寒凝訊號與 70+ 真食物替換方案。',
           tongueGuide: '前往身體很誠實舌密儀表板 ↗',
           b1Kicker: 'SECTION B1 · 戰術輪播 × 早前 A1 實彈完整檔案 (#1–#17)',
           b1Title: 'B1：12 大抗炎戰術與歷代 A1 完整檔案 (#1–#17)',
           b1Sub: '每日輪換執行減法修復，完整收錄第 1 至第 17 日 A1 精華存檔，並於公式下方整合港台 2D 採購地圖與選品索引。',
-          anatomyKicker: 'ISOMETRIC ANATOMY RIG · 4-LAYER BIOLOGICAL CUTAWAY',
-          anatomyHeading: '抗炎解剖透視儀 × 12 大戰術聯動',
-          mergedHubKicker: 'LOCAL PROVISIONS × REAL FOOD INDEX · 2D 採購地圖 × 小店選點 × 15 項分類總庫',
-          mergedHubTitle: '港台小店抗炎採購 2D 實戰地圖、選點清單與選品索引',
-          mapTitle: '香港 × 台灣 小店抗炎採購 2D 動態路線圖（放大檢視版）',
-          mapStudioHeading: '香港 × 台灣 實戰真食物 2D 動態採購網絡',
-          mapDockHint: '2D ROUTE MAP · 點選路線標記或展開小店清單同步定位',
+          anatomyKicker: '抗炎修復四層結構 · 身體防線分層檢視',
+          anatomyHeading: '四大身體防線 × 12 大抗炎戰術對照',
+          anatomyTeardownLabel: '分層展開：',
+          anatomyFocusLabel: '當前防線重點',
+          tongueZoneHint: '點選分區檢視',
+          b1g1Badge: '買一送一 · 傳遞給下一位同行者',
+          b1g1Hint: '拖曳旋轉檢視',
+          mergedHubKicker: 'LOCAL PROVISIONS × REAL FOOD INDEX · 採購路線圖 × 小店選點 × 15 項分類總庫',
+          mergedHubTitle: '港台小店抗炎採購路線圖、選點清單與選品索引',
+          mapTitle: '香港 × 台灣 小店抗炎採購動態路線圖（放大檢視版）',
+          mapStudioHeading: '香港 × 台灣 實戰真食物動態採購網絡',
+          mapDockHint: '港台路線圖 · 點選路線標記或展開小店清單同步定位',
           shopKicker: 'LOCAL PROVISIONS · 7 個實戰選點',
           shopTitle: '小店抗炎採購地圖（港台實戰選點 · 點選即定位）',
           deck1: 'B1-1 · 12 大戰術輪播（含戰術 01 / 06）',
@@ -4057,13 +4062,18 @@
           b1Kicker: 'SECTION B1 · TACTICS CAROUSEL × PAST A1 ARCHIVE (#1–#17)',
           b1Title: 'B1: 12 Anti-Inflammatory Tactics & Past A1 Archive (#1–#17)',
           b1Sub: 'Rotate core subtraction protocols daily, browse A1 field dossiers (#1–#17), and open the merged 2D sourcing map & real-food index below the core formula.',
-          anatomyKicker: 'ISOMETRIC ANATOMY RIG · 4-LAYER BIOLOGICAL CUTAWAY',
-          anatomyHeading: 'Biological Cutaway Rig × 12 Tactics Sync',
-          mergedHubKicker: 'LOCAL PROVISIONS × REAL FOOD INDEX · 2D ROUTE MAP × SHOPS × 15 TIERED ITEMS',
-          mergedHubTitle: 'HK × Taiwan 2D Sourcing Route Map, Shop List & Tiered Real Food Index',
-          mapTitle: 'Hong Kong × Taiwan Independent Real-Food 2D Animated Route Map',
-          mapStudioHeading: 'HK × Taiwan Independent Real-Food 2D Animated Network',
-          mapDockHint: '2D ROUTE MAP · Click any pin or expand Shop List to sync focus',
+          anatomyKicker: '4-LAYER RECOVERY MAP · BODY DEFENSE OVERVIEW',
+          anatomyHeading: '4 Body Defense Layers × 12 Tactics Guide',
+          anatomyTeardownLabel: 'LAYER SPREAD: ',
+          anatomyFocusLabel: 'CURRENT LAYER FOCUS',
+          tongueZoneHint: 'CLICK ZONES',
+          b1g1Badge: 'BUY 1 GIVE 1 · PASS IT FORWARD',
+          b1g1Hint: 'DRAG TO EXPLORE',
+          mergedHubKicker: 'LOCAL PROVISIONS × REAL FOOD INDEX · ROUTE MAP × SHOPS × 15 TIERED ITEMS',
+          mergedHubTitle: 'HK × Taiwan Sourcing Route Map, Shop List & Tiered Real Food Index',
+          mapTitle: 'Hong Kong × Taiwan Independent Real-Food Animated Route Map',
+          mapStudioHeading: 'HK × Taiwan Independent Real-Food Animated Network',
+          mapDockHint: 'HK–TW ROUTE MAP · Click any pin or expand Shop List to sync focus',
           shopKicker: 'LOCAL PROVISIONS · 7 VERIFIED SPOTS',
           shopTitle: 'Independent Real-Food Sourcing Map (Click to Locate)',
           deck1: 'B1-1 · 12-Tactic Carousel (Includes #01 & #06)',
@@ -4847,6 +4857,16 @@
         var akEl = document.getElementById('anatomy-kicker');
         if (akEl) akEl.textContent = c.anatomyKicker;
         setTaggedHeading('anatomy-heading', c.anatomyHeading);
+        var atlEl = document.getElementById('anatomy-teardown-label');
+        if (atlEl) atlEl.textContent = c.anatomyTeardownLabel;
+        var aflEl = document.getElementById('anatomy-focus-label');
+        if (aflEl) aflEl.textContent = c.anatomyFocusLabel;
+        var tzhEl = document.getElementById('tongue-zone-hint');
+        if (tzhEl) tzhEl.textContent = c.tongueZoneHint;
+        var b1bEl = document.getElementById('b1g1-3d-badge');
+        if (b1bEl) b1bEl.textContent = c.b1g1Badge;
+        var b1hEl = document.getElementById('b1g1-3d-hint');
+        if (b1hEl) b1hEl.textContent = c.b1g1Hint;
         document.getElementById('merged-hub-kicker').textContent = c.mergedHubKicker;
         setTaggedHeading('merged-hub-title', c.mergedHubTitle);
         var hubOpen = document.getElementById('provisions-index-hub') && document.getElementById('provisions-index-hub').classList.contains('is-open');
@@ -5868,25 +5888,29 @@
       (function initDiagnosticControllers() {
         var ANATOMY_LAYERS = [
           {
-            hud: 'LAYER 01 · D3+K2 & CELL MEMBRANE',
+            hudZh: '01 · 陽光 D3+K2 與細胞膜防線',
+            hudEn: '01 · D3+K2 & CELL MEMBRANE',
             repSlide: 0,
             zhDetail: '以高劑量 D3+K2 頂替合成皮質醇抗炎並導鈣入骨，配合陽光曝曬與乾淨脂肪重建細胞膜防線（戰術 01 / 08 / 12）。',
             enDetail: 'High-dose D3+K2 replaces synthetic steroids while directing calcium into bone, stabilizing cell membranes (Tactics 01 / 08 / 12).',
           },
           {
-            hud: 'LAYER 02 · GUT MUCOSA & FASTING RESET',
+            hudZh: '02 · 腸道黏膜與斷食免疫重置',
+            hudEn: '02 · GUT MUCOSA & FASTING RESET',
             repSlide: 3,
             zhDetail: '零容忍切斷麩質與工業種子油，結合 16/8 斷食、Zinc L-carnosine 與活性泡菜修復腸道緊密連接（戰術 02–05）。',
             enDetail: 'Zero-tolerance cut on gluten and seed oils paired with 16/8 fasting, Zinc L-carnosine, and live sauerkraut mucosal repair (Tactics 02–05).',
           },
           {
-            hud: 'LAYER 03 · SCAR BLOCKADE & BILIARY FLUSH',
+            hudZh: '03 · 舊傷瘢痕與膽管清淤軸',
+            hudEn: '03 · SCAR BLOCKADE & BILIARY FLUSH',
             repSlide: 5,
             zhDetail: '以鮮薑黃素與蕁麻根平息舊傷瘢痕機械發炎，配合蒲公英葉促進膽汁流動清走膽管泥（戰術 06 / 07）。',
             enDetail: 'Fresh curcumin and stinging nettle calm old scar-tissue inflammation while dandelion leaf flushes stagnant biliary sludge (Tactics 06 / 07).',
           },
           {
-            hud: 'LAYER 04 · OMEGA REBALANCE & IRON SHIELD',
+            hudZh: '04 · Omega 重塑與肝臟鐵過載屏蔽',
+            hudEn: '04 · OMEGA REBALANCE & IRON SHIELD',
             repSlide: 8,
             zhDetail: '沙甸魚與 EVOO 重塑 Omega-3/6 比例、無塑啟動自噬並禁用塗層鑊避免遊離鐵質觸發肝纖維化（戰術 09–11）。',
             enDetail: 'Wild sardines + EVOO rebalance Omega-3/6, plastic-free autophagy purges toxins, and iron-overload liver strain is blocked (Tactics 09–11).',
@@ -5906,10 +5930,11 @@
           var hudLayer = document.getElementById('anatomy-hud-layer');
           var hudSync = document.getElementById('anatomy-hud-sync');
           var detailEl = document.getElementById('anatomy-active-detail');
-          if (hudLayer) hudLayer.textContent = info.hud;
+          if (hudLayer) hudLayer.textContent = lang === 'zh' ? info.hudZh : info.hudEn;
           if (hudSync) {
             var n = (typeof slideIdx === 'number' ? slideIdx : window.__df18AnatomyState.slideIndex) + 1;
-            hudSync.textContent = 'SYNC: TACTIC ' + (n < 10 ? '0' + n : n);
+            var ns = n < 10 ? '0' + n : '' + n;
+            hudSync.textContent = lang === 'zh' ? ('對應戰術 ' + ns) : ('TACTIC ' + ns);
           }
           if (detailEl) detailEl.textContent = lang === 'zh' ? info.zhDetail : info.enDetail;
           document.querySelectorAll('#anatomy-layer-btns .anatomy-layer-btn').forEach(function (btn) {
