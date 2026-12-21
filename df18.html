@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-HK">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anti-Inflammation Path Daily Flow · Day 18 | Institutional Suppression & Whole-Body Sovereignty</title>
+    <title>抗炎之路 Daily Flow · 第 18 日 | 體制壓制與完整身體主權</title>
     <meta
       name="description"
-      content="Anti-Inflammation Path Daily Flow Day 18: Auditing institutional suppression, 21-Day Anti-Inflammation Principles, Free Resource 05 Tongue Secret self-check, B1 4 body defense layers & 12 tactics carousel, enlarged HK-TW sourcing route map, and categorized PREM 01–28 directory."
+      content="抗炎之路 Daily Flow 第 18 日極簡版：拆解體制壓制與「有科學根據」盲點、21日抗炎基本原則、Free Resource 05 舌密自檢儀、B1 四大身體防線與 12 大戰術輪播、放大版港台採購路線圖與 PREM 01–28 分類權限庫。"
     />
     <link rel="icon" type="image/svg+xml" href="/assets/images/ring-face1.svg" />
-    <meta property="og:title" content="Anti-Inflammation Path Daily Flow · Day 18 · Institutional Suppression & Whole-Body Sovereignty" />
-    <meta property="og:description" content="Preserving an intact body, 21-Day Principles, Tongue Secret dashboard, 4 body defense layers & 12 tactics guide, enlarged sourcing route map, and unified PREM 01–28 directory." />
+    <meta property="og:title" content="抗炎之路 DAILY FLOW 第 18 日 · 體制壓制與完整身體主權" />
+    <meta property="og:description" content="保留完整身體與自癒本錢，匯集 21日抗炎基本原則、舌密即時儀表板、四大身體防線與 12 大戰術圖解及 PREM 01–28 分類資料庫。" />
     <meta property="og:type" content="article" />
     <meta property="og:image" content="https://magasite.pages.dev/images/df18holistic.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="900" />
-    <meta property="og:image:alt" content="Anti-Inflammation Path Daily Flow Day 18 · DON'T GET PLAYED · Keep It Intact" />
+    <meta property="og:image:alt" content="抗炎之路 DAILY FLOW 第18日 · DON'T GET PLAYED · 咪亂切！留番條命" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://magasite.pages.dev/images/df18holistic.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,6 +25,14 @@
       rel="stylesheet"
     />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
     <style>
       :root {
         --bg: #fafafa;
@@ -811,14 +819,8 @@
         .map-svg-mobile {
           display: block !important;
         }
-        #gtao-b1g1-stage {
-          height: 270px !important;
-        }
-        .p21-anatomy-wrap {
-          height: 240px;
-        }
-        .b1g1-gtao-wrap {
-          padding: 12px;
+        .b1-defense-grid {
+          grid-template-columns: 1fr;
         }
       }
 
@@ -1981,9 +1983,9 @@
       }
 
       /* ----------------------------------------------------------------
-         /anatomy AI STAGE + /gtao 3D VIEWPORTS + CAT 01-04 PIXEL SPRITES
+         PURE-TEXT 4 BODY DEFENSE LAYERS + P21 3-PHASE OVERVIEW + TONGUE STAGE
       ---------------------------------------------------------------- */
-      .anatomy-stage-card {
+      .b1-defense-text-card {
         border: 1px solid var(--line-strong);
         border-radius: var(--radius);
         background: var(--bg);
@@ -1991,40 +1993,74 @@
         margin-bottom: 18px;
       }
 
-      .anatomy-head {
+      .b1-defense-head {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 12px 16px;
+        padding: 14px 18px;
         border-bottom: 1px solid var(--line);
         background: var(--surface);
       }
 
-      .anatomy-grid {
+      .b1-defense-grid {
         display: grid;
-        grid-template-columns: 1.35fr 0.9fr;
-        gap: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 16px;
+        background: var(--bg);
       }
 
-      .anatomy-canvas-wrap {
-        position: relative;
-        height: 360px;
-        background: radial-gradient(circle at 50% 42%, #ffffff 0%, #efeee9 100%);
-        border-right: 1px solid var(--line);
-        overflow: hidden;
-      }
-
-      .anatomy-canvas-wrap canvas {
-        position: relative;
-        z-index: 2;
+      .b1-defense-card {
         width: 100%;
-        height: 100%;
-        display: block;
+        text-align: left;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        padding: 14px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        transition: all 140ms ease;
       }
 
-      .p21-anatomy-card {
+      .b1-defense-card:hover {
+        border-color: var(--line-strong);
+      }
+
+      .b1-defense-card.active {
+        background: var(--ink);
+        color: var(--surface);
+        border-color: var(--ink);
+      }
+
+      .b1-defense-card-tag {
+        font-size: 11px;
+        font-weight: 600;
+        opacity: 0.72;
+      }
+
+      .b1-defense-card-title {
+        font-weight: 700;
+        font-size: 14px;
+        line-height: 1.35;
+      }
+
+      .b1-defense-card-desc {
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--ink-muted);
+        margin: 0;
+      }
+
+      .b1-defense-card.active .b1-defense-card-desc {
+        color: #d4d4cf;
+      }
+
+      .p21-phases-text-card {
         background: var(--p21-card);
         border: 1px solid var(--p21-line);
         border-radius: 18px;
@@ -2032,8 +2068,8 @@
         box-shadow: 0 4px 16px rgba(17, 17, 25, 0.04);
       }
 
-      .p21-anatomy-head {
-        padding: 14px 18px;
+      .p21-phases-head {
+        padding: 16px 20px;
         border-bottom: 1px solid var(--p21-line);
         display: flex;
         flex-wrap: wrap;
@@ -2042,97 +2078,8 @@
         gap: 10px;
       }
 
-      .p21-anatomy-wrap {
-        position: relative;
-        width: 100%;
-        height: 290px;
-        background: var(--p21-soft);
-        overflow: hidden;
-      }
-
-      .p21-anatomy-wrap canvas {
-        position: relative;
-        z-index: 2;
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
-
-      .p21-anatomy-foot {
-        padding: 14px 18px;
-        border-top: 1px solid var(--p21-line);
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      .p21-phase-btns {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-
-      .p21-phase-btn {
-        border: 1px solid var(--p21-line);
-        background: var(--p21-soft);
-        color: var(--p21-ink);
-        padding: 7px 12px;
-        border-radius: 8px;
-        font-size: 12px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all 140ms ease;
-      }
-
-      .p21-phase-btn.active,
-      .p21-phase-btn:hover {
-        background: var(--p21-ink);
-        color: var(--p21-card);
-        border-color: var(--p21-ink);
-      }
-
-      .anatomy-hud-bar {
-        position: absolute;
-        left: 12px;
-        right: 12px;
-        bottom: 12px;
-        background: rgba(255, 255, 255, 0.95);
-        border: 1px solid var(--line-strong);
-        border-radius: 8px;
-        padding: 8px 12px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        z-index: 4;
-      }
-
-      .anatomy-panel {
-        padding: 16px;
-        background: var(--surface);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 10px;
-      }
-
-      .anatomy-layer-btn {
-        width: 100%;
-        text-align: left;
-        border: 1px solid var(--line);
-        background: var(--bg);
-        color: var(--ink);
-        padding: 9px 11px;
-        border-radius: 7px;
-        cursor: pointer;
-        transition: all 140ms ease;
-      }
-
-      .anatomy-layer-btn.active,
-      .anatomy-layer-btn:hover {
-        background: var(--ink);
-        color: var(--surface);
-        border-color: var(--ink);
+      .p21-phases-body {
+        padding: 18px 20px;
       }
 
       .gtao-stage-box {
@@ -2438,12 +2385,6 @@
         box-shadow: 0 10px 26px rgba(17, 17, 25, 0.06);
       }
 
-      .b1g1-gtao-wrap {
-        border-bottom: 1px solid var(--line-strong);
-        background: #f4f3ed;
-        padding: 16px 24px;
-      }
-
       .prem-cat-pixel {
         width: 48px;
         height: 48px;
@@ -2481,14 +2422,23 @@
         .p21-grid-2,
         .p21-grid-3,
         .p21-grid-4,
-        .anatomy-grid,
+        .b1-defense-grid,
         .tongue-split-grid {
           grid-template-columns: 1fr;
         }
-        .anatomy-canvas-wrap {
-          border-right: 0;
-          border-bottom: 1px solid var(--line);
-          height: 280px;
+        .gtao-stage-box {
+          height: 330px;
+        }
+        .gtao-overlay-bar {
+          left: 8px;
+          right: 8px;
+          bottom: 8px;
+          padding: 6px 8px;
+          gap: 5px;
+        }
+        .gtao-overlay-bar .filter-btn {
+          padding: 4px 8px;
+          font-size: 10.5px;
         }
         .p21-tracker-grid {
           grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2724,64 +2674,36 @@
 
             <!-- TAB 1: B1-1 12 大戰術輪播 -->
             <div id="b1-feature-card-1" class="surface-box">
-              <!-- Interactive High-Poly Isometric Cutaway Rig -->
-              <div class="anatomy-stage-card" id="b1-anatomy-stage">
-                <div class="anatomy-head">
+              <!-- Pure-Text 4 Body Defense Layers × 12 Tactics Breakdown -->
+              <div class="b1-defense-text-card" id="b1-anatomy-stage">
+                <div class="b1-defense-head">
                   <div>
-                    <div class="meta-line font-mono-num" id="anatomy-kicker">抗炎修復四層結構 · 身體防線分層檢視</div>
+                    <div class="meta-line font-mono-num" id="anatomy-kicker">四大身體防線 · 文字總覽</div>
                     <strong style="font-size:15px" id="anatomy-heading">四大身體防線 × 12 大抗炎戰術對照</strong>
                   </div>
-                  <div class="no-print" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
-                    <label for="anatomy-teardown-slider" class="font-mono-num" style="font-size:11px; color:var(--ink-muted)">
-                      <span id="anatomy-teardown-label">分層展開：</span><strong id="anatomy-teardown-pct" style="color:var(--ink)">18%</strong>
-                    </label>
-                    <input type="range" id="anatomy-teardown-slider" min="0" max="100" value="18" style="width:140px; accent-color:var(--ink)" aria-label="展開身體防線分層" />
-                  </div>
+                  <span class="font-mono-num" style="font-size:11.5px; color:var(--ink-muted)" id="anatomy-hud-sync">目前顯示：戰術 01 / 12</span>
                 </div>
-                <div class="anatomy-grid">
-                  <div class="anatomy-canvas-wrap" id="b1-anatomy-canvas-wrap">
-                    <canvas id="b1-anatomy-canvas" aria-label="四大身體防線分層互動圖解"></canvas>
-                    <!-- Lightweight Isometric SVG Fallback if WebGL unavailable -->
-                    <svg id="anatomy-svg-fallback" viewBox="0 0 480 300" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0.92; z-index:1" aria-hidden="true">
-                      <g transform="translate(240,150)">
-                        <polygon points="0,42 125,84 0,126 -125,84" fill="#d8d6ce" stroke="#111" stroke-width="1.5"/>
-                        <polygon points="0,-2 125,40 0,82 -125,40" fill="#e6e4dc" stroke="#111" stroke-width="1.5"/>
-                        <polygon points="0,-46 125,-4 0,38 -125,-4" fill="#f1efe9" stroke="#111" stroke-width="1.5"/>
-                        <polygon points="0,-90 125,-48 0,-6 -125,-48" fill="#ffffff" stroke="#111" stroke-width="1.8"/>
-                        <circle cx="0" cy="-48" r="10" fill="#b45309"/>
-                      </g>
-                    </svg>
-                    <div class="anatomy-hud-bar no-print">
-                      <span class="font-mono-num" style="font-size:11px; font-weight:700" id="anatomy-hud-layer">01 · 陽光 D3+K2 與細胞膜防線</span>
-                      <span class="font-mono-num" style="font-size:11px; color:var(--ink-muted)" id="anatomy-hud-sync">對應戰術 01</span>
-                    </div>
-                  </div>
-                  <div class="anatomy-panel">
-                    <div style="display:flex; flex-direction:column; gap:7px" id="anatomy-layer-btns">
-                      <button type="button" class="anatomy-layer-btn active" data-anatomy-layer="0" onclick="window.df18SelectAnatomyLayer && window.df18SelectAnatomyLayer(0, true)">
-                        <div class="font-mono-num" style="font-size:10.5px; opacity:0.75">01 · 戰術 01 / 08 / 12</div>
-                        <div style="font-weight:700; font-size:13px">陽光 D3+K2 × 細胞膜防線</div>
-                      </button>
-                      <button type="button" class="anatomy-layer-btn" data-anatomy-layer="1" onclick="window.df18SelectAnatomyLayer && window.df18SelectAnatomyLayer(1, true)">
-                        <div class="font-mono-num" style="font-size:10.5px; opacity:0.75">02 · 戰術 02 / 03 / 04 / 05</div>
-                        <div style="font-weight:700; font-size:13px">腸道黏膜修復 × 斷食免疫重置</div>
-                      </button>
-                      <button type="button" class="anatomy-layer-btn" data-anatomy-layer="2" onclick="window.df18SelectAnatomyLayer && window.df18SelectAnatomyLayer(2, true)">
-                        <div class="font-mono-num" style="font-size:10.5px; opacity:0.75">03 · 戰術 06 / 07</div>
-                        <div style="font-weight:700; font-size:13px">舊傷瘢痕阻斷 × 膽管清淤軸</div>
-                      </button>
-                      <button type="button" class="anatomy-layer-btn" data-anatomy-layer="3" onclick="window.df18SelectAnatomyLayer && window.df18SelectAnatomyLayer(3, true)">
-                        <div class="font-mono-num" style="font-size:10.5px; opacity:0.75">04 · 戰術 09 / 10 / 11</div>
-                        <div style="font-weight:700; font-size:13px">Omega-3/6 重塑 × 肝臟鐵過載屏蔽</div>
-                      </button>
-                    </div>
-                    <div style="border-top:1px solid var(--line); padding-top:10px">
-                      <div class="font-mono-num" style="font-size:10.5px; color:var(--ink-muted); margin-bottom:4px" id="anatomy-focus-label">當前防線重點</div>
-                      <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55" id="anatomy-active-detail">
-                        以 D3+K2 取代合成皮質醇抗炎並導鈣入骨，從細胞膜源頭截斷發炎訊號。
-                      </div>
-                    </div>
-                  </div>
+                <div class="b1-defense-grid" id="anatomy-layer-btns">
+                  <button type="button" class="b1-defense-card active" data-anatomy-layer="0" onclick="window.df18SelectAnatomyLayer && window.df18SelectAnatomyLayer(0, true)">
+                    <div class="b1-defense-card-tag font-mono-num">01 · 戰術 01 / 08 / 12</div>
+                    <div class="b1-defense-card-title">陽光 D3+K2 × 細胞膜防線</div>
+                    <p class="b1-defense-card-desc">以高劑量 D3+K2 頂替合成皮質醇抗炎並導鈣入骨，配合陽光曝曬與乾淨脂肪重建細胞膜防線。</p>
+                  </button>
+                  <button type="button" class="b1-defense-card" data-anatomy-layer="1" onclick="window.df18SelectAnatomyLayer && window.df18SelectAnatomyLayer(1, true)">
+                    <div class="b1-defense-card-tag font-mono-num">02 · 戰術 02 / 03 / 04 / 05</div>
+                    <div class="b1-defense-card-title">腸道黏膜修復 × 斷食免疫重置</div>
+                    <p class="b1-defense-card-desc">零容忍切斷麩質與工業種子油，結合 16/8 斷食、Zinc L-carnosine 與活性泡菜修復腸道緊密連接。</p>
+                  </button>
+                  <button type="button" class="b1-defense-card" data-anatomy-layer="2" onclick="window.df18SelectAnatomyLayer && window.df18SelectAnatomyLayer(2, true)">
+                    <div class="b1-defense-card-tag font-mono-num">03 · 戰術 06 / 07</div>
+                    <div class="b1-defense-card-title">舊傷瘢痕阻斷 × 膽管清淤軸</div>
+                    <p class="b1-defense-card-desc">以鮮薑黃素與蕁麻根平息舊傷瘢痕機械發炎，配合蒲公英葉促進膽汁流動清走膽管泥。</p>
+                  </button>
+                  <button type="button" class="b1-defense-card" data-anatomy-layer="3" onclick="window.df18SelectAnatomyLayer && window.df18SelectAnatomyLayer(3, true)">
+                    <div class="b1-defense-card-tag font-mono-num">04 · 戰術 09 / 10 / 11</div>
+                    <div class="b1-defense-card-title">Omega-3/6 重塑 × 肝臟鐵過載屏蔽</div>
+                    <p class="b1-defense-card-desc">沙甸魚與 EVOO 重塑 Omega-3/6 比例、無塑啟動自噬並禁用塗層鑊避免遊離鐵質觸發肝纖維化。</p>
+                  </button>
                 </div>
               </div>
 
@@ -3568,7 +3490,7 @@
         </div>
       </section>
 
-      <!-- HELP THE NEXT ONE (Buy 1 Give 1 + High-Poly Dual-Token Relay Pedestal) -->
+      <!-- HELP THE NEXT ONE (Buy 1 Give 1 Text Edition) -->
       <section id="help-next-box" class="section-block">
         <div class="b1g1-box">
           <div class="b1g1-head">
@@ -3579,41 +3501,6 @@
               </h2>
             </div>
             <span class="font-mono-num" style="font-size: 12px; color: var(--ink-muted)">BUY 1 GIVE 1</span>
-          </div>
-
-          <!-- Dual-Token Relay Pedestal Studio Stage + Interactive Focus Controls -->
-          <div class="b1g1-gtao-wrap">
-            <div class="gtao-stage-box" style="height:310px" id="gtao-b1g1-stage">
-              <canvas id="gtao-b1g1-canvas" aria-label="你 · YOU BUY → 下一位 · NEXT ONE GETS 互動圖解"></canvas>
-              <svg id="b1g1-svg-fallback" class="gtao-svg-fallback" viewBox="0 0 640 280" role="img" aria-label="你 · YOU BUY → 下一位 · NEXT ONE GETS 圖解">
-                <defs>
-                  <linearGradient id="plinthGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#eceae2" />
-                    <stop offset="100%" stop-color="#dcd8cc" />
-                  </linearGradient>
-                </defs>
-                <polygon points="95,180 545,180 585,214 55,214" fill="url(#plinthGrad)" stroke="#c5c0b2" stroke-width="1.5" />
-                <rect x="180" y="168" width="280" height="14" rx="5" fill="#c7c3b7" stroke="#a6a193" stroke-width="1" />
-                <ellipse cx="185" cy="176" rx="64" ry="20" fill="#18181b" />
-                <ellipse cx="185" cy="154" rx="64" ry="20" fill="#232329" stroke="#d97706" stroke-width="3" />
-                <text x="185" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#fef3c7">你 · YOU BUY</text>
-                <path d="M 218 134 Q 320 40 422 122" fill="none" stroke="#b45309" stroke-width="4" stroke-dasharray="6 4" />
-                <rect x="276" y="64" width="88" height="24" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.5" />
-                <text x="320" y="80" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#b45309">1 → +1 FREE</text>
-                <ellipse cx="455" cy="166" rx="64" ry="20" fill="#dad7cd" />
-                <ellipse cx="455" cy="142" rx="64" ry="20" fill="#ffffff" stroke="#7c3aed" stroke-width="3" />
-                <text x="455" y="146" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#6d28d9">下一位 · NEXT ONE</text>
-              </svg>
-              <div class="gtao-overlay-bar no-print">
-                <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center">
-                  <span class="font-mono-num" style="font-size:11px; font-weight:700; margin-right:4px" id="b1g1-3d-badge">你 · YOU BUY → 下一位 · NEXT ONE GETS</span>
-                  <button type="button" class="filter-btn active" data-b1g1-focus="all" onclick="window.df18FocusB1G1 && window.df18FocusB1G1('all')">全景傳遞</button>
-                  <button type="button" class="filter-btn" data-b1g1-focus="you" onclick="window.df18FocusB1G1 && window.df18FocusB1G1('you')">你 · YOU BUY</button>
-                  <button type="button" class="filter-btn" data-b1g1-focus="next" onclick="window.df18FocusB1G1 && window.df18FocusB1G1('next')">下一位 · NEXT ONE</button>
-                </div>
-                <span class="font-mono-num" style="font-size:11px; color:var(--ink-muted)" id="b1g1-3d-hint">拖曳旋轉檢視</span>
-              </div>
-            </div>
           </div>
 
           <div class="b1g1-grid">
@@ -3738,7 +3625,7 @@
 
     <script>
       var params = new URLSearchParams(window.location.search);
-      var DEFAULT_LANG = 'en';
+      var DEFAULT_LANG = 'zh';
       var LANG = params.get('lang') === 'en' ? 'en' : params.get('lang') === 'zh' ? 'zh' : DEFAULT_LANG;
       var CAT = 'all';
 
@@ -4142,21 +4029,14 @@
           b1Kicker: 'SECTION B1 · 戰術輪播 × 早前 A1 實彈完整檔案 (#1–#17)',
           b1Title: 'B1：12 大抗炎戰術與歷代 A1 完整檔案 (#1–#17)',
           b1Sub: '每日輪換執行減法修復，完整收錄第 1 至第 17 日 A1 精華存檔，並於公式下方整合港台 2D 採購地圖與選品索引。',
-          anatomyKicker: '抗炎修復四層結構 · 身體防線分層檢視',
+          anatomyKicker: '四大身體防線 · 文字總覽',
           anatomyHeading: '四大身體防線 × 12 大抗炎戰術對照',
-          anatomyTeardownLabel: '分層展開：',
-          anatomyFocusLabel: '當前防線重點',
           tongueZoneHint: '點選分區檢視',
-          b1g1Badge: '買一送一 · 傳遞給下一位同行者',
-          b1g1Hint: '拖曳旋轉檢視',
-          b1g1FocusAll: '全景傳遞',
-          b1g1FocusYou: '你 · YOU BUY',
-          b1g1FocusNext: '下一位 · NEXT ONE',
           anatomyLayers: [
-            { tag: '01 · 戰術 01 / 08 / 12', title: '陽光 D3+K2 × 細胞膜防線' },
-            { tag: '02 · 戰術 02 / 03 / 04 / 05', title: '腸道黏膜修復 × 斷食免疫重置' },
-            { tag: '03 · 戰術 06 / 07', title: '舊傷瘢痕阻斷 × 膽管清淤軸' },
-            { tag: '04 · 戰術 09 / 10 / 11', title: 'Omega-3/6 重塑 × 肝臟鐵過載屏蔽' },
+            { tag: '01 · 戰術 01 / 08 / 12', title: '陽光 D3+K2 × 細胞膜防線', desc: '以高劑量 D3+K2 頂替合成皮質醇抗炎並導鈣入骨，配合陽光曝曬與乾淨脂肪重建細胞膜防線。' },
+            { tag: '02 · 戰術 02 / 03 / 04 / 05', title: '腸道黏膜修復 × 斷食免疫重置', desc: '零容忍切斷麩質與工業種子油，結合 16/8 斷食、Zinc L-carnosine 與活性泡菜修復腸道緊密連接。' },
+            { tag: '03 · 戰術 06 / 07', title: '舊傷瘢痕阻斷 × 膽管清淤軸', desc: '以鮮薑黃素與蕁麻根平息舊傷瘢痕機械發炎，配合蒲公英葉促進膽汁流動清走膽管泥。' },
+            { tag: '04 · 戰術 09 / 10 / 11', title: 'Omega-3/6 重塑 × 肝臟鐵過載屏蔽', desc: '沙甸魚與 EVOO 重塑 Omega-3/6 比例、無塑啟動自噬並禁用塗層鑊避免遊離鐵質觸發肝纖維化。' },
           ],
           mergedHubKicker: 'LOCAL PROVISIONS × REAL FOOD INDEX · 採購路線圖 × 小店選點 × 15 項分類總庫',
           mergedHubTitle: '港台小店抗炎採購路線圖、選點清單與選品索引',
@@ -4250,21 +4130,14 @@
           b1Kicker: 'SECTION B1 · TACTICS CAROUSEL × PAST A1 ARCHIVE (#1–#17)',
           b1Title: 'B1: 12 Anti-Inflammatory Tactics & Past A1 Archive (#1–#17)',
           b1Sub: 'Rotate core subtraction protocols daily, browse A1 field dossiers (#1–#17), and open the merged 2D sourcing map & real-food index below the core formula.',
-          anatomyKicker: '4-LAYER RECOVERY MAP · BODY DEFENSE OVERVIEW',
+          anatomyKicker: '4 BODY DEFENSE LAYERS · TEXT OVERVIEW',
           anatomyHeading: '4 Body Defense Layers × 12 Tactics Guide',
-          anatomyTeardownLabel: 'LAYER SPREAD: ',
-          anatomyFocusLabel: 'CURRENT LAYER FOCUS',
           tongueZoneHint: 'CLICK ZONES',
-          b1g1Badge: 'BUY 1 GIVE 1 · PASS IT FORWARD',
-          b1g1Hint: 'DRAG TO EXPLORE',
-          b1g1FocusAll: 'Full Relay',
-          b1g1FocusYou: 'You Buy',
-          b1g1FocusNext: 'Next One Gets',
           anatomyLayers: [
-            { tag: '01 · Tactics 01 / 08 / 12', title: 'Sunlight D3+K2 × Cell Membrane Defense' },
-            { tag: '02 · Tactics 02 / 03 / 04 / 05', title: 'Gut Mucosa Repair × Fasting Immune Reset' },
-            { tag: '03 · Tactics 06 / 07', title: 'Scar Inflammation Blockade × Biliary Flush' },
-            { tag: '04 · Tactics 09 / 10 / 11', title: 'Omega-3/6 Rebalance × Liver Iron Shield' },
+            { tag: '01 · Tactics 01 / 08 / 12', title: 'Sunlight D3+K2 × Cell Membrane Defense', desc: 'High-dose D3+K2 replaces synthetic steroids while directing calcium into bone and stabilizing cell membranes.' },
+            { tag: '02 · Tactics 02 / 03 / 04 / 05', title: 'Gut Mucosa Repair × Fasting Immune Reset', desc: 'Zero-tolerance cut on gluten and seed oils paired with 16/8 fasting, Zinc L-carnosine, and live sauerkraut repair.' },
+            { tag: '03 · Tactics 06 / 07', title: 'Scar Inflammation Blockade × Biliary Flush', desc: 'Fresh curcumin and stinging nettle calm old scar-tissue inflammation while dandelion leaf flushes biliary sludge.' },
+            { tag: '04 · Tactics 09 / 10 / 11', title: 'Omega-3/6 Rebalance × Liver Iron Shield', desc: 'Wild sardines + EVOO rebalance Omega-3/6, plastic-free habits curb toxins, and iron-overload strain is blocked.' },
           ],
           mergedHubKicker: 'LOCAL PROVISIONS × REAL FOOD INDEX · ROUTE MAP × SHOPS × 15 TIERED ITEMS',
           mergedHubTitle: 'HK × Taiwan Sourcing Route Map, Shop List & Tiered Real Food Index',
@@ -5054,27 +4927,15 @@
         var akEl = document.getElementById('anatomy-kicker');
         if (akEl) akEl.textContent = c.anatomyKicker;
         setTaggedHeading('anatomy-heading', c.anatomyHeading);
-        var atlEl = document.getElementById('anatomy-teardown-label');
-        if (atlEl) atlEl.textContent = c.anatomyTeardownLabel;
-        var aflEl = document.getElementById('anatomy-focus-label');
-        if (aflEl) aflEl.textContent = c.anatomyFocusLabel;
         var tzhEl = document.getElementById('tongue-zone-hint');
         if (tzhEl) tzhEl.textContent = c.tongueZoneHint;
-        var b1bEl = document.getElementById('b1g1-3d-badge');
-        if (b1bEl) b1bEl.textContent = c.b1g1Badge;
-        var b1hEl = document.getElementById('b1g1-3d-hint');
-        if (b1hEl) b1hEl.textContent = c.b1g1Hint;
-        var focusMap = { all: c.b1g1FocusAll, you: c.b1g1FocusYou, next: c.b1g1FocusNext };
-        document.querySelectorAll('[data-b1g1-focus]').forEach(function (btn) {
-          var k = btn.getAttribute('data-b1g1-focus');
-          if (focusMap[k]) btn.textContent = focusMap[k];
-        });
-        document.querySelectorAll('#anatomy-layer-btns .anatomy-layer-btn').forEach(function (btn) {
+        document.querySelectorAll('#anatomy-layer-btns .b1-defense-card').forEach(function (btn) {
           var idx = Number(btn.getAttribute('data-anatomy-layer'));
           var layerInfo = c.anatomyLayers && c.anatomyLayers[idx];
-          if (layerInfo && btn.children.length >= 2) {
+          if (layerInfo && btn.children.length >= 3) {
             btn.children[0].textContent = layerInfo.tag;
             btn.children[1].textContent = layerInfo.title;
+            btn.children[2].textContent = layerInfo.desc;
           }
         });
         document.getElementById('merged-hub-kicker').textContent = c.mergedHubKicker;
@@ -5819,31 +5680,30 @@
         }).join('');
 
         var p21AnatomyStageHtml =
-          '<section class="p21-anatomy-card" id="p21-anatomy-stage">' +
-          '<div class="p21-anatomy-head">' +
+          '<section class="p21-phases-text-card" id="p21-anatomy-stage">' +
+          '<div class="p21-phases-head">' +
           '<div>' +
-          '<div class="meta-line font-mono-num" style="margin-bottom:2px">' + (en ? '21-DAY BIOLOGICAL RECOVERY STRUCTURE · INTERACTIVE 3D LAYERS' : '21日生理修復三層結構 · 細胞更替可視化模型') + '</div>' +
-          '<strong style="font-size:15px">' + (en ? 'Day 1–21 Cellular Turnover Progression (Drag or Tap Layer)' : 'Day 1–21 身體止火 × 脂質重塑 × 組織更新三層圖解') + '</strong>' +
-          '</div>' +
-          '<div class="no-print" style="display:flex;align-items:center;gap:8px">' +
-          '<label for="p21-spread-slider" class="font-mono-num" style="font-size:11px;color:var(--p21-muted)">' + (en ? 'Spread:' : '分層展開：') + '</label>' +
-          '<input type="range" id="p21-spread-slider" min="0" max="100" value="28" oninput="window.df18SetP21Spread && window.df18SetP21Spread(this.value)" style="width:120px;accent-color:var(--p21-ink)" aria-label="21日生理修復分層展開" />' +
+          '<div class="meta-line font-mono-num" style="margin-bottom:2px">' + (en ? '21-DAY RECOVERY TIMELINE · 3-PHASE TEXT OVERVIEW' : '21日生理修復進程 · 三階段文字總覽') + '</div>' +
+          '<strong style="font-size:15px">' + (en ? 'Day 1–21 Inflammation Stop × Lipid Reset × Tissue Turnover' : 'Day 1–21 身體止火 × 脾胃脂質重塑 × 組織更新') + '</strong>' +
           '</div>' +
           '</div>' +
-          '<div class="p21-anatomy-wrap" id="p21-anatomy-canvas-wrap">' +
-          '<canvas id="p21-anatomy-canvas" aria-label="21日抗炎生理修復三層互動圖解"></canvas>' +
+          '<div class="p21-phases-body">' +
+          '<div class="p21-grid-3">' +
+          '<div class="p21-mini-card">' +
+          '<div class="font-mono-num" style="font-size:11px;font-weight:700;color:var(--p21-amber);margin-bottom:4px">' + (en ? 'PHASE 01 · DAY 1–7' : 'PHASE 01 · DAY 1–7') + '</div>' +
+          '<h4>' + (en ? 'Gut Format & Inflammation Stop' : '腸道止火格式化') + '</h4>' +
+          '<p>' + (en ? 'Cut fructose, gluten &amp; seed oils immediately. Temporary sugar-withdrawal fatigue is normal as gut tight junctions begin sealing.' : '零容忍切斷果糖漿、麩質與工業種子油火源；短暫戒斷疲倦屬正常反應，腸壁緊密連接開始修復止漏。') + '</p>' +
           '</div>' +
-          '<div class="p21-anatomy-foot">' +
-          '<div class="p21-phase-btns no-print">' +
-          '<button type="button" class="p21-phase-btn active" data-p21-phase="-1" onclick="window.df18SelectP21Phase && window.df18SelectP21Phase(-1)">' + (en ? 'All 3 Stages (21 Days)' : '全部三階段總覽') + '</button>' +
-          '<button type="button" class="p21-phase-btn" data-p21-phase="2" onclick="window.df18SelectP21Phase && window.df18SelectP21Phase(2)">' + (en ? 'Day 1–7 · Gut Format' : 'Day 1–7 · 腸道止火格式化') + '</button>' +
-          '<button type="button" class="p21-phase-btn" data-p21-phase="1" onclick="window.df18SelectP21Phase && window.df18SelectP21Phase(1)">' + (en ? 'Day 8–14 · Spleen &amp; Lipid' : 'Day 8–14 · 脾胃 × 脂質重塑') + '</button>' +
-          '<button type="button" class="p21-phase-btn" data-p21-phase="0" onclick="window.df18SelectP21Phase && window.df18SelectP21Phase(0)">' + (en ? 'Day 15–21 · Systemic Reset' : 'Day 15–21 · 表皮與細胞更替') + '</button>' +
+          '<div class="p21-mini-card">' +
+          '<div class="font-mono-num" style="font-size:11px;font-weight:700;color:var(--p21-ink);margin-bottom:4px">' + (en ? 'PHASE 02 · DAY 8–14' : 'PHASE 02 · DAY 8–14') + '</div>' +
+          '<h4>' + (en ? 'Spleen Reset & Lipid Rebalance' : '脾胃抽濕 × 細胞膜重塑') + '</h4>' +
+          '<p>' + (en ? 'Brain fog lifts, spleen dehumidifier comes online, and wild sardine / EVOO Omega-3 rebuilds cellular membranes.' : '腦霧逐步消散，晨起腳後跟與水腫回落；以潔淨草飼油脂與高濃度 Omega-3 重整細胞膜訊號。') + '</p>' +
           '</div>' +
-          '<div id="p21-phase-summary" style="font-size:13px;color:var(--p21-muted);line-height:1.55">' +
-          (en
-            ? '<strong>Overview:</strong> Day 1–7 halts seed-oil &amp; sugar inflammation → Day 8–14 restores spleen warmth &amp; clears brain fog → Day 15–21 completes epidermal &amp; cell-membrane renewal.'
-            : '<strong>三階段進程總覽：</strong> Day 1–7 切斷精製糖與工業種子油火源 → Day 8–14 重啟脾胃抽濕與細胞膜脂質比例、腦霧消散 → Day 15–21 配合表皮更替與骨代謝鎖定全身穩態。') +
+          '<div class="p21-mini-card">' +
+          '<div class="font-mono-num" style="font-size:11px;font-weight:700;color:var(--p21-green);margin-bottom:4px">' + (en ? 'PHASE 03 · DAY 15–21' : 'PHASE 03 · DAY 15–21') + '</div>' +
+          '<h4>' + (en ? 'Epidermal & Systemic Renewal' : '表皮與全身穩態更新') + '</h4>' +
+          '<p>' + (en ? 'Epidermal layer completes turnover, sleep deepens, and high-dose D3+K2 with mineral cofactors locks systemic recovery.' : '表皮組織完成一輪 21 日更替，配合高劑量 D3+K2 與硒鋅鎂輔因子鎖定抗炎防線，全面回復自癒本錢。') + '</p>' +
+          '</div>' +
           '</div>' +
           '</div>' +
           '</section>';
@@ -5864,7 +5724,6 @@
           '<button type="button" class="p21-seg-btn' + (!p21State.isDark ? ' active' : '') + '" id="p21-theme-light" onclick="p21SetDark(false)">' + (en ? '☀ Light' : '☀ 亮白') + '</button>' +
           '<button type="button" class="p21-seg-btn' + (p21State.isDark ? ' active' : '') + '" id="p21-theme-dark" onclick="p21SetDark(true)">' + (en ? '🌙 Dark' : '🌙 暗黑') + '</button>' +
           '</div>' +
-          '<a href="' + (en ? '/21day-en.html' : '/21day-zh.html') + '" target="_blank" rel="noopener noreferrer" class="btn-outline">' + (en ? 'Open Standalone ↗' : '獨立全頁版 ↗') + '</a>' +
           '<button type="button" class="btn-outline" id="p21-collapse-btn" onclick="p21ToggleShell()">' + esc(collapseTxt) + '</button>' +
           '</div></div>' +
           '<div class="p21-app-tabs no-print">' + tabBarHtml + '</div>' +
@@ -5881,34 +5740,8 @@
           chVis +
           '</div>';
 
-        window.df18UpdateP21PhaseCard = function (phaseIdx) {
-          var box = document.getElementById('p21-phase-summary');
-          if (!box) return;
-          var isEn = LANG === 'en';
-          if (phaseIdx === 2) {
-            box.innerHTML = isEn
-              ? '<strong>Phase 1 (Day 1–7 · Gut Format):</strong> Cut fructose, gluten &amp; seed oils immediately. Expect temporary sugar-withdrawal headaches while gut tight junctions begin sealing.'
-              : '<strong>第一階段（Day 1–7 · 腸道止火格式化）：</strong> 零容忍切斷果糖漿、麩質與工業種子油火源；短暫戒斷疲倦屬正常反應，腸壁緊密連接開始修復止漏。';
-          } else if (phaseIdx === 1) {
-            box.innerHTML = isEn
-              ? '<strong>Phase 2 (Day 8–14 · Spleen &amp; Lipid):</strong> Brain fog lifts, spleen dehumidifier comes online, and wild sardine / EVOO Omega-3 rebuilds cellular membranes.'
-              : '<strong>第二階段（Day 8–14 · 脾胃抽濕與細胞膜重塑）：</strong> 腦霧逐步消散，晨起腳後跟與水腫回落；以潔淨草飼油脂與高濃度 Omega-3 重整細胞膜訊號。';
-          } else if (phaseIdx === 0) {
-            box.innerHTML = isEn
-              ? '<strong>Phase 3 (Day 15–21 · Systemic Reset):</strong> Epidermal layer turns over, sleep deepens, and high-dose D3+K2 with mineral cofactors locks systemic recovery.'
-              : '<strong>第三階段（Day 15–21 · 表皮與全身穩態更新）：</strong> 表皮組織完成一輪 21 日更替，配合高劑量 D3+K2 與硒鋅鎂輔因子鎖定抗炎防線。';
-          } else {
-            box.innerHTML = isEn
-              ? '<strong>Overview:</strong> Day 1–7 halts seed-oil &amp; sugar inflammation → Day 8–14 restores spleen warmth &amp; clears brain fog → Day 15–21 completes epidermal &amp; cell-membrane renewal.'
-              : '<strong>三階段進程總覽：</strong> Day 1–7 切斷精製糖與工業種子油火源 → Day 8–14 重啟脾胃抽濕與細胞膜脂質比例、腦霧消散 → Day 15–21 配合表皮更替與骨代謝鎖定全身穩態。';
-          }
-        };
-
         p21SetTab(p21State.activeTab);
         initP21Interactive();
-        if (!p21State.isCollapsed && typeof window.df18InitP21Anatomy === 'function') {
-          window.df18InitP21Anatomy();
-        }
       }
 
       function p21ApplyUnlocked(unlocked) {
@@ -5966,9 +5799,6 @@
         }
         if (!p21State.isCollapsed) {
           renderP21Chart();
-          if (typeof window.df18InitP21Anatomy === 'function') {
-            window.df18InitP21Anatomy();
-          }
         }
       }
 
@@ -6191,7 +6021,7 @@
         ];
 
         var TACTIC_TO_LAYER = [0, 1, 1, 1, 1, 2, 2, 0, 3, 3, 3, 0];
-        window.__df18AnatomyState = { activeLayer: 0, teardown: 0.18, slideIndex: 0 };
+        window.__df18AnatomyState = { activeLayer: 0, slideIndex: 0 };
 
         function getLang() {
           return document.documentElement.lang === 'en' ? 'en' : 'zh';
@@ -6199,18 +6029,13 @@
 
         function updateAnatomyUi(layerIdx, slideIdx) {
           var lang = getLang();
-          var info = ANATOMY_LAYERS[layerIdx] || ANATOMY_LAYERS[0];
-          var hudLayer = document.getElementById('anatomy-hud-layer');
           var hudSync = document.getElementById('anatomy-hud-sync');
-          var detailEl = document.getElementById('anatomy-active-detail');
-          if (hudLayer) hudLayer.textContent = lang === 'zh' ? info.hudZh : info.hudEn;
           if (hudSync) {
             var n = (typeof slideIdx === 'number' ? slideIdx : window.__df18AnatomyState.slideIndex) + 1;
             var ns = n < 10 ? '0' + n : '' + n;
-            hudSync.textContent = lang === 'zh' ? ('對應戰術 ' + ns) : ('TACTIC ' + ns);
+            hudSync.textContent = lang === 'zh' ? ('目前顯示：戰術 ' + ns + ' / 12') : ('ACTIVE: TACTIC ' + ns + ' / 12');
           }
-          if (detailEl) detailEl.textContent = lang === 'zh' ? info.zhDetail : info.enDetail;
-          document.querySelectorAll('#anatomy-layer-btns .anatomy-layer-btn').forEach(function (btn) {
+          document.querySelectorAll('#anatomy-layer-btns .b1-defense-card').forEach(function (btn) {
             btn.classList.toggle('active', Number(btn.getAttribute('data-anatomy-layer')) === layerIdx);
           });
         }
@@ -6231,16 +6056,6 @@
             updateAnatomyUi(layerIdx, window.__df18AnatomyState.slideIndex);
           }
         };
-
-        var sliderEl = document.getElementById('anatomy-teardown-slider');
-        var pctEl = document.getElementById('anatomy-teardown-pct');
-        if (sliderEl) {
-          sliderEl.addEventListener('input', function () {
-            var val = Math.max(0, Math.min(100, Number(sliderEl.value) || 0));
-            window.__df18AnatomyState.teardown = val / 100;
-            if (pctEl) pctEl.textContent = val + '%';
-          });
-        }
 
         // Tongue Secret Clinical Zone State
         var TONGUE_ZONES = {
@@ -6344,7 +6159,28 @@
     </script>
 
     <!-- Module 4: Locally Bundled Three.js Studio Engine (Zero External CDN Failure) -->
-    <script type="module" src="/assets/js/df18-3d.js"></script>
+    <script type="module" src="/assets/js/df18-3d.js" onerror="window.__df18Load3dFallback && window.__df18Load3dFallback()"></script>
+    <script type="text/plain" id="df18-3d-cdn-fallback">import*as e from"three";import{OrbitControls as O}from"three/addons/controls/OrbitControls.js";import{RoomEnvironment as N}from"three/addons/environments/RoomEnvironment.js";import{EffectComposer as F}from"three/addons/postprocessing/EffectComposer.js";import{RenderPass as U}from"three/addons/postprocessing/RenderPass.js";import{GTAOPass as L}from"three/addons/postprocessing/GTAOPass.js";import{OutputPass as k}from"three/addons/postprocessing/OutputPass.js";window.__df18ThreeLoaded=!0;function W(){let n=performance.now();return{tick(){let a=performance.now(),t=Math.min(Math.max((a-n)/1e3,.001),.05);return n=a,{dt:t}}}}function j(n){try{let a=n.getContext(),t=a.getExtension("WEBGL_debug_renderer_info");if(!t)return!1;let o=String(a.getParameter(t.UNMASKED_RENDERER_WEBGL)||"");return/SwiftShader|llvmpipe|softpipe|Software Rasterizer|Microsoft Basic Render/i.test(o)}catch{return!1}}function Z(n){return function(t){try{let o=n.getContext();if(!o||!o.fenceSync){window.setTimeout(t,80);return}let i=o.fenceSync(o.SYNC_GPU_COMMANDS_COMPLETE,0);if(!i){window.setTimeout(t,80);return}o.flush();let w=()=>{o.getSyncParameter(i,o.SYNC_STATUS)===o.UNSIGNALED?window.setTimeout(w,5):(o.deleteSync(i),window.setTimeout(t,80))};window.setTimeout(w,5)}catch{window.setTimeout(t,80)}}}function Y(n,a,t){requestAnimationFrame(a?()=>t(n):n)}function q(n,a,t=.72){try{let o=new e.PMREMGenerator(n);a.environment=o.fromScene(new N,.04).texture,a.environmentIntensity=t,o.dispose()}catch{}}function X(n,a=!1){let t;try{t=new e.WebGLRenderer({canvas:n,antialias:!0,alpha:a,preserveDrawingBuffer:!0,powerPreference:"high-performance"})}catch{t=new e.WebGLRenderer({canvas:n,antialias:!1,alpha:a,preserveDrawingBuffer:!0})}let o=j(t);return t.outputColorSpace=e.SRGBColorSpace,t.setPixelRatio(o?1:Math.min(window.devicePixelRatio||1,2)),t.toneMapping=e.ACESFilmicToneMapping,t.toneMappingExposure=1.06,t.shadowMap.enabled=!o,t.shadowMap.type=e.PCFSoftShadowMap,{renderer:t,isSoftwareGl:o,afterDraw:Z(t)}}function K(n=256,a=.28){let t=document.createElement("canvas");t.width=n,t.height=n;let o=t.getContext("2d"),i=o.createImageData(n,n),w=1337,r=()=>(w=(w*9301+49297)%233280,w/233280);for(let E=0;E<i.data.length;E+=4){let f=128+(r()-.5)*255*a;i.data[E]=f,i.data[E+1]=f,i.data[E+2]=f,i.data[E+3]=255}o.putImageData(i,0,0);let d=new e.CanvasTexture(t);return d.colorSpace=e.NoColorSpace,d.wrapS=d.wrapT=e.RepeatWrapping,d}function J(n,a=2.5){n.castShadow=!0,n.shadow.mapSize.set(1024,1024),n.shadow.camera.near=.5,n.shadow.camera.far=22,n.shadow.camera.left=-a,n.shadow.camera.right=a,n.shadow.camera.top=a,n.shadow.camera.bottom=-a,n.shadow.bias=-6e-4,n.shadow.normalBias=.02}function Q(){let n=document.getElementById("gtao-tongue-canvas"),a=document.getElementById("gtao-tongue-stage"),t=document.getElementById("tongue-svg-fallback");if(!n||!a)return;let o,i,w;try{({renderer:o,isSoftwareGl:i,afterDraw:w}=X(n,!1))}catch{return}let r=new e.Scene;r.background=new e.Color(16053229),q(o,r,.72);let d=new e.PerspectiveCamera(32,1.3,.1,40);d.position.set(0,3.3,3.25);let E=new O(d,n);E.enableDamping=!0,E.dampingFactor=.06,E.enableZoom=!1,E.target.set(0,.15,0),E.minPolarAngle=Math.PI*.15,E.maxPolarAngle=Math.PI*.46,r.add(new e.HemisphereLight(16777215,14868437,.95));let f=new e.DirectionalLight(16775922,1.6);f.position.set(3,6,4),i||J(f,2.5),r.add(f);let B=[new e.Vector2(0,0),new e.Vector2(1.38,0),new e.Vector2(1.52,.08),new e.Vector2(1.58,.18),new e.Vector2(1.48,.18),new e.Vector2(1.34,.06),new e.Vector2(0,.06)],x=new e.Mesh(new e.LatheGeometry(B,64),new e.MeshStandardMaterial({color:16513783,roughness:.28,metalness:.04}));x.receiveShadow=!0,r.add(x);let g=new e.Mesh(new e.TorusGeometry(1.54,.032,24,64),new e.MeshStandardMaterial({color:3815990,roughness:.25,metalness:.85}));g.rotation.x=Math.PI/2,g.position.y=.18,r.add(g);let m=new e.Shape;m.moveTo(0,-1.08),m.bezierCurveTo(.75,-1.02,.96,-.3,.82,.35),m.bezierCurveTo(.68,.92,.28,1.24,0,1.24),m.bezierCurveTo(-.28,1.24,-.68,.92,-.82,.35),m.bezierCurveTo(-.96,-.3,-.75,-1.02,0,-1.08);let b=new e.ExtrudeGeometry(m,{depth:.22,bevelEnabled:!0,bevelThickness:.12,bevelSize:.1,bevelSegments:8,curveSegments:48});b.rotateX(Math.PI/2);let z=K(256,.28),T=new e.Mesh(b,new e.MeshPhysicalMaterial({color:14256780,roughness:.42,metalness:0,clearcoat:.55,clearcoatRoughness:.28,bumpMap:z,bumpScale:.018}));T.position.y=.28,T.castShadow=!i,T.receiveShadow=!0,r.add(T);let M=new e.Mesh(new e.CapsuleGeometry(.025,1.35,12,24),new e.MeshStandardMaterial({color:12217198,roughness:.6}));M.rotation.x=Math.PI/2,M.position.set(0,.37,.02),r.add(M);let V={tip:{pos:new e.Vector3(0,.42,.95),color:12131356},center:{pos:new e.Vector3(0,.42,.08),color:11817737},sides:{pos:new e.Vector3(.68,.39,.06),color:8141549},root:{pos:new e.Vector3(0,.41,-.78),color:1013358}},S={},H=[];Object.entries(V).forEach(([s,l])=>{let c=new e.Mesh(new e.TorusGeometry(.18,.032,20,48),new e.MeshStandardMaterial({color:l.color,emissive:l.color,emissiveIntensity:.25,roughness:.25,metalness:.3}));c.rotation.x=Math.PI/2,c.position.copy(l.pos),c.userData.zone=s,r.add(c),S[s]=c,H.push(c)});let h=new e.Mesh(new e.TorusGeometry(.16,.026,20,48),S.sides.material);h.rotation.x=Math.PI/2,h.position.set(-.68,.39,.06),h.userData.zone="sides",r.add(h),H.push(h);let v=new e.Raycaster,y=new e.Vector2;n.addEventListener("pointerdown",s=>{let l=n.getBoundingClientRect();y.x=(s.clientX-l.left)/l.width*2-1,y.y=-((s.clientY-l.top)/l.height)*2+1,v.setFromCamera(y,d);let c=v.intersectObjects(H,!1);c.length&&c[0].object.userData.zone&&window.df18SelectTongueZone&&window.df18SelectTongueZone(c[0].object.userData.zone)});let u=null;if(!i&&o.capabilities.isWebGL2)try{u=new F(o),u.setPixelRatio(o.getPixelRatio()),u.addPass(new U(r,d));let s=new L(r,d,a.clientWidth||400,a.clientHeight||300);s.output=L.OUTPUT.Default,s.blendIntensity=.65,s.updateGtaoMaterial({radius:.36,distanceExponent:1.7,thickness:1.1,scale:1,samples:16}),u.addPass(s),u.addPass(new k)}catch{u=null}let R=!1,A=W();function P(){try{u?u.render():o.render(r,d),R||(R=!0,t&&(t.style.display="none"))}catch{u=null;try{o.render(r,d),R||(R=!0,t&&(t.style.display="none"))}catch{t&&(t.style.display="block")}}}function C(){let s=a.getBoundingClientRect(),l=Math.max(240,Math.round(s.width)),c=Math.max(220,Math.round(s.height));d.fov=l<380?39:32,d.aspect=l/c,d.updateProjectionMatrix(),o.setSize(l,c,!1),u&&u.setSize(l,c),P()}new ResizeObserver(C).observe(a),C(),n.addEventListener("webglcontextlost",()=>{t&&(t.style.display="block")});function G(){Y(G,i,w);let{dt:s}=A.tick(),l=window.__df18TongueZone||"tip";Object.entries(S).forEach(([c,p])=>{let D=c===l,I=D?1.22:.92;p.scale.x=e.MathUtils.damp(p.scale.x,I,8,s),p.scale.y=e.MathUtils.damp(p.scale.y,I,8,s),p.material.emissiveIntensity=e.MathUtils.damp(p.material.emissiveIntensity,D?.72:.12,8,s)}),E.update(),P()}G()}function _(){window.__df18ThreeBooted||(window.__df18ThreeBooted=!0,Q())}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",_):_();</script>
+    <script>
+      (function () {
+        var booted = false;
+        window.__df18Load3dFallback = function () {
+          if (window.__df18ThreeLoaded || booted) return;
+          booted = true;
+          var tpl = document.getElementById("df18-3d-cdn-fallback");
+          if (!tpl) return;
+          var s = document.createElement("script");
+          s.type = "module";
+          s.textContent = tpl.textContent;
+          document.body.appendChild(s);
+        };
+        window.addEventListener("load", function () {
+          setTimeout(function () {
+            if (!window.__df18ThreeLoaded) window.__df18Load3dFallback();
+          }, 900);
+        });
+      })();
+    </script>
 
     <!-- Hidden Admin Shortcut (Ctrl/Cmd + Shift + A, #admin, or ?admin=1 -> redirects to private console gate) -->
     <script>
