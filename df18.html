@@ -3507,7 +3507,8 @@
           </div>
           <div class="passkey-row">
             <input
-              type="text"
+              type="password"
+              autocomplete="off"
               id="df18-passkey-input"
               class="passkey-input font-mono-num"
               placeholder="輸入密碼 Passkey（解鎖 PREM 01–28）..."
@@ -4498,35 +4499,117 @@
         root.innerHTML = tiersHtml || '<div style="padding:16px; font-size:13px; color:var(--ink-muted)">' + (LANG === 'zh' ? '未找到符合項目。' : 'No matching items found.') + '</div>';
       }
 
+      var df18AccessToken = null;
+      var df18AccessExpiresAt = null;
+      var df18AccessMode = null;
+      var df18ExpiryTimer = null;
+      var df18StatusPollTimer = null;
+
+      function clearDf18AccessTimers() {
+        if (df18ExpiryTimer) { clearTimeout(df18ExpiryTimer); df18ExpiryTimer = null; }
+        if (df18StatusPollTimer) { clearInterval(df18StatusPollTimer); df18StatusPollTimer = null; }
+      }
+
+      function scheduleDf18Expiry(expiresAt, token) {
+        clearDf18AccessTimers();
+        if (!expiresAt) return;
+        var ms = expiresAt - Date.now();
+        if (ms <= 0) { lockDf18Passkey(); return; }
+        df18ExpiryTimer = setTimeout(function () {
+          lockDf18Passkey();
+          var msgEl = document.getElementById('df18-pk-msg');
+          if (msgEl) {
+            msgEl.textContent = LANG === 'zh'
+              ? '🔒 24 小時臨時密碼已到期，系統已自動重新上鎖。'
+              : '🔒 Temporary 24-hour passkey expired. Content re-locked.';
+          }
+        }, Math.min(ms, 2147483000));
+        if (token) {
+          df18StatusPollTimer = setInterval(function () {
+            fetch('/api/access/status', { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' })
+              .then(function (r) { return r.json(); })
+              .then(function (d) {
+                if (!d || !d.valid) lockDf18Passkey();
+              })
+              .catch(function () {});
+          }, 60000);
+        }
+      }
+
       function updatePkStatusMsg() {
         var msgEl = document.getElementById('df18-pk-msg');
         if (!msgEl) return;
         if (isPasskeyUnlocked) {
-          msgEl.textContent = LANG === 'zh'
-            ? '✓ 密碼驗證成功：PREM 01–28 已解鎖。'
-            : '✓ Passkey accepted: All PREM 01–28 are now unlocked.';
+          if (df18AccessMode === 'temp24h' && df18AccessExpiresAt) {
+            msgEl.textContent = LANG === 'zh'
+              ? '✓ 24 小時臨時密碼已解鎖（將於 ' + new Date(df18AccessExpiresAt).toLocaleString() + ' 自動失效上鎖）。'
+              : '✓ Unlocked via 24h temp passkey (auto-locks at ' + new Date(df18AccessExpiresAt).toLocaleString() + ').';
+          } else {
+            msgEl.textContent = LANG === 'zh'
+              ? '✓ 密碼驗證成功：PREM 01–28 已解鎖。'
+              : '✓ Passkey accepted: All PREM 01–28 are now unlocked.';
+          }
         } else {
           msgEl.textContent = LANG === 'zh'
-            ? '🔒 未輸入密碼 · PREM 01–28 目前已鎖上，請輸入密碼解鎖。'
-            : '🔒 Locked · PREM 01–28 are currently locked until passkey verification.';
+            ? '🔒 未輸入密碼 · PREM 01–28 目前已鎖上，請輸入密碼或 24 小時臨時密碼解鎖。'
+            : '🔒 Locked · Enter your passkey or valid 24h temporary passkey to unlock.';
         }
       }
 
-      function verifyDf18Passkey() {
-        var input = (document.getElementById('df18-passkey-input').value || '').trim().toLowerCase();
+      async function verifyWithServerOrLocal(rawInput, sourceTag) {
+        var clean = String(rawInput || '').trim();
+        if (!clean) return { ok: false, expired: false };
+        try {
+          var res = await fetch('/api/access/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code: clean, source: sourceTag }),
+          });
+          var data = await res.json();
+          if (res.ok && data && data.success) {
+            return { ok: true, mode: data.mode, token: data.token, expiresAt: data.expiresAt };
+          }
+          if (data && data.expired) {
+            return { ok: false, expired: true };
+          }
+        } catch (e) {}
+        var low = clean.toLowerCase();
+        if (low === 'cc00' || low === '4lome') {
+          return { ok: true, mode: 'master', token: null, expiresAt: null };
+        }
+        return { ok: false, expired: false };
+      }
+
+      async function verifyDf18Passkey() {
+        var inputEl = document.getElementById('df18-passkey-input');
+        var input = (inputEl ? inputEl.value : '').trim();
         var msgEl = document.getElementById('df18-pk-msg');
-        if (input === 'cc00' || input === '4lome') {
+        var result = await verifyWithServerOrLocal(input, 'df18-prem');
+        if (result.ok) {
           isPasskeyUnlocked = true;
+          df18AccessToken = result.token || null;
+          df18AccessExpiresAt = result.expiresAt || null;
+          df18AccessMode = result.mode || 'master';
+          if (inputEl) inputEl.value = '';
+          if (result.mode === 'temp24h' && result.expiresAt) {
+            scheduleDf18Expiry(result.expiresAt, result.token);
+          } else {
+            clearDf18AccessTimers();
+          }
           p21ApplyUnlocked(true);
           updatePkStatusMsg();
           renderPremDirectory();
         } else {
           isPasskeyUnlocked = false;
+          df18AccessToken = null;
+          df18AccessExpiresAt = null;
+          df18AccessMode = null;
+          clearDf18AccessTimers();
           p21ApplyUnlocked(false);
           if (msgEl) {
-            msgEl.textContent = LANG === 'zh'
-              ? '🔒 密碼無效，PREM 01–28 保持鎖上。'
-              : '🔒 Invalid passkey. PREM 01–28 remain locked.';
+            msgEl.textContent = result.expired
+              ? (LANG === 'zh' ? '🔒 24 小時臨時密碼已過期或被撤銷。' : '🔒 Temporary 24-hour passkey expired or revoked.')
+              : (LANG === 'zh' ? '🔒 密碼無效或已過期，PREM 01–28 保持鎖上。' : '🔒 Invalid or expired passkey. PREM 01–28 remain locked.');
           }
           renderPremDirectory();
         }
@@ -4534,6 +4617,10 @@
 
       function lockDf18Passkey() {
         isPasskeyUnlocked = false;
+        df18AccessToken = null;
+        df18AccessExpiresAt = null;
+        df18AccessMode = null;
+        clearDf18AccessTimers();
         var inputEl = document.getElementById('df18-passkey-input');
         if (inputEl) inputEl.value = '';
         p21ApplyUnlocked(false);
@@ -5552,16 +5639,29 @@
         if (errEl && unlocked) errEl.style.display = 'none';
       }
 
-      function p21UnlockContent() {
+      async function p21UnlockContent() {
         var inp = document.getElementById('p21-passkey-input');
         var errEl = document.getElementById('p21-passkey-error');
-        var val = (inp ? inp.value : '').trim().toLowerCase();
-        if (val === 'cc00' || val === '4lome') {
+        var val = (inp ? inp.value : '').trim();
+        var result = await verifyWithServerOrLocal(val, 'df18-p21');
+        if (result.ok) {
           isPasskeyUnlocked = true;
+          df18AccessToken = result.token || null;
+          df18AccessExpiresAt = result.expiresAt || null;
+          df18AccessMode = result.mode || 'master';
+          if (inp) inp.value = '';
+          if (result.mode === 'temp24h' && result.expiresAt) {
+            scheduleDf18Expiry(result.expiresAt, result.token);
+          } else {
+            clearDf18AccessTimers();
+          }
           p21ApplyUnlocked(true);
           updatePkStatusMsg();
           renderPremDirectory();
         } else if (errEl) {
+          errEl.textContent = result.expired
+            ? (LANG === 'en' ? '❌ Temporary 24h code expired or revoked.' : '❌ 24 小時臨時密碼已過期或被撤銷。')
+            : (LANG === 'en' ? '❌ Invalid code. Try again.' : '❌ Code 不正確或已過期，請重試！');
           errEl.style.display = 'block';
         }
       }
@@ -6642,6 +6742,26 @@
       initAnatomyRig();
       initGtaoTongue();
       initGtaoB1G1();
+    </script>
+
+    <!-- Hidden Admin Shortcut (Ctrl/Cmd + Shift + A, #admin, or ?admin=1 -> redirects to private console gate) -->
+    <script>
+      (function () {
+        function openHiddenAdminGate() {
+          var target = '/#admin';
+          window.location.href = target;
+        }
+        window.addEventListener('keydown', function (ev) {
+          if ((ev.ctrlKey || ev.metaKey) && ev.shiftKey && ev.key && ev.key.toLowerCase() === 'a') {
+            ev.preventDefault();
+            openHiddenAdminGate();
+          }
+        });
+        var sp = new URLSearchParams(window.location.search);
+        if (window.location.hash === '#admin' || sp.get('admin') === '1') {
+          openHiddenAdminGate();
+        }
+      })();
     </script>
   </body>
 </html>
