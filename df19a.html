@@ -2863,16 +2863,16 @@
             <div class="df19-hero-img-wrap">
               <img
                 src="https://magasite.pages.dev/images/prem29.jpeg"
-                onerror="this.onerror=null;this.src='/assets/images/df19-hero.jpg';"
+                onerror="this.onerror=null;this.src='/assets/images/df19.jpeg';"
                 alt="DF19 PREM29 ApoB 顆粒計數與 LDL 膽固醇對比圖"
-                id="df19-hero-img"
+                id="df19-img"
               />
             </div>
             <div class="df19-cohort-panel">
               <div>
                 <div class="df19-cohort-kicker font-mono-num" id="df19-dk-k">Copenhagen General Population Study</div>
                 <div class="df19-cohort-title font-editorial" id="df19-dk-t">13,015 名服食 Statin 成人</div>
-                <p class="df19-cohort-sub" id="df19-dk-s">同時量度 LDL 同 ApoB · 淨保留 20% 核心結論，睇穿報告單一數字盲點。</p>
+                <p class="df19-cohort-sub" id="df19-dk-s">同時量度 LDL 同 ApoB · 淨保留核心結論，睇穿報告單一數字盲點。</p>
               </div>
               <div class="df19-cohort-stat">
                 <div>
@@ -2988,13 +2988,13 @@
             </p>
           </div>
           <a
-            href="/prem29.html"
+            href="/index.html"
             target="_blank"
             rel="noopener noreferrer"
             class="btn-solid"
             id="handoff-btn"
           >開啟 PREM 29 完整分析 →</a>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;" class="no-print"><a href="/prem30.html" id="df19-next-prem30" class="btn-outline" style="white-space:nowrap">PREM 30 · MAHA 拆解 →</a><a href="/df20.html" id="df19-next-df20" class="btn-outline" style="white-space:nowrap">前往 DF20 →</a></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;" class="no-print"><a href="/index.html" id="df19-next-prem30" class="btn-outline" style="white-space:nowrap">index · MAHA 拆解 →</a><a href="/df20.html" id="df19-next-df20" class="btn-outline" style="white-space:nowrap">前往 DF20 →</a></div>
         </aside>
       </section>
 
@@ -5406,7 +5406,7 @@
         var p30Next = document.getElementById('df19-next-prem30');
         if (p30Next) {
           p30Next.setAttribute('href', LANG === 'en' ? '/prem30-en.html' : '/prem30.html');
-          p30Next.textContent = LANG === 'en' ? 'PREM 30 · MAHA →' : 'PREM 30 · MAHA 拆解 →';
+          p30Next.textContent = LANG === 'en' ? 'index · MAHA →' : 'PREM 30 · MAHA 拆解 →';
         }
         var df20Next = document.getElementById('df19-next-df20');
         if (df20Next) {
