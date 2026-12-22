@@ -6,13 +6,13 @@
     <title>21日抗炎基本原則 · PROTOCOL V5.3 | 抗炎之路 Daily Flow</title>
     <meta
       name="description"
-      content="21日抗炎基本原則（PROTOCOL V5.3）足本獨立版：涵蓋三階段生理修復立體模型、CH_01–14 抗炎全章（NPC vs Sigma、Debug 診斷、生命數據、16:8 斷食、抗炎5杯、21日追蹤器、深海軍火庫、還魂湯2.0、腫瘤 Hard Mode）及 CH_VIS 數據對決。"
+      content="21日抗炎基本原則（PROTOCOL V5.3）足本獨立版：涵蓋三階段生理修復進程、CH_01–14 抗炎全章（NPC vs Sigma、Debug 診斷、生命數據、16:8 斷食、抗炎5杯、21日追蹤器、深海軍火庫、還魂湯2.0、腫瘤 Hard Mode）及 CH_VIS 數據對決。"
     />
     <link rel="icon" type="image/svg+xml" href="/assets/images/ring-face1.svg" />
     <meta property="og:title" content="21日抗炎基本原則 · PROTOCOL V5.3 | 抗炎之路 Daily Flow" />
     <meta
       property="og:description"
-      content="21日強制格式化程序足本：三階段細胞更新圖解、21日實戰追蹤器、5杯抗炎飲品、D3+薑黃素動態劑量與腎臟先排後補指南。"
+      content="21日強制格式化程序足本：三階段細胞更新進程、21日實戰追蹤器、5杯抗炎飲品、D3+薑黃素動態劑量與腎臟先排後補指南。"
     />
     <meta property="og:type" content="article" />
     <meta property="og:image" content="https://magasite.pages.dev/images/df18holistic.jpg" />
@@ -744,8 +744,8 @@
         display: none !important;
       }
 
-      /* 3-Phase Interactive Anatomy Model */
-      .p21-anatomy-card {
+      /* 3-Phase Pure-Text Overview */
+      .p21-phases-text-card {
         background: var(--p21-card);
         border: 1px solid var(--p21-line);
         border-radius: 18px;
@@ -753,8 +753,8 @@
         box-shadow: 0 4px 16px rgba(17, 17, 25, 0.04);
       }
 
-      .p21-anatomy-head {
-        padding: 14px 18px;
+      .p21-phases-head {
+        padding: 16px 20px;
         border-bottom: 1px solid var(--p21-line);
         display: flex;
         flex-wrap: wrap;
@@ -763,53 +763,8 @@
         gap: 10px;
       }
 
-      .p21-anatomy-wrap {
-        position: relative;
-        width: 100%;
-        height: 310px;
-        background: var(--p21-soft);
-        overflow: hidden;
-      }
-
-      .p21-anatomy-wrap canvas {
-        position: relative;
-        z-index: 2;
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
-
-      .p21-anatomy-foot {
-        padding: 14px 18px;
-        border-top: 1px solid var(--p21-line);
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      .p21-phase-btns {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-
-      .p21-phase-btn {
-        border: 1px solid var(--p21-line);
-        background: var(--p21-soft);
-        color: var(--p21-ink);
-        padding: 7px 12px;
-        border-radius: 8px;
-        font-size: 12px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all 140ms ease;
-      }
-
-      .p21-phase-btn.active,
-      .p21-phase-btn:hover {
-        background: var(--p21-ink);
-        color: var(--p21-card);
-        border-color: var(--p21-ink);
+      .p21-phases-body {
+        padding: 18px 20px;
       }
 
       /* Uncompressed Timeline & Cards */
@@ -876,12 +831,6 @@
         }
       }
 
-      @media (max-width: 720px) {
-        .p21-anatomy-wrap {
-          height: 245px;
-        }
-      }
-
       @media print {
         .no-print {
           display: none !important;
@@ -901,14 +850,20 @@
           <span id="brand-text">抗炎之路 Daily Flow</span>
         </a>
         <nav class="nav-links" aria-label="Protocol Navigation">
-          <a href="#p21-anatomy-stage" id="nav-stage">三階段立體模型</a>
+          <a href="#p21-anatomy-stage" id="nav-stage">三階段修復進程</a>
           <a href="#p21-ch01" id="nav-g1">CH_01–03 覺醒與診斷</a>
           <a href="#p21-lock-gate" id="nav-gate">解鎖密碼閘</a>
           <a href="#p21-ch05" id="nav-g2">CH_04–08 清單與5杯</a>
           <a href="#p21-ch09" id="nav-g3">CH_09–14 追蹤與實戰</a>
           <a href="#p21-data-vis" id="nav-vis">CH_VIS 數據對決</a>
         </nav>
-        <a href="/df18.html" class="top-cta" id="df18-cta">← 返回第 18 日日報</a>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex-shrink:0">
+          <div class="segmented" role="tablist" aria-label="Header Language Switcher">
+            <button type="button" class="seg-btn active" id="top-btn-zh" onclick="setLang('zh')">廣東話</button>
+            <button type="button" class="seg-btn" id="top-btn-en" onclick="setLang('en')">ENG</button>
+          </div>
+          <a href="/df18.html" class="top-cta" id="df18-cta">← 返回第 18 日日報</a>
+        </div>
       </div>
     </header>
 
@@ -925,7 +880,7 @@
         <div class="toolbar-actions">
           <div class="segmented" role="tablist" aria-label="Language Switcher">
             <button type="button" class="seg-btn active" id="btn-zh" onclick="setLang('zh')">廣東話</button>
-            <button type="button" class="seg-btn" id="btn-en" onclick="setLang('en')">English</button>
+            <button type="button" class="seg-btn" id="btn-en" onclick="setLang('en')">ENG</button>
           </div>
           <button type="button" class="btn-outline" id="btn-print" onclick="window.print()">列印 / 存檔</button>
         </div>
@@ -1019,6 +974,13 @@
             return { ok: false, expired: true };
           }
         } catch (e) {}
+        var low = clean.toLowerCase();
+        if (low === '1hrs') {
+          return { ok: true, mode: 'temp1h', token: null, expiresAt: Date.now() + 60 * 60 * 1000 };
+        }
+        if (low === 'cc00' || low === '4lome') {
+          return { ok: true, mode: 'master', token: null, expiresAt: null };
+        }
         return { ok: false, expired: false };
       }
 
@@ -1032,9 +994,13 @@
         document.documentElement.lang = en ? 'en' : 'zh-HK';
         document.getElementById('btn-zh').className = 'seg-btn' + (!en ? ' active' : '');
         document.getElementById('btn-en').className = 'seg-btn' + (en ? ' active' : '');
+        var topZh = document.getElementById('top-btn-zh');
+        var topEn = document.getElementById('top-btn-en');
+        if (topZh) topZh.className = 'seg-btn' + (!en ? ' active' : '');
+        if (topEn) topEn.className = 'seg-btn' + (en ? ' active' : '');
         document.getElementById('brand-text').textContent = en ? 'Daily Flow' : '抗炎之路 Daily Flow';
         document.getElementById('brand-link').setAttribute('href', en ? '/index-en.html' : '/index.html');
-        document.getElementById('nav-stage').textContent = en ? '3-Phase Model' : '三階段立體模型';
+        document.getElementById('nav-stage').textContent = en ? '3-Phase Timeline' : '三階段修復進程';
         document.getElementById('nav-g1').textContent = en ? 'CH_01–03 Debug' : 'CH_01–03 覺醒與診斷';
         document.getElementById('nav-gate').textContent = en ? 'Unlock Gate' : '解鎖密碼閘';
         document.getElementById('nav-g2').textContent = en ? 'CH_04–08 List & 5 Brews' : 'CH_04–08 清單與5杯';
@@ -1711,31 +1677,30 @@
         }).join('');
 
         var p21AnatomyStageHtml =
-          '<section class="p21-anatomy-card" id="p21-anatomy-stage">' +
-          '<div class="p21-anatomy-head">' +
+          '<section class="p21-phases-text-card" id="p21-anatomy-stage">' +
+          '<div class="p21-phases-head">' +
           '<div>' +
-          '<div class="meta-line font-mono-num" style="margin-bottom:2px">' + (en ? '21-DAY BIOLOGICAL RECOVERY STRUCTURE · INTERACTIVE 3D LAYERS' : '21日生理修復三層結構 · 細胞更替可視化模型') + '</div>' +
-          '<strong style="font-size:15px">' + (en ? 'Day 1–21 Cellular Turnover Progression (Drag or Tap Layer)' : 'Day 1–21 身體止火 × 脂質重塑 × 組織更新三層圖解') + '</strong>' +
-          '</div>' +
-          '<div class="no-print" style="display:flex;align-items:center;gap:8px">' +
-          '<label for="p21-spread-slider" class="font-mono-num" style="font-size:11px;color:var(--p21-muted)">' + (en ? 'Spread:' : '分層展開：') + '</label>' +
-          '<input type="range" id="p21-spread-slider" min="0" max="100" value="28" oninput="window.df18SetP21Spread && window.df18SetP21Spread(this.value)" style="width:120px;accent-color:var(--p21-ink)" aria-label="21日生理修復分層展開" />' +
+          '<div class="meta-line font-mono-num" style="margin-bottom:2px">' + (en ? '21-DAY RECOVERY TIMELINE · 3-PHASE TEXT OVERVIEW' : '21日生理修復進程 · 三階段文字總覽') + '</div>' +
+          '<strong style="font-size:15px">' + (en ? 'Day 1–21 Inflammation Stop × Lipid Reset × Tissue Turnover' : 'Day 1–21 身體止火 × 脾胃脂質重塑 × 組織更新') + '</strong>' +
           '</div>' +
           '</div>' +
-          '<div class="p21-anatomy-wrap" id="p21-anatomy-canvas-wrap">' +
-          '<canvas id="p21-anatomy-canvas" aria-label="21日抗炎生理修復三層互動圖解"></canvas>' +
+          '<div class="p21-phases-body">' +
+          '<div class="p21-grid-3">' +
+          '<div class="p21-mini-card">' +
+          '<div class="font-mono-num" style="font-size:11px;font-weight:700;color:var(--p21-amber);margin-bottom:4px">' + (en ? 'PHASE 01 · DAY 1–7' : 'PHASE 01 · DAY 1–7') + '</div>' +
+          '<h4>' + (en ? 'Gut Format & Inflammation Stop' : '腸道止火格式化') + '</h4>' +
+          '<p>' + (en ? 'Cut fructose, gluten &amp; seed oils immediately. Temporary sugar-withdrawal fatigue is normal as gut tight junctions begin sealing.' : '零容忍切斷果糖漿、麩質與工業種子油火源；短暫戒斷疲倦屬正常反應，腸壁緊密連接開始修復止漏。') + '</p>' +
           '</div>' +
-          '<div class="p21-anatomy-foot">' +
-          '<div class="p21-phase-btns no-print">' +
-          '<button type="button" class="p21-phase-btn active" data-p21-phase="-1" onclick="window.df18SelectP21Phase && window.df18SelectP21Phase(-1)">' + (en ? 'All 3 Stages (21 Days)' : '全部三階段總覽') + '</button>' +
-          '<button type="button" class="p21-phase-btn" data-p21-phase="2" onclick="window.df18SelectP21Phase && window.df18SelectP21Phase(2)">' + (en ? 'Day 1–7 · Gut Format' : 'Day 1–7 · 腸道止火格式化') + '</button>' +
-          '<button type="button" class="p21-phase-btn" data-p21-phase="1" onclick="window.df18SelectP21Phase && window.df18SelectP21Phase(1)">' + (en ? 'Day 8–14 · Spleen &amp; Lipid' : 'Day 8–14 · 脾胃 × 脂質重塑') + '</button>' +
-          '<button type="button" class="p21-phase-btn" data-p21-phase="0" onclick="window.df18SelectP21Phase && window.df18SelectP21Phase(0)">' + (en ? 'Day 15–21 · Systemic Reset' : 'Day 15–21 · 表皮與細胞更替') + '</button>' +
+          '<div class="p21-mini-card">' +
+          '<div class="font-mono-num" style="font-size:11px;font-weight:700;color:var(--p21-ink);margin-bottom:4px">' + (en ? 'PHASE 02 · DAY 8–14' : 'PHASE 02 · DAY 8–14') + '</div>' +
+          '<h4>' + (en ? 'Spleen Reset & Lipid Rebalance' : '脾胃抽濕 × 細胞膜重塑') + '</h4>' +
+          '<p>' + (en ? 'Brain fog lifts, spleen dehumidifier comes online, and wild sardine / EVOO Omega-3 rebuilds cellular membranes.' : '腦霧逐步消散，晨起腳後跟與水腫回落；以潔淨草飼油脂與高濃度 Omega-3 重整細胞膜訊號。') + '</p>' +
           '</div>' +
-          '<div id="p21-phase-summary" style="font-size:13px;color:var(--p21-muted);line-height:1.55">' +
-          (en
-            ? '<strong>Overview:</strong> Day 1–7 halts seed-oil &amp; sugar inflammation → Day 8–14 restores spleen warmth &amp; clears brain fog → Day 15–21 completes epidermal &amp; cell-membrane renewal.'
-            : '<strong>三階段進程總覽：</strong> Day 1–7 切斷精製糖與工業種子油火源 → Day 8–14 重啟脾胃抽濕與細胞膜脂質比例、腦霧消散 → Day 15–21 配合表皮更替與骨代謝鎖定全身穩態。') +
+          '<div class="p21-mini-card">' +
+          '<div class="font-mono-num" style="font-size:11px;font-weight:700;color:var(--p21-green);margin-bottom:4px">' + (en ? 'PHASE 03 · DAY 15–21' : 'PHASE 03 · DAY 15–21') + '</div>' +
+          '<h4>' + (en ? 'Epidermal & Systemic Renewal' : '表皮與全身穩態更新') + '</h4>' +
+          '<p>' + (en ? 'Epidermal layer completes turnover, sleep deepens, and high-dose D3+K2 with mineral cofactors locks systemic recovery.' : '表皮組織完成一輪 21 日更替，配合高劑量 D3+K2 與硒鋅鎂輔因子鎖定抗炎防線，全面回復自癒本錢。') + '</p>' +
+          '</div>' +
           '</div>' +
           '</div>' +
           '</section>';
@@ -1772,34 +1737,8 @@
           chVis +
           '</div>';
 
-        window.df18UpdateP21PhaseCard = function (phaseIdx) {
-          var box = document.getElementById('p21-phase-summary');
-          if (!box) return;
-          var isEn = LANG === 'en';
-          if (phaseIdx === 2) {
-            box.innerHTML = isEn
-              ? '<strong>Phase 1 (Day 1–7 · Gut Format):</strong> Cut fructose, gluten &amp; seed oils immediately. Expect temporary sugar-withdrawal headaches while gut tight junctions begin sealing.'
-              : '<strong>第一階段（Day 1–7 · 腸道止火格式化）：</strong> 零容忍切斷果糖漿、麩質與工業種子油火源；短暫戒斷疲倦屬正常反應，腸壁緊密連接開始修復止漏。';
-          } else if (phaseIdx === 1) {
-            box.innerHTML = isEn
-              ? '<strong>Phase 2 (Day 8–14 · Spleen &amp; Lipid):</strong> Brain fog lifts, spleen dehumidifier comes online, and wild sardine / EVOO Omega-3 rebuilds cellular membranes.'
-              : '<strong>第二階段（Day 8–14 · 脾胃抽濕與細胞膜重塑）：</strong> 腦霧逐步消散，晨起腳後跟與水腫回落；以潔淨草飼油脂與高濃度 Omega-3 重整細胞膜訊號。';
-          } else if (phaseIdx === 0) {
-            box.innerHTML = isEn
-              ? '<strong>Phase 3 (Day 15–21 · Systemic Reset):</strong> Epidermal layer turns over, sleep deepens, and high-dose D3+K2 with mineral cofactors locks systemic recovery.'
-              : '<strong>第三階段（Day 15–21 · 表皮與全身穩態更新）：</strong> 表皮組織完成一輪 21 日更替，配合高劑量 D3+K2 與硒鋅鎂輔因子鎖定抗炎防線。';
-          } else {
-            box.innerHTML = isEn
-              ? '<strong>Overview:</strong> Day 1–7 halts seed-oil &amp; sugar inflammation → Day 8–14 restores spleen warmth &amp; clears brain fog → Day 15–21 completes epidermal &amp; cell-membrane renewal.'
-              : '<strong>三階段進程總覽：</strong> Day 1–7 切斷精製糖與工業種子油火源 → Day 8–14 重啟脾胃抽濕與細胞膜脂質比例、腦霧消散 → Day 15–21 配合表皮更替與骨代謝鎖定全身穩態。';
-          }
-        };
-
         p21SetTab(p21State.activeTab);
         initP21Interactive();
-        if (!p21State.isCollapsed && typeof window.df18InitP21Anatomy === 'function') {
-          window.df18InitP21Anatomy();
-        }
       }
 
       function p21ApplyUnlocked(unlocked) {
@@ -1813,7 +1752,9 @@
         }
         if (statusEl) {
           if (unlocked) {
-            statusEl.textContent = (accessMode === 'temp24h' && accessExpiresAt)
+            statusEl.textContent = (accessMode === 'temp1h' && accessExpiresAt)
+              ? (en ? 'UNLOCKED (1H TEMP PASS UNTIL ' + new Date(accessExpiresAt).toLocaleTimeString() + ')' : 'UNLOCKED · 1小時限時密碼已開啟（至 ' + new Date(accessExpiresAt).toLocaleTimeString() + ' 失效）')
+              : (accessMode === 'temp24h' && accessExpiresAt)
               ? (en ? 'UNLOCKED (24H TEMP PASS UNTIL ' + new Date(accessExpiresAt).toLocaleTimeString() + ')' : 'UNLOCKED · 24小時臨時密碼已開啟（至 ' + new Date(accessExpiresAt).toLocaleTimeString() + ' 失效）')
               : (en ? 'UNLOCKED · CH_04–CH_14 OPEN' : 'UNLOCKED · CH_04–CH_14 已開啟');
           } else {
@@ -1834,7 +1775,7 @@
           accessExpiresAt = result.expiresAt || null;
           accessMode = result.mode || 'master';
           if (inp) inp.value = '';
-          if (result.mode === 'temp24h' && result.expiresAt) {
+          if ((result.mode === 'temp24h' || result.mode === 'temp1h') && result.expiresAt) {
             scheduleAccessExpiry(result.expiresAt, result.token);
           } else {
             clearAccessTimers();
@@ -1860,9 +1801,6 @@
         }
         if (!p21State.isCollapsed) {
           renderP21Chart();
-          if (typeof window.df18InitP21Anatomy === 'function') {
-            window.df18InitP21Anatomy();
-          }
         }
       }
 
@@ -1982,9 +1920,6 @@
 
       renderShellPage();
     </script>
-
-    <!-- Locally Bundled Three.js Studio Engine -->
-    <script type="module" src="/assets/js/df18-3d.js"></script>
 
     <!-- Hidden Admin Shortcut -->
     <script>
