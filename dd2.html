@@ -1,722 +1,640 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scroll-World · Scroll-Driven 3D「飛入世界」Landing Page 引擎</title>
-  <meta name="description" content="零 Cut 鏡頭連續穿透：由等角微縮建築一路俯衝飛入咖啡豆磨豆機、蒸汽萃取與雙層玻璃杯，純原生 Vanilla JS 物理滾動引擎。">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <link rel="stylesheet" href="styles/main.css">
-  <style>
-    /* 隱藏滾動條但保持滾動 */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #070B14; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #F59E0B; }
-  </style>
-</head>
-<body class="bg-[#05070A] text-slate-100 selection:bg-amber-500 selection:text-black">
-
-  <!-- ========================================== -->
-  <!-- 1. 全螢幕固定畫布與影片雙緩衝層 (Fixed Background) -->
-  <!-- ========================================== -->
-  <div class="fixed inset-0 w-full h-full pointer-events-none z-0 overflow-hidden">
-    <canvas id="worldCanvas" class="w-full h-full object-cover block"></canvas>
-    
-    <!-- 噪點遮罩增加電影膠卷感 -->
-    <div class="absolute inset-0 bg-radial from-transparent via-black/40 to-black/80 pointer-events-none"></div>
-  </div>
-
-  <!-- ========================================== -->
-  <!-- 2. 常駐頂部導航與狀態 HUD (Floating Header) -->
-  <!-- ========================================== -->
-  <header class="fixed top-0 left-0 right-0 z-50 p-4 sm:p-6 flex items-center justify-between pointer-events-auto">
-    <div class="flex items-center gap-3">
-      <div class="w-3 h-3 rounded-full bg-amber-500 animate-ping"></div>
-      <div class="w-3 h-3 rounded-full bg-amber-500 -ml-6"></div>
-      <div>
-        <span class="font-mono text-xs uppercase tracking-widest text-amber-400 font-black">SCROLL-WORLD ENGINE</span>
-        <h1 class="text-sm sm:text-base font-black tracking-tight text-white flex items-center gap-2">
-          <span>飛入微觀世界</span>
-          <span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono font-normal">GOP=1 Scrubbing</span>
-        </h1>
-      </div>
-    </div>
-
-    <!-- 控制區：場景快轉與音效開關 -->
-    <div class="flex items-center gap-2 sm:gap-3">
-      <button id="soundToggleBtn" onclick="toggleAudio()" class="px-3 py-1.5 rounded-full text-xs font-mono font-bold glass-pill hover:bg-white/20 transition flex items-center gap-1.5 cursor-pointer">
-        <span id="soundIcon">🔇</span> <span id="soundLabel" class="hidden sm:inline">開啟環境音效</span>
-      </button>
-      <button onclick="toggleDocModal()" class="px-3 py-1.5 rounded-full text-xs font-mono font-bold bg-amber-500 hover:bg-amber-400 text-black transition flex items-center gap-1 cursor-pointer">
-        <span>📖</span> <span class="hidden sm:inline">整合代碼</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- ========================================== -->
-  <!-- 3. 右側即時遙測儀錶板 (Telemetry HUD) -->
-  <!-- ========================================== -->
-  <aside class="fixed right-4 sm:right-8 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col gap-3 font-mono text-xs pointer-events-auto">
-    <div class="glass-panel p-4 rounded-xl space-y-3 min-w-[200px] border border-white/10">
-      <div class="flex items-center justify-between border-b border-white/10 pb-2">
-        <span class="text-slate-400">CAMERA TELEMETRY</span>
-        <span id="fpsBadge" class="text-emerald-400 font-bold">60 FPS</span>
-      </div>
-
-      <div>
-        <div class="text-[10px] text-slate-400">ZOOM DEPTH</div>
-        <div id="depthText" class="text-lg font-black text-amber-400 tracking-wider">0.00 m</div>
-      </div>
-
-      <div>
-        <div class="text-[10px] text-slate-400">MAGNIFICATION</div>
-        <div id="zoomText" class="text-sm font-bold text-cyan-400">1.00x</div>
-      </div>
-
-      <div>
-        <div class="text-[10px] text-slate-400">SCRUB VELOCITY</div>
-        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mt-1">
-          <div id="velocityBar" class="bg-amber-400 h-full w-0 transition-all duration-75"></div>
-        </div>
-      </div>
-
-      <!-- 四幕場景切換快速跳轉 -->
-      <div class="pt-2 border-t border-white/10 space-y-1">
-        <div class="text-[10px] text-slate-400 mb-1">SCENE CHECKPOINTS</div>
-        <button onclick="seekTo(0.02)" class="w-full text-left px-2 py-1 rounded hover:bg-white/10 text-[11px] transition flex items-center justify-between text-slate-300">
-          <span>01. 雲霧等角莊園</span> <span class="text-amber-400">0%</span>
-        </button>
-        <button onclick="seekTo(0.28)" class="w-full text-left px-2 py-1 rounded hover:bg-white/10 text-[11px] transition flex items-center justify-between text-slate-300">
-          <span>02. 烘焙工坊木門</span> <span class="text-amber-400">28%</span>
-        </button>
-        <button onclick="seekTo(0.55)" class="w-full text-left px-2 py-1 rounded hover:bg-white/10 text-[11px] transition flex items-center justify-between text-slate-300">
-          <span>03. 磨豆鋼刀高壓</span> <span class="text-amber-400">55%</span>
-        </button>
-        <button onclick="seekTo(0.85)" class="w-full text-left px-2 py-1 rounded hover:bg-white/10 text-[11px] transition flex items-center justify-between text-slate-300">
-          <span>04. 雙層玻璃杯</span> <span class="text-amber-400">85%</span>
-        </button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- ========================================== -->
-  <!-- 4. 底部滾動進度條 (Timeline Scrubber) -->
-  <!-- ========================================== -->
-  <div class="fixed bottom-0 left-0 right-0 z-50 p-4 sm:p-6 pointer-events-none">
-    <div class="max-w-2xl mx-auto glass-panel p-3 rounded-full flex items-center gap-4 pointer-events-auto shadow-2xl">
-      <span class="font-mono text-xs font-bold text-amber-400 pl-2" id="sceneIndicator">STAGE 01 / 04</span>
-      <div class="flex-1 bg-slate-800/80 h-2 rounded-full overflow-hidden relative">
-        <div id="timelineProgress" class="bg-gradient-to-r from-amber-500 via-orange-400 to-cyan-400 h-full w-0 transition-all duration-75"></div>
-      </div>
-      <span class="font-mono text-xs font-black text-white pr-2" id="progressPercent">0%</span>
-    </div>
-  </div>
-
-  <!-- ========================================== -->
-  <!-- 5. 虛擬滾動軌道 (Virtual Scroll Canvas Track) -->
-  <!-- 透過足夠的高度驅動滾動時間軸 (450vh) -->
-  <!-- ========================================== -->
-  <main class="relative z-10 min-h-[450vh] pointer-events-none">
-
-    <!-- 場景 1: 等角微縮莊園 (0% - 25%) -->
-    <section class="h-screen sticky top-0 flex items-center justify-start p-6 sm:p-16 max-w-3xl pointer-events-auto" id="stage-card-1">
-      <div class="glass-panel p-6 sm:p-8 rounded-2xl space-y-4 max-w-lg border border-amber-500/20">
-        <div class="flex items-center gap-2 font-mono text-xs font-black text-amber-400">
-          <span class="px-2 py-0.5 rounded bg-amber-500/20">SCENE 01</span>
-          <span>等角微縮建築 · ISOMETRIC DIORAMA</span>
-        </div>
-        <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
-          海拔 2,200 米<br><span class="text-amber-400">火山雲霧咖啡聖地</span>
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans">
-          上帝視角俯瞰。整座懸浮微縮莊園被熱帶雨林與梯田環抱，梯田最深處是一棟散發暖黃光芒的原木烘焙工坊。
-        </p>
-        <div class="pt-2 flex items-center gap-3 text-xs font-mono text-slate-400">
-          <span class="animate-bounce">↓ 向下滾動穿透世界</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 場景 2: 鏡頭極速飛入木門 (25% - 50%) -->
-    <section class="h-screen sticky top-0 flex items-center justify-end p-6 sm:p-16 max-w-7xl mx-auto pointer-events-auto opacity-0 transition-opacity duration-300" id="stage-card-2">
-      <div class="glass-panel p-6 sm:p-8 rounded-2xl space-y-4 max-w-lg border border-cyan-500/20">
-        <div class="flex items-center gap-2 font-mono text-xs font-black text-cyan-400">
-          <span class="px-2 py-0.5 rounded bg-cyan-500/20">SCENE 02</span>
-          <span>無縫穿透飛入 · CAMERA DIVE</span>
-        </div>
-        <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
-          穿透黃銅工坊木門<br><span class="text-cyan-400">直逼磨豆機核心</span>
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans">
-          零剪接無縫加速！鏡頭直接撞入玻璃氣窗，掠過懸浮木塵與原木烘焙桶，以 FPV 穿梭視角直插中央重工業黃銅磨豆機料斗。
-        </p>
-        <div class="text-xs font-mono text-slate-400">
-          <span>⚡ 當前放大率：12.5x 微距景深</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 場景 3: 刀盤微距粉碎與高壓蒸汽 (50% - 75%) -->
-    <section class="h-screen sticky top-0 flex items-center justify-start p-6 sm:p-16 max-w-3xl pointer-events-auto opacity-0 transition-opacity duration-300" id="stage-card-3">
-      <div class="glass-panel p-6 sm:p-8 rounded-2xl space-y-4 max-w-lg border border-rose-500/20">
-        <div class="flex items-center gap-2 font-mono text-xs font-black text-rose-400">
-          <span class="px-2 py-0.5 rounded bg-rose-500/20">SCENE 03</span>
-          <span>微米刀盤 ＆ 蒸汽 · MICRO BURRS</span>
-        </div>
-        <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
-          鈦合金鋼刀粉碎<br><span class="text-rose-400">9 BAR 高壓蒸汽暴湧</span>
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans">
-          進入微米世界！深焙咖啡豆在以每分鐘 1,400 轉的刀盤間瞬間崩解，緊接著 92°C 飽和蒸汽與熱水霧氣呼嘯而過，油脂徹底乳化！
-        </p>
-        <div class="text-xs font-mono text-rose-300">
-          <span>🔥 粒子微流體物理實時渲染中</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 場景 4: 雙層玻璃杯與黃金 Crema (75% - 100%) -->
-    <section class="h-screen sticky top-0 flex items-center justify-center p-6 sm:p-16 max-w-4xl mx-auto pointer-events-auto opacity-0 transition-opacity duration-300" id="stage-card-4">
-      <div class="glass-panel p-6 sm:p-10 rounded-2xl space-y-5 max-w-xl text-center border border-amber-400/40">
-        <div class="inline-flex items-center gap-2 font-mono text-xs font-black text-amber-400 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20">
-          <span>SCENE 04 · FINAL IMMERSION</span>
-        </div>
-        <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight">
-          極致雙層玻璃杯<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-200">醇厚黃金 Crema 凝結</span>
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans max-w-md mx-auto">
-          鏡頭緩慢定格。濃縮咖啡液滴入高硼矽雙層隔熱玻璃杯，琥珀色與綿密黃金油沫交融，達成全場景無斷點沉浸式旅程。
-        </p>
-        <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
-          <button onclick="seekTo(0)" class="px-5 py-2.5 rounded-full text-xs font-mono font-bold bg-white text-black hover:bg-amber-400 transition cursor-pointer">
-            ↺ 重新穿透體驗 (Back to Top)
-          </button>
-          <button onclick="toggleDocModal()" class="px-5 py-2.5 rounded-full text-xs font-mono font-bold glass-pill hover:bg-white/20 transition cursor-pointer">
-            檢視 Vanilla JS 引擎配置
-          </button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ========================================== -->
-  <!-- 6. 整合指南彈窗 (Integration Modal) -->
-  <!-- ========================================== -->
-  <div id="docModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4 sm:p-8">
-    <div class="glass-panel max-w-3xl w-full max-h-[85vh] rounded-2xl overflow-hidden flex flex-col border border-white/20">
-      <div class="p-4 sm:p-6 border-b border-white/10 flex items-center justify-between">
-        <h3 class="font-mono text-sm sm:text-base font-black text-white flex items-center gap-2">
-          <span>🚀 Scroll-World 整合代碼指南</span>
-        </h3>
-        <button onclick="toggleDocModal()" class="text-slate-400 hover:text-white font-mono text-lg cursor-pointer">✕</button>
-      </div>
-      <div class="p-6 overflow-y-auto space-y-4 font-mono text-xs text-slate-300 leading-relaxed">
-        <p class="text-amber-400 font-bold">1. 引入 Scrubber 引擎（無任何第三方依賴）：</p>
-        <pre class="bg-black/60 p-4 rounded-xl border border-white/10 text-emerald-400 overflow-x-auto">import { ScrollWorldScrubber } from './src/scrubber.js';
-
-const engine = new ScrollWorldScrubber({
-  canvas: document.getElementById('worldCanvas'),
-  lerpFactor: 0.08, // 慣性平滑度
-  trackHeight: 4500, // 虛擬高度
-  onProgress: (p, velocity) => {
-    console.log(`Global Progress: ${(p * 100).toFixed(1)}%`);
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>PREM30 · Omega-3 3D Isometric Diorama</title>
+<style>
+  :root {
+    --bg: #f4f3ef;
+    --card: rgba(255, 255, 255, 0.78);
+    --ink: #141416;
+    --muted: #6c6c70;
+    --line: rgba(20, 20, 22, 0.08);
+    --blue: #1d4ed8;
+    --teal: #0d9488;
+    --green: #16a34a;
+    --orange: #f97316;
+    --lavender: #b9a7f8;
   }
-});</pre>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: linear-gradient(160deg, #ede9f5 0%, #f4f3ef 52%, #e8f1ee 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* 9:16 Vertical Stage */
+  .stage {
+    position: relative;
+    height: 100vh;
+    max-height: 100dvh;
+    aspect-ratio: 9 / 16;
+    width: auto;
+    max-width: 100vw;
+    overflow: hidden;
+    background: #f4f3ef;
+    box-shadow: 0 28px 80px rgba(20, 20, 22, 0.16);
+  }
+  @media (max-aspect-ratio: 9/16) {
+    .stage { width: 100vw; height: auto; }
+  }
+  #scene-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
 
-        <p class="text-cyan-400 font-bold">2. 替換成你自己的 AI 影片 (GOP=1)：</p>
-        <pre class="bg-black/60 p-4 rounded-xl border border-white/10 text-slate-200 overflow-x-auto"># 終端轉碼指令 (確保 60FPS 搓動零遲滯)
-ffmpeg -i my_dive.mp4 -c:v libx264 -g 1 -keyint_min 1 -crf 22 -an output_gop1.mp4</pre>
+  /* Top Frosted-Glass Live Stats HUD (Result First) */
+  .hud-top {
+    position: absolute;
+    top: 18px;
+    left: 16px;
+    right: 16px;
+    z-index: 10;
+    background: var(--card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 22px;
+    padding: 13px 15px 12px;
+    box-shadow: 0 10px 30px rgba(20, 20, 22, 0.08);
+  }
+  .hud-kicker {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+  }
+  .live-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--teal);
+  }
+  .live-dot::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.22);
+  }
+  .result-headline {
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.38;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    border-top: 1px solid var(--line);
+    padding-top: 9px;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .stat-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .stat-val {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .stat-val.accent { color: var(--orange); }
+  .stat-val.teal { color: var(--teal); }
 
-        <p class="text-slate-400">已完整封裝在專案目錄：<code class="text-amber-300">projects/scroll-world/</code> 與 Skill 規範：<code class="text-amber-300">skills/scroll-world/</code></p>
+  /* Bottom App-Inspired Interactive Sheet (referencing the 3 screenshots) */
+  .hud-bottom {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    border-radius: 26px;
+    padding: 12px 14px 10px;
+    box-shadow: 0 14px 36px rgba(20, 20, 22, 0.12);
+  }
+  .panel-body {
+    min-height: 112px;
+    max-height: 162px;
+    overflow-y: auto;
+    padding-bottom: 8px;
+  }
+  .panel-body::-webkit-scrollbar { display: none; }
+
+  /* Segmented Mini Pills */
+  .seg-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+  .seg-pill {
+    flex: 1;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-align: center;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: rgba(20, 20, 22, 0.05);
+    color: var(--muted);
+  }
+  .seg-pill.dark {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  /* Checklist Style (Screenshot 2) */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 10px;
+    margin-bottom: 6px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .check-dot {
+    width: 17px; height: 17px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .check-dot.warn { background: var(--orange); }
+
+  /* Calendar Grid Style (Screenshot 1) */
+  .cal-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    padding: 0 2px;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  .cal-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 8px 9px;
+    text-align: center;
+  }
+  .cal-card .yr { font-size: 10px; color: var(--muted); font-weight: 700; }
+  .cal-card .val { font-size: 15px; font-weight: 900; color: var(--teal); margin: 2px 0; }
+  .cal-card .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lavender); margin: 3px auto 0; }
+
+  /* Receipt Share Card Style (Screenshot 3) */
+  .receipt {
+    background: linear-gradient(135deg, rgba(235, 229, 250, 0.7), rgba(255, 255, 255, 0.96) 55%, rgba(254, 238, 224, 0.65));
+    border: 1px dashed rgba(20, 20, 22, 0.18);
+    border-radius: 16px;
+    padding: 10px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .receipt-row { display: flex; justify-content: space-between; }
+
+  /* Bottom Navigation (exact 4-tab rhythm from Screenshot 1) */
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+    margin-top: 4px;
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    padding: 4px 2px 6px;
+    position: relative;
+    cursor: pointer;
+    transition: color 0.18s ease;
+  }
+  .nav-btn.active { color: var(--ink); }
+  .nav-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 24%; right: 24%; bottom: 0;
+    height: 2.5px;
+    border-radius: 99px;
+    background: var(--ink);
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://esm.sh/three@0.170.0",
+    "three/addons/": "https://esm.sh/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+  <div class="stage">
+    <canvas id="scene-canvas"></canvas>
+
+    <!-- Frosted-Glass Live Stats HUD -->
+    <div class="hud-top">
+      <div class="hud-kicker">
+        <span>PREM30 • OMEGA-3 3Y STUDY</span>
+        <span class="live-dot">LIVE 3D</span>
       </div>
+      <div class="result-headline">
+        結果先講：70+ 歲長者連續 3 年每日食 1g 海藻 Omega-3，身心機能綜合測試比安慰劑輕微跑贏 <span style="color:#f97316;">+0.07</span> 標準差。
+      </div>
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-label">實測人數</span>
+          <span class="stat-val" id="stat-n">2,115</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">每日劑量</span>
+          <span class="stat-val teal" id="stat-dose">1.0g</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">綜合優勢</span>
+          <span class="stat-val accent" id="stat-delta">+0.07</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom App-Inspired Panel -->
+    <div class="hud-bottom">
+      <div class="panel-body" id="panel-body"></div>
+      <nav class="nav-tabs" aria-label="內容分層">
+        <button class="nav-btn active" data-tab="result">RESULT</button>
+        <button class="nav-btn" data-tab="check">CHECK</button>
+        <button class="nav-btn" data-tab="years">TIMELINE</button>
+        <button class="nav-btn" data-tab="share">SHARE</button>
+      </nav>
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- 7. 核心引擎執行腳本 -->
-  <!-- ========================================== -->
-  <script type="module">
-    import { ScrollWorldScrubber } from './src/scrubber.js';
+<script type="module">
+  import * as THREE from 'three';
+  import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+  import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+  import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+  import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+  import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-    // 取得 DOM
-    const canvas = document.getElementById('worldCanvas');
-    const ctx = canvas.getContext('2d');
-    const depthText = document.getElementById('depthText');
-    const zoomText = document.getElementById('zoomText');
-    const velocityBar = document.getElementById('velocityBar');
-    const timelineProgress = document.getElementById('timelineProgress');
-    const progressPercent = document.getElementById('progressPercent');
-    const sceneIndicator = document.getElementById('sceneIndicator');
+  // --- Bottom Interactive UI (Progressive Disclosure: Result -> Shallow -> Deep) ---
+  const PANELS = {
+    result: `
+      <div class="seg-row">
+        <span class="seg-pill dark">核心結論</span>
+        <span class="seg-pill">DO-HEALTH · 5 個歐洲國家</span>
+      </div>
+      <div class="check-item">
+        <span class="check-dot">1</span>
+        <span><strong>好處（唔使靠藥頂住）：</strong>連續 3 年每日 2 粒海藻油膠囊（1g），喺 5 項身心機能綜合測試入面錄得穩定但輕微嘅領先。</span>
+      </div>
+      <div class="check-item">
+        <span class="check-dot">2</span>
+        <span><strong>點樣睇圖表：</strong>左區橙紅方塊代表<strong>身體發炎負荷</strong>，中區藍綠模組代表<strong>日常訓練＋真食物橋樑</strong>，右區青藍水感模組代表<strong>Omega-3 緩衝</strong>。</span>
+      </div>
+    `,
+    check: `
+      <div class="seg-row">
+        <span class="seg-pill dark">逐項拆解</span>
+        <span class="seg-pill">好處 × 隱憂</span>
+      </div>
+      <div class="check-item">
+        <span class="check-dot">✓</span>
+        <span><strong>5 項測試：</strong>辨識日期、由椅起身、抑鬱徵狀、握力、視力（整體微勝安慰劑，尤其握力同視力趨勢較明顯）。</span>
+      </div>
+      <div class="check-item">
+        <span class="check-dot">✓</span>
+        <span><strong>同期對照：</strong>研究同時測咗維他命 D 同居家輕量肌力訓練，但單獨做未見整體綜合分數明顯跑出。</span>
+      </div>
+      <div class="check-item">
+        <span class="check-dot warn">!</span>
+        <span><strong>圖表冇講嘅隱憂：</strong>+0.07 係輕微優勢唔係神藥；劑量過高（&gt;1g/日）會令部分人<strong>心房顫動 (AF)</strong> 風險上升，唔可以盲目加量。</span>
+      </div>
+    `,
+    years: `
+      <div class="cal-head">
+        <span>3 年年度覆檢節奏</span>
+        <span style="color:#0d9488;">每年 1 次</span>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-card">
+          <div class="yr">YEAR 1</div>
+          <div class="val">微勝</div>
+          <div class="yr">建立基線</div>
+          <div class="dot"></div>
+        </div>
+        <div class="cal-card">
+          <div class="yr">YEAR 2</div>
+          <div class="val">保持</div>
+          <div class="yr">拉開距離</div>
+          <div class="dot"></div>
+        </div>
+        <div class="cal-card">
+          <div class="yr">YEAR 3</div>
+          <div class="val">+0.07</div>
+          <div class="yr">穩定領先</div>
+          <div class="dot"></div>
+        </div>
+      </div>
+      <div class="check-item" style="margin-top:7px;">
+        <span class="check-dot">i</span>
+        <span>唔係食一日見效，而係連續 3 年低門檻微調累積出嚟嘅無藥緩衝差距。</span>
+      </div>
+    `,
+    share: `
+      <div class="receipt">
+        <div class="receipt-row"><strong>PREM30 RECEIPT</strong><span>2026 / 12</span></div>
+        <div class="receipt-row"><span>SAMPLE SIZE</span><span>2,115 (70+)</span></div>
+        <div class="receipt-row"><span>DAILY DOSE</span><span>1.0g ALGAE</span></div>
+        <div class="receipt-row"><span>COMBINED SCORE</span><span>+0.07 STD</span></div>
+        <div class="receipt-row"><span>KEY RULE</span><span>REAL FOOD FIRST</span></div>
+        <div style="border-top:1px dashed rgba(20,20,22,0.18); margin-top:5px; padding-top:4px; color:#6c6c70;">
+          註：補劑只係輔助，戒超加工飲食同保持郁動先係長久地基。
+        </div>
+      </div>
+    `
+  };
 
-    const card1 = document.getElementById('stage-card-1');
-    const card2 = document.getElementById('stage-card-2');
-    const card3 = document.getElementById('stage-card-3');
-    const card4 = document.getElementById('stage-card-4');
+  const panelBody = document.getElementById('panel-body');
+  const navBtns = document.querySelectorAll('.nav-btn');
+  function setTab(key) {
+    panelBody.innerHTML = PANELS[key];
+    navBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === key));
+  }
+  navBtns.forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
+  setTab('result');
 
-    // 粒子系統（咖啡豆粉、木塵、高壓蒸汽）
-    const particles = [];
-    for (let i = 0; i < 120; i++) {
-      particles.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        z: Math.random() * 2000,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: (Math.random() - 0.5) * 0.5,
-        size: Math.random() * 3 + 1,
-        color: Math.random() > 0.4 ? 'rgba(245, 158, 11, ' : 'rgba(255, 255, 255, '
-      });
-    }
+  // --- Three.js 9:16 Isometric Diorama Setup ---
+  const canvas = document.getElementById('scene-canvas');
+  const stage = canvas.parentElement;
 
-    // 4 大場景程序化繪製渲染器 (支援無縫插值與真實影片置換)
-    const scenes = [
-      {
-        id: 'scene-1',
-        start: 0,
-        end: 0.25,
-        render: (ctx, localP, canvas, vel) => {
-          renderDiorama(ctx, localP, canvas, vel);
-        }
-      },
-      {
-        id: 'scene-2',
-        start: 0.25,
-        end: 0.50,
-        render: (ctx, localP, canvas, vel) => {
-          renderGrinderDive(ctx, localP, canvas, vel);
-        }
-      },
-      {
-        id: 'scene-3',
-        start: 0.50,
-        end: 0.75,
-        render: (ctx, localP, canvas, vel) => {
-          renderSteamExtraction(ctx, localP, canvas, vel);
-        }
-      },
-      {
-        id: 'scene-4',
-        start: 0.75,
-        end: 1.0,
-        render: (ctx, localP, canvas, vel) => {
-          renderGlassCup(ctx, localP, canvas, vel);
-        }
-      }
-    ];
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-    // 初始化 Scrubber
-    const scrubber = new ScrollWorldScrubber({
-      canvas: canvas,
-      scenes: scenes,
-      lerpFactor: 0.08,
-      onProgress: (progress, velocity) => {
-        // 更新進度條
-        const pct = Math.round(progress * 100);
-        timelineProgress.style.width = `${pct}%`;
-        progressPercent.textContent = `${pct}%`;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#f4f3ef');
 
-        // 更新遙測指標
-        const currentDepth = (progress * 420).toFixed(2);
-        depthText.textContent = `${currentDepth} m`;
+  const camera = new THREE.PerspectiveCamera(32, 9 / 16, 0.1, 100);
+  const BASE_TARGET = new THREE.Vector3(0, 0.55, 0);
 
-        const currentZoom = (1.0 + Math.pow(progress, 2.2) * 99).toFixed(2);
-        zoomText.textContent = `${currentZoom}x`;
+  // Post-processing: RenderPass -> GTAOPass -> OutputPass
+  const composer = new EffectComposer(renderer);
+  const renderPass = new RenderPass(scene, camera);
+  composer.addPass(renderPass);
 
-        const velPercent = Math.min(velocity * 8000, 100);
-        velocityBar.style.width = `${velPercent}%`;
+  const gtaoPass = new GTAOPass(scene, camera, 540, 960);
+  gtaoPass.output = GTAOPass.OUTPUT.Default;
+  gtaoPass.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.5, thickness: 1.2, scale: 1.0, samples: 12 });
+  composer.addPass(gtaoPass);
 
-        // 更新音效強度
-        updateAudioVelocity(velocity, progress);
+  const outputPass = new OutputPass();
+  composer.addPass(outputPass);
 
-        // 卡片透明度平滑切換
-        updateCards(progress);
-      },
-      onSceneChange: (idx) => {
-        sceneIndicator.textContent = `STAGE 0${idx + 1} / 04`;
+  function resize() {
+    const w = stage.clientWidth;
+    const h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    composer.setSize(w, h);
+    gtaoPass.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Lighting
+  const hemi = new THREE.HemisphereLight('#ffffff', '#dfdacf', 0.95);
+  scene.add(hemi);
+
+  const sun = new THREE.DirectionalLight('#fff7eb', 1.85);
+  sun.position.set(8, 13, 9);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.near = 2;
+  sun.shadow.camera.far = 35;
+  const d = 7.5;
+  sun.shadow.camera.left = -d;
+  sun.shadow.camera.right = d;
+  sun.shadow.camera.top = d;
+  sun.shadow.camera.bottom = -d;
+  sun.shadow.bias = -0.0005;
+  sun.shadow.normalBias = 0.025;
+  scene.add(sun);
+
+  // Materials (Default Palette: off-white, royal blue, teal, green + bright orange focal accent)
+  const mat = {
+    slab: new THREE.MeshStandardMaterial({ color: '#eae7df', roughness: 0.85, metalness: 0.02 }),
+    stone: new THREE.MeshStandardMaterial({ color: '#dcd7cc', roughness: 0.88, metalness: 0.0 }),
+    blue: new THREE.MeshStandardMaterial({ color: '#1d4ed8', roughness: 0.45, metalness: 0.08 }),
+    teal: new THREE.MeshStandardMaterial({ color: '#0d9488', roughness: 0.35, metalness: 0.06 }),
+    green: new THREE.MeshStandardMaterial({ color: '#16a34a', roughness: 0.55, metalness: 0.04 }),
+    orange: new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.28, metalness: 0.08 }),
+    white: new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.4, metalness: 0.05 }),
+    dark: new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.5, metalness: 0.2 }),
+  };
+
+  // Helper to build rounded blocks with shadow enabled
+  const introPieces = [];
+  function addBlock(parent, w, h, d, r, material, x, y, z, delay = 0) {
+    const geom = new RoundedBoxGeometry(w, h, d, 3, r);
+    const mesh = new THREE.Mesh(geom, material);
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.userData = { baseY: y, delay };
+    parent.add(mesh);
+    introPieces.push(mesh);
+    return mesh;
+  }
+
+  const root = new THREE.Group();
+  root.position.y = 0.45;
+  scene.add(root);
+
+  // 1. Base Slab (Clean beveled plinth)
+  addBlock(root, 6.2, 0.46, 3.6, 0.14, mat.slab, 0, -0.23, 0, 0.0);
+  addBlock(root, 5.7, 0.14, 3.1, 0.08, mat.stone, 0, 0.07, 0, 0.06);
+
+  // 2. LEFT ZONE: Inflamed Body State (orange focal accent + warm blocks)
+  const leftZone = new THREE.Group();
+  root.add(leftZone);
+  addBlock(leftZone, 1.5, 0.22, 2.3, 0.08, mat.white, -1.85, 0.25, 0, 0.12);
+  const pulseCubes = [];
+  for (let i = 0; i < 4; i++) {
+    const cx = -2.15 + (i % 2) * 0.6;
+    const cz = -0.5 + Math.floor(i / 2) * 0.95;
+    const ch = 0.65 + (i % 2) * 0.25;
+    const cube = addBlock(leftZone, 0.48, ch, 0.48, 0.11, i === 1 ? mat.orange : mat.dark, cx, 0.36 + ch / 2, cz, 0.18 + i * 0.04);
+    pulseCubes.push({ mesh: cube, phase: i * 1.4, baseH: 0.36 + ch / 2 });
+  }
+  // Focal glowing orange inflammation indicator orb-block
+  const focalBeacon = addBlock(leftZone, 0.42, 0.42, 0.42, 0.16, mat.orange, -1.85, 1.68, 0, 0.32);
+
+  // 3. CENTER ZONE: Real Food + Workout Bridge (royal blue + green stepping bars)
+  const centerZone = new THREE.Group();
+  root.add(centerZone);
+  // Stepping bridge connecting left -> right
+  for (let i = 0; i < 3; i++) {
+    const bx = -0.6 + i * 0.55;
+    const by = 0.25 + i * 0.14;
+    addBlock(centerZone, 0.46, 0.16, 1.75, 0.06, i === 1 ? mat.blue : mat.white, bx, by, 0, 0.24 + i * 0.05);
+  }
+  // Miniature greens / real food cubes
+  const treePositions = [
+    [-0.45, 0.85], [0.25, 0.82], [-0.2, -0.82], [0.55, -0.85]
+  ];
+  const greens = [];
+  treePositions.forEach(([tx, tz], idx) => {
+    addBlock(centerZone, 0.14, 0.34, 0.14, 0.04, mat.dark, tx, 0.31, tz, 0.36 + idx * 0.03);
+    const leaf = addBlock(centerZone, 0.44, 0.44, 0.44, 0.14, idx % 2 === 0 ? mat.green : mat.teal, tx, 0.68, tz, 0.4 + idx * 0.03);
+    greens.push({ mesh: leaf, baseY: 0.68, phase: idx * 0.9 });
+  });
+  // Miniature strength dumbbell block
+  const dumbbell = new THREE.Group();
+  dumbbell.position.set(0.0, 0.72, 0);
+  addBlock(dumbbell, 0.62, 0.09, 0.09, 0.03, mat.dark, 0, 0, 0, 0.45);
+  addBlock(dumbbell, 0.18, 0.32, 0.32, 0.06, mat.blue, -0.32, 0, 0, 0.46);
+  addBlock(dumbbell, 0.18, 0.32, 0.32, 0.06, mat.blue, 0.32, 0, 0, 0.46);
+  centerZone.add(dumbbell);
+
+  // 4. RIGHT ZONE: Marine Algae Omega-3 Sanctuary (teal & royal blue layered pools + floating golden-orange capsules)
+  const rightZone = new THREE.Group();
+  root.add(rightZone);
+  addBlock(rightZone, 1.75, 0.24, 2.35, 0.1, mat.white, 1.85, 0.26, 0, 0.34);
+  addBlock(rightZone, 1.45, 0.34, 1.95, 0.1, mat.teal, 1.85, 0.54, 0, 0.40);
+  addBlock(rightZone, 0.95, 0.58, 1.15, 0.12, mat.blue, 2.02, 0.94, -0.15, 0.46);
+
+  // Floating Omega-3 rounded capsule blocks
+  const capsules = [];
+  for (let i = 0; i < 3; i++) {
+    const cap = addBlock(
+      rightZone, 0.3, 0.58, 0.3, 0.13, i === 0 ? mat.orange : mat.teal,
+      1.48 + i * 0.38, 1.42 + (i % 2) * 0.16, 0.35 - i * 0.28, 0.52 + i * 0.05
+    );
+    capsules.push({ mesh: cap, baseY: 1.42 + (i % 2) * 0.16, phase: i * 2.1 });
+  }
+
+  // --- Loop & Animation ---
+  const LOOP_DURATION = 15.0;
+  const startTime = performance.now();
+
+  function easeOutBack(x) {
+    const c1 = 1.70158;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  }
+
+  const statN = document.getElementById('stat-n');
+  const statDelta = document.getElementById('stat-delta');
+
+  function animate(now) {
+    requestAnimationFrame(animate);
+    const elapsed = (now - startTime) * 0.001;
+    const loopSec = elapsed % LOOP_DURATION;
+    const t = loopSec / LOOP_DURATION; // [0..1]
+    const w = t * Math.PI * 2;
+
+    // 1. Intro Build (0.0s - 1.0s)
+    introPieces.forEach((mesh) => {
+      const p = Math.max(0, Math.min(1, (loopSec - mesh.userData.delay * 0.65) / 0.55));
+      if (loopSec < 1.2) {
+        const s = Math.max(0.001, easeOutBack(p));
+        mesh.scale.set(s, s, s);
+      } else {
+        mesh.scale.set(1, 1, 1);
       }
     });
 
-    window.seekTo = (p) => scrubber.seekToProgress(p);
+    // 2. Living Scene (Strictly periodic for zero-jump loop)
+    pulseCubes.forEach((c) => {
+      c.mesh.position.y = c.baseH + Math.sin(w * 2 + c.phase) * 0.07;
+    });
+    focalBeacon.position.y = 1.68 + Math.sin(w * 2) * 0.12;
+    focalBeacon.rotation.y = Math.sin(w) * 0.45;
 
-    function updateCards(p) {
-      card1.style.opacity = p < 0.22 ? `${1 - p * 3.5}` : '0';
-      card2.style.opacity = p >= 0.20 && p < 0.48 ? `${Math.sin(((p - 0.20) / 0.28) * Math.PI)}` : '0';
-      card3.style.opacity = p >= 0.46 && p < 0.74 ? `${Math.sin(((p - 0.46) / 0.28) * Math.PI)}` : '0';
-      card4.style.opacity = p >= 0.72 ? `${Math.min((p - 0.72) * 4, 1)}` : '0';
-    }
+    dumbbell.position.y = 0.72 + Math.sin(w * 3) * 0.08;
+    dumbbell.rotation.y = w * 1.0;
 
-    // ==========================================
-    // 繪圖管線：場景 1 (Isometric Diorama)
-    // ==========================================
-    function renderDiorama(ctx, p, canvas, vel) {
-      const w = canvas.width;
-      const h = canvas.height;
-      const scale = 1 + p * 2.5; // 逐漸拉近
-      const cx = w * 0.5;
-      const cy = h * 0.52;
+    greens.forEach((g) => {
+      g.mesh.position.y = g.baseY + Math.sin(w * 2 + g.phase) * 0.03;
+    });
 
-      ctx.save();
-      ctx.fillStyle = '#060A12';
-      ctx.fillRect(0, 0, w, h);
+    capsules.forEach((c) => {
+      c.mesh.position.y = c.baseY + Math.sin(w * 2 + c.phase) * 0.13;
+      c.mesh.rotation.z = Math.sin(w + c.phase) * 0.22;
+      c.mesh.rotation.y = w * 1.0 + c.phase;
+    });
 
-      // 背景漸層火山
-      const bgGrad = ctx.createRadialGradient(cx, cy * 0.7, 50, cx, cy * 0.7, w * 0.8);
-      bgGrad.addColorStop(0, '#1E293B');
-      bgGrad.addColorStop(0.5, '#0F172A');
-      bgGrad.addColorStop(1, '#05070A');
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, w, h);
+    // 3. Cinematic Isometric Camera (orbit + dolly + gentle tilt, camera(0) === camera(1))
+    const azimuth = Math.PI * 0.24 + Math.sin(w) * 0.14;
+    const radius = 10.6 - Math.sin(w) * 0.75;
+    const elev = 6.9 + Math.sin(w * 2) * 0.35;
+    camera.position.set(
+      Math.cos(azimuth) * radius,
+      elev,
+      Math.sin(azimuth) * radius
+    );
+    camera.lookAt(BASE_TARGET.x, BASE_TARGET.y + Math.sin(w) * 0.08, BASE_TARGET.z);
 
-      // 繪製等角微縮懸浮島 (Isometric Island Block)
-      ctx.translate(cx, cy);
-      ctx.scale(scale, scale);
+    // 4. Frosted-glass live HUD smooth numeric tick
+    const ramp = Math.min(1, t / 0.18);
+    const nVal = Math.round(1800 + 315 * Math.sin((ramp * Math.PI) / 2));
+    statN.textContent = nVal.toLocaleString();
+    const dVal = (0.04 + 0.03 * (0.5 + 0.5 * Math.sin(w - Math.PI / 2))).toFixed(2);
+    statDelta.textContent = `+${dVal}`;
 
-      // 頂層綠色草皮
-      ctx.beginPath();
-      ctx.moveTo(0, -120);
-      ctx.lineTo(240, 0);
-      ctx.lineTo(0, 120);
-      ctx.lineTo(-240, 0);
-      ctx.closePath();
-      const grassGrad = ctx.createLinearGradient(-240, -120, 240, 120);
-      grassGrad.addColorStop(0, '#15803D');
-      grassGrad.addColorStop(1, '#166534');
-      ctx.fillStyle = grassGrad;
-      ctx.fill();
-      ctx.strokeStyle = '#22C55E';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-
-      // 島身側面岩石 (3D Cutaway Depth)
-      ctx.beginPath();
-      ctx.moveTo(-240, 0);
-      ctx.lineTo(0, 120);
-      ctx.lineTo(0, 240);
-      ctx.lineTo(-240, 120);
-      ctx.closePath();
-      ctx.fillStyle = '#1E1B18';
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(0, 120);
-      ctx.lineTo(240, 0);
-      ctx.lineTo(240, 120);
-      ctx.lineTo(0, 240);
-      ctx.closePath();
-      ctx.fillStyle = '#2B2621';
-      ctx.fill();
-
-      // 工坊微縮木屋建築 (Workshop)
-      ctx.fillStyle = '#B45309';
-      ctx.fillRect(-45, -80, 90, 70);
-      // 屋頂
-      ctx.beginPath();
-      ctx.moveTo(-60, -80);
-      ctx.lineTo(0, -135);
-      ctx.lineTo(60, -80);
-      ctx.closePath();
-      ctx.fillStyle = '#92400E';
-      ctx.fill();
-      // 亮燈窗戶 (Zoom in Target Window)
-      ctx.fillStyle = '#FBBF24';
-      ctx.shadowColor = '#F59E0B';
-      ctx.shadowBlur = 25;
-      ctx.fillRect(-15, -55, 30, 35);
-      ctx.shadowBlur = 0;
-
-      ctx.restore();
-
-      drawParticles(ctx, w, h, p, '#F59E0B');
-    }
-
-    // ==========================================
-    // 繪圖管線：場景 2 (Camera Dive into Grinder)
-    // ==========================================
-    function renderGrinderDive(ctx, p, canvas, vel) {
-      const w = canvas.width;
-      const h = canvas.height;
-      const cx = w * 0.5;
-      const cy = h * 0.5;
-      const scale = 1 + p * 3.2;
-
-      ctx.save();
-      ctx.fillStyle = '#0B0907';
-      ctx.fillRect(0, 0, w, h);
-
-      // 工坊木質氛圍光
-      const glow = ctx.createRadialGradient(cx, cy, 20, cx, cy, w * 0.7);
-      glow.addColorStop(0, '#78350F');
-      glow.addColorStop(0.6, '#1C1917');
-      glow.addColorStop(1, '#05070A');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.translate(cx, cy);
-      ctx.scale(scale, scale);
-
-      // 黃銅磨豆機料斗 (Brass Hopper Cone)
-      ctx.beginPath();
-      ctx.moveTo(-160, -220);
-      ctx.lineTo(160, -220);
-      ctx.lineTo(60, 60);
-      ctx.lineTo(-60, 60);
-      ctx.closePath();
-      const brassGrad = ctx.createLinearGradient(-160, -220, 160, 60);
-      brassGrad.addColorStop(0, '#F59E0B');
-      brassGrad.addColorStop(0.3, '#FDE68A');
-      brassGrad.addColorStop(0.7, '#D97706');
-      brassGrad.addColorStop(1, '#78350F');
-      ctx.fillStyle = brassGrad;
-      ctx.fill();
-
-      // 料斗內的旋轉咖啡豆
-      for (let i = 0; i < 18; i++) {
-        const angle = (i / 18) * Math.PI * 2 + p * 4;
-        const rad = 25 + (i % 4) * 22;
-        const bx = Math.cos(angle) * rad;
-        const by = -80 + Math.sin(angle) * (rad * 0.5);
-        drawCoffeeBean(ctx, bx, by, 12, angle);
-      }
-
-      ctx.restore();
-
-      drawParticles(ctx, w, h, p, '#D97706');
-    }
-
-    // ==========================================
-    // 繪圖管線：場景 3 (Micro Titanium Burrs & Steam)
-    // ==========================================
-    function renderSteamExtraction(ctx, p, canvas, vel) {
-      const w = canvas.width;
-      const h = canvas.height;
-      const cx = w * 0.5;
-      const cy = h * 0.5;
-
-      ctx.save();
-      ctx.fillStyle = '#070A0F';
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.translate(cx, cy);
-
-      // 旋轉微距鈦合金刀盤 (Rotating Burrs)
-      const rotation = p * Math.PI * 4;
-      ctx.rotate(rotation);
-
-      const burrGrad = ctx.createRadialGradient(0, 0, 10, 0, 0, 320);
-      burrGrad.addColorStop(0, '#0F172A');
-      burrGrad.addColorStop(0.7, '#334155');
-      burrGrad.addColorStop(1, '#94A3B8');
-      ctx.strokeStyle = burrGrad;
-      ctx.lineWidth = 14;
-
-      for (let i = 0; i < 24; i++) {
-        ctx.beginPath();
-        const a = (i / 24) * Math.PI * 2;
-        ctx.moveTo(Math.cos(a) * 40, Math.sin(a) * 40);
-        ctx.lineTo(Math.cos(a + 0.3) * 280, Math.sin(a + 0.3) * 280);
-        ctx.stroke();
-      }
-
-      ctx.restore();
-
-      // 高壓蒸汽霧氣層 (Steam Fog Overlay)
-      ctx.save();
-      const steamGrad = ctx.createRadialGradient(cx, cy, 50, cx, cy, w * 0.6);
-      steamGrad.addColorStop(0, `rgba(255, 255, 255, ${0.4 + p * 0.4})`);
-      steamGrad.addColorStop(0.5, `rgba(245, 158, 11, ${0.25 + p * 0.2})`);
-      steamGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = steamGrad;
-      ctx.fillRect(0, 0, w, h);
-      ctx.restore();
-
-      drawParticles(ctx, w, h, p * 2, '#FFFFFF');
-    }
-
-    // ==========================================
-    // 繪圖管線：場景 4 (Double-Walled Glass Cup & Crema)
-    // ==========================================
-    function renderGlassCup(ctx, p, canvas, vel) {
-      const w = canvas.width;
-      const h = canvas.height;
-      const cx = w * 0.5;
-      const cy = h * 0.52;
-      const scale = 1.2 - (1 - p) * 0.3;
-
-      ctx.save();
-      ctx.fillStyle = '#06080D';
-      ctx.fillRect(0, 0, w, h);
-
-      // 高級暗色展台聚光燈 (Spotlight)
-      const spot = ctx.createRadialGradient(cx, cy * 0.8, 40, cx, cy, w * 0.65);
-      spot.addColorStop(0, '#2D1B0A');
-      spot.addColorStop(0.5, '#120D08');
-      spot.addColorStop(1, '#05070A');
-      ctx.fillStyle = spot;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.translate(cx, cy);
-      ctx.scale(scale, scale);
-
-      // 雙層玻璃外壁 (Outer Borosilicate Glass)
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.roundRect(-140, -180, 280, 320, [15, 15, 60, 60]);
-      ctx.stroke();
-
-      // 雙層玻璃內壁 (Inner Chamber with Liquid)
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.roundRect(-110, -160, 220, 270, [10, 10, 45, 45]);
-      ctx.stroke();
-
-      // 濃縮黑咖啡液體 (Rich Espresso Body)
-      const coffeeGrad = ctx.createLinearGradient(0, -40, 0, 100);
-      coffeeGrad.addColorStop(0, '#381C06');
-      coffeeGrad.addColorStop(1, '#1A0B02');
-      ctx.fillStyle = coffeeGrad;
-      ctx.beginPath();
-      ctx.roundRect(-108, -60, 216, 168, [0, 0, 43, 43]);
-      ctx.fill();
-
-      // 頂部黃金 Crema 油沫層 (Golden Crema Layer)
-      const cremaGrad = ctx.createLinearGradient(-100, -80, 100, -50);
-      cremaGrad.addColorStop(0, '#D97706');
-      cremaGrad.addColorStop(0.5, '#F59E0B');
-      cremaGrad.addColorStop(1, '#B45309');
-      ctx.fillStyle = cremaGrad;
-      ctx.beginPath();
-      ctx.roundRect(-108, -80, 216, 26, [6, 6, 0, 0]);
-      ctx.fill();
-
-      // 玻璃高光反光 (Reflections)
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(-125, -160);
-      ctx.lineTo(-125, 90);
-      ctx.stroke();
-
-      ctx.restore();
-
-      drawParticles(ctx, w, h, 0.2, '#F59E0B');
-    }
-
-    function drawCoffeeBean(ctx, x, y, r, angle) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(angle);
-      ctx.fillStyle = '#26160B';
-      ctx.beginPath();
-      ctx.ellipse(0, 0, r * 1.3, r, 0, 0, Math.PI * 2);
-      ctx.fill();
-      // 中間裂紋
-      ctx.strokeStyle = '#D97706';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.9, 0);
-      ctx.quadraticCurveTo(0, 3, r * 0.9, 0);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    function drawParticles(ctx, w, h, speedMult, baseColor) {
-      ctx.save();
-      for (let i = 0; i < particles.length; i++) {
-        const pt = particles[i];
-        pt.y -= (0.4 + speedMult * 2.5);
-        pt.x += pt.vx;
-        if (pt.y < 0) pt.y = h;
-        if (pt.x < 0) pt.x = w;
-        if (pt.x > w) pt.x = 0;
-
-        ctx.fillStyle = `${baseColor} 0.6)`;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    // ==========================================
-    // Web Audio 空間實時環境音效合成器
-    // ==========================================
-    let audioCtx = null;
-    let isAudioOn = false;
-    let windOsc = null;
-    let windGain = null;
-    let grinderOsc = null;
-    let grinderGain = null;
-
-    window.toggleAudio = function() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        setupAudioNodes();
-      }
-
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-
-      isAudioOn = !isAudioOn;
-      const soundIcon = document.getElementById('soundIcon');
-      const soundLabel = document.getElementById('soundLabel');
-      if (isAudioOn) {
-        soundIcon.textContent = '🔊';
-        soundLabel.textContent = '靜音';
-        windGain.gain.setTargetAtTime(0.08, audioCtx.currentTime, 0.2);
-      } else {
-        soundIcon.textContent = '🔇';
-        soundLabel.textContent = '開啟環境音效';
-        windGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.2);
-        grinderGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.2);
-      }
-    };
-
-    function setupAudioNodes() {
-      // 1. 低頻風聲與雲霧微風
-      windOsc = audioCtx.createOscillator();
-      windOsc.type = 'sine';
-      windOsc.frequency.setValueAtTime(110, audioCtx.currentTime);
-      windGain = audioCtx.createGain();
-      windGain.gain.setValueAtTime(0, audioCtx.currentTime);
-      windOsc.connect(windGain);
-      windGain.connect(audioCtx.destination);
-      windOsc.start();
-
-      // 2. 磨豆與高壓共鳴
-      grinderOsc = audioCtx.createOscillator();
-      grinderOsc.type = 'triangle';
-      grinderOsc.frequency.setValueAtTime(280, audioCtx.currentTime);
-      grinderGain = audioCtx.createGain();
-      grinderGain.gain.setValueAtTime(0, audioCtx.currentTime);
-      grinderOsc.connect(grinderGain);
-      grinderGain.connect(audioCtx.destination);
-      grinderOsc.start();
-    }
-
-    function updateAudioVelocity(vel, p) {
-      if (!isAudioOn || !audioCtx) return;
-      const targetPitch = 120 + p * 240 + vel * 3000;
-      windOsc.frequency.setTargetAtTime(targetPitch, audioCtx.currentTime, 0.1);
-
-      // 磨豆機階段音效拉高
-      if (p > 0.25 && p < 0.75) {
-        const grinderVol = Math.min(0.05 + vel * 8, 0.18);
-        grinderGain.gain.setTargetAtTime(grinderVol, audioCtx.currentTime, 0.08);
-      } else {
-        grinderGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.2);
-      }
-    }
-
-    // Modal
-    window.toggleDocModal = function() {
-      const modal = document.getElementById('docModal');
-      modal.classList.toggle('hidden');
-      modal.classList.toggle('flex');
-    };
-  </script>
+    composer.render();
+  }
+  requestAnimationFrame(animate);
+</script>
 </body>
 </html>
