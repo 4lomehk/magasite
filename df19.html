@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-HK" data-default-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DF19 (20% 版本) — PREM29 · ApoB vs LDL</title>
+  <meta name="description" content="DF19 抗炎日報（20% 核心版）：哥本哈根 13,015 名 Statin 成人 8 年追蹤實證（JACC 2021），ApoB 與 Non-HDL 預測心臟病發同死亡風險，附互動 3D 因果關係圖。" />
+  <meta property="og:title" content="DF19 (20% 版本) — ApoB 預測心臟病與死亡，LDL 膽固醇唔得" />
+  <meta property="og:description" content="JACC 2021 哥本哈根 13,015 人 8 年實證：ApoB 高 / LDL 正常心臟病發 +49%；Non-HDL 高 / LDL 正常 +78%。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="/assets/images/df19-hero.jpg" />
+  <style>
+    :root {
+      --bg-warm: #f6f2ed;
+      --bg-lavender: #eceff9;
+      --surface: #ffffff;
+      --surface-soft: #f5f6f8;
+      --ink: #0f1115;
+      --ink-soft: #4b5563;
+      --muted: #8b93a1;
+      --line: rgba(15, 17, 21, 0.08);
+      --line-strong: rgba(15, 17, 21, 0.14);
+      --wave: #b9b5f7;
+      --amber: #c97a10;
+      --amber-soft: #fdf2e3;
+      --teal: #0e706e;
+      --teal-soft: #e6f4f3;
+      --gold: #c99726;
+      --gold-bg: linear-gradient(135deg, #fff8e4 0%, #f5e1a4 55%, #edd078 100%);
+      --r-xl: 26px;
+      --r-lg: 20px;
+      --r-md: 14px;
+      --r-pill: 999px;
+      --shadow: 0 12px 34px rgba(15, 17, 21, 0.06);
+      --shadow-sm: 0 4px 16px rgba(15, 17, 21, 0.045);
+      --font: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --math: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(920px 480px at 12% 0%, rgba(235, 224, 210, 0.72), transparent 62%),
+        radial-gradient(920px 480px at 88% 6%, rgba(212, 220, 248, 0.68), transparent 60%),
+        linear-gradient(180deg, var(--bg-warm) 0%, var(--bg-lavender) 100%);
+      min-height: 100vh;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 249, 247, 0.86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 850; font-size: 0.92rem; }
+    .brand a { text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+    .badge-black {
+      background: var(--ink);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--ink-soft); font-size: 0.8rem; font-weight: 650; }
+    .nav-links a:hover { color: var(--ink); }
+    .lang-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--r-pill);
+      padding: 5px 12px;
+      font-size: 0.74rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .lang-btn:hover { background: var(--ink); color: #fff; }
+    .home-pill {
+      border: 1px solid var(--line-strong);
+      background: var(--surface-soft);
+      color: var(--ink) !important;
+      border-radius: var(--r-pill);
+      padding: 4px 10px;
+      font-size: 0.74rem !important;
+      font-weight: 750 !important;
+    }
+
+    .resume-wrap { max-width: 960px; margin: 12px auto 0; padding: 0 20px; }
+    .resume-card {
+      background: var(--surface);
+      border: 1px solid rgba(185, 181, 247, 0.75);
+      border-radius: var(--r-md);
+      padding: 9px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+    .btn-sm {
+      border-radius: var(--r-pill);
+      padding: 4px 11px;
+      font-size: 0.72rem;
+      font-weight: 750;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-soft);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn-sm.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 26px 20px 92px; }
+    section { margin-bottom: 34px; scroll-margin-top: 76px; }
+
+    .hero-head { text-align: center; margin-bottom: 22px; }
+    h1 {
+      font-size: clamp(1.9rem, 4.2vw, 2.85rem);
+      line-height: 1.2;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+    .hl-white {
+      background: #fff;
+      padding: 2px 10px;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(15, 17, 21, 0.05);
+      display: inline-block;
+      margin-top: 6px;
+    }
+    .wavy {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+    .wavy::after {
+      content: "";
+      position: absolute;
+      left: -2px; right: -2px; bottom: -4px; height: 10px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q10 1 20 6 T40 6 T60 6 T80 6' fill='none' stroke='%23b9b5f7' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: 44px 10px;
+      z-index: -1;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .hero-img-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .hero-img-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: var(--r-lg);
+      display: block;
+    }
+
+    .seg-bar {
+      display: flex;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-pill);
+      padding: 4px;
+      width: fit-content;
+      margin: 0 auto 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      padding: 6px 16px;
+      border-radius: var(--r-pill);
+      font-size: 0.78rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .seg-btn.active { background: var(--ink); color: #fff; }
+
+    .dark-card {
+      background: var(--ink);
+      color: #fff;
+      border-radius: var(--r-xl);
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 18px 40px rgba(15, 17, 21, 0.16);
+      flex-wrap: wrap;
+    }
+    .dark-kicker { font-size: 0.72rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.05em; }
+    .dark-title { font-size: 1.25rem; font-weight: 850; margin: 2px 0; }
+    .dark-sub { font-size: 0.82rem; color: rgba(255,255,255,0.72); }
+    .dark-stat { text-align: right; }
+    .dark-stat .num { font-size: 2.3rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+    .dark-stat .unit { font-size: 0.74rem; color: rgba(255,255,255,0.65); }
+
+    .support-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid rgba(14, 112, 110, 0.22);
+      border-radius: var(--r-lg);
+      padding: 15px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    .support-card strong { color: var(--teal); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 8px 14px; border-radius: var(--r-pill);
+      font-size: 0.78rem; font-weight: 750; text-decoration: none; cursor: pointer;
+      border: 1px solid var(--line-strong);
+    }
+    .btn-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .btn-soft { background: var(--surface-soft); color: var(--ink-soft); }
+
+    .folder-wrap { margin-bottom: 16px; }
+    .folder-tab {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom: none;
+      padding: 6px 14px;
+      border-radius: 12px 12px 0 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-left: 12px;
+      position: relative;
+      top: 1px;
+    }
+    .folder-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 8px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .item-row {
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .item-row:last-child { border-bottom: none; }
+    .idx { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .item-title { font-size: 0.94rem; font-weight: 800; }
+    .item-desc { font-size: 0.8rem; color: var(--ink-soft); }
+    .circle-badge {
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      font-size: 0.76rem;
+      font-weight: 850;
+      font-family: var(--mono);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .circle-badge.amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(201,122,16,0.22); }
+    .circle-badge.teal { background: var(--teal-soft); color: var(--teal); border-color: rgba(14,112,110,0.22); }
+
+    .bar-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .bar-row { margin-bottom: 13px; }
+    .bar-top { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 5px; }
+    .bar-track { height: 14px; background: var(--surface-soft); border-radius: var(--r-pill); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: var(--r-pill); transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .chk-row {
+      display: flex; align-items: flex-start; gap: 11px;
+      padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 0.88rem;
+    }
+    .chk-row:last-child { border-bottom: none; }
+    .chk-dot {
+      width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%;
+      background: var(--ink); color: #fff; font-size: 0.72rem;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+
+    .receipt-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fafafe 100%);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .receipt-top { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--muted); font-family: var(--mono); margin-bottom: 10px; }
+    .receipt-line { border-top: 1.5px dashed rgba(15, 17, 21, 0.16); margin: 14px 0; }
+    .receipt-quote { font-size: 1rem; font-weight: 850; line-height: 1.45; text-align: center; }
+    .barcode {
+      height: 30px;
+      margin: 14px auto 6px;
+      width: 68%;
+      background: repeating-linear-gradient(90deg, #0f1115 0 2px, transparent 2px 5px, #0f1115 5px 8px, transparent 8px 10px, #0f1115 10px 11px, transparent 11px 14px);
+      opacity: 0.88;
+    }
+
+    .math-line {
+      text-align: center;
+      font-family: var(--math);
+      font-size: 0.96rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .pyr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .pyr-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .pyr-box.b-teal { border-top: 4px solid var(--teal); }
+    .pyr-box.b-wave { border-top: 4px solid var(--wave); }
+    .pyr-box.b-amber { border-top: 4px solid var(--amber); }
+    .pyr-box h3 { font-size: 0.92rem; font-weight: 850; margin: 4px 0; }
+    .pyr-box p { font-size: 0.8rem; color: var(--ink-soft); }
+
+    .gold-cta {
+      background: var(--gold-bg);
+      border: 2px solid var(--gold);
+      border-radius: var(--r-xl);
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(201, 151, 38, 0.16);
+    }
+    .gold-cta h3 { font-size: 1.2rem; font-weight: 900; color: #2b1f04; margin-bottom: 12px; }
+    .cta-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--ink); color: #f5e1a4;
+      text-decoration: none; padding: 11px 22px;
+      border-radius: var(--r-pill); font-weight: 850; font-size: 0.86rem;
+    }
+    .btn-gold-outline {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.75); color: #2b1f04;
+      border: 1.5px solid #8a6412;
+      text-decoration: none; padding: 11px 20px;
+      border-radius: var(--r-pill); font-weight: 850; font-size: 0.86rem;
+    }
+
+    .bottom-dock {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(16px);
+      border: 1px solid var(--line-strong); border-radius: var(--r-pill);
+      padding: 8px 18px; display: flex; gap: 18px;
+      box-shadow: 0 12px 28px rgba(15, 17, 21, 0.12); z-index: 90;
+    }
+    .bottom-dock a { text-decoration: none; font-size: 0.72rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+    .bottom-dock a:hover, .bottom-dock a.active { color: var(--ink); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 20px 88px;
+      text-align: center; color: var(--muted); font-size: 0.78rem;
+    }
+    .maga-line { margin-top: 10px; font-size: 0.96rem; font-weight: 900; color: var(--ink); }
+    .hidden { display: none !important; }
+
+    @media (max-width: 720px) {
+      .pyr-grid { grid-template-columns: 1fr; }
+      .dark-stat { text-align: left; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/3d-force-graph"></script>
+</head>
+<body>
+
+  <nav class="sticky-nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <a href="/index.html" class="home-pill" data-i18n="nav_home">← 主頁</a>
+        <span class="badge-black">DF19 · 20%</span>
+        <span data-i18n="nav_title">PREM29 ApoB 實證</span>
+      </div>
+      <div class="nav-links">
+        <a href="#intro" data-i18n="nav_intro">結論</a>
+        <a href="#evidence" data-i18n="nav_ev">3 組數據</a>
+        <a href="#graph3d" data-i18n="nav_graph">3D 關係圖</a>
+        <a href="#receipt" data-i18n="nav_rec">收據卡</a>
+        <a href="#pyramid" data-i18n="nav_pyr">金字塔</a>
+        <a href="/prem29.html" id="premLink" data-i18n="nav_prem">PREM_29 ↗</a>
+        <button id="langToggle" class="lang-btn" type="button">EN / 廣東話</button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="resumeBar" class="resume-wrap hidden">
+    <div class="resume-card">
+      <div id="resumeText"></div>
+      <div style="display:flex; gap:6px;">
+        <button id="resumeJump" class="btn-sm dark" type="button" data-i18n="res_go">返去上次位置</button>
+        <button id="resumeSkip" class="btn-sm" type="button" data-i18n="res_skip">略過</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="intro">
+      <div class="hero-head">
+        <div class="eyebrow" data-i18n="eyebrow">J AM COLL CARDIOL · 2021 · 13,015 ADULTS ON STATINS</div>
+        <h1 data-i18n="h1">
+          <span class="wavy">ApoB 預測心臟病與死亡</span><br />
+          <span class="hl-white">LDL 膽固醇唔得。</span>
+        </h1>
+      </div>
+
+      <div class="hero-img-card">
+        <img src="/assets/images/df19-hero.jpg" alt="DF19 PREM29 ApoB 顆粒計數與 LDL 膽固醇對比圖" />
+      </div>
+
+      <div class="dark-card">
+        <div>
+          <div class="dark-kicker" data-i18n="dk_k">Copenhagen General Population Study</div>
+          <div class="dark-title" data-i18n="dk_t">13,015 名服食 Statin 成人</div>
+          <div class="dark-sub" data-i18n="dk_s">同時量度 LDL 同 ApoB · 淨保留 20% 核心結論</div>
+        </div>
+        <div class="dark-stat">
+          <div class="num">8</div>
+          <div class="unit" data-i18n="dk_u">年中位數追蹤</div>
+        </div>
+      </div>
+
+      <div id="supportBlock" class="support-card">
+        <div data-i18n="sup_txt"><strong>唔離地支持：</strong>報告話 LDL 正常唔代表一剔過關。先睇清楚身體真正嘅 ApoB 粒數風險。</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="#evidence" class="btn btn-teal" data-i18n="sup_b1">了解身體發炎狀態</a>
+          <button id="hideSupport" class="btn btn-soft" type="button" data-i18n="sup_b2">隱藏此提示</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence">
+      <div class="seg-bar">
+        <button class="seg-btn active" data-metric="ha" type="button" data-i18n="m_ha">心臟病發風險</button>
+        <button class="seg-btn" data-metric="death" type="button" data-i18n="m_de">全因死亡風險</button>
+      </div>
+
+      <div class="folder-wrap">
+        <div class="folder-tab" data-i18n="tab_1">20% 核心數據 · vs 兩項皆低基準</div>
+        <div class="folder-card" id="evidenceList"></div>
+      </div>
+
+      <div class="bar-card">
+        <div id="riskBars"></div>
+        <div class="math-line" style="margin-top:14px; margin-bottom:0;">
+          Risk<sub>true</sub> &prop; <i>N</i><sub>ApoB</sub> &nbsp;|&nbsp; LDL<sub>alone</sub> (ApoB normal) &rArr; <b>No added risk</b>
+        </div>
+      </div>
+    </section>
+
+    <section id="graph3d">
+      <div class="bar-card" style="padding:18px 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <div>
+            <div class="eyebrow" style="margin-bottom:2px;" data-i18n="fg_eyebrow">VASTURIANO / 3D-FORCE-GRAPH · DF19 因果星圖</div>
+            <h2 style="font-size:1.25rem; font-weight:900; letter-spacing:-0.02em;" data-i18n="fg_title">ApoB vs LDL vs Non-HDL 互動 3D 關係圖</h2>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="fgToggleRot" class="btn-sm dark" type="button">暫停旋轉</button>
+            <button id="fgReset" class="btn-sm" type="button" data-i18n="fg_reset">重置視角</button>
+          </div>
+        </div>
+        <div id="fgContainer" style="width:100%; height:440px; border-radius:18px; overflow:hidden; background:radial-gradient(circle at 50% 45%, #1c2230 0%, #0f1115 100%); border:1px solid rgba(15,17,21,0.12); position:relative;">
+          <canvas id="fgFallback" style="width:100%; height:100%; display:none; cursor:grab;"></canvas>
+        </div>
+        <div id="fgInfo" style="margin-top:12px; padding:12px 15px; border-radius:14px; background:var(--surface-soft); border:1px solid var(--line); font-size:0.84rem; color:var(--ink-soft);" data-i18n="fg_hint">
+          拖曳旋轉 3D 視角、滾輪縮放、<strong>點擊任何節點</strong>即可睇對應 JACC 2021（13,015 人 · 8 年追蹤）核心數據。
+        </div>
+      </div>
+    </section>
+
+    <section id="receipt">
+      <div class="receipt-card">
+        <div class="receipt-top">
+          <span>DF19 · 20% RECEIPT</span>
+          <span>JACC 2021</span>
+        </div>
+        <div class="chk-row">
+          <span class="chk-dot">✓</span>
+          <span data-i18n="c1"><strong>ApoB 高 / LDL 正常：</strong>心臟病發 +49%，死亡 +21%。</span>
+        </div>
+        <div class="chk-row">
+          <span class="chk-dot">✓</span>
+          <span data-i18n="c2"><strong>LDL 高 / ApoB 正常：</strong>無額外心臟病或死亡風險。</span>
+        </div>
+        <div class="chk-row">
+          <span class="chk-dot">✓</span>
+          <span data-i18n="c3"><strong>Non-HDL 高 / LDL 正常：</strong>心臟病發 +78%，死亡 +18%。</span>
+        </div>
+        <div class="receipt-line"></div>
+        <div class="receipt-quote" data-i18n="rec_q">
+          On a statin, a normal LDL was not the all-clear.<br />
+          ApoB tracked the remaining risk that LDL missed.
+        </div>
+        <div class="barcode"></div>
+        <div style="text-align:center; font-size:0.72rem; color:var(--muted); font-family:var(--mono);">
+          Johannesen CDL et al., J Am Coll Cardiol 2021 · DR. WILLIAM WALLACE
+        </div>
+      </div>
+    </section>
+
+    <section id="pyramid">
+      <div class="pyr-grid">
+        <div class="pyr-box b-teal">
+          <div class="eyebrow" data-i18n="pk1">塔基 · 20% 根基</div>
+          <h3 data-i18n="pt1">真實原型食物 + ApoB</h3>
+          <p data-i18n="pd1">直接計致病顆粒數，配合真實原型食物打底。</p>
+        </div>
+        <div class="pyr-box b-wave">
+          <div class="eyebrow" data-i18n="pk2">中層 · 實測</div>
+          <h3 data-i18n="pt2">Non-HDL + 定期追蹤</h3>
+          <p data-i18n="pd2">補捉 LDL 漏網之魚（+78% 殘餘風險）。</p>
+        </div>
+        <div class="pyr-box b-amber">
+          <div class="eyebrow" data-i18n="pk3">頂層 · 剔除</div>
+          <h3 data-i18n="pt3">單一 LDL 幻覺</h3>
+          <p data-i18n="pd3">砍走 80% 雜訊，唔好只憑正常 LDL 當清零。</p>
+        </div>
+      </div>
+
+      <div class="gold-cta">
+        <h3 data-i18n="g_t">將抗炎再次偉大 Make Anti-inflammatory Great Again</h3>
+        <div class="cta-row">
+          <a href="#evidence" class="btn-gold" data-i18n="g_b">查看 20% ApoB 核心數據 &uarr;</a>
+          <a href="/prem29.html" id="premCtaLink" class="btn-gold-outline" data-i18n="g_prem">睇 PREM_29 完整分析 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-dock">
+    <a href="#intro" class="active">HOME</a>
+    <a href="#evidence">DATA</a>
+    <a href="#graph3d">3D GRAPH</a>
+    <a href="#receipt">RECEIPT</a>
+    <a href="#pyramid">PYRAMID</a>
+  </div>
+
+  <footer>
+    <div>Johannesen CDL et al., J Am Coll Cardiol 2021 · Copenhagen General Population Study (median 8 yrs)</div>
+    <div style="margin-top:6px;" data-i18n="disclaimer">以下內容僅供個人參考，唔係醫療診斷。如有疑問，請諮詢第三方專業醫生或中醫師。</div>
+    <div class="maga-line">Don't Regard , Do the Best。MAGA</div>
+  </footer>
+
+  <script>
+    (function () {
+      const COOKIE_KEY = "df19_20_state";
+      let lang = document.documentElement.getAttribute("data-default-lang") === "en" ? "en" : "zh";
+      let metric = "ha";
+      let autoRotate = true;
+      let selectedNodeId = null;
+
+      const DATA = [
+        { idx: "01", zh: "ApoB 高，LDL 正常", en: "ApoB high, LDL normal", ha: 49, death: 21, haTxt: "+49%", deTxt: "+21%", subZh: "心臟病發 +49% · 死亡 +21%", subEn: "+49% heart attacks · +21% deaths", cls: "amber", color: "#d98218" },
+        { idx: "02", zh: "LDL 高，ApoB 正常", en: "LDL high, ApoB normal", ha: 0, death: 0, haTxt: "None", deTxt: "None", subZh: "無額外心臟病或死亡風險", subEn: "No added risk", cls: "", color: "#9ca3af" },
+        { idx: "03", zh: "Non-HDL 高，LDL 正常", en: "Non-HDL high, LDL normal", ha: 78, death: 18, haTxt: "+78%", deTxt: "+18%", subZh: "心臟病發 +78% · 死亡 +18%", subEn: "+78% heart attacks · +18% deaths", cls: "teal", color: "#0e706e" }
+      ];
+
+      const NODES = [
+        { id: "ApoB", group: 1, val: 16, color: "#f5a623", zh: "ApoB 高 / LDL 正常：心臟病發 +49%、任何原因死亡 +21%（每粒致病脂蛋白 1 張車牌）。", en: "ApoB high / LDL normal: +49% heart attacks, +21% all-cause deaths (1 ApoB tag per atherogenic particle)." },
+        { id: "Non-HDL", group: 2, val: 16, color: "#19a8a4", zh: "Non-HDL 高 / LDL 正常：心臟病發 +78%、任何原因死亡 +18%。捉到 LDL 漏網殘餘風險。", en: "Non-HDL high / LDL normal: +78% heart attacks, +18% all-cause deaths. Captures residual risk LDL missed." },
+        { id: "LDL-C", group: 3, val: 12, color: "#94a3b8", zh: "LDL 高 / ApoB 正常：無額外風險（None）。單靠 LDL 正常唔等於 All-clear。", en: "LDL high / ApoB normal: No added risk. Normal LDL alone is not the all-clear." },
+        { id: "Heart Attack", group: 4, val: 15, color: "#e11d48", zh: "心臟病發風險（vs 兩項皆低）：ApoB↑ +49% ｜ Non-HDL↑ +78% ｜ LDL↑(ApoB正常) 無額外風險。", en: "Heart attack risk (vs both markers low): ApoB↑ +49% | Non-HDL↑ +78% | LDL↑ (ApoB normal) None." },
+        { id: "All-Cause Death", group: 4, val: 13, color: "#fb7185", zh: "任何原因死亡風險（vs 兩項皆低）：ApoB↑ +21% ｜ Non-HDL↑ +18% ｜ LDL↑(ApoB正常) None。", en: "All-cause death risk (vs both markers low): ApoB↑ +21% | Non-HDL↑ +18% | LDL↑ (ApoB normal) None." },
+        { id: "No Added Risk", group: 5, val: 10, color: "#64748b", zh: "零額外風險：當 ApoB 維持正常，單純 LDL 偏高並冇推高心臟病發或死亡率。", en: "Zero added risk: When ApoB stays normal, isolated high LDL did not raise heart attack or death rates." },
+        { id: "Statin Cohort", group: 6, val: 14, color: "#b9b5f7", zh: "Copenhagen General Population Study（JACC 2021）：13,015 名 Statin 用家，中位數追蹤 8 年。", en: "Copenhagen General Population Study (JACC 2021): 13,015 adults on statins, median 8-year follow-up." },
+        { id: "Arterial Plaque", group: 4, val: 12, color: "#d97706", zh: "動脈壁斑塊與發炎：含 ApoB 顆粒滯留動脈壁引發氧化與慢性發炎。", en: "Arterial plaque & inflammation: ApoB-containing particles trapped in the artery wall trigger oxidation and chronic inflammation." },
+        { id: "Real Whole Foods", group: 5, val: 11, color: "#10b981", zh: "20% 地基：真實原型食物 + 定期驗 ApoB / Non-HDL，唔靠單一表面數字。", en: "20% Foundation: Real whole foods plus regular ApoB / Non-HDL testing instead of one surface number." }
+      ];
+
+      const LINKS = [
+        { source: "Statin Cohort", target: "ApoB", label: "measured" },
+        { source: "Statin Cohort", target: "Non-HDL", label: "measured" },
+        { source: "Statin Cohort", target: "LDL-C", label: "measured" },
+        { source: "ApoB", target: "Heart Attack", label: "+49%" },
+        { source: "ApoB", target: "All-Cause Death", label: "+21%" },
+        { source: "Non-HDL", target: "Heart Attack", label: "+78%" },
+        { source: "Non-HDL", target: "All-Cause Death", label: "+18%" },
+        { source: "LDL-C", target: "No Added Risk", label: "when ApoB normal" },
+        { source: "ApoB", target: "Arterial Plaque", label: "1 particle = 1 ApoB" },
+        { source: "Arterial Plaque", target: "Heart Attack", label: "residual risk" },
+        { source: "Real Whole Foods", target: "ApoB", label: "foundation" },
+        { source: "Real Whole Foods", target: "Arterial Plaque", label: "anti-inflam" }
+      ];
+
+      const I18N = {
+        zh: {
+          nav_home: "← 主頁", nav_title: "PREM29 ApoB 實證", nav_intro: "結論", nav_ev: "3 組數據", nav_graph: "3D 關係圖", nav_rec: "收據卡", nav_pyr: "金字塔", nav_prem: "PREM_29 ↗",
+          res_go: "返去上次位置", res_skip: "略過",
+          eyebrow: "J AM COLL CARDIOL · 2021 · 13,015 ADULTS ON STATINS",
+          h1: "<span class='wavy'>ApoB 預測心臟病與死亡</span><br /><span class='hl-white'>LDL 膽固醇唔得。</span>",
+          dk_k: "Copenhagen General Population Study", dk_t: "13,015 名服食 Statin 成人",
+          dk_s: "同時量度 LDL 同 ApoB · 淨保留 20% 核心結論", dk_u: "年中位數追蹤",
+          sup_txt: "<strong>唔離地支持：</strong>報告話 LDL 正常唔代表一剔過關。先睇清楚身體真正嘅 ApoB 粒數風險。",
+          sup_b1: "了解身體發炎狀態", sup_b2: "隱藏此提示",
+          m_ha: "心臟病發風險", m_de: "全因死亡風險", tab_1: "20% 核心數據 · vs 兩項皆低基準",
+          fg_eyebrow: "VASTURIANO / 3D-FORCE-GRAPH · DF19 因果星圖",
+          fg_title: "ApoB vs LDL vs Non-HDL 互動 3D 關係圖",
+          fg_pause: "暫停旋轉", fg_play: "繼續旋轉", fg_reset: "重置視角",
+          fg_hint: "拖曳旋轉 3D 視角、滾輪縮放、<strong>點擊任何節點</strong>即可睇對應 JACC 2021（13,015 人 · 8 年追蹤）核心數據。",
+          c1: "<strong>ApoB 高 / LDL 正常：</strong>心臟病發 +49%，死亡 +21%。",
+          c2: "<strong>LDL 高 / ApoB 正常：</strong>無額外心臟病或死亡風險。",
+          c3: "<strong>Non-HDL 高 / LDL 正常：</strong>心臟病發 +78%，死亡 +18%。",
+          rec_q: "On a statin, a normal LDL was not the all-clear.<br />ApoB tracked the remaining risk that LDL missed.",
+          pk1: "塔基 · 20% 根基", pt1: "真實原型食物 + ApoB", pd1: "直接計致病顆粒數，配合真實原型食物打底。",
+          pk2: "中層 · 實測", pt2: "Non-HDL + 定期追蹤", pd2: "補捉 LDL 漏網之魚（+78% 殘餘風險）。",
+          pk3: "頂層 · 剔除", pt3: "單一 LDL 幻覺", pd3: "砍走 80% 雜訊，唔好只憑正常 LDL 當清零。",
+          g_t: "將抗炎再次偉大 Make Anti-inflammatory Great Again", g_b: "查看 20% ApoB 核心數據 ↑", g_prem: "睇 PREM_29 完整分析 ↗",
+          disclaimer: "以下內容僅供個人參考，唔係醫療診斷。如有疑問，請諮詢第三方專業醫生或中醫師。",
+          home_href: "/index.html", prem_href: "/prem29.html",
+          doc_title: "DF19 (20% 版本) — PREM29 · ApoB vs LDL"
+        },
+        en: {
+          nav_home: "← Home", nav_title: "PREM29 ApoB Proof", nav_intro: "Thesis", nav_ev: "3 Stats", nav_graph: "3D Graph", nav_rec: "Receipt", nav_pyr: "Pyramid", nav_prem: "PREM_29 ↗",
+          res_go: "Resume", res_skip: "Skip",
+          eyebrow: "J AM COLL CARDIOL · 2021 · 13,015 ADULTS ON STATINS",
+          h1: "<span class='wavy'>ApoB predicts heart attacks</span><br /><span class='hl-white'>LDL cholesterol doesn't.</span>",
+          dk_k: "Copenhagen General Population Study", dk_t: "13,015 Adults on Statins",
+          dk_s: "LDL & ApoB measured · 20% core edition only", dk_u: "years median",
+          sup_txt: "<strong>Grounded Support:</strong> A normal LDL on a statin is not the all-clear. Check your actual ApoB particle burden.",
+          sup_b1: "Check Inflammation Status", sup_b2: "Hide Notice",
+          m_ha: "Heart Attacks", m_de: "All-Cause Death", tab_1: "20% Core Data · vs Both Markers Low",
+          fg_eyebrow: "VASTURIANO / 3D-FORCE-GRAPH · DF19 CAUSAL MAP",
+          fg_title: "ApoB vs LDL vs Non-HDL Interactive 3D Graph",
+          fg_pause: "Pause Rotation", fg_play: "Resume Rotation", fg_reset: "Reset View",
+          fg_hint: "Drag to orbit, scroll to zoom, and <strong>click any node</strong> to inspect JACC 2021 (13,015 adults · 8-year follow-up) evidence.",
+          c1: "<strong>ApoB high / LDL normal:</strong> +49% heart attacks, +21% deaths.",
+          c2: "<strong>LDL high / ApoB normal:</strong> No added risk.",
+          c3: "<strong>Non-HDL high / LDL normal:</strong> +78% heart attacks, +18% deaths.",
+          rec_q: "On a statin, a normal LDL was not the all-clear.<br />ApoB tracked the remaining risk that LDL missed.",
+          pk1: "Base · 20% Core", pt1: "Real Whole Foods + ApoB", pd1: "Track atherogenic particle count directly.",
+          pk2: "Middle · Measure", pt2: "Non-HDL + Checkups", pd2: "Captures residual risk LDL missed (+78%).",
+          pk3: "Top · Eliminate", pt3: "LDL-Only Illusion", pd3: "Drop 80% noise; never treat normal LDL as safe.",
+          g_t: "Make Anti-inflammatory Great Again", g_b: "Review 20% ApoB Core Data ↑", g_prem: "Open PREM_29 Full Analysis ↗",
+          disclaimer: "Personal reference only, not medical diagnosis. Consult a qualified physician if you have questions.",
+          home_href: "/index-en.html", prem_href: "/prem29-en.html",
+          doc_title: "DF19 (20% Edition) — PREM29 · ApoB vs LDL"
+        }
+      };
+
+      function setCookie(n, v, d) {
+        const dt = new Date(); dt.setTime(dt.getTime() + d * 86400000);
+        document.cookie = n + "=" + encodeURIComponent(v) + ";expires=" + dt.toUTCString() + ";path=/;SameSite=Lax";
+      }
+      function getCookie(n) {
+        const m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)"));
+        return m ? decodeURIComponent(m[1]) : null;
+      }
+      function save(stage, action) {
+        const p = JSON.stringify({ time: new Date().toLocaleString(lang === "zh" ? "zh-HK" : "en-US", { hour12: false }), stage, action, lang });
+        try { setCookie(COOKIE_KEY, p, 30); localStorage.setItem(COOKIE_KEY, p); } catch (e) {}
+      }
+      function load() {
+        try { const r = getCookie(COOKIE_KEY) || localStorage.getItem(COOKIE_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; }
+      }
+
+      function renderEvidence() {
+        const list = document.getElementById("evidenceList");
+        list.innerHTML = DATA.map(d => `
+          <div class="item-row">
+            <div class="idx">${d.idx}</div>
+            <div>
+              <div class="item-title">${lang === "zh" ? d.zh : d.en}</div>
+              <div class="item-desc">${lang === "zh" ? d.subZh : d.subEn}</div>
+            </div>
+            <span class="circle-badge ${d.cls}">${metric === "ha" ? d.haTxt : d.deTxt}</span>
+          </div>
+        `).join("");
+
+        const max = metric === "ha" ? 80 : 25;
+        const bars = document.getElementById("riskBars");
+        bars.innerHTML = DATA.map(d => {
+          const val = metric === "ha" ? d.ha : d.death;
+          const pct = val === 0 ? 4 : Math.min(100, Math.round((val / max) * 100));
+          return `
+            <div class="bar-row">
+              <div class="bar-top">
+                <strong>${lang === "zh" ? d.zh : d.en}</strong>
+                <span style="font-family:var(--mono); font-weight:800;">${metric === "ha" ? d.haTxt : d.deTxt}</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${pct}%; background:${d.color};"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function updateGraphText() {
+        const dict = I18N[lang];
+        const rotBtn = document.getElementById("fgToggleRot");
+        const info = document.getElementById("fgInfo");
+        if (rotBtn) rotBtn.textContent = autoRotate ? dict.fg_pause : dict.fg_play;
+        if (info) {
+          const node = selectedNodeId ? NODES.find(n => n.id === selectedNodeId) : null;
+          info.innerHTML = node
+            ? `<strong>${node.id}</strong>${lang === "zh" ? "：" + node.zh : ": " + node.en}`
+            : dict.fg_hint;
+        }
+      }
+
+      function applyLang() {
+        const dict = I18N[lang];
+        document.documentElement.lang = lang === "zh" ? "zh-HK" : "en";
+        document.title = dict.doc_title;
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const k = el.getAttribute("data-i18n");
+          if (dict[k]) el.innerHTML = dict[k];
+        });
+        document.querySelector(".home-pill").setAttribute("href", dict.home_href);
+        document.getElementById("premLink").setAttribute("href", dict.prem_href);
+        document.getElementById("premCtaLink").setAttribute("href", dict.prem_href);
+        document.getElementById("langToggle").textContent = lang === "zh" ? "EN / 廣東話" : "廣東話 / EN";
+        renderEvidence();
+        updateGraphText();
+      }
+
+      document.getElementById("langToggle").addEventListener("click", () => {
+        lang = lang === "zh" ? "en" : "zh";
+        applyLang();
+        save(window.location.hash || "#intro", "lang_" + lang);
+      });
+      document.querySelectorAll(".seg-btn").forEach(b => b.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        metric = b.getAttribute("data-metric");
+        renderEvidence();
+        save("#evidence", "metric_" + metric);
+      }));
+      document.getElementById("hideSupport").addEventListener("click", () => {
+        document.getElementById("supportBlock").classList.add("hidden");
+        save("#intro", "hide_support");
+      });
+
+      const prev = load();
+      if (prev && prev.time) {
+        const label = lang === "zh"
+          ? `上次離開：<strong>${prev.time}</strong> · 階段：<strong>${prev.stage}</strong>`
+          : `Last visit: <strong>${prev.time}</strong> · Section: <strong>${prev.stage}</strong>`;
+        document.getElementById("resumeText").innerHTML = label;
+        document.getElementById("resumeBar").classList.remove("hidden");
+        document.getElementById("resumeJump").addEventListener("click", () => {
+          const el = document.querySelector(prev.stage);
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+          document.getElementById("resumeBar").classList.add("hidden");
+        });
+        document.getElementById("resumeSkip").addEventListener("click", () => {
+          document.getElementById("resumeBar").classList.add("hidden");
+          save("#intro", "skip_resume");
+        });
+      }
+
+      applyLang();
+      window.addEventListener("beforeunload", () => save(window.location.hash || "#intro", "leave"));
+
+      const container = document.getElementById("fgContainer");
+      const rotBtn = document.getElementById("fgToggleRot");
+      const resetBtn = document.getElementById("fgReset");
+
+      if (typeof window.ForceGraph3D === "function") {
+        const Graph = ForceGraph3D()(container)
+          .width(container.clientWidth)
+          .height(container.clientHeight)
+          .backgroundColor("#0f1115")
+          .graphData({ nodes: NODES, links: LINKS })
+          .nodeLabel("id")
+          .nodeAutoColorBy(null)
+          .nodeColor(n => n.color)
+          .nodeVal(n => n.val)
+          .nodeOpacity(0.95)
+          .linkColor(() => "rgba(255,255,255,0.28)")
+          .linkWidth(1.6)
+          .linkDirectionalParticles(2)
+          .linkDirectionalParticleSpeed(0.005)
+          .onNodeClick(node => {
+            selectedNodeId = node.id;
+            updateGraphText();
+            const dist = 110;
+            const ratio = 1 + dist / Math.hypot(node.x || 1, node.y || 1, node.z || 1);
+            Graph.cameraPosition({ x: node.x * ratio, y: node.y * ratio, z: node.z * ratio }, node, 900);
+          });
+
+        let angle = 0;
+        const distance = 260;
+        setInterval(() => {
+          if (!autoRotate) return;
+          angle += 0.004;
+          Graph.cameraPosition({ x: distance * Math.sin(angle), z: distance * Math.cos(angle), y: 40 });
+        }, 20);
+
+        rotBtn.addEventListener("click", () => {
+          autoRotate = !autoRotate;
+          updateGraphText();
+        });
+        resetBtn.addEventListener("click", () => {
+          autoRotate = true;
+          selectedNodeId = null;
+          updateGraphText();
+          Graph.zoomToFit(600, 40);
+        });
+        window.addEventListener("resize", () => {
+          Graph.width(container.clientWidth).height(container.clientHeight);
+        });
+      } else {
+        const canvas = document.getElementById("fgFallback");
+        canvas.style.display = "block";
+        const ctx = canvas.getContext("2d");
+        const resize = () => {
+          const r = container.getBoundingClientRect();
+          canvas.width = r.width * (window.devicePixelRatio || 1);
+          canvas.height = r.height * (window.devicePixelRatio || 1);
+          ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+        };
+        resize();
+        window.addEventListener("resize", resize);
+
+        const pts = NODES.map((n, i) => {
+          const phi = Math.acos(1 - 2 * (i + 0.5) / NODES.length);
+          const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+          return { ...n, x: Math.cos(theta) * Math.sin(phi) * 120, y: Math.sin(theta) * Math.sin(phi) * 90, z: Math.cos(phi) * 120 };
+        });
+        const map = Object.fromEntries(pts.map(p => [p.id, p]));
+        let rx = 0.25, ry = 0.3, drag = false, lx = 0, ly = 0;
+
+        canvas.addEventListener("pointerdown", e => { drag = true; lx = e.clientX; ly = e.clientY; });
+        window.addEventListener("pointerup", () => drag = false);
+        canvas.addEventListener("pointermove", e => {
+          if (!drag) return;
+          ry += (e.clientX - lx) * 0.008;
+          rx += (e.clientY - ly) * 0.008;
+          lx = e.clientX; ly = e.clientY;
+        });
+        canvas.addEventListener("click", e => {
+          const rect = canvas.getBoundingClientRect();
+          const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+          let hit = null, best = 24;
+          pts.forEach(p => {
+            if (!p._sx) return;
+            const d = Math.hypot(mx - p._sx, my - p._sy);
+            if (d < best) { best = d; hit = p; }
+          });
+          if (hit) {
+            selectedNodeId = hit.id;
+            updateGraphText();
+          }
+        });
+
+        rotBtn.addEventListener("click", () => {
+          autoRotate = !autoRotate;
+          updateGraphText();
+        });
+        resetBtn.addEventListener("click", () => {
+          rx = 0.25; ry = 0.3; autoRotate = true; selectedNodeId = null;
+          updateGraphText();
+        });
+
+        function draw() {
+          const w = container.clientWidth, h = container.clientHeight;
+          ctx.clearRect(0, 0, w, h);
+          if (autoRotate && !drag) ry += 0.004;
+          const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+          pts.forEach(p => {
+            const x1 = p.x * cy - p.z * sy, z1 = p.z * cy + p.x * sy;
+            const y2 = p.y * cx - z1 * sx, z2 = z1 * cx + p.y * sx;
+            const scale = 340 / (340 + z2 + 120);
+            p._sx = w / 2 + x1 * scale; p._sy = h / 2 + y2 * scale; p._s = scale; p._z = z2;
+          });
+          ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 1.4;
+          LINKS.forEach(l => {
+            const a = map[l.source], b = map[l.target];
+            ctx.beginPath(); ctx.moveTo(a._sx, a._sy); ctx.lineTo(b._sx, b._sy); ctx.stroke();
+          });
+          pts.slice().sort((a, b) => b._z - a._z).forEach(p => {
+            const r = Math.max(6, (p.val * 0.85) * p._s);
+            ctx.beginPath(); ctx.arc(p._sx, p._sy, r, 0, Math.PI * 2);
+            ctx.fillStyle = p.color; ctx.fill();
+            ctx.strokeStyle = "rgba(255,255,255,0.7)"; ctx.lineWidth = 1.2; ctx.stroke();
+            ctx.fillStyle = "#f8fafc"; ctx.font = "700 11px sans-serif"; ctx.textAlign = "center";
+            ctx.fillText(p.id, p._sx, p._sy - r - 6);
+          });
+          requestAnimationFrame(draw);
+        }
+        draw();
+      }
+    })();
+  </script>
+</body>
+</html>
