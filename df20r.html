@@ -1,337 +1,360 @@
-<!DOCTYPE html> 
-<html lang="en">
+<!DOCTYPE html>
+<html lang="zh-HK">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DF20 · 3-Year Omega-3 Trial Breakdown</title>
+<title>DF20 · 港漫分格版 · 2,115人 Omega-3 實測</title>
 <style>
   :root {
-    --bg: #f3f1ec;
-    --ink: #151517;
-    --muted: #5d5b56;
-    --card: rgba(255,255,255,0.82);
-    --line: rgba(21,21,23,0.09);
-    --amber: #c25525;
-    --teal: #0f6a5f;
+    --paper: #f8f4e8;
+    --ink: #111111;
+    --red: #e03a28;
+    --amber: #f59e0b;
+    --teal: #0e7c7b;
+    --blue: #1d4ed8;
+    --white: #ffffff;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: var(--bg);
+    background-color: var(--paper);
+    background-image: radial-gradient(rgba(17, 17, 17, 0.08) 1px, transparent 1px);
+    background-size: 12px 12px;
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
-    line-height: 1.62;
-    overflow-x: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", sans-serif;
+    line-height: 1.5;
+    padding: 20px 14px 72px;
   }
-  .hero {
-    position: relative;
-    width: 100%;
-    height: min(62vh, 520px);
-    background: radial-gradient(circle at 50% 30%, #ffffff 0%, #ebe7de 100%);
-    overflow: hidden;
-    border-bottom: 1px solid var(--line);
-  }
-  #gl { width: 100%; height: 100%; display: block; }
-  .hero-badge {
-    position: absolute;
-    top: 20px; left: 20px;
-    background: rgba(255,255,255,0.78);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(255,255,255,0.9);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-  }
-  .zone-pills {
-    position: absolute;
-    bottom: 18px; left: 50%;
-    transform: translateX(-50%);
+  .issue-bar {
+    max-width: 960px;
+    margin: 0 auto 14px;
     display: flex;
-    gap: 8px;
-    background: rgba(255,255,255,0.8);
-    backdrop-filter: blur(14px);
-    padding: 6px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-  }
-  .zone-btn {
-    border: none;
-    background: transparent;
-    padding: 7px 14px;
-    border-radius: 999px;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--ink);
+    color: #fff;
+    padding: 8px 16px;
     font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    cursor: pointer;
-    white-space: nowrap;
-    transition: 0.2s ease;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    border: 3px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--red);
   }
-  .zone-btn.active { background: var(--ink); color: #fff; }
-  .wrap {
-    max-width: 820px;
+  .issue-bar span.badge {
+    background: var(--amber);
+    color: var(--ink);
+    padding: 2px 8px;
+    font-size: 11px;
+  }
+
+  /* Comic Grid Container */
+  .comic-grid {
+    max-width: 960px;
     margin: 0 auto;
-    padding: 34px 20px 72px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
   }
-  .kicker {
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--amber);
+
+  .panel {
+    background: var(--white);
+    border: 4px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+  }
+  .panel.halftone-red {
+    background-color: #fff0ec;
+    background-image: radial-gradient(rgba(224, 58, 40, 0.22) 1.6px, transparent 1.6px);
+    background-size: 9px 9px;
+  }
+  .panel.halftone-teal {
+    background-color: #eaf7f6;
+    background-image: radial-gradient(rgba(14, 124, 123, 0.2) 1.5px, transparent 1.5px);
+    background-size: 10px 10px;
+  }
+  .panel.halftone-dark {
+    background-color: #161618;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.2px, transparent 1.2px);
+    background-size: 8px 8px;
+    color: #ffffff;
+  }
+
+  /* Panel Spans */
+  .p-hero { grid-column: span 12; }
+  .p-left { grid-column: span 7; }
+  .p-right { grid-column: span 5; }
+  .p-mid-a { grid-column: span 4; }
+  .p-mid-b { grid-column: span 8; }
+  .p-bottom { grid-column: span 12; }
+
+  @media (max-width: 760px) {
+    .p-left, .p-right, .p-mid-a, .p-mid-b { grid-column: span 12; }
+  }
+
+  /* Typography & Comic Stickers */
+  .caption {
+    display: inline-block;
+    background: var(--amber);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3px 10px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    margin-bottom: 8px;
+    transform: rotate(-1.5deg);
+    margin-bottom: 12px;
+    box-shadow: 3px 3px 0 var(--ink);
   }
+  .caption.red { background: var(--red); color: #fff; transform: rotate(1deg); }
+  .caption.teal { background: var(--teal); color: #fff; transform: rotate(-1deg); }
+
   h1 {
-    font-size: clamp(26px, 4.4vw, 38px);
+    font-size: clamp(26px, 4.2vw, 40px);
     font-weight: 900;
     line-height: 1.18;
-    letter-spacing: -0.025em;
-    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
   }
   .lead {
     font-size: 16px;
-    color: #2c2b28;
-    margin-bottom: 28px;
+    font-weight: 700;
+    max-width: 68ch;
   }
-  .grid { display: grid; gap: 14px; margin-bottom: 28px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 20px 22px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+  .big-stat {
+    font-size: clamp(46px, 7vw, 72px);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--red);
+    text-shadow: 3px 3px 0 var(--ink);
+    margin: 6px 0 8px;
   }
-  .card h2 {
-    font-size: 15px;
+  .stat-sub {
+    font-size: 14px;
     font-weight: 800;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
-  .tag {
-    font-size: 11px;
-    padding: 2px 9px;
-    border-radius: 999px;
-    font-weight: 800;
-    background: #fff2eb;
-    color: var(--amber);
+
+  /* Speech / Hook Bubbles */
+  .hooks-wrap {
+    display: grid;
+    gap: 12px;
+    margin-top: 8px;
   }
-  .tag.teal { background: #e8f6f3; color: var(--teal); }
-  .hook-list { list-style: none; display: grid; gap: 10px; }
-  .hook-list li {
-    padding: 12px 14px;
-    border-left: 3px solid var(--amber);
-    background: #faf9f6;
-    border-radius: 0 12px 12px 0;
+  .bubble {
+    background: #ffffff;
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    padding: 13px 15px;
     font-size: 14.5px;
-    font-weight: 600;
+    font-weight: 800;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    box-shadow: 4px 4px 0 var(--ink);
   }
-  .cta-box {
-    background: #151517;
-    color: #fff;
-    border-radius: 22px;
-    padding: 24px;
+  .bubble:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--red);
   }
-  .cta-box h3 { font-size: 18px; margin-bottom: 8px; }
-  .cta-box p { font-size: 14.5px; color: #d6d4cf; }
-  .footer-note {
-    margin-top: 22px;
+  .bubble small {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--amber);
+    font-size: 10px;
+    padding: 1px 6px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  /* Mini SVG Bar Comparison */
+  .bar-row {
+    margin: 12px 0;
+  }
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
     font-size: 12px;
-    color: var(--muted);
-    text-align: center;
+    font-weight: 900;
+    margin-bottom: 4px;
   }
+  .bar-track {
+    height: 18px;
+    background: #e5e0d5;
+    border: 3px solid var(--ink);
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--teal);
+  }
+  .bar-fill.placebo {
+    background: #9ca3af;
+  }
+
+  /* Filter Tabs inside Action Panel */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .comic-btn {
+    border: 3px solid var(--ink);
+    background: var(--amber);
+    color: var(--ink);
+    font-weight: 900;
+    font-size: 13px;
+    padding: 9px 16px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 0.1s ease;
+  }
+  .comic-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .comic-btn.secondary {
+    background: #ffffff;
+  }
+
+  /* 90s Modal */
+  .modal-bg {
+    position: fixed; inset: 0;
+    background: rgba(17, 17, 17, 0.72);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px; z-index: 99;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    max-width: 440px; width: 100%;
+    background: var(--paper);
+    border: 5px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--red);
+    padding: 22px;
+  }
+  .modal h3 {
+    font-size: 20px; font-weight: 900; margin-bottom: 10px;
+    border-bottom: 3px solid var(--ink); padding-bottom: 6px;
+  }
+  .modal p { font-size: 14.5px; font-weight: 700; margin-bottom: 14px; }
 </style>
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://esm.sh/three@0.170.0"
-  }
-}
-</script>
 </head>
 <body>
 
-  <section class="hero">
-    <canvas id="gl"></canvas>
-    <div class="hero-badge">DF20-EN · HIGH-POLY 3D DIORAMA</div>
-    <div class="zone-pills">
-      <button class="zone-btn active" data-cam="all">Overview</button>
-      <button class="zone-btn" data-cam="left">Inflamed State</button>
-      <button class="zone-btn" data-cam="mid">3-Year Bridge</button>
-      <button class="zone-btn" data-cam="right">Algae Omega-3</button>
-    </div>
-  </section>
+  <div class="issue-bar">
+    <span>DF20 // COMIC EDITION</span>
+    <span class="badge">VOL. 2026</span>
+  </div>
 
-  <main class="wrap">
-    <div class="kicker">2,115 Adults Aged 70+ · 3-Year Trial</div>
-    <h1>Three years of daily Omega-3 — and it only edged out placebo by a fraction?</h1>
-    <p class="lead">
-      You read that right. This 3-year trial following 2,115 adults aged 70+ just poured cold water on the "pop fish oil like a miracle pill" hype. Taking 1 gram of marine-algae <strong>Omega-3</strong> daily did beat placebo at all three yearly checkups — but the margin (<strong>+0.07</strong> standard units) is a modest nudge, not a fountain of youth.
-    </p>
+  <main class="comic-grid">
 
-    <div class="grid">
-      <article class="card">
-        <h2><span class="tag teal">Core Idea</span> What is Omega-3, really?</h2>
-        <p>
-          Skip the supplement brochure jargon. Think of <strong>Omega-3</strong> as cooling lubricant for your body's engine. Industrial seed oils, recycled fryer oil, and ultra-processed snacks throw fuel on low-grade inflammation. Omega-3 helps turn the heat down slightly so joints, blood vessels, and brain function don't rust as fast.
-        </p>
-      </article>
-
-      <article class="card">
-        <h2><span class="tag">NEGATIVE HOOKS</span> 3 Sharp Openers</h2>
-        <ul class="hook-list">
-          <li>"2,115 adults over 70 took Omega-3 for 3 straight years — and the win over placebo was so small, nobody turned it into a miracle headline."</li>
-          <li>"Think two algae capsules a day will reverse aging? 2,115 older adults just proved it buys a tiny slowdown, not a rewind button."</li>
-          <li>"Those 2,115 physical and mental test scores prove one brutal rule: without cutting junk food, 1g of Omega-3 is barely a band-aid."</li>
-        </ul>
-      </article>
-    </div>
-
-    <section class="cta-box">
-      <h3>The smart takeaway</h3>
-      <p>
-        This study isn't telling you to skip Omega-3 — it's telling you to stop expecting miracles from a capsule alone. 1g daily gives a steady, drug-free buffer. Treat it as the <strong>backup</strong>, never the <strong>main course</strong>. Put real food first — wild sardines, quality extra virgin olive oil, and daily movement.
+    <!-- Panel 1: Hero Hook -->
+    <section class="panel halftone-red p-hero">
+      <div class="caption red">第 01 格 · 開場直擊</div>
+      <h1>食足 3 年 Omega-3（奧米加-3），<br>到頭來只係贏安慰劑少少？</h1>
+      <p class="lead">
+        你冇睇錯。2,115 名 70 歲以上長者跟足 3 年實測，直接幫「狂吞魚油當仙丹」嗰班人潑咗盤冷水：每日 1 克海藻油確實連續 3 年跑贏安慰劑，但贏嗰個距離（+0.07 標準差），講白啲只係<strong>微勝</strong>。
       </p>
     </section>
 
-    <div class="footer-note">DF20-EN · Single-File HTML5 · High-poly PBR Real-Time Render</div>
+    <!-- Panel 2: Core Concept -->
+    <section class="panel p-left">
+      <div class="caption teal">第 02 格 · 講人話</div>
+      <h2 style="font-size:20px;font-weight:900;margin-bottom:8px;">到底咩係 Omega-3？</h2>
+      <p style="font-size:15px;font-weight:600;margin-bottom:10px;">
+        唔好聽推銷員講到天花龍鳳，當佢係你副身體引擎嘅<strong>「降溫潤滑油」</strong>就明。
+      </p>
+      <p style="font-size:14.5px;">
+        日日喺街食嗰啲種子油、翻炸油同加工零食，全部都係幫副引擎火上加油，搞到成身暗暗發炎；Omega-3 嘅作用，就係幫你將啲火壓返低少少，等關節、血管同個腦唔好生鏽生得咁快。
+      </p>
+    </section>
+
+    <!-- Panel 3: Big Stat Burst -->
+    <section class="panel halftone-dark p-right" style="display:flex;flex-direction:column;justify-content:center;">
+      <div class="caption" style="align-self:flex-start;">第 03 格 · 核心數字</div>
+      <div class="big-stat">+0.07</div>
+      <div class="stat-sub">標準差單位 · 3 年綜合優勢</div>
+      <p style="font-size:12.5px;color:#d6d4cf;margin-top:8px;">
+        連續 3 年年度覆檢都輕微領先，但絕對唔係返老還童神藥。
+      </p>
+    </section>
+
+    <!-- Panel 4: Mini Chart -->
+    <section class="panel halftone-teal p-mid-a">
+      <div class="caption teal">第 04 格 · 對比</div>
+      <div class="bar-row">
+        <div class="bar-label"><span>海藻 Omega-3 (1g/日)</span><span>微勝</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:62%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>安慰劑對照組</span><span>基準線</span></div>
+        <div class="bar-track"><div class="bar-fill placebo" style="width:55%;"></div></div>
+      </div>
+      <p style="font-size:12.5px;font-weight:700;margin-top:10px;">
+        5 項測試：辨識日期、由椅起身、抑鬱徵狀、握力、視力。
+      </p>
+    </section>
+
+    <!-- Panel 5: Negative Hooks -->
+    <section class="panel p-mid-b">
+      <div class="caption red">第 05 格 · NEGATIVE HOOKS（撳一格複製）</div>
+      <div class="hooks-wrap">
+        <div class="bubble" onclick="copyHook(this)">
+          <small>HOOK 1</small>「2,115 個 70 歲以上長者吞咗 3 年 Omega-3，點知贏安慰劑嗰少少，連醫藥廠都唔好意思大書特書。」
+        </div>
+        <div class="bubble" onclick="copyHook(this)">
+          <small>HOOK 2</small>「你以為每日吞兩粒海藻油就可以長生不老？2,115 個長者用 3 年實測話你知：佢只係幫你拖慢少少，唔會幫你逆轉時間。」
+        </div>
+        <div class="bubble" onclick="copyHook(this)">
+          <small>HOOK 3</small>「呢 2,115 個老人家嘅身心分數證明咗一件事：唔戒垃圾食物，單靠嗰 1 克 Omega-3 根本係杯水車薪。」
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 6: Bottom Action -->
+    <section class="panel halftone-dark p-bottom">
+      <div class="caption">第 06 格 · 收尾結論</div>
+      <h2 style="font-size:22px;font-weight:900;margin-bottom:8px;">膠囊留嚟補位，真食物先係主菜。</h2>
+      <p style="font-size:15px;color:#e5e3dd;max-width:74ch;">
+        研究唔係叫你咪食，而係叫你醒少少。每日 1 克確實係穩陣嘅無藥緩衝，但唔好諗住繼續食垃圾食物再吞兩粒丸就過關。今晚買條原條沙甸魚，配少少靚橄欖油，呢啲先係真本事。
+      </p>
+      <div class="btn-row">
+        <button class="comic-btn" onclick="toggleModal(true)">開 90 秒結論卡</button>
+        <button class="comic-btn secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">返去第 01 格</button>
+      </div>
+    </section>
+
   </main>
 
-<script type="module">
-  import * as THREE from 'three';
+  <!-- Toast -->
+  <div id="toast" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111;color:#f59e0b;border:3px solid #f59e0b;padding:8px 16px;font-weight:900;font-size:13px;display:none;z-index:100;">已複製 Hook！</div>
 
-  const canvas = document.getElementById('gl');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  <!-- 90s Summary Modal -->
+  <div class="modal-bg" id="modal" onclick="toggleModal(false)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3>90 秒一錘定音</h3>
+      <p>
+        1. <strong>結果：</strong>2,115 人 3 年實測，每日 1g 海藻 Omega-3 綜合分數微勝安慰劑 (+0.07)。<br>
+        2. <strong>角色：</strong>係引擎降溫油，唔係返老還童仙丹。<br>
+        3. <strong>行動：</strong>先戒種子油同加工糖，用原條沙甸魚＋靚橄欖油打底。
+      </p>
+      <button class="comic-btn" style="width:100%;" onclick="toggleModal(false)">明晒，收檔</button>
+    </div>
+  </div>
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(32, 16 / 9, 0.1, 100);
-
-  const CAM_PRESETS = {
-    all:   { pos: [0.0, 5.2, 10.6], target: [0, 0.6, 0] },
-    left:  { pos: [-4.1, 3.1, 5.8], target: [-2.4, 0.85, 0] },
-    mid:   { pos: [0.1, 3.4, 5.6],  target: [0, 0.9, 0] },
-    right: { pos: [4.3, 3.3, 5.8],  target: [2.4, 0.95, 0] }
-  };
-  let targetPos = new THREE.Vector3(...CAM_PRESETS.all.pos);
-  let targetLook = new THREE.Vector3(...CAM_PRESETS.all.target);
-  const currLook = targetLook.clone();
-  camera.position.copy(targetPos);
-
-  function resize() {
-    const w = canvas.parentElement.clientWidth;
-    const h = canvas.parentElement.clientHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+<script>
+  function copyHook(el) {
+    const text = el.innerText.replace(/^HOOK \d\s*/, '').trim();
+    navigator.clipboard?.writeText(text);
+    const t = document.getElementById('toast');
+    t.style.display = 'block';
+    clearTimeout(window.__tt);
+    window.__tt = setTimeout(() => { t.style.display = 'none'; }, 1600);
   }
-  window.addEventListener('resize', resize);
-  resize();
-
-  scene.add(new THREE.HemisphereLight('#ffffff', '#dfd8cc', 0.95));
-  const key = new THREE.DirectionalLight('#fff5e6', 2.0);
-  key.position.set(7, 11, 8);
-  key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
-  key.shadow.camera.near = 2; key.shadow.camera.far = 30;
-  key.shadow.camera.left = -7; key.shadow.camera.right = 7;
-  key.shadow.camera.top = 5; key.shadow.camera.bottom = -5;
-  scene.add(key);
-
-  const rim = new THREE.DirectionalLight('#d7f3f0', 0.65);
-  rim.position.set(-8, 5, -6);
-  scene.add(rim);
-
-  const plinthMat = new THREE.MeshStandardMaterial({ color: '#e6e0d4', roughness: 0.78, metalness: 0.04 });
-  const plinth = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.45, 3.8), plinthMat);
-  plinth.position.y = -0.225;
-  plinth.receiveShadow = true;
-  scene.add(plinth);
-
-  const inflamMat = new THREE.MeshPhysicalMaterial({
-    color: '#c45b39', roughness: 0.34, metalness: 0.05, clearcoat: 0.55, clearcoatRoughness: 0.25
-  });
-  const leftGroup = new THREE.Group();
-  leftGroup.position.set(-2.45, 0.45, 0);
-  for (let i = 0; i < 14; i++) {
-    const r = 0.26 + (i % 3) * 0.11;
-    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 36), inflamMat);
-    m.position.set(Math.cos(i * 1.1) * 0.78, 0.22 + (i % 4) * 0.22, Math.sin(i * 1.3) * 0.72);
-    m.castShadow = true; m.receiveShadow = true;
-    m.userData = { baseY: m.position.y, phase: i * 0.6 };
-    leftGroup.add(m);
+  function toggleModal(open) {
+    document.getElementById('modal').classList.toggle('open', open);
   }
-  scene.add(leftGroup);
-
-  const stepMat = new THREE.MeshStandardMaterial({ color: '#f4f0e8', roughness: 0.65, metalness: 0.05 });
-  for (let s = 0; s < 5; s++) {
-    const step = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.22 + s * 0.16, 1.9), stepMat);
-    step.position.set(-0.95 + s * 0.48, (0.22 + s * 0.16) / 2, 0);
-    step.castShadow = true; step.receiveShadow = true;
-    scene.add(step);
-  }
-  const goldMat = new THREE.MeshPhysicalMaterial({
-    color: '#e5a428', roughness: 0.16, metalness: 0.72, clearcoat: 0.8
-  });
-  const marker = new THREE.Mesh(new THREE.TorusKnotGeometry(0.24, 0.075, 128, 24), goldMat);
-  marker.position.set(0.0, 1.48, 0);
-  marker.castShadow = true;
-  scene.add(marker);
-
-  const glassMat = new THREE.MeshPhysicalMaterial({
-    color: '#5ec2bd', roughness: 0.08, transmission: 0.78, thickness: 1.4, ior: 1.36, transparent: true
-  });
-  const tank = new THREE.Mesh(new THREE.BoxGeometry(2.35, 1.35, 2.35), glassMat);
-  tank.position.set(2.45, 0.68, 0);
-  tank.receiveShadow = true;
-  scene.add(tank);
-
-  const dropMat = new THREE.MeshPhysicalMaterial({
-    color: '#f2b729', roughness: 0.06, metalness: 0.12, transmission: 0.65, thickness: 0.8, ior: 1.45, clearcoat: 1.0
-  });
-  const droplets = [];
-  for (let i = 0; i < 6; i++) {
-    const drop = new THREE.Mesh(new THREE.SphereGeometry(0.16 + (i % 2) * 0.06, 48, 36), dropMat);
-    drop.position.set(2.0 + (i % 3) * 0.44, 0.55 + Math.floor(i / 3) * 0.48, Math.sin(i * 1.9) * 0.48);
-    drop.userData = { baseY: drop.position.y, phase: i * 1.05 };
-    scene.add(drop);
-    droplets.push(drop);
-  }
-
-  document.querySelectorAll('.zone-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.zone-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const p = CAM_PRESETS[btn.dataset.cam];
-      targetPos.set(...p.pos);
-      targetLook.set(...p.target);
-    });
-  });
-
-  function animate(t) {
-    requestAnimationFrame(animate);
-    const s = t * 0.001;
-    camera.position.lerp(targetPos, 0.055);
-    currLook.lerp(targetLook, 0.055);
-    camera.lookAt(currLook);
-
-    leftGroup.children.forEach(c => {
-      c.position.y = c.userData.baseY + Math.sin(s * 1.6 + c.userData.phase) * 0.03;
-    });
-    marker.rotation.y = s * 0.65;
-    marker.position.y = 1.48 + Math.sin(s * 1.4) * 0.07;
-
-    droplets.forEach(d => {
-      d.position.y = d.userData.baseY + Math.sin(s * 1.5 + d.userData.phase) * 0.08;
-    });
-    renderer.render(scene, camera);
-  }
-  requestAnimationFrame(animate);
 </script>
 </body>
 </html>
