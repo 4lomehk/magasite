@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>抗炎之路 Daily Flow · 第 19 日 | ApoB vs LDL 實證 × 第 18 日存檔</title>
+<title>抗炎之路 Daily Flow · 第 20 日 | 三年 Omega-3 實測拆解 × 第 19 日存檔</title>
 <meta
 name="description"
-content="抗炎之路 Daily Flow 第 19 日：JACC 2021 哥本哈根 13,015 名 Statin 成人 8 年追蹤實證（ApoB +49%、Non-HDL +78%），附互動 3D 因果圖；第 18 日完整收錄於 B1-2 存檔庫 (#18)。"
+content="抗炎之路 Daily Flow 第 20 日：2,115 名 70+ 歲長者三年 Omega-3 隨機實測拆解（+0.07 標準單位），附互動 3D 模型；第 19 日 ApoB vs LDL 已完整歸檔至 B1-2 (#19)。"
 />
-<link rel="icon" type="image/svg+xml" href="https://magasite.pages.dev/images/prem29.jpeg" />
-<meta property="og:title" content="抗炎之路 DAILY FLOW 第 19 日 · ApoB 預測心臟病與死亡，LDL 膽固醇唔得" />
-<meta property="og:description" content="JACC 2021 哥本哈根 13,015 人 8 年實證：ApoB 高 / LDL 正常心臟病發 +49%；Non-HDL 高 / LDL 正常 +78%。第 18 日已歸檔至 B1-2。" />
+<link rel="icon" type="image/svg+xml" href="https://magasite.pages.dev/images/prem30.jpg" />
+<meta property="og:title" content="抗炎之路 DAILY FLOW 第 20 日 · 每日食足三年 Omega-3，點解淨係贏安慰劑少少？" />
+<meta property="og:description" content="2,115 名 70+ 歲長者三年實測：每日 1g 海洋微藻 Omega-3 贏安慰劑 +0.07 標準單位。將佢擺喺後備，主菜永遠係真食物。第 19 日已歸檔至 B1-2。" />
 <meta property="og:type" content="article" />
-<meta property="og:image" content="https://magasite.pages.dev/images/prem29.jpeg" />
+<meta property="og:image" content="https://magasite.pages.dev/images/prem30.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="900" />
-<meta property="og:image:alt" content="DF19 PREM29 ApoB 顆粒計數與 LDL 膽固醇對比圖" />
+<meta property="og:image:alt" content="DF20 三年 Omega-3 實測 2,115 名 70+ 歲長者圖解" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://magasite.pages.dev/images/prem29.jpeg" />
+<meta name="twitter:image" content="https://magasite.pages.dev/images/prem30.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
@@ -25,7 +25,6 @@ href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,50
 rel="stylesheet"
 />
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/3d-force-graph"></script>
 <script type="importmap">
 {
 "imports": {
@@ -34,7 +33,7 @@ rel="stylesheet"
 }
 }
 </script>
-<style>:root{--bg:#fafafa;--surface:#ffffff;--surface-soft:#f3f3f0;--ink:#111111;--ink-muted:#575754;--line:#d4d4cf;--line-strong:#1c1c1c;--radius:10px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans','Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.75;font-size:15px}.font-editorial{font-family:'Cormorant Garamond','Noto Serif TC',Georgia,serif}.font-mono-num{font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;font-variant-numeric:tabular-nums}a{color:inherit;text-decoration:none}button{font-family:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}header{border-bottom:1px solid var(--line-strong);background:var(--bg)}.topbar{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:16px 24px}.brand{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;flex-shrink:0}.nav-links{display:flex;align-items:center;gap:24px;font-size:13px;color:var(--ink-muted)}.nav-links a{white-space:nowrap;flex-shrink:0;padding:4px 0;border-bottom:1px solid transparent;transition:color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1)}.nav-links a:hover{color:var(--ink);border-bottom-color:var(--line-strong)}.top-cta{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:8px 16px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),color 160ms cubic-bezier(0.16,1,0.3,1)}.top-cta:hover{background:var(--ink);color:var(--surface)}main{padding:36px 24px 80px}.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:32px}.toolbar-actions{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px}.meta-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12px;color:var(--ink-muted)}.meta-strong{color:var(--ink);font-weight:600}.segmented{display:inline-flex;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);padding:2px}.seg-btn{border:0;background:transparent;color:var(--ink-muted);padding:6px 14px;font-size:12px;font-weight:500;border-radius:4px;cursor:pointer;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease}.seg-btn.active{background:var(--ink);color:var(--surface);font-weight:600}.btn-outline{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease}.btn-outline:hover{background:var(--ink);color:var(--surface)}.btn-solid{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:var(--surface);border:1px solid var(--ink);border-radius:6px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),color 160ms cubic-bezier(0.16,1,0.3,1)}.btn-solid:hover{background:var(--surface);color:var(--ink)}.section-block{margin-top:52px;padding-top:34px;border-top:1px solid var(--line-strong)}.section-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}.section-head h2{margin:4px 0 0;font-size:clamp(1.35rem,2.3vw,1.85rem);line-height:1.25}.section-sub{margin:6px 0 0;font-size:14px;color:var(--ink-muted);max-width:68ch}.issue-hero{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:36px}.kicker{font-size:12px;color:var(--ink-muted);letter-spacing:0.04em;margin-bottom:12px}h1{margin:0 0 16px;font-size:clamp(1.9rem,3.6vw,2.95rem);line-height:1.2;letter-spacing:-0.02em;font-weight:700;text-wrap:balance;max-width:24ch}.lead-prose{margin:0;max-width:68ch;font-size:15.5px;color:var(--ink);line-height:1.8}.thesis-quote{margin:26px 0 0;padding:20px 0;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);max-width:68ch}.thesis-label{font-size:11px;color:var(--ink-muted);margin-bottom:6px;letter-spacing:0.06em}.thesis-quote p{margin:0;font-size:clamp(1.1rem,1.8vw,1.35rem);line-height:1.55;font-weight:600;color:var(--ink)}.handoff-box{margin-top:24px;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}.handoff-copy{max-width:62ch}.handoff-copy h3{margin:0 0 6px;font-size:17px;font-weight:700}.handoff-copy p{margin:0;font-size:13.5px;color:var(--ink-muted)}.digest-table{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);overflow:hidden}.digest-row{display:grid;grid-template-columns:120px 1fr auto;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}.digest-row:last-child{border-bottom:0}.digest-day{font-size:12px;font-weight:600;color:var(--ink)}.digest-summary strong{display:block;font-size:14px;font-weight:700;margin-bottom:2px}.digest-summary span{font-size:13px;color:var(--ink-muted)}.digest-actions{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.link-quiet{font-size:12px;font-weight:600;border-bottom:1px solid var(--line-strong);padding-bottom:1px;white-space:nowrap}.link-quiet:hover{opacity:0.7}.b1-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}.b1-deck-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.deck-tab{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 150ms ease}.deck-tab.active{background:var(--ink);color:var(--surface)}.surface-box{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:24px}.carousel-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line)}.carousel-dots{display:flex;flex-wrap:wrap;gap:6px;padding-top:16px;margin-top:18px;border-top:1px solid var(--line)}.dot-btn{min-width:34px;height:32px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:4px;font-size:12px;cursor:pointer}.dot-btn.active{border-color:var(--ink);background:var(--ink);color:var(--surface);font-weight:600}.subtopic-panel{display:none}.subtopic-panel.active{display:block}.subtopic-panel h3{margin:8px 0 10px;font-size:20px;line-height:1.35}.subtopic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.subtopic-cell{border:1px solid var(--line);border-radius:6px;padding:14px;background:var(--bg);font-size:13px}.formula-band{margin-top:20px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);padding:20px;text-align:center}.formula-math{font-size:14px;font-weight:600;padding:10px 0;margin:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.shop-list{list-style:none;padding:0;margin:0}.shop-list li{padding:12px 0;border-bottom:1px solid var(--line)}.shop-list li:last-child{border-bottom:0;padding-bottom:0}.shop-kicker{font-size:11px;color:var(--ink-muted)}.shop-name{font-size:14px;font-weight:700;margin:2px 0 4px}.shop-desc{font-size:12.5px;color:var(--ink-muted);line-height:1.6}.map-theater{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}.map-ctrl-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 11px;border-radius:5px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 140ms ease}.map-ctrl-btn:hover{border-color:var(--line-strong)}.map-ctrl-btn.active{background:var(--ink);color:var(--surface);border-color:var(--ink)}.map-stage-2d{width:100%;padding:14px;background:var(--bg);display:flex;align-items:center;justify-content:center}.map-stage-2d svg{width:100%;height:auto;display:block}.map-svg-mobile{display:none !important}.map-svg-desktop{display:block}@media (max-width:720px){.map-stage-2d{padding:10px}.map-svg-desktop{display:none !important}.map-svg-mobile{display:block !important}.b1-defense-grid{grid-template-columns:1fr}}.map-theater-hero{border:1.5px solid var(--line-strong);box-shadow:0 12px 30px rgba(17,17,17,0.04)}.map-studio-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line-strong);background:var(--surface)}#map-studio-eyebrow{font-size:clamp(12.5px,2.8vw,15px);font-weight:700;letter-spacing:0.08em;color:var(--ink)}.map-studio-title{font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:700;letter-spacing:-0.02em;line-height:1.25;margin:4px 0 0}.map-pin-pills{display:flex;flex-wrap:wrap;gap:6px}.map-pin-pill{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 11px;border-radius:6px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 140ms ease}.map-pin-pill.active,.map-pin-pill:hover{background:var(--ink);color:var(--surface);border-color:var(--ink)}@keyframes dashFlow{to{stroke-dashoffset:-48}}.route-flow{stroke-dasharray:8 8;animation:dashFlow 1.6s linear infinite}.svg-pin{cursor:pointer;transition:transform 150ms ease,opacity 150ms ease}.svg-pin:hover{opacity:0.85}.svg-pin.active circle{stroke:#111111;stroke-width:3.5;filter:drop-shadow(0 0 6px rgba(180,83,9,0.55))}.map-dock{border-top:1px solid var(--line);background:var(--surface);padding:10px 18px 14px}.map-dock.collapsed .map-dock-body{display:none}.map-dock-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}.map-dock-body{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.shop-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shop-list li[data-map-pin]{cursor:pointer;padding:11px 13px;border:1px solid var(--line);border-radius:6px;background:var(--bg);transition:background-color 140ms ease,border-color 140ms ease}.shop-list li[data-map-pin]:hover,.shop-list li[data-map-pin].active{background:var(--surface);border-color:var(--line-strong)}.merged-hub{margin-top:20px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);overflow:hidden}.merged-hub-head{width:100%;border:0;background:var(--surface);color:var(--ink);padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;text-align:left;border-bottom:1px solid transparent;transition:background-color 150ms ease}.merged-hub-head:hover{background:var(--surface-soft)}.merged-hub.is-open .merged-hub-head{border-bottom-color:var(--line-strong)}.merged-hub-body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}.merged-hub:not(.is-open) .merged-hub-body{display:none}.merged-drawer{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}.merged-drawer>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);transition:background-color 140ms ease}.merged-drawer>summary::-webkit-details-marker{display:none}.merged-drawer>summary:hover{background:var(--surface-soft)}.merged-drawer[open]>summary{border-bottom:1px solid var(--line)}.merged-drawer-body{padding:14px 16px;background:var(--bg)}.merged-drawer-caret::before{content:'▾ 展開'}.merged-drawer[open] .merged-drawer-caret::before{content:'▴ 收起'}.b2-box{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:28px}.reminder-callout{border-left:3px solid var(--ink);background:var(--bg);padding:16px 20px;border-radius:0 8px 8px 0;margin-bottom:22px}.search-box{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:6px;font-size:12.5px;min-width:210px}.filter-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.filter-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink-muted);padding:5px 11px;border-radius:6px;font-size:11.5px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all 150ms ease}.filter-btn:hover{border-color:var(--line-strong);color:var(--ink)}.filter-btn.active{border-color:var(--line-strong);background:var(--ink);color:var(--surface);font-weight:600}.cat-tier-list{display:flex;flex-direction:column;gap:10px}.cat-tier-group{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}.cat-tier-header{width:100%;border:0;background:var(--surface);color:var(--ink);padding:11px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:left;transition:background-color 140ms ease}.cat-tier-header:hover{background:var(--surface-soft)}.cat-tier-group.is-open .cat-tier-header{border-bottom:1px solid var(--line)}.cat-tier-body{padding:12px 14px;background:var(--bg)}.cat-tier-group:not(.is-open) .cat-tier-body{display:none}.directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dir-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:11px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:border-color 160ms cubic-bezier(0.16,1,0.3,1)}.dir-card:hover{border-color:var(--line-strong)}.dir-meta{font-size:10px;color:var(--ink-muted);margin-bottom:3px}.dir-card h3{margin:0 0 4px;font-size:13.5px;line-height:1.3;font-weight:700}.dir-card p{margin:0;font-size:11.5px;color:var(--ink-muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.dir-link{font-size:11px;font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding-top:7px;display:flex;align-items:center;justify-content:space-between}.b1g1-box{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);overflow:hidden}.b1g1-head{border-bottom:1px solid var(--line-strong);padding:22px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.b1g1-grid{display:grid;grid-template-columns:1fr 80px 1fr;border-bottom:1px solid var(--line-strong)}.b1g1-col{padding:28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}.b1g1-arrow{display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line);border-right:1px solid var(--line);font-size:18px;font-weight:600;background:var(--bg)}.b1g1-dark{background:var(--ink);color:var(--surface)}.b1g1-foot{padding:22px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--bg)}.passkey-panel{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:24px;margin-bottom:24px}.passkey-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.passkey-input{flex:1;min-width:220px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:10px 14px;border-radius:6px;font-size:13px}.prem-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.prem-accordion-list{display:flex;flex-direction:column;gap:14px}.prem-cat-group{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);overflow:hidden}.prem-cat-header{width:100%;border:0;background:var(--surface);color:var(--ink);padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;text-align:left;transition:background-color 150ms ease}.prem-cat-header:hover{background:var(--surface-soft)}.prem-cat-group.is-open .prem-cat-header{border-bottom:1px solid var(--line)}.prem-cat-body{padding:18px 20px;background:var(--bg)}.prem-cat-group:not(.is-open) .prem-cat-body{display:none}.prem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.prem-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:border-color 150ms ease}.prem-card.unlocked{border-color:var(--line-strong)}.prem-card-foot{border-top:1px solid var(--line);padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px}.hidden{display:none !important}.table-scroll{overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px;margin:14px 0}table.min-table{width:100%;border-collapse:collapse;font-size:12.5px}table.min-table th,table.min-table td{padding:10px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}table.min-table th:last-child,table.min-table td:last-child{border-right:0}table.min-table tr:last-child td{border-bottom:0}table.min-table thead th{background:var(--surface-soft);font-weight:700}.video-frame{border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;margin:14px 0}.video-ratio{position:relative;width:100%;padding-top:56.25%;background:#111111}.video-ratio iframe{position:absolute;inset:0;width:100%;height:100%;border:0}footer{border-top:1px solid var(--line-strong);background:var(--bg);padding:36px 24px;font-size:12px;color:var(--ink-muted)}.footer-inner{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}.p21-shell{--p21-bg:linear-gradient(155deg,#fbfaf8 0%,#f5f3fb 55%,#edeef9 100%);--p21-card:#ffffff;--p21-soft:#f6f5fa;--p21-ink:#131318;--p21-muted:#5a5965;--p21-line:#e2e0ec;--p21-strong:#17171f;--p21-lav:#b79ced;--p21-red:#b91c1c;--p21-amber:#a16207;--p21-green:#15803d;background:var(--p21-bg);color:var(--p21-ink);border:1px solid var(--line-strong);border-radius:24px;overflow:hidden;box-shadow:0 18px 42px rgba(20,18,36,0.06)}.p21-shell.p21-dark{--p21-bg:linear-gradient(155deg,#111218 0%,#161722 60%,#1b1a28 100%);--p21-card:#1c1d26;--p21-soft:#242632;--p21-ink:#f4f4f8;--p21-muted:#a6a4b5;--p21-line:#2d2e3d;--p21-strong:#f4f4f8;--p21-lav:#c4b5fd;--p21-red:#f87171;--p21-amber:#fbbf24;--p21-green:#4ade80}.p21-hero{padding:30px 28px 22px;border-bottom:1px solid var(--p21-line);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;position:relative}.p21-squiggle{width:210px;height:14px;display:block;margin-top:2px}.p21-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.p21-scallop-badge{position:relative;width:54px;height:54px;display:inline-flex;align-items:center;justify-content:center;color:#ffffff;flex-shrink:0}.p21-scallop-badge svg{position:absolute;inset:0;width:100%;height:100%}.p21-scallop-badge span{position:relative;z-index:1;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700}.p21-seg-bar{display:inline-flex;background:var(--p21-card);border:1px solid var(--p21-line);border-radius:12px;padding:3px;gap:4px}.p21-seg-btn{border:0;background:transparent;color:var(--p21-muted);padding:7px 14px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 150ms ease}.p21-seg-btn.active{background:var(--p21-ink);color:var(--p21-card)}.p21-app-tabs{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:0 22px;background:var(--p21-card);border-bottom:1px solid var(--p21-line);scrollbar-width:none}.p21-app-tabs::-webkit-scrollbar{display:none}.p21-tab-btn{border:0;background:transparent;color:var(--p21-muted);padding:13px 14px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:0.03em;cursor:pointer;white-space:nowrap;border-bottom:2.5px solid transparent;transition:color 150ms ease,border-color 150ms ease}.p21-tab-btn:hover{color:var(--p21-ink)}.p21-tab-btn.active{color:var(--p21-ink);border-bottom-color:var(--p21-ink)}.p21-banner-strip{background:var(--p21-soft);border-bottom:1px solid var(--p21-line);padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px}.p21-body{padding:24px;display:flex;flex-direction:column;gap:18px}.p21-shell.p21-collapsed .p21-body,.p21-shell.p21-collapsed .p21-app-tabs,.p21-shell.p21-collapsed .p21-banner-strip{display:none}.p21-ch{background:var(--p21-card);border:1px solid var(--p21-line);border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(17,17,25,0.03)}.p21-ch.p21-hidden-tab{display:none}.p21-ch-head{padding:16px 22px;border-bottom:1px solid var(--p21-line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--p21-card)}.p21-ch-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;padding:3px 10px;border-radius:7px;background:var(--p21-ink);color:var(--p21-card);letter-spacing:0.05em}.p21-ch-tag.red{background:var(--p21-red);color:#ffffff}.p21-ch-tag.amber{background:var(--p21-amber);color:#ffffff}.p21-ch-tag.green{background:var(--p21-green);color:#ffffff}.p21-ch-body{padding:22px}.p21-ch-body h3{margin:0 0 12px;font-size:1.25rem;line-height:1.35}.p21-ch-body h4.p21-subhead{margin:18px 0 10px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--p21-muted)}.p21-ch-foot{padding:9px 22px;border-top:1px solid var(--p21-line);background:var(--p21-soft);font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--p21-muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.p21-callout{padding:14px 16px;border-radius:12px;border:1px solid var(--p21-line);background:var(--p21-soft);font-size:13.5px;line-height:1.65;margin-bottom:14px}.p21-callout.danger{border-color:rgba(185,28,28,0.35);background:rgba(185,28,28,0.05);color:var(--p21-red)}.p21-callout.warn{border-color:rgba(161,98,7,0.35);background:rgba(161,98,7,0.05);color:var(--p21-amber)}.p21-callout.ok{border-color:rgba(21,128,61,0.35);background:rgba(21,128,61,0.06);color:var(--p21-green)}.p21-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.p21-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.p21-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.p21-mini-card{background:var(--p21-soft);border:1px solid var(--p21-line);border-radius:14px;padding:14px 16px}.p21-mini-card h4{margin:0 0 6px;font-size:13.5px;font-weight:700;color:var(--p21-ink)}.p21-mini-card p{margin:0;font-size:12.5px;color:var(--p21-muted);line-height:1.55}.p21-receipt{position:relative;background:var(--p21-soft);border:1px solid var(--p21-line);border-radius:14px;padding:18px;margin-top:12px;background-image:radial-gradient(circle at 0 50%,var(--p21-card) 6px,transparent 6.5px),radial-gradient(circle at 100% 50%,var(--p21-card) 6px,transparent 6.5px)}.p21-receipt-row{display:grid;grid-template-columns:1fr 1.2fr 1.3fr;gap:12px;padding:10px 4px;border-bottom:1px dashed var(--p21-line);font-family:'IBM Plex Mono',monospace;font-size:12.5px;align-items:center}.p21-receipt-row:last-child{border-bottom:0}.p21-table-wrap{overflow-x:auto;border:1px solid var(--p21-line);border-radius:14px;margin:12px 0}.p21-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--p21-card)}.p21-table th,.p21-table td{padding:10px 14px;border-bottom:1px solid var(--p21-line);border-right:1px solid var(--p21-line);text-align:left;vertical-align:top}.p21-table th:last-child,.p21-table td:last-child{border-right:0}.p21-table tr:last-child td{border-bottom:0}.p21-table th{background:var(--p21-soft);font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--p21-muted)}.p21-tracker-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}.p21-day-box{border:1px solid var(--p21-line);background:var(--p21-soft);border-radius:12px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;cursor:pointer;user-select:none;transition:all 150ms ease}.p21-day-box.done{background:var(--p21-ink);color:var(--p21-card);border-color:var(--p21-ink)}.p21-shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}.p21-check-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;margin-bottom:8px;cursor:pointer}.p21-check-item.done{text-decoration:line-through;opacity:0.52}.p21-ext-link{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(183,156,237,0.18);border:1px solid rgba(183,156,237,0.45);font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--p21-ink);margin-left:4px}.p21-shell.p21-locked .p21-premium-blur{filter:blur(7px) grayscale(0.45);pointer-events:none;user-select:none}.p21-shell.p21-unlocked .p21-locked-only{display:none !important}.b1-defense-text-card{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--bg);overflow:hidden;margin-bottom:18px}.b1-defense-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface)}.b1-defense-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;background:var(--bg)}.b1-defense-card{width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:14px 16px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:all 140ms ease}.b1-defense-card:hover{border-color:var(--line-strong)}.b1-defense-card.active{background:var(--ink);color:var(--surface);border-color:var(--ink)}.b1-defense-card-tag{font-size:11px;font-weight:600;opacity:0.72}.b1-defense-card-title{font-weight:700;font-size:14px;line-height:1.35}.b1-defense-card-desc{font-size:12.5px;line-height:1.55;color:var(--ink-muted);margin:0}.b1-defense-card.active .b1-defense-card-desc{color:#d4d4cf}.p21-phases-text-card{background:var(--p21-card);border:1px solid var(--p21-line);border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(17,17,25,0.04)}.p21-phases-head{padding:16px 20px;border-bottom:1px solid var(--p21-line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.p21-phases-body{padding:18px 20px}.gtao-stage-box{position:relative;width:100%;height:310px;border:1px solid var(--line-strong);border-radius:var(--radius);background:radial-gradient(circle at 50% 40%,#f9f8f4 0%,#ebe9e1 100%);overflow:hidden}.gtao-stage-box canvas{position:relative;z-index:2;width:100%;height:100%;display:block}.gtao-svg-fallback{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}.gtao-overlay-bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.95);border:1px solid var(--line);z-index:4}.tongue-split-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:stretch;margin-top:18px}.p21-hz-timeline{width:100%;overflow-x:auto;background:var(--p21-soft);border:1px solid var(--p21-line);border-radius:14px;background-image:linear-gradient(var(--p21-line) 1px,transparent 1px),linear-gradient(90deg,var(--p21-line) 1px,transparent 1px);background-size:38px 38px}.p21-hz-stage{min-width:840px;position:relative;padding:38px 34px 175px 34px}.p21-hz-track{position:relative;width:100%;height:42px;margin-top:32px;display:flex}.p21-hz-mk{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:var(--p21-ink)}.p21-hz-mk.top{bottom:calc(100% + 6px)}.p21-hz-mk.bot{top:calc(100% + 6px)}.p21-bar-fast{width:28.57%;background:rgba(183,156,237,0.16);border:1px solid var(--p21-line);border-right:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;color:var(--p21-ink);border-radius:6px 0 0 6px}.p21-bar-eat{width:57.14%;background:var(--p21-ink);color:var(--p21-card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700}.p21-bar-night{width:14.28%;border:1px solid var(--p21-line);border-left:none;background:repeating-linear-gradient(45deg,transparent,transparent 3px,rgba(161,98,7,0.14) 3px,rgba(161,98,7,0.14) 6px);border-radius:0 6px 6px 0}.p21-hz-note{position:absolute;top:126px;font-size:12px;color:var(--p21-ink);line-height:1.5;background:var(--p21-card);padding:10px 12px;border-radius:10px;border:1px solid var(--p21-line);box-shadow:0 4px 12px rgba(17,17,25,0.05)}.p21-hz-note strong{display:block;margin-bottom:3px;font-family:'IBM Plex Mono',monospace;font-size:11.5px}.p21-phase-flow{display:flex;align-items:center;margin-bottom:18px;overflow-x:auto;padding:8px 0}.p21-pf-step{display:flex;flex-direction:column;align-items:center;text-align:center;flex-shrink:0;padding:0 8px}.p21-pf-circle{width:48px;height:48px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:700;margin-bottom:5px;background:var(--p21-card)}.p21-pf-line{flex:1;height:2px;min-width:28px;background:var(--p21-line)}.p21-phase-card{background:var(--p21-soft);border:1px solid var(--p21-line);border-radius:14px;overflow:hidden}.p21-phase-hdr{padding:14px 16px 10px;border-bottom:1px solid var(--p21-line);position:relative}.p21-phase-bg-num{position:absolute;right:12px;top:2px;font-family:'IBM Plex Mono',monospace;font-size:56px;font-weight:700;line-height:1;opacity:0.07;color:var(--p21-ink)}.p21-phase-body{padding:14px 16px}.p21-phase-item{font-size:12.5px;color:var(--p21-muted);margin-bottom:9px;padding-left:14px;position:relative;line-height:1.55}.p21-phase-item::before{content:'▸';position:absolute;left:0;color:var(--p21-ink)}.p21-phase-item strong{display:block;color:var(--p21-ink);font-family:'IBM Plex Mono',monospace;font-size:11.5px;margin-bottom:1px}.p21-phase-goal{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;padding:6px 10px;margin-top:10px;text-align:center;border:1px solid;border-radius:8px}.p21-toggle-list{background:var(--p21-card);border:1px solid var(--p21-line);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12px}.p21-toggle-list summary{font-family:'IBM Plex Mono',monospace;font-weight:700;cursor:pointer;color:var(--p21-ink)}.p21-breath-meter{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.p21-bm-step{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;padding:5px 11px;border-radius:6px;border:1px solid var(--p21-line)}.b1a-shell{background:linear-gradient(155deg,#fbfaf8 0%,#f5f3fb 58%,#edeef9 100%);border:1px solid var(--line-strong);border-radius:22px;padding:24px;color:#131318}.b1a-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}.b1a-hl-line{display:inline-block;background:#ffffff;color:#111115;padding:4px 12px;border-radius:8px;font-size:clamp(1.25rem,2.3vw,1.75rem);font-weight:900;line-height:1.25;letter-spacing:-0.02em;box-shadow:0 2px 10px rgba(17,17,25,0.05)}.b1a-squiggle{width:180px;height:12px;display:block;margin-top:4px}.b1a-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.b1a-seg-bar{display:inline-flex;background:#ffffff;border:1px solid #e2e0ec;border-radius:12px;padding:3px;gap:4px}.b1a-seg-btn{border:0;background:transparent;color:#5a5965;padding:7px 14px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 150ms ease}.b1a-seg-btn.active{background:#131318;color:#ffffff}.b1a-search{background:#ffffff;border:1px solid #e2e0ec;border-radius:12px;padding:8px 12px;font-size:12.5px;color:#131318;min-width:175px}.b1a-featured-dark{background:#131318;color:#ffffff;border-radius:18px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;cursor:pointer;transition:transform 140ms ease}.b1a-featured-dark:hover{transform:translateY(-1px)}.b1a-featured-num{text-align:right;flex-shrink:0}.b1a-featured-num strong{display:block;font-size:36px;line-height:1;font-weight:800;letter-spacing:-0.03em}.b1a-section-lbl{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:800;font-size:15px;letter-spacing:-0.01em}.b1a-feed{display:flex;flex-direction:column;gap:10px}.b1a-row-card{width:100%;text-align:left;background:#ffffff;border:1.5px solid #e4e2ee;border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:14px;cursor:pointer;box-shadow:0 2px 10px rgba(17,17,25,0.03);transition:border-color 150ms ease,transform 140ms ease,box-shadow 150ms ease}.b1a-row-card:hover{border-color:#9e86d8;transform:translateY(-1px)}.b1a-row-card.active{border-color:#131318;box-shadow:0 6px 18px rgba(17,17,25,0.09)}.b1a-pixel-thumb{width:56px;height:56px;border-radius:12px;border:1px solid #e4e2ee;overflow:hidden;background:#f6f5fa;display:flex;align-items:center;justify-content:center;flex-shrink:0}.b1a-pixel-thumb svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}.b1a-row-title{font-size:14.5px;font-weight:800;color:#131318;line-height:1.3;text-wrap:balance}.b1a-row-sub{font-size:12px;color:#5a5965;margin-top:2px;line-height:1.4}.b1a-row-chevron{font-family:'IBM Plex Mono',monospace;font-size:18px;color:#8f8d9c;padding-left:6px}.b1a-row-card.active .b1a-row-chevron{color:#131318}.b1a-older-drawer{margin-top:14px;border:1px solid #e2e0ec;border-radius:16px;background:rgba(255,255,255,0.65);overflow:hidden}.b1a-older-drawer>summary{list-style:none;cursor:pointer;padding:12px 16px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:700;color:#131318;display:flex;align-items:center;justify-content:space-between}.b1a-older-drawer>summary::-webkit-details-marker{display:none}.b1a-older-body{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}.b1a-reader{margin-top:18px;background:#ffffff;border:1.5px solid #131318;border-radius:18px;padding:20px 22px;box-shadow:0 10px 26px rgba(17,17,25,0.06)}.prem-cat-pixel{width:48px;height:48px;border:1px solid var(--line-strong);border-radius:8px;background:var(--bg);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;padding:5px}.prem-cat-pixel svg{width:100%;height:100%;shape-rendering:crispEdges}@media (max-width:900px){.nav-links{display:none}.issue-hero{padding:24px}.directory-grid,.shop-list,.b1-layout,.subtopic-grid,.prem-grid,.b1g1-grid,.p21-grid-2,.p21-grid-3,.p21-grid-4,.b1-defense-grid,.tongue-split-grid{grid-template-columns:1fr}.gtao-stage-box{height:330px}.gtao-overlay-bar{left:8px;right:8px;bottom:8px;padding:6px 8px;gap:5px}.gtao-overlay-bar .filter-btn{padding:4px 8px;font-size:10.5px}.p21-tracker-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.p21-receipt-row{grid-template-columns:1fr;gap:4px}.b1g1-arrow{border-left:0;border-right:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}.digest-row{grid-template-columns:1fr;gap:8px}}.df19-hero-grid{display:grid;grid-template-columns:1.48fr 1fr;gap:16px;margin:22px 0 18px;align-items:stretch}.df19-hero-img-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);display:flex}.df19-hero-img-wrap img{width:100%;height:100%;min-height:240px;max-height:360px;object-fit:cover;display:block}.df19-cohort-panel{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--ink);color:#ffffff;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}.df19-cohort-kicker{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.65)}.df19-cohort-title{margin:8px 0 6px;font-size:24px;line-height:1.2;font-weight:700}.df19-cohort-sub{margin:0;font-size:13.5px;color:rgba(255,255,255,0.76);line-height:1.55}.df19-cohort-stat{border-top:1px solid rgba(255,255,255,0.18);padding-top:16px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}.df19-cohort-num{font-size:52px;font-weight:700;line-height:1;letter-spacing:-0.04em}.df19-cohort-unit{font-size:12px;color:rgba(255,255,255,0.7)}.df19-cohort-eq{font-size:11.5px;color:rgba(255,255,255,0.78);text-align:right}.df19-support-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:var(--radius);background:var(--surface);padding:14px 18px;margin-bottom:18px;font-size:13.5px;color:var(--ink-muted)}.df19-support-bar strong{color:var(--ink)}.df19-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:20px;margin-bottom:18px}.df19-panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}.df19-panel-head h2{margin:4px 0 0;font-size:clamp(20px,2.4vw,26px);line-height:1.2}.df19-ev-row{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.df19-ev-row:last-child{border-bottom:0}.df19-ev-idx{font-size:11.5px;color:var(--ink-muted);font-weight:600}.df19-ev-title{font-size:15px;font-weight:700;color:var(--ink)}.df19-ev-sub{font-size:12.5px;color:var(--ink-muted);margin-top:2px}.df19-ev-badge{padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--surface-soft);color:var(--ink);white-space:nowrap}.df19-ev-badge.is-amber{border-color:#c2410c;background:#fff7ed;color:#9a3412}.df19-ev-badge.is-teal{border-color:#0f766e;background:#f0fdfa;color:#115e59}.df19-bars-wrap{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.df19-bar-row{margin-bottom:12px}.df19-bar-row:last-child{margin-bottom:0}.df19-bar-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:6px}.df19-bar-track{height:10px;border-radius:4px;background:var(--surface-soft);border:1px solid var(--line);overflow:hidden}.df19-bar-fill{height:100%;border-radius:3px;transition:width 0.35s ease}.df19-math-line{margin-top:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:11px 14px;text-align:center;font-size:13px;color:var(--ink)}.df19-graph-stage{width:100%;height:430px;border-radius:8px;overflow:hidden;border:1px solid var(--line-strong);background:radial-gradient(circle at 50% 45%,#1d222b 0%,#111111 100%);position:relative}.df19-graph-info{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:12px 14px;font-size:13px;color:var(--ink-muted);line-height:1.55}.df19-graph-info strong{color:var(--ink)}.df19-summary-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-bottom:18px}.df19-receipt-card{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);padding:20px 22px}.df19-receipt-top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:0.06em;color:var(--ink-muted);padding-bottom:10px;border-bottom:1px dashed var(--line)}.df19-chk-row{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}.df19-chk-row:last-of-type{border-bottom:0}.df19-chk-dot{width:20px;height:20px;flex-shrink:0;border-radius:4px;background:var(--ink);color:#ffffff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}.df19-receipt-quote{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);text-align:center;font-size:15px;font-weight:600;line-height:1.5;color:var(--ink)}.df19-barcode{height:26px;margin:12px auto 6px;width:68%;background:repeating-linear-gradient(90deg,#111111 0 2px,transparent 2px 5px,#111111 5px 8px,transparent 8px 10px,#111111 10px 11px,transparent 11px 14px);opacity:0.85}.df19-pyr-stack{display:flex;flex-direction:column;gap:12px}.df19-pyr-card{border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);padding:15px 18px;flex:1}.df19-pyr-card.is-teal{border-left-color:#0f766e}.df19-pyr-card.is-amber{border-left-color:#c2410c}.df19-pyr-card h3{margin:4px 0 4px;font-size:15.5px}.df19-pyr-card p{margin:0;font-size:13px;color:var(--ink-muted);line-height:1.5}.df19-hidden{display:none !important}@media (max-width:820px){.df19-hero-grid,.df19-summary-grid{grid-template-columns:1fr}.df19-graph-stage{height:360px}}@media print{.no-print{display:none !important}}</style>
+<style>:root{--bg:#fafafa;--surface:#ffffff;--surface-soft:#f3f3f0;--ink:#111111;--ink-muted:#575754;--line:#d4d4cf;--line-strong:#1c1c1c;--radius:10px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans','Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.75;font-size:15px}.font-editorial{font-family:'Cormorant Garamond','Noto Serif TC',Georgia,serif}.font-mono-num{font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;font-variant-numeric:tabular-nums}a{color:inherit;text-decoration:none}button{font-family:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}header{border-bottom:1px solid var(--line-strong);background:var(--bg)}.topbar{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:16px 24px}.brand{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;flex-shrink:0}.nav-links{display:flex;align-items:center;gap:24px;font-size:13px;color:var(--ink-muted)}.nav-links a{white-space:nowrap;flex-shrink:0;padding:4px 0;border-bottom:1px solid transparent;transition:color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1)}.nav-links a:hover{color:var(--ink);border-bottom-color:var(--line-strong)}.top-cta{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:8px 16px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),color 160ms cubic-bezier(0.16,1,0.3,1)}.top-cta:hover{background:var(--ink);color:var(--surface)}main{padding:36px 24px 80px}.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:32px}.toolbar-actions{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px}.meta-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12px;color:var(--ink-muted)}.meta-strong{color:var(--ink);font-weight:600}.segmented{display:inline-flex;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);padding:2px}.seg-btn{border:0;background:transparent;color:var(--ink-muted);padding:6px 14px;font-size:12px;font-weight:500;border-radius:4px;cursor:pointer;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease}.seg-btn.active{background:var(--ink);color:var(--surface);font-weight:600}.btn-outline{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease}.btn-outline:hover{background:var(--ink);color:var(--surface)}.btn-solid{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:var(--surface);border:1px solid var(--ink);border-radius:6px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),color 160ms cubic-bezier(0.16,1,0.3,1)}.btn-solid:hover{background:var(--surface);color:var(--ink)}.section-block{margin-top:52px;padding-top:34px;border-top:1px solid var(--line-strong)}.section-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}.section-head h2{margin:4px 0 0;font-size:clamp(1.35rem,2.3vw,1.85rem);line-height:1.25}.section-sub{margin:6px 0 0;font-size:14px;color:var(--ink-muted);max-width:68ch}.issue-hero{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:36px}.kicker{font-size:12px;color:var(--ink-muted);letter-spacing:0.04em;margin-bottom:12px}h1{margin:0 0 16px;font-size:clamp(1.9rem,3.6vw,2.95rem);line-height:1.2;letter-spacing:-0.02em;font-weight:700;text-wrap:balance;max-width:24ch}.lead-prose{margin:0;max-width:68ch;font-size:15.5px;color:var(--ink);line-height:1.8}.thesis-quote{margin:26px 0 0;padding:20px 0;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);max-width:68ch}.thesis-label{font-size:11px;color:var(--ink-muted);margin-bottom:6px;letter-spacing:0.06em}.thesis-quote p{margin:0;font-size:clamp(1.1rem,1.8vw,1.35rem);line-height:1.55;font-weight:600;color:var(--ink)}.handoff-copy h3{margin:0 0 6px;font-size:17px;font-weight:700}.handoff-copy p{margin:0;font-size:13.5px;color:var(--ink-muted)}.digest-table{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);overflow:hidden}.digest-row{display:grid;grid-template-columns:120px 1fr auto;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}.digest-row:last-child{border-bottom:0}.digest-day{font-size:12px;font-weight:600;color:var(--ink)}.digest-summary strong{display:block;font-size:14px;font-weight:700;margin-bottom:2px}.digest-summary span{font-size:13px;color:var(--ink-muted)}.digest-actions{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.link-quiet{font-size:12px;font-weight:600;border-bottom:1px solid var(--line-strong);padding-bottom:1px;white-space:nowrap}.link-quiet:hover{opacity:0.7}.b1-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}.b1-deck-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.deck-tab{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 150ms ease}.deck-tab.active{background:var(--ink);color:var(--surface)}.surface-box{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:24px}.carousel-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line)}.carousel-dots{display:flex;flex-wrap:wrap;gap:6px;padding-top:16px;margin-top:18px;border-top:1px solid var(--line)}.dot-btn{min-width:34px;height:32px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:4px;font-size:12px;cursor:pointer}.dot-btn.active{border-color:var(--ink);background:var(--ink);color:var(--surface);font-weight:600}.subtopic-panel{display:none}.subtopic-panel.active{display:block}.subtopic-panel h3{margin:8px 0 10px;font-size:20px;line-height:1.35}.subtopic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.subtopic-cell{border:1px solid var(--line);border-radius:6px;padding:14px;background:var(--bg);font-size:13px}.formula-band{margin-top:20px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);padding:20px;text-align:center}.formula-math{font-size:14px;font-weight:600;padding:10px 0;margin:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.shop-list{list-style:none;padding:0;margin:0}.shop-list li{padding:12px 0;border-bottom:1px solid var(--line)}.shop-list li:last-child{border-bottom:0;padding-bottom:0}.shop-kicker{font-size:11px;color:var(--ink-muted)}.shop-name{font-size:14px;font-weight:700;margin:2px 0 4px}.shop-desc{font-size:12.5px;color:var(--ink-muted);line-height:1.6}.map-theater{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}.map-ctrl-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 11px;border-radius:5px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 140ms ease}.map-ctrl-btn:hover{border-color:var(--line-strong)}.map-ctrl-btn.active{background:var(--ink);color:var(--surface);border-color:var(--ink)}.map-stage-2d{width:100%;padding:14px;background:var(--bg);display:flex;align-items:center;justify-content:center}.map-stage-2d svg{width:100%;height:auto;display:block}.map-svg-mobile{display:none !important}.map-svg-desktop{display:block}@media (max-width:720px){.map-stage-2d{padding:10px}.map-svg-desktop{display:none !important}.map-svg-mobile{display:block !important}.b1-defense-grid{grid-template-columns:1fr}}.map-theater-hero{border:1.5px solid var(--line-strong);box-shadow:0 12px 30px rgba(17,17,17,0.04)}.map-studio-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line-strong);background:var(--surface)}#map-studio-eyebrow{font-size:clamp(12.5px,2.8vw,15px);font-weight:700;letter-spacing:0.08em;color:var(--ink)}.map-studio-title{font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:700;letter-spacing:-0.02em;line-height:1.25;margin:4px 0 0}.map-pin-pills{display:flex;flex-wrap:wrap;gap:6px}.map-pin-pill{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 11px;border-radius:6px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 140ms ease}.map-pin-pill.active,.map-pin-pill:hover{background:var(--ink);color:var(--surface);border-color:var(--ink)}@keyframes dashFlow{to{stroke-dashoffset:-48}}.route-flow{stroke-dasharray:8 8;animation:dashFlow 1.6s linear infinite}.svg-pin{cursor:pointer;transition:transform 150ms ease,opacity 150ms ease}.svg-pin:hover{opacity:0.85}.svg-pin.active circle{stroke:#111111;stroke-width:3.5;filter:drop-shadow(0 0 6px rgba(180,83,9,0.55))}.map-dock{border-top:1px solid var(--line);background:var(--surface);padding:10px 18px 14px}.map-dock.collapsed .map-dock-body{display:none}.map-dock-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}.map-dock-body{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.shop-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shop-list li[data-map-pin]{cursor:pointer;padding:11px 13px;border:1px solid var(--line);border-radius:6px;background:var(--bg);transition:background-color 140ms ease,border-color 140ms ease}.shop-list li[data-map-pin]:hover,.shop-list li[data-map-pin].active{background:var(--surface);border-color:var(--line-strong)}.merged-hub{margin-top:20px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);overflow:hidden}.merged-hub-head{width:100%;border:0;background:var(--surface);color:var(--ink);padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;text-align:left;border-bottom:1px solid transparent;transition:background-color 150ms ease}.merged-hub-head:hover{background:var(--surface-soft)}.merged-hub.is-open .merged-hub-head{border-bottom-color:var(--line-strong)}.merged-hub-body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}.merged-hub:not(.is-open) .merged-hub-body{display:none}.merged-drawer{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}.merged-drawer>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);transition:background-color 140ms ease}.merged-drawer>summary::-webkit-details-marker{display:none}.merged-drawer>summary:hover{background:var(--surface-soft)}.merged-drawer[open]>summary{border-bottom:1px solid var(--line)}.merged-drawer-body{padding:14px 16px;background:var(--bg)}.merged-drawer-caret::before{content:'▾ 展開'}.merged-drawer[open] .merged-drawer-caret::before{content:'▴ 收起'}.b2-box{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:28px}.reminder-callout{border-left:3px solid var(--ink);background:var(--bg);padding:16px 20px;border-radius:0 8px 8px 0;margin-bottom:22px}.search-box{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:6px;font-size:12.5px;min-width:210px}.filter-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.filter-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink-muted);padding:5px 11px;border-radius:6px;font-size:11.5px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all 150ms ease}.filter-btn:hover{border-color:var(--line-strong);color:var(--ink)}.filter-btn.active{border-color:var(--line-strong);background:var(--ink);color:var(--surface);font-weight:600}.cat-tier-list{display:flex;flex-direction:column;gap:10px}.cat-tier-group{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}.cat-tier-header{width:100%;border:0;background:var(--surface);color:var(--ink);padding:11px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:left;transition:background-color 140ms ease}.cat-tier-header:hover{background:var(--surface-soft)}.cat-tier-group.is-open .cat-tier-header{border-bottom:1px solid var(--line)}.cat-tier-body{padding:12px 14px;background:var(--bg)}.cat-tier-group:not(.is-open) .cat-tier-body{display:none}.directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dir-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:11px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:border-color 160ms cubic-bezier(0.16,1,0.3,1)}.dir-card:hover{border-color:var(--line-strong)}.dir-meta{font-size:10px;color:var(--ink-muted);margin-bottom:3px}.dir-card h3{margin:0 0 4px;font-size:13.5px;line-height:1.3;font-weight:700}.dir-card p{margin:0;font-size:11.5px;color:var(--ink-muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.dir-link{font-size:11px;font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding-top:7px;display:flex;align-items:center;justify-content:space-between}.b1g1-box{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);overflow:hidden}.b1g1-head{border-bottom:1px solid var(--line-strong);padding:22px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.b1g1-grid{display:grid;grid-template-columns:1fr 80px 1fr;border-bottom:1px solid var(--line-strong)}.b1g1-col{padding:28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}.b1g1-arrow{display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line);border-right:1px solid var(--line);font-size:18px;font-weight:600;background:var(--bg)}.b1g1-dark{background:var(--ink);color:var(--surface)}.b1g1-foot{padding:22px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--bg)}.passkey-panel{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:24px;margin-bottom:24px}.passkey-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.passkey-input{flex:1;min-width:220px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);padding:10px 14px;border-radius:6px;font-size:13px}.prem-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.prem-accordion-list{display:flex;flex-direction:column;gap:14px}.prem-cat-group{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);overflow:hidden}.prem-cat-header{width:100%;border:0;background:var(--surface);color:var(--ink);padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;text-align:left;transition:background-color 150ms ease}.prem-cat-header:hover{background:var(--surface-soft)}.prem-cat-group.is-open .prem-cat-header{border-bottom:1px solid var(--line)}.prem-cat-body{padding:18px 20px;background:var(--bg)}.prem-cat-group:not(.is-open) .prem-cat-body{display:none}.prem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.prem-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:border-color 150ms ease}.prem-card.unlocked{border-color:var(--line-strong)}.prem-card-foot{border-top:1px solid var(--line);padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px}.hidden{display:none !important}.table-scroll{overflow-x:auto;border:1px solid var(--line-strong);border-radius:6px;margin:14px 0}table.min-table{width:100%;border-collapse:collapse;font-size:12.5px}table.min-table th,table.min-table td{padding:10px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}table.min-table th:last-child,table.min-table td:last-child{border-right:0}table.min-table tr:last-child td{border-bottom:0}table.min-table thead th{background:var(--surface-soft);font-weight:700}.video-frame{border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;margin:14px 0}.video-ratio{position:relative;width:100%;padding-top:56.25%;background:#111111}.video-ratio iframe{position:absolute;inset:0;width:100%;height:100%;border:0}footer{border-top:1px solid var(--line-strong);background:var(--bg);padding:36px 24px;font-size:12px;color:var(--ink-muted)}.footer-inner{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}.p21-shell{--p21-bg:linear-gradient(155deg,#fbfaf8 0%,#f5f3fb 55%,#edeef9 100%);--p21-card:#ffffff;--p21-soft:#f6f5fa;--p21-ink:#131318;--p21-muted:#5a5965;--p21-line:#e2e0ec;--p21-strong:#17171f;--p21-lav:#b79ced;--p21-red:#b91c1c;--p21-amber:#a16207;--p21-green:#15803d;background:var(--p21-bg);color:var(--p21-ink);border:1px solid var(--line-strong);border-radius:24px;overflow:hidden;box-shadow:0 18px 42px rgba(20,18,36,0.06)}.p21-shell.p21-dark{--p21-bg:linear-gradient(155deg,#111218 0%,#161722 60%,#1b1a28 100%);--p21-card:#1c1d26;--p21-soft:#242632;--p21-ink:#f4f4f8;--p21-muted:#a6a4b5;--p21-line:#2d2e3d;--p21-strong:#f4f4f8;--p21-lav:#c4b5fd;--p21-red:#f87171;--p21-amber:#fbbf24;--p21-green:#4ade80}.p21-hero{padding:30px 28px 22px;border-bottom:1px solid var(--p21-line);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;position:relative}.p21-squiggle{width:210px;height:14px;display:block;margin-top:2px}.p21-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.p21-scallop-badge{position:relative;width:54px;height:54px;display:inline-flex;align-items:center;justify-content:center;color:#ffffff;flex-shrink:0}.p21-scallop-badge svg{position:absolute;inset:0;width:100%;height:100%}.p21-scallop-badge span{position:relative;z-index:1;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700}.p21-seg-bar{display:inline-flex;background:var(--p21-card);border:1px solid var(--p21-line);border-radius:12px;padding:3px;gap:4px}.p21-seg-btn{border:0;background:transparent;color:var(--p21-muted);padding:7px 14px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 150ms ease}.p21-seg-btn.active{background:var(--p21-ink);color:var(--p21-card)}.p21-app-tabs{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:0 22px;background:var(--p21-card);border-bottom:1px solid var(--p21-line);scrollbar-width:none}.p21-app-tabs::-webkit-scrollbar{display:none}.p21-tab-btn{border:0;background:transparent;color:var(--p21-muted);padding:13px 14px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:0.03em;cursor:pointer;white-space:nowrap;border-bottom:2.5px solid transparent;transition:color 150ms ease,border-color 150ms ease}.p21-tab-btn:hover{color:var(--p21-ink)}.p21-tab-btn.active{color:var(--p21-ink);border-bottom-color:var(--p21-ink)}.p21-banner-strip{background:var(--p21-soft);border-bottom:1px solid var(--p21-line);padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px}.p21-body{padding:24px;display:flex;flex-direction:column;gap:18px}.p21-shell.p21-collapsed .p21-body,.p21-shell.p21-collapsed .p21-app-tabs,.p21-shell.p21-collapsed .p21-banner-strip{display:none}.p21-ch{background:var(--p21-card);border:1px solid var(--p21-line);border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(17,17,25,0.03)}.p21-ch.p21-hidden-tab{display:none}.p21-ch-head{padding:16px 22px;border-bottom:1px solid var(--p21-line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--p21-card)}.p21-ch-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;padding:3px 10px;border-radius:7px;background:var(--p21-ink);color:var(--p21-card);letter-spacing:0.05em}.p21-ch-tag.red{background:var(--p21-red);color:#ffffff}.p21-ch-tag.amber{background:var(--p21-amber);color:#ffffff}.p21-ch-tag.green{background:var(--p21-green);color:#ffffff}.p21-ch-body{padding:22px}.p21-ch-body h3{margin:0 0 12px;font-size:1.25rem;line-height:1.35}.p21-ch-body h4.p21-subhead{margin:18px 0 10px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--p21-muted)}.p21-ch-foot{padding:9px 22px;border-top:1px solid var(--p21-line);background:var(--p21-soft);font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--p21-muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.p21-callout{padding:14px 16px;border-radius:12px;border:1px solid var(--p21-line);background:var(--p21-soft);font-size:13.5px;line-height:1.65;margin-bottom:14px}.p21-callout.danger{border-color:rgba(185,28,28,0.35);background:rgba(185,28,28,0.05);color:var(--p21-red)}.p21-callout.warn{border-color:rgba(161,98,7,0.35);background:rgba(161,98,7,0.05);color:var(--p21-amber)}.p21-callout.ok{border-color:rgba(21,128,61,0.35);background:rgba(21,128,61,0.06);color:var(--p21-green)}.p21-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.p21-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.p21-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.p21-mini-card{background:var(--p21-soft);border:1px solid var(--p21-line);border-radius:14px;padding:14px 16px}.p21-mini-card h4{margin:0 0 6px;font-size:13.5px;font-weight:700;color:var(--p21-ink)}.p21-mini-card p{margin:0;font-size:12.5px;color:var(--p21-muted);line-height:1.55}.p21-receipt{position:relative;background:var(--p21-soft);border:1px solid var(--p21-line);border-radius:14px;padding:18px;margin-top:12px;background-image:radial-gradient(circle at 0 50%,var(--p21-card) 6px,transparent 6.5px),radial-gradient(circle at 100% 50%,var(--p21-card) 6px,transparent 6.5px)}.p21-receipt-row{display:grid;grid-template-columns:1fr 1.2fr 1.3fr;gap:12px;padding:10px 4px;border-bottom:1px dashed var(--p21-line);font-family:'IBM Plex Mono',monospace;font-size:12.5px;align-items:center}.p21-receipt-row:last-child{border-bottom:0}.p21-table-wrap{overflow-x:auto;border:1px solid var(--p21-line);border-radius:14px;margin:12px 0}.p21-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--p21-card)}.p21-table th,.p21-table td{padding:10px 14px;border-bottom:1px solid var(--p21-line);border-right:1px solid var(--p21-line);text-align:left;vertical-align:top}.p21-table th:last-child,.p21-table td:last-child{border-right:0}.p21-table tr:last-child td{border-bottom:0}.p21-table th{background:var(--p21-soft);font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--p21-muted)}.p21-tracker-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}.p21-day-box{border:1px solid var(--p21-line);background:var(--p21-soft);border-radius:12px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;cursor:pointer;user-select:none;transition:all 150ms ease}.p21-day-box.done{background:var(--p21-ink);color:var(--p21-card);border-color:var(--p21-ink)}.p21-shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}.p21-check-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;margin-bottom:8px;cursor:pointer}.p21-check-item.done{text-decoration:line-through;opacity:0.52}.p21-ext-link{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(183,156,237,0.18);border:1px solid rgba(183,156,237,0.45);font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--p21-ink);margin-left:4px}.p21-shell.p21-locked .p21-premium-blur{filter:blur(7px) grayscale(0.45);pointer-events:none;user-select:none}.p21-shell.p21-unlocked .p21-locked-only{display:none !important}.b1-defense-text-card{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--bg);overflow:hidden;margin-bottom:18px}.b1-defense-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface)}.b1-defense-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;background:var(--bg)}.b1-defense-card{width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:14px 16px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:all 140ms ease}.b1-defense-card:hover{border-color:var(--line-strong)}.b1-defense-card.active{background:var(--ink);color:var(--surface);border-color:var(--ink)}.b1-defense-card-tag{font-size:11px;font-weight:600;opacity:0.72}.b1-defense-card-title{font-weight:700;font-size:14px;line-height:1.35}.b1-defense-card-desc{font-size:12.5px;line-height:1.55;color:var(--ink-muted);margin:0}.b1-defense-card.active .b1-defense-card-desc{color:#d4d4cf}.p21-phases-text-card{background:var(--p21-card);border:1px solid var(--p21-line);border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(17,17,25,0.04)}.p21-phases-head{padding:16px 20px;border-bottom:1px solid var(--p21-line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.p21-phases-body{padding:18px 20px}.gtao-stage-box{position:relative;width:100%;height:310px;border:1px solid var(--line-strong);border-radius:var(--radius);background:radial-gradient(circle at 50% 40%,#f9f8f4 0%,#ebe9e1 100%);overflow:hidden}.gtao-stage-box canvas{position:relative;z-index:2;width:100%;height:100%;display:block}.gtao-svg-fallback{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}.gtao-overlay-bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.95);border:1px solid var(--line);z-index:4}.tongue-split-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:stretch;margin-top:18px}.p21-hz-timeline{width:100%;overflow-x:auto;background:var(--p21-soft);border:1px solid var(--p21-line);border-radius:14px;background-image:linear-gradient(var(--p21-line) 1px,transparent 1px),linear-gradient(90deg,var(--p21-line) 1px,transparent 1px);background-size:38px 38px}.p21-hz-stage{min-width:840px;position:relative;padding:38px 34px 175px 34px}.p21-hz-track{position:relative;width:100%;height:42px;margin-top:32px;display:flex}.p21-hz-mk{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:var(--p21-ink)}.p21-hz-mk.top{bottom:calc(100% + 6px)}.p21-hz-mk.bot{top:calc(100% + 6px)}.p21-bar-fast{width:28.57%;background:rgba(183,156,237,0.16);border:1px solid var(--p21-line);border-right:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;color:var(--p21-ink);border-radius:6px 0 0 6px}.p21-bar-eat{width:57.14%;background:var(--p21-ink);color:var(--p21-card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700}.p21-bar-night{width:14.28%;border:1px solid var(--p21-line);border-left:none;background:repeating-linear-gradient(45deg,transparent,transparent 3px,rgba(161,98,7,0.14) 3px,rgba(161,98,7,0.14) 6px);border-radius:0 6px 6px 0}.p21-hz-note{position:absolute;top:126px;font-size:12px;color:var(--p21-ink);line-height:1.5;background:var(--p21-card);padding:10px 12px;border-radius:10px;border:1px solid var(--p21-line);box-shadow:0 4px 12px rgba(17,17,25,0.05)}.p21-hz-note strong{display:block;margin-bottom:3px;font-family:'IBM Plex Mono',monospace;font-size:11.5px}.p21-phase-flow{display:flex;align-items:center;margin-bottom:18px;overflow-x:auto;padding:8px 0}.p21-pf-step{display:flex;flex-direction:column;align-items:center;text-align:center;flex-shrink:0;padding:0 8px}.p21-pf-circle{width:48px;height:48px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:700;margin-bottom:5px;background:var(--p21-card)}.p21-pf-line{flex:1;height:2px;min-width:28px;background:var(--p21-line)}.p21-phase-card{background:var(--p21-soft);border:1px solid var(--p21-line);border-radius:14px;overflow:hidden}.p21-phase-hdr{padding:14px 16px 10px;border-bottom:1px solid var(--p21-line);position:relative}.p21-phase-bg-num{position:absolute;right:12px;top:2px;font-family:'IBM Plex Mono',monospace;font-size:56px;font-weight:700;line-height:1;opacity:0.07;color:var(--p21-ink)}.p21-phase-body{padding:14px 16px}.p21-phase-item{font-size:12.5px;color:var(--p21-muted);margin-bottom:9px;padding-left:14px;position:relative;line-height:1.55}.p21-phase-item::before{content:'▸';position:absolute;left:0;color:var(--p21-ink)}.p21-phase-item strong{display:block;color:var(--p21-ink);font-family:'IBM Plex Mono',monospace;font-size:11.5px;margin-bottom:1px}.p21-phase-goal{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;padding:6px 10px;margin-top:10px;text-align:center;border:1px solid;border-radius:8px}.p21-toggle-list{background:var(--p21-card);border:1px solid var(--p21-line);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12px}.p21-toggle-list summary{font-family:'IBM Plex Mono',monospace;font-weight:700;cursor:pointer;color:var(--p21-ink)}.p21-breath-meter{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.p21-bm-step{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;padding:5px 11px;border-radius:6px;border:1px solid var(--p21-line)}.b1a-shell{background:linear-gradient(155deg,#fbfaf8 0%,#f5f3fb 58%,#edeef9 100%);border:1px solid var(--line-strong);border-radius:22px;padding:24px;color:#131318}.b1a-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}.b1a-hl-line{display:inline-block;background:#ffffff;color:#111115;padding:4px 12px;border-radius:8px;font-size:clamp(1.25rem,2.3vw,1.75rem);font-weight:900;line-height:1.25;letter-spacing:-0.02em;box-shadow:0 2px 10px rgba(17,17,25,0.05)}.b1a-squiggle{width:180px;height:12px;display:block;margin-top:4px}.b1a-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.b1a-seg-bar{display:inline-flex;background:#ffffff;border:1px solid #e2e0ec;border-radius:12px;padding:3px;gap:4px}.b1a-seg-btn{border:0;background:transparent;color:#5a5965;padding:7px 14px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 150ms ease}.b1a-seg-btn.active{background:#131318;color:#ffffff}.b1a-search{background:#ffffff;border:1px solid #e2e0ec;border-radius:12px;padding:8px 12px;font-size:12.5px;color:#131318;min-width:175px}.b1a-featured-dark{background:#131318;color:#ffffff;border-radius:18px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;cursor:pointer;transition:transform 140ms ease}.b1a-featured-dark:hover{transform:translateY(-1px)}.b1a-featured-num{text-align:right;flex-shrink:0}.b1a-featured-num strong{display:block;font-size:36px;line-height:1;font-weight:800;letter-spacing:-0.03em}.b1a-section-lbl{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:800;font-size:15px;letter-spacing:-0.01em}.b1a-feed{display:flex;flex-direction:column;gap:10px}.b1a-row-card{width:100%;text-align:left;background:#ffffff;border:1.5px solid #e4e2ee;border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:14px;cursor:pointer;box-shadow:0 2px 10px rgba(17,17,25,0.03);transition:border-color 150ms ease,transform 140ms ease,box-shadow 150ms ease}.b1a-row-card:hover{border-color:#9e86d8;transform:translateY(-1px)}.b1a-row-card.active{border-color:#131318;box-shadow:0 6px 18px rgba(17,17,25,0.09)}.b1a-pixel-thumb{width:56px;height:56px;border-radius:12px;border:1px solid #e4e2ee;overflow:hidden;background:#f6f5fa;display:flex;align-items:center;justify-content:center;flex-shrink:0}.b1a-pixel-thumb svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}.b1a-row-title{font-size:14.5px;font-weight:800;color:#131318;line-height:1.3;text-wrap:balance}.b1a-row-sub{font-size:12px;color:#5a5965;margin-top:2px;line-height:1.4}.b1a-row-chevron{font-family:'IBM Plex Mono',monospace;font-size:18px;color:#8f8d9c;padding-left:6px}.b1a-row-card.active .b1a-row-chevron{color:#131318}.b1a-older-drawer{margin-top:14px;border:1px solid #e2e0ec;border-radius:16px;background:rgba(255,255,255,0.65);overflow:hidden}.b1a-older-drawer>summary{list-style:none;cursor:pointer;padding:12px 16px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:700;color:#131318;display:flex;align-items:center;justify-content:space-between}.b1a-older-drawer>summary::-webkit-details-marker{display:none}.b1a-older-body{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}.b1a-reader{margin-top:18px;background:#ffffff;border:1.5px solid #131318;border-radius:18px;padding:20px 22px;box-shadow:0 10px 26px rgba(17,17,25,0.06)}.prem-cat-pixel{width:48px;height:48px;border:1px solid var(--line-strong);border-radius:8px;background:var(--bg);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;padding:5px}.prem-cat-pixel svg{width:100%;height:100%;shape-rendering:crispEdges}@media (max-width:900px){.nav-links{display:none}.issue-hero{padding:24px}.directory-grid,.shop-list,.b1-layout,.subtopic-grid,.prem-grid,.b1g1-grid,.p21-grid-2,.p21-grid-3,.p21-grid-4,.b1-defense-grid,.tongue-split-grid{grid-template-columns:1fr}.gtao-stage-box{height:330px}.gtao-overlay-bar{left:8px;right:8px;bottom:8px;padding:6px 8px;gap:5px}.gtao-overlay-bar .filter-btn{padding:4px 8px;font-size:10.5px}.p21-tracker-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.p21-receipt-row{grid-template-columns:1fr;gap:4px}.b1g1-arrow{border-left:0;border-right:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}.digest-row{grid-template-columns:1fr;gap:8px}}.df20-hero-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin:22px 0 18px;align-items:stretch}.df20-stage-card{position:relative;border:1px solid var(--line-strong);border-radius:var(--radius);background:#ece7de;overflow:hidden;display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;min-height:280px}#df20-model-gif{width:100%;height:100%;object-fit:contain;display:block}.df20-stage-badge{position:absolute;top:12px;left:12px;background:rgba(255,255,255,0.9);border:1px solid var(--line-strong);border-radius:6px;padding:4px 10px;font-size:10.5px;font-weight:600;letter-spacing:0.06em;color:var(--ink);z-index:3}.df20-trial-panel{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--ink);color:#ffffff;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}.df20-trial-kicker{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.65)}.df20-trial-title{margin:8px 0 6px;font-size:24px;line-height:1.22;font-weight:700}.df20-trial-sub{margin:0;font-size:13.5px;color:rgba(255,255,255,0.78);line-height:1.55}.df20-stat-grid{border-top:1px solid rgba(255,255,255,0.18);padding-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.df20-stat-num{font-size:30px;font-weight:700;line-height:1.05;letter-spacing:-0.03em}.df20-stat-lbl{font-size:11.5px;color:rgba(255,255,255,0.68);margin-top:3px}.df20-breakdown-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;margin-bottom:18px}.df20-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:20px 22px}.df20-panel-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:0.06em;padding:3px 8px;border-radius:5px;border:1px solid var(--line);background:var(--surface-soft);color:var(--ink);margin-bottom:10px}.df20-panel-tag.is-teal{border-color:#0f766e;background:#f0fdfa;color:#115e59}.df20-panel-tag.is-amber{border-color:#c2410c;background:#fff7ed;color:#9a3412}.df20-panel h2{margin:0 0 10px;font-size:20px;line-height:1.25}.df20-panel p{margin:0;font-size:14.5px;color:var(--ink-muted);line-height:1.72}.df20-hook-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}.df20-hook-item{border:1px solid var(--line);border-left:3px solid #c2410c;border-radius:0 8px 8px 0;background:var(--bg);padding:12px 14px;font-size:13.5px;line-height:1.6;color:var(--ink);font-weight:500}.df20-hook-idx{font-size:10.5px;font-weight:700;color:#9a3412;letter-spacing:0.06em;display:block;margin-bottom:3px}.df20-takeaway-box{border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}.df20-takeaway-copy{flex:1 1 420px}.df20-takeaway-copy h3{margin:4px 0 6px;font-size:18px}.df20-takeaway-copy p{margin:0;font-size:14px;color:var(--ink-muted);line-height:1.68}@media (max-width:820px){.df20-hero-grid,.df20-breakdown-grid{grid-template-columns:1fr}.df20-stage-card{min-height:300px}}@media print{.no-print{display:none !important}}</style>
 </head>
 <body>
 <header class="no-print">
@@ -48,20 +47,19 @@ rel="stylesheet"
 <span id="brand-text">抗炎之路 Daily Flow</span>
 </a>
 <nav class="nav-links" aria-label="Primary Navigation">
-<a href="#sec-a1" id="nav-a1">第19日 A1</a>
+<a href="#sec-a1" id="nav-a1">第20日 A1</a>
 <a href="#sec-21day-principles" id="nav-p21">21日抗炎原則</a>
 <a href="#sec-tongue-game" id="nav-tongue">舌密儀表板</a>
 <a href="#sec-b1" id="nav-b1">B1 戰術與舊A1</a>
 <a href="#merged-catalog-drawer" id="nav-catalog">選品索引</a>
 <a href="#sec-prem" id="nav-prem">PREM 權限區</a>
 </nav>
-<a href="/index.html" class="top-cta" id="hub-cta">返回 MAGASite 主頁</a>
 </div>
 </header>
 <main class="wrap">
 <div class="toolbar no-print">
 <div class="meta-line font-mono-num">
-<span class="meta-strong" id="issue-label">DAILY FLOW · 第 19 日</span>
+<span class="meta-strong" id="issue-label">DAILY FLOW · 第 20 日</span>
 <span aria-hidden="true">/</span>
 <span id="edition-label">極簡實戰存檔版</span>
 <span aria-hidden="true">·</span>
@@ -77,141 +75,85 @@ rel="stylesheet"
 </div>
 <section id="sec-a1">
 <article class="issue-hero">
-<div class="kicker font-mono-num" id="hero-kicker">ISSUE 19 · J AM COLL CARDIOL 2021 · 13,015 ADULTS ON STATINS</div>
-<h1 class="font-editorial" id="hero-title">ApoB 預測心臟病與死亡，LDL 膽固醇唔得。</h1>
+<div class="kicker font-mono-num" id="hero-kicker">ISSUE 20 · 2,115 名 70+ 歲長者 · 三年臨床實測</div>
+<h1 class="font-editorial" id="hero-title">每日食足三年 Omega-3，點解淨係贏安慰劑少少？</h1>
 <p class="lead-prose" id="hero-lead">
-哥本哈根 13,015 名服食 Statin 成人追蹤 8 年實證：報告寫 LDL 正常唔代表一剔過關。當 ApoB 偏高而 LDL 正常，心臟病發風險依然 +49%、死亡 +21%；Non-HDL 偏高更去到 +78%。
+無睇錯。呢份追蹤 2,115 名 70 歲以上長者足足三年嘅實測，直接同「狂吞魚油當神藥」嘅講法淋冷水。每日食 1 克海洋微藻 Omega-3，連續三年年檢的確都贏安慰劑，但贏幅只得 +0.07 標準單位——係輕微推一把，唔係返老還童藥。
 </p>
-<div class="df19-hero-grid">
-<div class="df19-hero-img-wrap">
-<img
-src="https://magasite.pages.dev/images/prem29.jpeg"
-onerror="this.onerror=null;this.src='/assets/images/df19-hero.jpg';"
-alt="DF19 PREM29 ApoB 顆粒計數與 LDL 膽固醇對比圖"
-id="df19-hero-img"
-/>
+<div class="df20-hero-grid">
+<div class="df20-stage-card" id="df20-stage-card">
+<img src="/assets/aistudio/p30_ec0dedb7.gif" id="df20-model-gif" alt="DF20 Omega-3 三年實測動態模型" loading="eager" decoding="async" />
+<div class="df20-stage-badge font-mono-num" id="df20-stage-badge">DF20 · OMEGA-3 MODEL</div>
 </div>
-<div class="df19-cohort-panel">
+<div class="df20-trial-panel">
 <div>
-<div class="df19-cohort-kicker font-mono-num" id="df19-dk-k">Copenhagen General Population Study</div>
-<div class="df19-cohort-title font-editorial" id="df19-dk-t">13,015 名服食 Statin 成人</div>
-<p class="df19-cohort-sub" id="df19-dk-s">同時量度 LDL 同 ApoB · 淨保留 20% 核心結論，睇穿報告單一數字盲點。</p>
+<div class="df20-trial-kicker font-mono-num" id="df20-tp-k">3-YEAR RANDOMIZED TRIAL</div>
+<div class="df20-trial-title font-editorial" id="df20-tp-t">2,115 名 70+ 歲長者三年追蹤</div>
+<p class="df20-trial-sub" id="df20-tp-s">每日 1 克海洋微藻 Omega-3 連續三年年檢均略勝安慰劑，屬於平穩減火緩衝，唔係誇張神藥奇蹟。</p>
 </div>
-<div class="df19-cohort-stat">
+<div class="df20-stat-grid">
 <div>
-<div class="df19-cohort-num font-mono-num">8</div>
-<div class="df19-cohort-unit font-mono-num" id="df19-dk-u">年中位數追蹤</div>
+<div class="df20-stat-num font-mono-num">2,115</div>
+<div class="df20-stat-lbl font-mono-num" id="df20-st-1">受試長者（70+）</div>
 </div>
-<div class="df19-cohort-eq font-mono-num">
-Risk<sub>true</sub> &prop; <i>N</i><sub>ApoB</sub><br />
-JACC 2021
+<div>
+<div class="df20-stat-num font-mono-num">+0.07</div>
+<div class="df20-stat-lbl font-mono-num" id="df20-st-2">贏安慰劑標準單位</div>
+</div>
+<div>
+<div class="df20-stat-num font-mono-num">3 YRS</div>
+<div class="df20-stat-lbl font-mono-num" id="df20-st-3">每年跟進三次</div>
+</div>
+<div>
+<div class="df20-stat-num font-mono-num">1g</div>
+<div class="df20-stat-lbl font-mono-num" id="df20-st-4">每日海藻 Omega-3</div>
 </div>
 </div>
-</div>
-</div>
-<div class="df19-support-bar no-print" id="df19-support-bar">
-<div id="df19-sup-txt"><strong>唔離地提醒：</strong>驗身單淨係話 LDL 正常唔夠穩陣，直接睇埋 ApoB 同 Non-HDL 先知真正顆粒風險。</div>
-<div style="display:flex; gap:8px; flex-wrap:wrap;">
-<a href="#df19-evidence" class="btn-solid" style="padding:7px 14px; font-size:12px" id="df19-sup-b1">睇 3 組實測數據 ↓</a>
-<button type="button" class="btn-outline" style="padding:7px 12px; font-size:12px" id="df19-hide-support">隱藏提示</button>
 </div>
 </div>
 </article>
-<div class="df19-panel" id="df19-evidence">
-<div class="df19-panel-head">
-<div>
-<div class="meta-line font-mono-num" id="df19-ev-kicker">01 / CORE DATA · VS 兩項皆低基準</div>
-<h2 class="font-editorial" id="df19-ev-title">ApoB vs LDL vs Non-HDL 三組殘餘風險數據</h2>
+<div class="df20-breakdown-grid">
+<article class="df20-panel">
+<span class="df20-panel-tag is-teal font-mono-num" id="df20-core-tag">CORE IDEA · 講人話</span>
+<h2 class="font-editorial" id="df20-core-title">Omega-3 到底係乜？</h2>
+<p id="df20-core-body">
+唔好背補品說明書啲廢話。當 Omega-3 係副偈嘅冷卻潤滑油就夠。工業種籽油、萬年翻炸油同超加工零食日日同低度發炎火上加油；Omega-3 幫你收細少少個火，令關節、血管同腦部唔好生鏽得咁快。
+</p>
+</article>
+<article class="df20-panel">
+<span class="df20-panel-tag is-amber font-mono-num" id="df20-hooks-tag">直刺開場</span>
+<h2 class="font-editorial" id="df20-hooks-title">一句直穿盲點嘅開場</h2>
+<ul class="df20-hook-list">
+<li class="df20-hook-item" id="df20-hook-1">
+<span class="df20-hook-idx font-mono-num">HOOK 01</span>
+「2,115 個 70 歲以上長者食足三年 Omega-3，贏安慰劑嗰少少幅度，細到冇人夠膽寫成神藥頭條。」
+</li>
+</ul>
+</article>
 </div>
-<div class="segmented no-print" role="tablist" aria-label="Risk Metric Switcher">
-<button type="button" class="seg-btn active" data-df19-metric="ha" id="df19-m-ha" onclick="window.df19SetMetric('ha')">心臟病發風險</button>
-<button type="button" class="seg-btn" data-df19-metric="death" id="df19-m-de" onclick="window.df19SetMetric('death')">全因死亡風險</button>
-</div>
-</div>
-<div id="evidenceList"></div>
-<div class="df19-bars-wrap" id="riskBars"></div>
-<div class="df19-math-line font-mono-num" id="df19-math-line">
-Risk<sub>true</sub> &prop; <i>N</i><sub>ApoB</sub> &nbsp;|&nbsp; LDL<sub>alone</sub> (ApoB normal) &rArr; <b>No added risk</b>
-</div>
-</div>
-<div class="df19-panel" id="df19-graph3d">
-<div class="df19-panel-head">
-<div>
-<div class="meta-line font-mono-num" id="fg-eyebrow">02 / 3D-FORCE-GRAPH · DF19 因果星圖</div>
-<h2 class="font-editorial" id="fg-title">ApoB vs LDL vs Non-HDL 互動 3D 關係圖</h2>
-</div>
-<div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
-<button type="button" class="btn-solid" style="padding:7px 14px; font-size:12px" id="fgToggleRot">暫停旋轉</button>
-<button type="button" class="btn-outline" style="padding:7px 14px; font-size:12px" id="fgReset">重置視角</button>
-</div>
-</div>
-<div id="fgContainer" class="df19-graph-stage">
-<canvas id="fgFallback" style="width:100%; height:100%; display:none; cursor:grab;"></canvas>
-</div>
-<div id="fgInfo" class="df19-graph-info">
-拖曳旋轉 3D 視角、滾輪縮放、<strong>點擊任何節點</strong>即可睇對應 JACC 2021（13,015 人 · 8 年追蹤）核心數據。
-</div>
-</div>
-<div class="df19-summary-grid" id="df19-receipt">
-<div class="df19-receipt-card">
-<div class="df19-receipt-top font-mono-num">
-<span>DF19 · RECEIPT</span>
-<span>JACC 2021</span>
-</div>
-<div class="df19-chk-row">
-<span class="df19-chk-dot">✓</span>
-<span id="df19-c1"><strong>ApoB 高 / LDL 正常：</strong>心臟病發 +49%，死亡 +21%。</span>
-</div>
-<div class="df19-chk-row">
-<span class="df19-chk-dot">✓</span>
-<span id="df19-c2"><strong>LDL 高 / ApoB 正常：</strong>無額外心臟病或死亡風險。</span>
-</div>
-<div class="df19-chk-row">
-<span class="df19-chk-dot">✓</span>
-<span id="df19-c3"><strong>Non-HDL 高 / LDL 正常：</strong>心臟病發 +78%，死亡 +18%。</span>
-</div>
-<div class="df19-receipt-quote font-editorial" id="df19-rec-q">
-On a statin, a normal LDL was not the all-clear.<br />
-ApoB tracked the remaining risk that LDL missed.
-</div>
-<div class="df19-barcode" aria-hidden="true"></div>
-<div class="font-mono-num" style="text-align:center; font-size:11px; color:var(--ink-muted);">
-Johannesen CDL et al., J Am Coll Cardiol 2021 · DR. WILLIAM WALLACE
-</div>
-</div>
-<div class="df19-pyr-stack">
-<div class="df19-pyr-card is-teal">
-<div class="meta-line font-mono-num" id="df19-pk1">塔基 · 20% 根基</div>
-<h3 id="df19-pt1">真實原型食物 + ApoB</h3>
-<p id="df19-pd1">直接計致病顆粒數，配合真實原型食物打底，唔靠表面數字安撫自己。</p>
-</div>
-<div class="df19-pyr-card">
-<div class="meta-line font-mono-num" id="df19-pk2">中層 · 實測</div>
-<h3 id="df19-pt2">Non-HDL + 定期追蹤</h3>
-<p id="df19-pd2">捕捉 LDL 漏網之魚（+78% 殘餘心臟病發風險）。</p>
-</div>
-<div class="df19-pyr-card is-amber">
-<div class="meta-line font-mono-num" id="df19-pk3">頂層 · 剔除</div>
-<h3 id="df19-pt3">單一 LDL 幻覺</h3>
-<p id="df19-pd3">砍走雜訊，唔好淨係憑正常 LDL 就以為一剔清零。</p>
-</div>
-</div>
-</div>
-<aside class="handoff-box">
-<div class="handoff-copy">
-<h3 id="handoff-title">PREM 29 完整報告：ApoB 顆粒實證 × RFK Jr. / MAHA 2025–2026</h3>
-<p id="handoff-desc">
-深入對照哥本哈根 13,015 人 8 年實證、RFK Jr.「結束對飽和脂肪戰爭」公開主張與 2026 美國聯邦 10% 上限指引嘅實際落差，附 24H 驗證清單。
+<aside class="df20-takeaway-box">
+<div class="df20-takeaway-copy">
+<div class="meta-line font-mono-num" id="df20-verdict-kicker">SMART TAKEAWAY · 實戰結論</div>
+<h3 id="df20-verdict-title">將佢擺喺「後備」，永遠唔好當「主菜」</h3>
+<p id="df20-verdict-body">
+呢份研究唔係叫你棄用 Omega-3，而係提醒你唔好指望靠一粒膠囊翻盤。每日 1 克屬於穩定、唔靠藥嘅緩衝墊。主菜一定要擺返真食物：野生沙甸魚、優質特級初榨橄欖油（EVOO）加每日郁動。
 </p>
 </div>
-<a
-href="/index.html"
-target="_blank"
-rel="noopener noreferrer"
+<div style="display:flex; gap:10px; flex-wrap:wrap;" class="no-print">
+<button
+type="button"
 class="btn-solid"
-id="handoff-btn"
->開啟 PREM 29 完整分析 →</a>
-<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;" class="no-print"><a href="/index.html" id="df19-next-prem30" class="btn-outline" style="white-space:nowrap">PREM 30 · MAHA 拆解 →</a><a href="/df19a.html" id="df19a-next-df20" class="btn-outline" style="white-space:nowrap">前往 DF20 →</a></div>
+id="df20-cta-tactic"
+onclick="showB1FeatureCard(1); goToSlide(8); document.getElementById('sec-b1').scrollIntoView({behavior:'smooth'});"
+>跳去 B1-1 戰術 09：重塑 Omega-3/6 ↓</button>
+<button
+type="button"
+class="btn-outline"
+id="df20-cta-df19"
+onclick="openB1ArchiveTopic(19)"
+>睇 B1-2 第 19 日 ApoB 存檔 →</button>
+<a href="/prem30.html" id="df20-cta-prem30" class="btn-outline">開啟 PREM 30 全圖 × MAHA 報告 →</a>
+</div>
 </aside>
 </section>
 <section id="sec-21day-principles" class="section-block">
@@ -303,9 +245,9 @@ id="tongue-guide-btn"
 <section id="sec-b1" class="section-block">
 <div class="section-head">
 <div>
-<div class="meta-line font-mono-num" id="b1-kicker">SECTION B1 · 戰術輪播 × 早前 A1 實彈完整檔案 (#1–#18)</div>
-<h2 class="font-editorial" id="b1-title">B1：12 大抗炎戰術與歷代 A1 完整檔案 (#1–#18)</h2>
-<p class="section-sub" id="b1-sub">每日輪換執行減法修復，完整收錄第 1 至第 18 日 A1 精華存檔（最新收錄第 18 日），並於公式下方整合港台 2D 採購地圖與日報選品索引。</p>
+<div class="meta-line font-mono-num" id="b1-kicker">SECTION B1 · 戰術輪播 × 早前 A1 實彈完整檔案 (#1–#19)</div>
+<h2 class="font-editorial" id="b1-title">B1：12 大抗炎戰術與歷代 A1 完整檔案 (#1–#19)</h2>
+<p class="section-sub" id="b1-sub">每日輪換執行減法修復，完整收錄第 1 至第 19 日 A1 精華存檔（最新收錄第 19 日），並於公式下方整合港台 2D 採購地圖與日報選品索引。</p>
 </div>
 </div>
 <div class="b1-layout">
@@ -315,7 +257,7 @@ id="tongue-guide-btn"
 B1-1 · 12 大戰術輪播（含戰術 01 / 06）
 </button>
 <button type="button" class="deck-tab" id="btn-b1-deck-2" onclick="showB1FeatureCard(2)">
-B1-2 · 早前 A1 實彈完整檔案 (#1–#18)
+B1-2 · 早前 A1 實彈完整檔案 (#1–#19)
 </button>
 </div>
 <div id="b1-feature-card-1" class="surface-box">
@@ -367,7 +309,7 @@ B1-2 · 早前 A1 實彈完整檔案 (#1–#18)
 <div class="b1a-shell">
 <div class="b1a-head">
 <div>
-<div class="meta-line font-mono-num" id="b1-archive-label">早前 A1 實彈完整檔案 · 最新 5 篇置頂 (#18 ➔ #1)</div>
+<div class="meta-line font-mono-num" id="b1-archive-label">早前 A1 實彈完整檔案 · 最新 5 篇置頂 (#19 ➔ #1)</div>
 <div>
 <span class="b1a-hl-line" id="b1a-heading-main">歷代 A1 實戰存檔庫</span>
 </div>
@@ -378,18 +320,47 @@ B1-2 · 早前 A1 實彈完整檔案 (#1–#18)
 <div class="b1a-controls no-print">
 <div class="b1a-seg-bar" role="tablist" aria-label="Archive View Filter">
 <button type="button" class="b1a-seg-btn active" id="b1a-tab-top5" onclick="setB1ArchiveMode('top5')">最新 5 篇</button>
-<button type="button" class="b1a-seg-btn" id="b1a-tab-all" onclick="setB1ArchiveMode('all')">全部 18 篇</button>
+<button type="button" class="b1a-seg-btn" id="b1a-tab-all" onclick="setB1ArchiveMode('all')">全部 19 篇</button>
 </div>
-<input type="search" id="b1a-search-input" class="b1a-search" placeholder="搜尋 #1–#18 主題..." oninput="renderB1ArchiveList()" />
+<input type="search" id="b1a-search-input" class="b1a-search" placeholder="搜尋 #1–#19 主題..." oninput="renderB1ArchiveList()" />
 </div>
 </div>
 <div id="b1a-feed-root"></div>
 <div class="b1a-reader" id="b1a-reader-box">
 <div class="meta-line font-mono-num" style="justify-content:space-between; margin-bottom:10px; border-bottom:1px solid var(--line); padding-bottom:8px">
-<span class="meta-strong" id="b1a-reader-badge">ACTIVE DOSSIER · #18</span>
+<span class="meta-strong" id="b1a-reader-badge">ACTIVE DOSSIER · #19</span>
 <button type="button" class="btn-outline no-print" style="padding:4px 10px; font-size:11px" onclick="document.getElementById('b1a-feed-root').scrollIntoView({behavior:'smooth', block:'start'})" id="b1a-back-top-btn">↑ 返回列表</button>
 </div>
-<article id="sub-a1-topic-18" class="subtopic-panel active">
+<article id="sub-a1-topic-19" class="subtopic-panel active">
+<div class="meta-line font-mono-num">
+<span class="meta-strong" id="sub19-kicker">#19 · DAY 19 A1 ARCHIVE</span>
+<span>/</span>
+<span id="sub19-tag">JACC 2021 · 13,015 名 Statin 成人 · 8 年追蹤</span>
+</div>
+<h3 id="sub19-title">ApoB 預測心臟病與死亡，LDL 膽固醇唔得。</h3>
+<p id="sub19-lead">
+哥本哈根 13,015 名服食 Statin 成人追蹤 8 年實證：報告寫 LDL 正常唔代表一剔過關。當 ApoB 偏高而 LDL 正常，心臟病發風險依然 +49%、死亡 +21%；Non-HDL 偏高更去到 +78%。
+</p>
+<div class="subtopic-grid">
+<div class="subtopic-cell" id="sub19-c1">
+<strong>① ApoB 高 / LDL 正常</strong><br />
+心臟病發 +49%，任何原因死亡 +21%（每粒致病脂蛋白 1 張車牌）。
+</div>
+<div class="subtopic-cell" id="sub19-c2">
+<strong>② LDL 高 / ApoB 正常</strong><br />
+無額外心臟病或死亡風險（None）。單靠 LDL 正常唔等於 All-clear。
+</div>
+<div class="subtopic-cell" id="sub19-c3">
+<strong>③ Non-HDL 高 / LDL 正常</strong><br />
+心臟病發 +78%，死亡 +18%——捕捉 LDL 漏網殘餘風險。
+</div>
+</div>
+<p style="margin-top: 12px; font-size: 13px; display:flex; gap:14px; flex-wrap:wrap;">
+<a href="/df19.html" id="sub19-link-df19" target="_blank" rel="noopener noreferrer" class="link-quiet">開啟第 19 日專頁 →</a>
+<a href="/prem29.html" id="sub19-link-prem29" target="_blank" rel="noopener noreferrer" class="link-quiet">檢視 PREM 29 完整報告 →</a>
+</p>
+</article>
+<article id="sub-a1-topic-18" class="subtopic-panel">
 <div class="meta-line font-mono-num">
 <span class="meta-strong" id="sub18-kicker">#18 · DAY 18 A1 ARCHIVE</span>
 <span>/</span>
@@ -426,13 +397,13 @@ B1-2 · 早前 A1 實彈完整檔案 (#1–#18)
 </article>
 <article id="sub-a1-topic-17" class="subtopic-panel">
 <div class="meta-line font-mono-num">
-<span class="meta-strong">#17 · ARCHIVE DIGEST (DAY 01 – DAY 18)</span>
+<span class="meta-strong">#17 · ARCHIVE DIGEST (DAY 01 – DAY 19)</span>
 <span>/</span>
-<span>第 1 至 18 日精簡精華總覽</span>
+<span>第 1 至 19 日精簡精華總覽</span>
 </div>
-<h3>第 1 至 18 日精簡精華總覽（併入 B1-2 存檔庫）</h3>
+<h3>第 1 至 19 日精簡精華總覽（併入 B1-2 存檔庫）</h3>
 <p style="margin-bottom: 14px">
-保留前 18 日核心重點脈絡，點選右側按鈕可直接跳轉下方實彈檔案或開啟對應專頁：
+保留前 19 日核心重點脈絡，點選右側按鈕可直接跳轉下方實彈檔案或開啟對應專頁：
 </p>
 <div class="digest-table" id="digest-list"></div>
 </article>
@@ -1141,18 +1112,12 @@ id="b1g1-cta"
 <div>
 <div class="meta-line font-mono-num" id="prem-kicker">PREMIUM ARCHIVE · PREM 01–30（分類折疊總庫 · 單一檔案整合）</div>
 <h2 class="font-editorial" id="prem-title">PREM 01–30 分類實戰檔案庫</h2>
-<p class="section-sub" id="prem-sub">
-統整 PREM 01–30（未輸入密碼即刻鎖上；PREM 亦可逐篇進入解鎖），按四大實戰主題分類並支援一鍵展開或收起。
-</p>
 </div>
-<button type="button" class="btn-outline no-print" id="prem-export-btn" onclick="exportSingleFileHtml()">
-
-</button>
 </div>
 <div class="passkey-panel">
 <div class="meta-line font-mono-num" style="justify-content: space-between">
 <span class="meta-strong" id="pk-label">密碼驗證 · 解鎖 PREM 01–30</span>
-<span id="pk-scope">範圍：PREM 01–30（PREM 21–30 支援進入解鎖）</span>
+<span id="pk-scope">適用範圍：PREM 01–30（PREM 21–30 支援進入解鎖）</span>
 </div>
 <div class="passkey-row">
 <input
@@ -1193,12 +1158,12 @@ oninput="renderPremDirectory()"
 <footer>
 <div class="footer-inner">
 <div>
-<strong style="color: var(--ink)" id="footer-brand">抗炎之路 Daily Flow · Issue 19 · Minimalist Edition</strong>
+<strong style="color: var(--ink)" id="footer-brand">抗炎之路 Daily Flow · Issue 18 · Minimalist Edition</strong>
 <div style="margin-top: 4px" id="footer-note">
 抗炎之路，每日都做 · 內容僅供個人營養及生活實證參考，並非醫療診斷。如有疑問，請諮詢值得信賴或肯講人話之專業醫師。
 </div>
 </div>
-<div class="font-mono-num">df19a / df19aen</div>
+<div class="font-mono-num">df20 / df20en</div>
 </div>
 </footer>
 <script>var params = new URLSearchParams(window.location.search);
@@ -1549,10 +1514,11 @@ var ALL_PREM_ITEMS = [
 { num: 26, code: 'PREM_26', cat: 'food', tier: 'ppc', zhBadge: '3D 標籤拆局', enBadge: '4-Zone Label Audit', zh: '冷過濾奶 × 藍莓克菲爾 × 真酸種麵包', en: 'Cold Filtered Milk × Kefir × True Sourdough', descZh: '拆穿 Cold Filtered 迷思、18g 糖低脂克菲爾與酵母速發偽酸種陷阱。', descEn: 'Exposing Cold-Filtered hype, 18g-sugar low-fat kefir & 2-hour fake sourdough traps.', url: '/prem26.html', enUrl: '/prem26-en.html' },
 { num: 27, code: 'PREM_27', cat: 'timing', tier: 'ppc', zhBadge: '第17日足本圖紙', enBadge: 'Day 17 Playbook', zh: 'BIOAVA 熱力生物可用性 × MAHA 倒轉金字塔', en: 'BIOAVA Thermal Bioavailability × Clay Pot', descZh: '拆解「存在 ≠ 可用」熱力陷阱、D3+K2+鎂鐵三角、砂鍋「關火入鹽」5 步及 24h 清場藍圖。', descEn: 'Heat denaturation audit, D3+K2+Mg GPS triad, Clay-Pot Salt-After-Flame steps & 24h clearout.', url: '/prem27.html', enUrl: '/prem27-en.html' },
 { num: 28, code: 'PREM_28', cat: 'strategy', tier: 'ppc', zhBadge: '第18日極簡足本', enBadge: 'Day 18 Arsenal', zh: '高密度抗癌戰略武器庫 × 完整身體與冬至防線', en: 'Whole-Body Strategic Arsenal × Winter Defense', descZh: '拆解醫療利益連鎖、開刀放療生理代價、冬至低溫代謝崩潰，與「保留完整身體」承諾。', descEn: 'Auditing profit loops, surgical/radiation costs, winter solstice drop, and 6-month recovery.', url: '/prem28.html', enUrl: '/prem28-en.html' },
-{ num: 29, code: 'PREM_29', cat: 'strategy', tier: 'ppc', zhBadge: '第19日完整報告', enBadge: 'Day 19 Full Report', zh: 'ApoB 預測心臟病與死亡 × RFK Jr. / MAHA 2025–2026', en: 'ApoB vs LDL × RFK Jr. / MAHA 2025–2026 Audit', descZh: '哥本哈根 13,015 名 Statin 成人 8 年實證（ApoB +49%／Non-HDL +78%），對照 RFK Jr. 飽和脂肪主張與 2026 聯邦 10% 上限指引落差。', descEn: 'Copenhagen 13,015-adult statin cohort (ApoB +49% / Non-HDL +78%) paired with RFK Jr. / MAHA saturated fat policy vs. 2026 federal 10% cap.', url: '/index.html', enUrl: '/index-en.html' },
-{ num: 30, code: 'PREM_30', cat: 'strategy', tier: 'ppc', zhBadge: '第20日完整報告', enBadge: 'Day 20 Full Report', zh: '三年 Omega-3 實測全圖 × RFK Jr. / MAHA (EO 14212 · 60%–90%)', en: '3-Year Omega-3 Trial × RFK Jr. / MAHA (EO 14212 · 60%–90%)', descZh: '2,115 名 70+ 歲長者三年實測（1g 微藻 Omega-3、維他命 D、肌力對照、五項森林圖跨虛線），以 EO 14212 宗旨與 60% 慢性病／90% 醫療開支徹底拆解。', descEn: '2,115 adults 70+ in a 3-year trial (1g algae omega-3, vitamin D & strength controls, 6-row forest plot) audited against EO 14212 and 60%/90% spending benchmarks.', url: '/index.html', enUrl: '/index-en.html' },
+{ num: 29, code: 'PREM_29', cat: 'strategy', tier: 'ppc', zhBadge: '第19日完整報告', enBadge: 'Day 19 Full Report', zh: 'ApoB 預測心臟病與死亡 × RFK Jr. / MAHA 2025–2026', en: 'ApoB vs LDL × RFK Jr. / MAHA 2025–2026 Audit', descZh: '哥本哈根 13,015 名 Statin 成人 8 年實證（ApoB +49%／Non-HDL +78%），對照 RFK Jr. 飽和脂肪主張與 2026 聯邦 10% 上限指引落差。', descEn: 'Copenhagen 13,015-adult statin cohort (ApoB +49% / Non-HDL +78%) paired with RFK Jr. / MAHA saturated fat policy vs. 2026 federal 10% cap.', url: '/prem29.html', enUrl: '/prem29-en.html' },
+{ num: 30, code: 'PREM_30', cat: 'strategy', tier: 'ppc', zhBadge: '第20日完整報告', enBadge: 'Day 20 Full Report', zh: '三年 Omega-3 實測全圖 × RFK Jr. / MAHA (EO 14212 · 60%–90%)', en: '3-Year Omega-3 Trial × RFK Jr. / MAHA (EO 14212 · 60%–90%)', descZh: '2,115 名 70+ 歲長者三年實測（1g 微藻 Omega-3、維他命 D、肌力對照、五項森林圖跨虛線），以 EO 14212 宗旨與 60% 慢性病／90% 醫療開支徹底拆解。', descEn: '2,115 adults 70+ in a 3-year trial (1g algae omega-3, vitamin D & strength controls, 6-row forest plot) audited against EO 14212 and 60%/90% spending benchmarks.', url: '/prem30.html', enUrl: '/prem30-en.html' },
 ];
 var DIGEST_ITEMS = [
+{ day: 'DAY 19', zhT: 'ApoB 預測心臟病與死亡，LDL 膽固醇唔得', enT: "ApoB predicts heart attacks. LDL cholesterol doesn't.", zhS: '哥本哈根 13,015 名 Statin 成人 8 年實證：ApoB +49%、Non-HDL +78%。', enS: 'Copenhagen 13,015-adult statin cohort (8-yr follow-up): ApoB +49%, Non-HDL +78%.', href: '/df19.html', enHref: '/df19-en.html', subIdx: 19 },
 { day: 'DAY 18', zhT: '體制壓制與體質崩潰：點解求「科學根據」失翻盤本錢？', enT: 'Institutional Suppression: Why Standard Evidence Costs Recovery Margin', zhS: '開刀化療放療利益一條龍、冬至低溫防線與保留完整身體六個月實踐。', enS: 'Surgery-chemo-radiation profit loop, winter cold margin & keeping the body intact.', href: '/df18.html', enHref: '/df18-en.html', subIdx: 18 },
 { day: 'DAY 17', zhT: '熱力吸收真相（BIOAVA）× 48h UPF 腸漏', enT: 'Thermal Bioavailability × 48h UPF Gut Cut', zhS: '「貨物喺度，司機炒晒魷魚」60–70°C 活菌失活與砂鍋關火入鹽。', enS: 'Cargo minerals survive heat while live drivers die above 60–70°C.', href: '/df17.html', enHref: '/df17-en.html', subIdx: 15 },
 { day: 'DAY 16', zhT: '946ml 藍莓 1% 克菲爾四大標籤陷阱', enT: '946ml Blueberry 1% Kefir Four Label Traps', zhS: '蔗糖排第 2 位（18g 總糖 / 8g 添加）、零藍莓果肉與 1% 低脂吸收迷思。', enS: 'Cane sugar #2 (18g total / 8g added), 0% real berries, and 1% low-fat trap.', href: '/df16.html', enHref: '/df16-en.html', subIdx: 14 },
@@ -1563,34 +1529,33 @@ var DIGEST_ITEMS = [
 var I18N = {
 zh: {
 brandText: '抗炎之路 Daily Flow',
-navA1: '第19日 A1',
+navA1: '第20日 A1',
 navP21: '21日抗炎原則',
 navTongue: '舌密儀表板',
 navB1: 'B1 戰術與舊A1',
 navCatalog: '選品索引',
 navPrem: 'PREM 權限區',
-hubCta: '返回 MAGASite 主頁',
 hubHref: '/index.html',
-issueLabel: 'DAILY FLOW · 第 19 日',
+issueLabel: 'DAILY FLOW · 第 20 日',
 editionLabel: '極簡實戰存檔版',
 dateLabel: '抗炎之路，每日都做',
 btnPrint: '列印 / 存檔',
-heroKicker: 'ISSUE 19 · J AM COLL CARDIOL 2021 · 13,015 ADULTS ON STATINS',
-heroTitle: 'ApoB 預測心臟病與死亡，LDL 膽固醇唔得。',
-heroLead: '哥本哈根 13,015 名服食 Statin 成人追蹤 8 年實證：報告寫 LDL 正常唔代表一剔過關。當 ApoB 偏高而 LDL 正常，心臟病發風險依然 +49%、死亡 +21%；Non-HDL 偏高更去到 +78%。',
+heroKicker: 'ISSUE 20 · 2,115 名 70+ 歲長者 · 三年臨床實測',
+heroTitle: '每日食足三年 Omega-3，點解淨係贏安慰劑少少？',
+heroLead: '無睇錯。呢份追蹤 2,115 名 70 歲以上長者足足三年嘅實測，直接同「狂吞魚油當神藥」嘅講法淋冷水。每日食 1 克海洋微藻 Omega-3，連續三年年檢的確都贏安慰劑，但贏幅只得 +0.07 標準單位——係輕微推一把，唔係返老還童藥。',
 thesisLabel: 'CORE AUDIT',
 thesisText: 'On a statin, a normal LDL was not the all-clear. ApoB tracked the remaining risk that LDL missed.',
-handoffTitle: 'PREM 29 完整報告：ApoB 顆粒實證 × RFK Jr. / MAHA 2025–2026',
-handoffDesc: '深入對照哥本哈根 13,015 人 8 年實證、RFK Jr.「結束對飽和脂肪戰爭」公開主張與 2026 美國聯邦 10% 上限指引嘅實際落差，附 24H 驗證清單。',
-handoffBtn: '開啟 PREM 29 完整分析 →',
-handoffHref: '/index.html',
+handoffTitle: 'PREM 30 完整報告：三年 Omega-3 森林圖 × MAHA (EO 14212 · 60%–90%)',
+handoffDesc: '完整收錄原圖三點數據、維他命 D 與居家肌力對照、互動 6 行森林圖（五項跨虛線），並以 EO 14212 宗旨與 60% 慢性病／90%（$4.5 萬億）開支拆解。',
+handoffBtn: '開啟 PREM 30 完整分析 →',
+handoffHref: '/prem30.html',
 tongueKicker: 'FREE RESOURCE 05 · 互動小遊戲 · 身體很誠實自檢儀',
 tongueTitle: '舌密「漏電」與舌頭即時儀表板',
 tongueSub: '結合四區互動舌象自檢圖解與 14 種舌象即時指南，快速對應臟腑濕熱寒凝訊號與 70+ 真食物替換方案。',
 tongueGuide: '前往身體很誠實舌密儀表板 ↗',
-b1Kicker: 'SECTION B1 · 戰術輪播 × 早前 A1 實彈完整檔案 (#1–#18)',
-b1Title: 'B1：12 大抗炎戰術與歷代 A1 完整檔案 (#1–#18)',
-b1Sub: '每日輪換執行減法修復，完整收錄第 1 至第 18 日 A1 精華存檔（最新收錄第 18 日），並於公式下方整合港台 2D 採購地圖與選品索引。',
+b1Kicker: 'SECTION B1 · 戰術輪播 × 早前 A1 實彈完整檔案 (#1–#19)',
+b1Title: 'B1：12 大抗炎戰術與歷代 A1 完整檔案 (#1–#19)',
+b1Sub: '每日輪換執行減法修復，完整收錄第 1 至第 19 日 A1 精華存檔（最新收錄第 19 日），並於公式下方整合港台 2D 採購地圖與選品索引。',
 anatomyKicker: '四大身體防線 · 文字總覽',
 anatomyHeading: '四大身體防線 × 12 大抗炎戰術對照',
 tongueZoneHint: '點選分區檢視',
@@ -1608,8 +1573,8 @@ mapDockHint: '港台路線圖 · 點選路線標記或展開小店清單同步�
 shopKicker: 'LOCAL PROVISIONS · 7 個實戰選點',
 shopTitle: '小店抗炎採購地圖（港台實戰選點 · 點選即定位）',
 deck1: 'B1-1 · 12 大戰術輪播（含戰術 01 / 06）',
-deck2: 'B1-2 · 早前 A1 實彈完整檔案 (#1–#18)',
-archiveLabel: '早前 A1 實彈完整檔案 · 最新排序 #18 ➔ #1',
+deck2: 'B1-2 · 早前 A1 實彈完整檔案 (#1–#19)',
+archiveLabel: '早前 A1 實彈完整檔案 · 最新排序 #19 ➔ #1',
 prevBtn: '← 上一項',
 nextBtn: '下一項 →',
 tactic06: '鎖定檢視：戰術 06 舊傷瘢痕',
@@ -1641,8 +1606,6 @@ b1g1Foot: '買一個，我就送多一個 · 減低門檻，推動真食物與�
 b1g1Cta: '一齊抗炎每日都做 ↗',
 premKicker: 'PREMIUM ARCHIVE · PREM 01–30（分類折疊總庫 · 單一檔案整合）',
 premTitle: 'PREM 01–30 分類實戰檔案庫',
-premSub: '統整 PREM 01–30（未輸入密碼即刻鎖上；PREM 21–30 亦可逐篇進入解鎖），按四大實戰主題分類並支援一鍵展開或收起，方便單檔匯出檢視。',
-premExportBtn: '匯出完整單一 HTML（AI Agent）↓',
 pkLabel: '密碼驗證 · 解鎖 PREM 01–30',
 pkScope: '適用範圍：PREM 01–30（未輸入密碼即鎖上 · PREM 21–30 支援進入解鎖）',
 pkPh: '輸入密碼 Passkey（可解鎖 PREM 01–30）...',
@@ -1654,39 +1617,38 @@ ptPpc: '進入解鎖 (21–30)',
 premSearchPh: '搜尋 PREM 編號或主題...',
 expandAll: '全部展開',
 collapseAll: '全部收起',
-footerBrand: '抗炎之路 Daily Flow · Issue 19 · Minimalist Edition',
+footerBrand: '抗炎之路 Daily Flow · Issue 20 · Minimalist Edition',
 footerNote: '抗炎之路，每日都做 · 內容僅供個人營養及生活實證參考，並非醫療診斷。如有疑問，請諮詢值得信賴或肯講人話之專業醫師。',
 },
 en: {
 brandText: 'Daily Flow',
-navA1: 'Day 19 A1',
+navA1: 'Day 20 A1',
 navP21: '21-Day Protocol',
 navTongue: 'Tongue Secret',
 navB1: 'B1 Tactics & A1',
 navCatalog: 'Editions & Index',
 navPrem: 'PREM Directory',
-hubCta: 'MAGASite Hub',
 hubHref: '/index-en.html',
-issueLabel: 'DAILY FLOW · ISSUE 19',
+issueLabel: 'DAILY FLOW · ISSUE 20',
 editionLabel: 'Minimalist Archive Edition',
 dateLabel: 'Daily Practice',
 btnPrint: 'Print / Save',
-heroKicker: 'ISSUE 19 · J AM COLL CARDIOL 2021 · 13,015 ADULTS ON STATINS',
-heroTitle: 'ApoB predicts heart attacks. LDL cholesterol doesn\'t.',
-heroLead: 'Copenhagen General Population Study (13,015 adults on statins, median 8-year follow-up): normal LDL is not the all-clear. High ApoB with normal LDL still carries +49% heart attacks and +21% deaths; high Non-HDL jumps to +78%.',
+heroKicker: 'ISSUE 20 · 2,115 ADULTS AGED 70+ · 3-YEAR TRIAL',
+heroTitle: 'Three years of daily Omega-3 — and it only edged out placebo by a fraction?',
+heroLead: 'You read that right. This 3-year trial following 2,115 adults aged 70+ poured cold water on the "pop fish oil like a miracle pill" hype. Taking 1g of marine-algae Omega-3 daily beat placebo at all three yearly checkups — but the margin (+0.07 standard units) is a modest nudge, not a fountain of youth.',
 thesisLabel: 'CORE AUDIT',
 thesisText: 'On a statin, a normal LDL was not the all-clear. ApoB tracked the remaining risk that LDL missed.',
-handoffTitle: 'PREM 29 Full Report: ApoB Particle Evidence × RFK Jr. / MAHA 2025–2026',
-handoffDesc: 'Comparing the Copenhagen 13,015-adult cohort with RFK Jr.\'s "end the war on saturated fat" push and the 2026 federal 10% cap gap, plus a 24H checklist.',
-handoffBtn: 'Open PREM 29 Full Analysis →',
-handoffHref: '/index-en.html',
+handoffTitle: 'PREM 30 Full Report: 3-Year Omega-3 Forest Plot × MAHA (EO 14212)',
+handoffDesc: 'Complete source infographic reconstruction, interactive 6-row forest plot, and EO 14212 audit (60% chronic disease & 90% of $4.5T annual spending).',
+handoffBtn: 'Open PREM 30 Full Analysis →',
+handoffHref: '/prem30-en.html',
 tongueKicker: 'FREE RESOURCE 05 · INTERACTIVE GAME · TONGUE SECRET',
 tongueTitle: 'Tongue Secret: Live Dashboard & Visual Guide',
 tongueSub: 'Explore the interactive 4-zone diagnostic stage alongside the 14-pattern Tongue Secret guide (TCM & Ayurveda · 70+ clean food swaps).',
 tongueGuide: 'Open Tongue Secret Dashboard ↗',
-b1Kicker: 'SECTION B1 · TACTICS CAROUSEL × PAST A1 ARCHIVE (#1–#18)',
-b1Title: 'B1: 12 Anti-Inflammatory Tactics & Past A1 Archive (#1–#18)',
-b1Sub: 'Rotate core subtraction protocols daily, browse A1 field dossiers (#1–#18, with Day 18 archived on top), and open the merged 2D sourcing map & real-food index below the core formula.',
+b1Kicker: 'SECTION B1 · TACTICS CAROUSEL × PAST A1 ARCHIVE (#1–#19)',
+b1Title: 'B1: 12 Anti-Inflammatory Tactics & Past A1 Archive (#1–#19)',
+b1Sub: 'Rotate core subtraction protocols daily, browse A1 field dossiers (#1–#19, with Day 19 archived on top), and open the merged 2D sourcing map & real-food index below the core formula.',
 anatomyKicker: '4 BODY DEFENSE LAYERS · TEXT OVERVIEW',
 anatomyHeading: '4 Body Defense Layers × 12 Tactics Guide',
 tongueZoneHint: 'CLICK ZONES',
@@ -1704,8 +1666,8 @@ mapDockHint: 'HK–TW ROUTE MAP · Click any pin or expand Shop List to sync foc
 shopKicker: 'LOCAL PROVISIONS · 7 VERIFIED SPOTS',
 shopTitle: 'Independent Real-Food Sourcing Map (Click to Locate)',
 deck1: 'B1-1 · 12-Tactic Carousel (Includes #01 & #06)',
-deck2: 'B1-2 · Past A1 Full Archive (#1–#18)',
-archiveLabel: 'Past A1 Dossiers · Reverse Order #18 ➔ #1',
+deck2: 'B1-2 · Past A1 Full Archive (#1–#19)',
+archiveLabel: 'Past A1 Dossiers · Reverse Order #19 ➔ #1',
 prevBtn: '← Prev',
 nextBtn: 'Next →',
 tactic06: 'Jump to Tactic 06: Scar Inflammation',
@@ -1737,8 +1699,6 @@ b1g1Foot: 'Buy one, give one · Lowering barriers so practical anti-inflammatory
 b1g1Cta: 'Support Daily Action ↗',
 premKicker: 'PREMIUM ARCHIVE · PREM 01–30 (CATEGORIZED & COLLAPSIBLE · SINGLE FILE)',
 premTitle: 'PREM 01–30 Categorized Strategic Directory',
-premSub: 'Unified PREM 01–30 (locked until passkey is entered; PREM 21–30 also support Enter to Unlock) organized into 4 collapsible categories inside one portable HTML file.',
-premExportBtn: 'Export Single-File HTML (AI Agent) ↓',
 pkLabel: 'Passkey Verification · Unlocks PREM 01–30',
 pkScope: 'Scope: PREM 01–30 (Locked without passkey · PREM 21–30 Enter to Unlock)',
 pkPh: 'Enter Passkey (unlocks PREM 01–30)...',
@@ -1750,7 +1710,7 @@ ptPpc: 'Enter to Unlock (21–30)',
 premSearchPh: 'Search PREM code or topic...',
 expandAll: 'Expand All',
 collapseAll: 'Collapse All',
-footerBrand: 'Daily Flow · Issue 19 · Minimalist Edition',
+footerBrand: 'Daily Flow · Issue 20 · Minimalist Edition',
 footerNote: 'Educational wellness reference only, not medical diagnosis. Consult trusted practitioners before clinical decisions.',
 },
 };
@@ -1860,8 +1820,9 @@ b2.classList.add('active');
 }
 }
 var A1_ARCHIVE_ITEMS = [
+{ num: 19, motif: 'apob19', zhTag: 'DAY 19 A1', enTag: 'DAY 19 A1', zhTitle: 'ApoB 預測心臟病與死亡，LDL 膽固醇唔得', enTitle: "ApoB predicts heart attacks. LDL cholesterol doesn't.", zhSub: 'JACC 2021 13,015 人 8 年實證 · ApoB +49% · Non-HDL +78%', enSub: 'JACC 2021 13,015-adult cohort · ApoB +49% · Non-HDL +78%' },
 { num: 18, motif: 'shield18', zhTag: 'DAY 18 A1', enTag: 'DAY 18 A1', zhTitle: '點解求「科學根據」反而求到失去翻盤本錢？', enTitle: 'Why Chasing "Standard Evidence" Costs Recovery Margin', zhSub: '體制壓制與體質崩潰 · 冬至防線與保留完整身體', enSub: 'Institutional suppression · winter margin · intact body' },
-{ num: 17, motif: 'digest', zhTag: 'DAY 01–18', enTag: 'DAY 01–18', zhTitle: '第 1 至 18 日精簡精華總覽', enTitle: 'Day 01–18 Core Archive Digest', zhSub: '一鍵定位歷代實彈焦點 · 併入存檔總覽', enSub: 'Quick digest across Issues 01–18 with instant jumps' },
+{ num: 17, motif: 'digest', zhTag: 'DAY 01–19', enTag: 'DAY 01–19', zhTitle: '第 1 至 19 日精簡精華總覽', enTitle: 'Day 01–19 Core Archive Digest', zhSub: '一鍵定位歷代實彈焦點 · 併入存檔總覽', enSub: 'Quick digest across Issues 01–19 with instant jumps' },
 { num: 16, motif: 'clock', zhTag: 'DAY 17 · PREM 27', enTag: 'DAY 17 · PREM 27', zhTitle: '每 30 分鐘企 2 分鐘重啟 LPL × 砂鍋關火入鹽', enTitle: 'Stand Every 30m for LPL × Clay-Pot Salt Timing', zhSub: '鈣鐵分隔 2 小時 · D3+K2+鎂鐵三角 24h 清場', enSub: '2h calcium-iron gap · D3+K2+Mg 24h clearout' },
 { num: 15, motif: 'heat', zhTag: 'DAY 17 A1', enTag: 'DAY 17 A1', zhTitle: 'BIOAVA 熱力真相：「貨物喺度，司機炒晒魷魚」', enTitle: 'BIOAVA Heat Audit: Cargo Stays, Drivers Die', zhSub: '60–70°C 活菌失活 · 48h UPF 乳化劑腸漏警號', enSub: 'Live drivers die above 60–70°C · 48h UPF tight-junction alert' },
 { num: 14, motif: 'milk', zhTag: 'DAY 16 A1', enTag: 'DAY 16 A1', zhTitle: '946ml 藍莓低脂克菲爾：四大商業字眼陷阱', enTitle: '946ml Blueberry 1% Kefir: 4 Label Traps', zhSub: '蔗糖第 2 位 (18g) · 零真果肉 · 1% 低脂吸收斷線', enSub: 'Cane sugar #2 (18g) · 0% real berries · 1% fat trap' },
@@ -1880,6 +1841,7 @@ var A1_ARCHIVE_ITEMS = [
 { num: 1, motif: 'ferment', zhTag: 'FOUNDATION', enTag: 'FOUNDATION', zhTitle: '古法發酵轉化 · 解鎖食材極致生物利用率', enTitle: 'Ancestral Fermentation · Unlocking Bioavailability', zhSub: '天然發酵泡菜與克菲爾 · 源頭封堵內毒素 LPS', enSub: 'Live sauerkraut & kefir blocking LPS from the root' },
 ];
 var PIXEL_MOTIFS = {
+apob19: { bg: '#f0fdfa', p1: '#111111', p2: '#0f766e', p3: '#f59e0b', rows: ['..1111..', '.133331.', '13111131', '12233221', '12233221', '12111121', '.122221.', '..1111..'] },
 shield18: { bg: '#f3f3f0', p1: '#111111', p2: '#b91c1c', p3: '#d4d4cf', rows: ['..1111..', '.133331.', '13122131', '13222231', '13122131', '.133331.', '..1331..', '...11...'] },
 digest: { bg: '#ece8f8', p1: '#18181f', p2: '#7c3aed', p3: '#b79ced', rows: ['..1111..', '.133331.', '13222231', '13111131', '13223331', '13111331', '.133331.', '..1111..'] },
 clock: { bg: '#fef3c7', p1: '#18181f', p2: '#b45309', p3: '#f59e0b', rows: ['..1111..', '.132231.', '13311331', '13312231', '13333331', '12333321', '.122221.', '..1111..'] },
@@ -1919,7 +1881,7 @@ rects += '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="1" height="1" fil
 return '<svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true">' + rects + '</svg>';
 }
 var B1_ARCHIVE_MODE = 'top5';
-var ACTIVE_B1_ARCHIVE_NUM = 18;
+var ACTIVE_B1_ARCHIVE_NUM = 19;
 function setB1ArchiveMode(mode) {
 B1_ARCHIVE_MODE = mode === 'all' ? 'all' : 'top5';
 var bTop = document.getElementById('b1a-tab-top5');
@@ -1978,7 +1940,7 @@ var featHtml =
 '</div>';
 var topSectionLabel =
 '<div class="b1a-section-lbl">' +
-'<span>' + (LANG === 'zh' ? '最新 5 篇 (#18 ➔ #14)' : 'Latest 5 Issues (#18 ➔ #14)') + '</span>' +
+'<span>' + (LANG === 'zh' ? '最新 5 篇 (#19 ➔ #15)' : 'Latest 5 Issues (#19 ➔ #15)') + '</span>' +
 '<span class="font-mono-num" style="font-size:11px; color:#5a5965">' + (LANG === 'zh' ? '自動 Pixel-Art 縮圖已啟用' : 'Auto Pixel-Art Icons Active') + '</span>' +
 '</div>';
 var topHtml = top5.length
@@ -1989,14 +1951,14 @@ if (older.length) {
 if (B1_ARCHIVE_MODE === 'all' || q) {
 olderHtml =
 '<div class="b1a-section-lbl" style="margin-top:16px"><span>' +
-(LANG === 'zh' ? '歷代基礎檔案 (#13 ➔ #1)' : 'Earlier Foundational Dossiers (#13 ➔ #1)') +
+(LANG === 'zh' ? '歷代基礎檔案 (#14 ➔ #1)' : 'Earlier Foundational Dossiers (#14 ➔ #1)') +
 '</span></div><div class="b1a-feed">' + older.map(buildRowHtml).join('') + '</div>';
 } else {
-var activeInOlder = ACTIVE_B1_ARCHIVE_NUM <= 13;
+var activeInOlder = ACTIVE_B1_ARCHIVE_NUM <= 14;
 olderHtml =
 '<details class="b1a-older-drawer"' + (activeInOlder ? ' open' : '') + '>' +
 '<summary>' +
-'<span>' + (LANG === 'zh' ? '▸ 展開較早實戰檔案 (#13 ➔ #1 · 共 ' + older.length + ' 篇)' : '▸ Expand Older Dossiers (#13 ➔ #1 · ' + older.length + ' entries)') + '</span>' +
+'<span>' + (LANG === 'zh' ? '▸ 展開較早實戰檔案 (#14 ➔ #1 · 共 ' + older.length + ' 篇)' : '▸ Expand Older Dossiers (#14 ➔ #1 · ' + older.length + ' entries)') + '</span>' +
 '<span class="font-mono-num" style="font-size:11px; opacity:0.7">PIXELS AUTO</span>' +
 '</summary>' +
 '<div class="b1a-older-body">' + older.map(buildRowHtml).join('') + '</div>' +
@@ -2007,7 +1969,7 @@ root.innerHTML = featHtml + topSectionLabel + topHtml + olderHtml;
 }
 function switchOldA1SubTopic(num, scrollReader) {
 ACTIVE_B1_ARCHIVE_NUM = num;
-for (var i = 1; i <= 18; i++) {
+for (var i = 1; i <= 19; i++) {
 var panel = document.getElementById('sub-a1-topic-' + i);
 if (panel) panel.classList.toggle('active', i === num);
 }
@@ -2333,29 +2295,6 @@ return (
 );
 }).join('');
 }
-function exportSingleFileHtml() {
-var premBtn = document.getElementById('prem-export-btn');
-var triggerDownload = function (htmlText) {
-var blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
-var url = URL.createObjectURL(blob);
-var a = document.createElement('a');
-a.href = url;
-a.download = 'df19a-standalone-agent-export.html';
-document.body.appendChild(a);
-a.click();
-document.body.removeChild(a);
-setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-};
-fetch(window.location.href, { cache: 'no-store' })
-.then(function (r) { return r.text(); })
-.then(function (txt) {
-triggerDownload(txt);
-if (premBtn) { premBtn.textContent = LANG === 'zh' ? '✓ 已下載完整單檔' : '✓ Downloaded Single File'; }
-})
-.catch(function () {
-triggerDownload('<!doctype html>\n' + document.documentElement.outerHTML);
-});
-}
 function renderDigest() {
 var el = document.getElementById('digest-list');
 if (!el) return;
@@ -2390,8 +2329,6 @@ document.getElementById('nav-tongue').textContent = c.navTongue;
 document.getElementById('nav-b1').textContent = c.navB1;
 document.getElementById('nav-catalog').textContent = c.navCatalog;
 document.getElementById('nav-prem').textContent = c.navPrem;
-document.getElementById('hub-cta').textContent = c.hubCta;
-document.getElementById('hub-cta').setAttribute('href', c.hubHref);
 document.getElementById('issue-label').textContent = c.issueLabel;
 document.getElementById('edition-label').textContent = c.editionLabel;
 document.getElementById('date-label').textContent = c.dateLabel;
@@ -2400,25 +2337,15 @@ document.getElementById('hero-kicker').textContent = c.heroKicker;
 setTaggedHeading('hero-title', c.heroTitle);
 document.getElementById('hero-lead').textContent = c.heroLead;
 setTaggedHeading('handoff-title', c.handoffTitle);
-document.getElementById('handoff-desc').textContent = c.handoffDesc;
+var hdEl = document.getElementById('handoff-desc');
+if (hdEl) hdEl.textContent = c.handoffDesc;
 var hb = document.getElementById('handoff-btn');
+if (hb) {
 hb.textContent = c.handoffBtn;
 hb.setAttribute('href', c.handoffHref);
 hb.setAttribute('target', '_blank');
 hb.setAttribute('rel', 'noopener noreferrer');
-var p30Next = document.getElementById('df19-next-prem30');
-if (p30Next) {
-p30Next.setAttribute('href', LANG === 'en' ? '/index-en.html' : '/index.html');
-p30Next.textContent = LANG === 'en' ? 'PREM 30 · MAHA →' : 'PREM 30 · MAHA 拆解 →';
 }
-var df20Next = document.getElementById('df19-next-df19a');
-if (df20Next) {
-df20Next.setAttribute('href', LANG === 'en' ? '/df19a-en.html' : '/df19a.html');
-df20Next.textContent = LANG === 'en' ? 'DF20 →' : '前往 DF20 →';
-}
-document.title = LANG === 'en'
-? 'Anti-Inflammation Path Daily Flow · Day 19 | ApoB vs LDL Proof & Day 18 Archive'
-: '抗炎之路 Daily Flow · 第 19 日 | ApoB vs LDL 實證 × 第 18 日存檔';
 document.getElementById('tongue-kicker').textContent = c.tongueKicker;
 setTaggedHeading('tongue-title', c.tongueTitle);
 document.getElementById('tongue-sub').textContent = c.tongueSub;
@@ -2486,8 +2413,6 @@ document.getElementById('b1g1-foot-note').textContent = c.b1g1Foot;
 document.getElementById('b1g1-cta').textContent = c.b1g1Cta;
 document.getElementById('prem-kicker').textContent = c.premKicker;
 setTaggedHeading('prem-title', c.premTitle);
-document.getElementById('prem-sub').textContent = c.premSub;
-document.getElementById('prem-export-btn').textContent = c.premExportBtn;
 document.getElementById('pk-label').textContent = c.pkLabel;
 document.getElementById('pk-scope').textContent = c.pkScope;
 document.getElementById('df18-passkey-input').placeholder = c.pkPh;
@@ -2512,8 +2437,8 @@ var b1aBackBtn = document.getElementById('b1a-back-top-btn');
 var b1aReaderBadge = document.getElementById('b1a-reader-badge');
 if (b1aMainEl) b1aMainEl.textContent = LANG === 'zh' ? '歷代 A1 實戰存檔庫' : 'Past A1 Field Dossiers';
 if (b1aTopBtn) b1aTopBtn.textContent = LANG === 'zh' ? '最新 5 篇' : 'Latest 5';
-if (b1aAllBtn) b1aAllBtn.textContent = LANG === 'zh' ? '全部 18 篇' : 'All 18';
-if (b1aSearchEl) b1aSearchEl.placeholder = LANG === 'zh' ? '搜尋 #1–#18 主題...' : 'Search #1–#18 topics...';
+if (b1aAllBtn) b1aAllBtn.textContent = LANG === 'zh' ? '全部 19 篇' : 'All 19';
+if (b1aSearchEl) b1aSearchEl.placeholder = LANG === 'zh' ? '搜尋 #1–#19 主題...' : 'Search #1–#19 topics...';
 if (b1aBackBtn) b1aBackBtn.textContent = LANG === 'zh' ? '↑ 返回列表' : '↑ Back to List';
 if (b1aReaderBadge) b1aReaderBadge.textContent = (LANG === 'zh' ? '正在檢視實戰檔案 · #' : 'ACTIVE DOSSIER · #') + ACTIVE_B1_ARCHIVE_NUM;
 updatePkStatusMsg();
@@ -2523,7 +2448,7 @@ renderCarousel();
 renderCatalog();
 renderPremDirectory();
 renderP21Section();
-if (window.df19RefreshLang) window.df19RefreshLang();
+if (window.df20RefreshLang) window.df20RefreshLang();
 }
 /* ================================================================
 21日抗炎基本原則 UNCOMPRESSED BILINGUAL CONTROLLER (CH_01–CH_14)
@@ -3623,136 +3548,75 @@ openHiddenAdminGate();
 }
 })();</script>
 <script>(function () {
-var df19Metric = 'ha';
-var df19AutoRotate = true;
-var df19SelectedNodeId = null;
-var DF19_DATA = [
-{ idx: '01', zh: 'ApoB 高，LDL 正常', en: 'ApoB high, LDL normal', ha: 49, death: 21, haTxt: '+49%', deTxt: '+21%', subZh: '心臟病發 +49% · 死亡 +21%', subEn: '+49% heart attacks · +21% deaths', cls: 'is-amber', color: '#c2410c' },
-{ idx: '02', zh: 'LDL 高，ApoB 正常', en: 'LDL high, ApoB normal', ha: 0, death: 0, haTxt: 'None', deTxt: 'None', subZh: '無額外心臟病或死亡風險', subEn: 'No added risk', cls: '', color: '#9ca3af' },
-{ idx: '03', zh: 'Non-HDL 高，LDL 正常', en: 'Non-HDL high, LDL normal', ha: 78, death: 18, haTxt: '+78%', deTxt: '+18%', subZh: '心臟病發 +78% · 死亡 +18%', subEn: '+78% heart attacks · +18% deaths', cls: 'is-teal', color: '#0f766e' }
-];
-var DF19_NODES = [
-{ id: 'ApoB', group: 1, val: 16, color: '#f5a623', zh: 'ApoB 高 / LDL 正常：心臟病發 +49%、任何原因死亡 +21%（每粒致病脂蛋白 1 張車牌）。', en: 'ApoB high / LDL normal: +49% heart attacks, +21% all-cause deaths (1 ApoB tag per atherogenic particle).' },
-{ id: 'Non-HDL', group: 2, val: 16, color: '#19a8a4', zh: 'Non-HDL 高 / LDL 正常：心臟病發 +78%、任何原因死亡 +18%。捉到 LDL 漏網殘餘風險。', en: 'Non-HDL high / LDL normal: +78% heart attacks, +18% all-cause deaths. Captures residual risk LDL missed.' },
-{ id: 'LDL-C', group: 3, val: 12, color: '#94a3b8', zh: 'LDL 高 / ApoB 正常：無額外風險（None）。單靠 LDL 正常唔等於 All-clear。', en: 'LDL high / ApoB normal: No added risk. Normal LDL alone is not the all-clear.' },
-{ id: 'Heart Attack', group: 4, val: 15, color: '#e11d48', zh: '心臟病發風險（vs 兩項皆低）：ApoB↑ +49% ｜ Non-HDL↑ +78% ｜ LDL↑(ApoB正常) 無額外風險。', en: 'Heart attack risk (vs both markers low): ApoB↑ +49% | Non-HDL↑ +78% | LDL↑ (ApoB normal) None.' },
-{ id: 'All-Cause Death', group: 4, val: 13, color: '#fb7185', zh: '任何原因死亡風險（vs 兩項皆低）：ApoB↑ +21% ｜ Non-HDL↑ +18% ｜ LDL↑(ApoB正常) None。', en: 'All-cause death risk (vs both markers low): ApoB↑ +21% | Non-HDL↑ +18% | LDL↑ (ApoB normal) None.' },
-{ id: 'No Added Risk', group: 5, val: 10, color: '#64748b', zh: '零額外風險：當 ApoB 維持正常，單純 LDL 偏高並冇推高心臟病發或死亡率。', en: 'Zero added risk: When ApoB stays normal, isolated high LDL did not raise heart attack or death rates.' },
-{ id: 'Statin Cohort', group: 6, val: 14, color: '#b9b5f7', zh: 'Copenhagen General Population Study（JACC 2021）：13,015 名 Statin 用家，中位數追蹤 8 年。', en: 'Copenhagen General Population Study (JACC 2021): 13,015 adults on statins, median 8-year follow-up.' },
-{ id: 'Arterial Plaque', group: 4, val: 12, color: '#d97706', zh: '動脈壁斑塊與發炎：含 ApoB 顆粒滯留動脈壁引發氧化與慢性發炎。', en: 'Arterial plaque & inflammation: ApoB-containing particles trapped in the artery wall trigger oxidation and chronic inflammation.' },
-{ id: 'Real Whole Foods', group: 5, val: 11, color: '#10b981', zh: '20% 地基：真實原型食物 + 定期驗 ApoB / Non-HDL，唔靠單一表面數字。', en: '20% Foundation: Real whole foods plus regular ApoB / Non-HDL testing instead of one surface number.' }
-];
-var DF19_LINKS = [
-{ source: 'Statin Cohort', target: 'ApoB', label: 'measured' },
-{ source: 'Statin Cohort', target: 'Non-HDL', label: 'measured' },
-{ source: 'Statin Cohort', target: 'LDL-C', label: 'measured' },
-{ source: 'ApoB', target: 'Heart Attack', label: '+49%' },
-{ source: 'ApoB', target: 'All-Cause Death', label: '+21%' },
-{ source: 'Non-HDL', target: 'Heart Attack', label: '+78%' },
-{ source: 'Non-HDL', target: 'All-Cause Death', label: '+18%' },
-{ source: 'LDL-C', target: 'No Added Risk', label: 'when ApoB normal' },
-{ source: 'ApoB', target: 'Arterial Plaque', label: '1 particle = 1 ApoB' },
-{ source: 'Arterial Plaque', target: 'Heart Attack', label: 'residual risk' },
-{ source: 'Real Whole Foods', target: 'ApoB', label: 'foundation' },
-{ source: 'Real Whole Foods', target: 'Arterial Plaque', label: 'anti-inflam' }
-];
 function isEn() {
 return typeof LANG !== 'undefined' && LANG === 'en';
 }
-function renderDf19Evidence() {
-var en = isEn();
-var list = document.getElementById('evidenceList');
-var bars = document.getElementById('riskBars');
-if (list) {
-list.innerHTML = DF19_DATA.map(function (d) {
-return (
-'<div class="df19-ev-row">' +
-'<div class="df19-ev-idx font-mono-num">' + d.idx + '</div>' +
-'<div>' +
-'<div class="df19-ev-title">' + (en ? d.en : d.zh) + '</div>' +
-'<div class="df19-ev-sub">' + (en ? d.subEn : d.subZh) + '</div>' +
-'</div>' +
-'<span class="df19-ev-badge font-mono-num ' + d.cls + '">' + (df19Metric === 'ha' ? d.haTxt : d.deTxt) + '</span>' +
-'</div>'
-);
-}).join('');
-}
-if (bars) {
-var max = df19Metric === 'ha' ? 80 : 25;
-bars.innerHTML = DF19_DATA.map(function (d) {
-var val = df19Metric === 'ha' ? d.ha : d.death;
-var pct = val === 0 ? 4 : Math.min(100, Math.round((val / max) * 100));
-return (
-'<div class="df19-bar-row">' +
-'<div class="df19-bar-top">' +
-'<strong>' + (en ? d.en : d.zh) + '</strong>' +
-'<span class="font-mono-num" style="font-weight:700">' + (df19Metric === 'ha' ? d.haTxt : d.deTxt) + '</span>' +
-'</div>' +
-'<div class="df19-bar-track">' +
-'<div class="df19-bar-fill" style="width:' + pct + '%; background:' + d.color + ';"></div>' +
-'</div>' +
-'</div>'
-);
-}).join('');
-}
-var bHa = document.getElementById('df19-m-ha');
-var bDe = document.getElementById('df19-m-de');
-if (bHa) bHa.classList.toggle('active', df19Metric === 'ha');
-if (bDe) bDe.classList.toggle('active', df19Metric === 'death');
-}
-function updateDf19GraphText() {
-var en = isEn();
-var rotBtn = document.getElementById('fgToggleRot');
-var info = document.getElementById('fgInfo');
-if (rotBtn) rotBtn.textContent = df19AutoRotate ? (en ? 'Pause Rotation' : '暫停旋轉') : (en ? 'Resume Rotation' : '繼續旋轉');
-if (info) {
-var node = null;
-for (var i = 0; i < DF19_NODES.length; i++) {
-if (DF19_NODES[i].id === df19SelectedNodeId) { node = DF19_NODES[i]; break; }
-}
-info.innerHTML = node
-? '<strong>' + node.id + '</strong>' + (en ? ': ' + node.en : '：' + node.zh)
-: (en
-? 'Drag to orbit, scroll to zoom, and <strong>click any node</strong> to inspect JACC 2021 (13,015 adults · 8-year follow-up) evidence.'
-: '拖曳旋轉 3D 視角、滾輪縮放、<strong>點擊任何節點</strong>即可睇對應 JACC 2021（13,015 人 · 8 年追蹤）核心數據。');
-}
-}
-function refreshDf19Lang() {
+window.df20RefreshLang = function () {
 var en = isEn();
 var setTxt = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
 var setHtml = function (id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; };
 document.title = en
-? 'Anti-Inflammation Path Daily Flow · Day 19 | ApoB vs LDL & Day 18 Archive'
-: '抗炎之路 Daily Flow · 第 19 日 | ApoB vs LDL 實證 × 第 18 日存檔';
-setTxt('df19-dk-k', 'Copenhagen General Population Study');
-setTxt('df19-dk-t', en ? '13,015 Adults on Statins' : '13,015 名服食 Statin 成人');
-setTxt('df19-dk-s', en ? 'LDL & ApoB measured together · 20% core signal without single-number illusions.' : '同時量度 LDL 同 ApoB · 淨保留 20% 核心結論，睇穿報告單一數字盲點。');
-setTxt('df19-dk-u', en ? 'years median follow-up' : '年中位數追蹤');
-setHtml('df19-sup-txt', en
-? '<strong>Grounded Check:</strong> A normal LDL on a statin is not the all-clear. Check ApoB and Non-HDL particle risk directly.'
-: '<strong>唔離地提醒：</strong>驗身單淨係話 LDL 正常唔夠穩陣，直接睇埋 ApoB 同 Non-HDL 先知真正顆粒風險。');
-setTxt('df19-sup-b1', en ? 'View 3 Core Stats ↓' : '睇 3 組實測數據 ↓');
-setTxt('df19-hide-support', en ? 'Hide Notice' : '隱藏提示');
-setTxt('df19-ev-kicker', en ? '01 / CORE DATA · VS BOTH MARKERS LOW' : '01 / CORE DATA · VS 兩項皆低基準');
-setTxt('df19-ev-title', en ? 'ApoB vs LDL vs Non-HDL Residual Risk Data' : 'ApoB vs LDL vs Non-HDL 三組殘餘風險數據');
-setTxt('df19-m-ha', en ? 'Heart Attacks' : '心臟病發風險');
-setTxt('df19-m-de', en ? 'All-Cause Death' : '全因死亡風險');
-setTxt('fg-eyebrow', en ? '02 / 3D-FORCE-GRAPH · DF19 CAUSAL MAP' : '02 / 3D-FORCE-GRAPH · DF19 因果星圖');
-setTxt('fg-title', en ? 'ApoB vs LDL vs Non-HDL Interactive 3D Graph' : 'ApoB vs LDL vs Non-HDL 互動 3D 關係圖');
-setTxt('fgReset', en ? 'Reset View' : '重置視角');
-setHtml('df19-c1', en ? '<strong>ApoB high / LDL normal:</strong> +49% heart attacks, +21% deaths.' : '<strong>ApoB 高 / LDL 正常：</strong>心臟病發 +49%，死亡 +21%。');
-setHtml('df19-c2', en ? '<strong>LDL high / ApoB normal:</strong> No added risk.' : '<strong>LDL 高 / ApoB 正常：</strong>無額外心臟病或死亡風險。');
-setHtml('df19-c3', en ? '<strong>Non-HDL high / LDL normal:</strong> +78% heart attacks, +18% deaths.' : '<strong>Non-HDL 高 / LDL 正常：</strong>心臟病發 +78%，死亡 +18%。');
-setTxt('df19-pk1', en ? 'Base · 20% Core' : '塔基 · 20% 根基');
-setTxt('df19-pt1', en ? 'Real Whole Foods + ApoB' : '真實原型食物 + ApoB');
-setTxt('df19-pd1', en ? 'Track atherogenic particle count directly alongside whole-food fundamentals.' : '直接計致病顆粒數，配合真實原型食物打底，唔靠表面數字安撫自己。');
-setTxt('df19-pk2', en ? 'Middle · Measure' : '中層 · 實測');
-setTxt('df19-pt2', en ? 'Non-HDL + Checkups' : 'Non-HDL + 定期追蹤');
-setTxt('df19-pd2', en ? 'Captures residual heart-attack risk that LDL missed (+78%).' : '捕捉 LDL 漏網之魚（+78% 殘餘心臟病發風險）。');
-setTxt('df19-pk3', en ? 'Top · Eliminate' : '頂層 · 剔除');
-setTxt('df19-pt3', en ? 'LDL-Only Illusion' : '單一 LDL 幻覺');
-setTxt('df19-pd3', en ? 'Drop noise; never treat normal LDL alone as an all-clear.' : '砍走雜訊，唔好淨係憑正常 LDL 就以為一剔清零。');
-setTxt('sub18-kicker', en ? '#18 · DAY 18 A1 ARCHIVE' : '#18 · DAY 18 A1 ARCHIVE');
+? 'Anti-Inflammation Path Daily Flow · Day 20 | 3-Year Omega-3 Trial Breakdown'
+: '抗炎之路 Daily Flow · 第 20 日 | 三年 Omega-3 實測拆解 × 第 19 日存檔';
+setTxt('df20-stage-badge', en ? 'DF20 · OMEGA-3 MODEL' : 'DF20 · OMEGA-3 模型');
+var mg = document.getElementById('df20-model-gif'); if (mg) mg.alt = en ? 'DF20 Omega-3 3-Year Trial Visual Model' : 'DF20 Omega-3 三年實測動態模型';
+setTxt('df20-tp-k', en ? '3-YEAR RANDOMIZED TRIAL' : '三年隨機對照實測');
+setTxt('df20-tp-t', en ? '2,115 Adults Aged 70+ · 3 Years' : '2,115 名 70+ 歲長者三年追蹤');
+setTxt('df20-tp-s', en
+? '1g daily marine-algae Omega-3 beat placebo at all three yearly checkups — a modest steady nudge (+0.07), not a miracle pill.'
+: '每日 1 克海洋微藻 Omega-3 連續三年年檢均略勝安慰劑，屬於平穩減火緩衝，唔係誇張神藥奇蹟。');
+setTxt('df20-st-1', en ? 'Adults Aged 70+' : '受試長者（70+）');
+setTxt('df20-st-2', en ? 'Standard Units vs Placebo' : '贏安慰劑標準單位');
+setTxt('df20-st-3', en ? 'Annual Checkups' : '每年跟進三次');
+setTxt('df20-st-4', en ? 'Daily Algae Omega-3' : '每日海藻 Omega-3');
+setTxt('df20-core-tag', en ? 'CORE IDEA' : 'CORE IDEA · 講人話');
+setTxt('df20-core-title', en ? 'What is Omega-3, really?' : 'Omega-3 到底係乜？');
+setTxt('df20-core-body', en
+? "Skip the supplement brochure jargon. Think of Omega-3 as cooling lubricant for your body's engine. Industrial seed oils, recycled fryer oil, and ultra-processed snacks throw fuel on low-grade inflammation. Omega-3 helps turn the heat down slightly so joints, blood vessels, and brain function don't rust as fast."
+: '唔好背補品說明書啲廢話。當 Omega-3 係副偈嘅冷卻潤滑油就夠。工業種籽油、萬年翻炸油同超加工零食日日同低度發炎火上加油；Omega-3 幫你收細少少個火，令關節、血管同腦部唔好生鏽得咁快。');
+setTxt('df20-hooks-tag', en ? 'NEGATIVE HOOK' : '直刺開場');
+setTxt('df20-hooks-title', en ? 'The Sharp Opener' : '一句直穿盲點嘅開場');
+setHtml('df20-hook-1', en
+? '<span class="df20-hook-idx font-mono-num">HOOK 01</span>"2,115 adults over 70 took Omega-3 for 3 straight years — and the win over placebo was so small, nobody turned it into a miracle headline."'
+: '<span class="df20-hook-idx font-mono-num">HOOK 01</span>「2,115 個 70 歲以上長者食足三年 Omega-3，贏安慰劑嗰少少幅度，細到冇人夠膽寫成神藥頭條。」');
+setTxt('df20-verdict-kicker', en ? 'SMART TAKEAWAY' : 'SMART TAKEAWAY · 實戰結論');
+setTxt('df20-verdict-title', en ? 'Treat it as backup, never the main course' : '將佢擺喺「後備」，永遠唔好當「主菜」');
+setTxt('df20-verdict-body', en
+? "This study isn't telling you to skip Omega-3 — it's telling you to stop expecting miracles from a capsule alone. 1g daily gives a steady, drug-free buffer. Put real food first — wild sardines, quality extra virgin olive oil, and daily movement."
+: '呢份研究唔係叫你棄用 Omega-3，而係提醒你唔好指望靠一粒膠囊翻盤。每日 1 克屬於穩定、唔靠藥嘅緩衝墊。主菜一定要擺返真食物：野生沙甸魚、優質特級初榨橄欖油（EVOO）加每日郁動。');
+setTxt('df20-cta-tactic', en ? 'Jump to B1-1 Tactic 09: Omega-3/6 ↓' : '跳去 B1-1 戰術 09：重塑 Omega-3/6 ↓');
+setTxt('df20-cta-df19', en ? 'View Day 19 ApoB in B1-2 →' : '睇 B1-2 第 19 日 ApoB 存檔 →');
+setTxt('sub19-kicker', '#19 · DAY 19 A1 ARCHIVE');
+setTxt('sub19-tag', en ? 'JACC 2021 · 13,015 Adults on Statins · 8-Yr Follow-Up' : 'JACC 2021 · 13,015 名 Statin 成人 · 8 年追蹤');
+setTxt('sub19-title', en ? "ApoB predicts heart attacks. LDL cholesterol doesn't." : 'ApoB 預測心臟病與死亡，LDL 膽固醇唔得。');
+setTxt('sub19-lead', en
+? 'Copenhagen General Population Study (13,015 adults on statins, median 8-year follow-up): normal LDL is not the all-clear. High ApoB with normal LDL still carries +49% heart attacks and +21% deaths; high Non-HDL jumps to +78%.'
+: '哥本哈根 13,015 名服食 Statin 成人追蹤 8 年實證：報告寫 LDL 正常唔代表一剔過關。當 ApoB 偏高而 LDL 正常，心臟病發風險依然 +49%、死亡 +21%；Non-HDL 偏高更去到 +78%。');
+setHtml('sub19-c1', en
+? '<strong>① ApoB High / LDL Normal</strong><br />+49% heart attacks, +21% all-cause deaths (1 ApoB tag per atherogenic particle).'
+: '<strong>① ApoB 高 / LDL 正常</strong><br />心臟病發 +49%，任何原因死亡 +21%（每粒致病脂蛋白 1 張車牌）。');
+setHtml('sub19-c2', en
+? '<strong>② LDL High / ApoB Normal</strong><br />No added risk (None). Normal LDL alone is not the all-clear.'
+: '<strong>② LDL 高 / ApoB 正常</strong><br />無額外心臟病或死亡風險（None）。單靠 LDL 正常唔等於 All-clear。');
+setHtml('sub19-c3', en
+? '<strong>③ Non-HDL High / LDL Normal</strong><br />+78% heart attacks, +18% deaths — captures residual risk LDL missed.'
+: '<strong>③ Non-HDL 高 / LDL 正常</strong><br />心臟病發 +78%，死亡 +18%——捕捉 LDL 漏網殘餘風險。');
+var d19Link = document.getElementById('sub19-link-df19');
+if (d19Link) {
+d19Link.href = en ? '/df19-en.html' : '/df19.html';
+d19Link.textContent = en ? 'Open Day 19 Full Page →' : '開啟第 19 日專頁 →';
+}
+var p30Cta = document.getElementById('df20-cta-prem30');
+if (p30Cta) {
+p30Cta.href = en ? '/prem30-en.html' : '/prem30.html';
+p30Cta.textContent = en ? 'Open PREM 30 Full Report (MAHA) →' : '開啟 PREM 30 全圖 × MAHA 報告 →';
+}
+var p29Link = document.getElementById('sub19-link-prem29');
+if (p29Link) {
+p29Link.href = en ? '/prem29-en.html' : '/prem29.html';
+p29Link.textContent = en ? 'Open PREM 29 Full Report →' : '檢視 PREM 29 完整報告 →';
+}
+setTxt('sub18-kicker', '#18 · DAY 18 A1 ARCHIVE');
 setTxt('sub18-tag', en ? 'Institutional Suppression & Physiological Collapse' : '體制壓制與體質崩潰的現實拆解');
 setTxt('sub18-title', en ? 'Why Chasing "Standard Evidence" Can Cost Your Recovery Margin' : '點解求「科學根據」反而求到失去翻盤本錢？');
 setTxt('sub18-lead', en
@@ -3780,147 +3644,8 @@ if (p28Link) {
 p28Link.href = en ? '/prem28-en.html' : '/prem28.html';
 p28Link.textContent = en ? 'Open PREM 28 Full Arsenal →' : '檢視 PREM 28 完整武器庫 →';
 }
-renderDf19Evidence();
-updateDf19GraphText();
-}
-window.df19SetMetric = function (m) {
-df19Metric = m === 'death' ? 'death' : 'ha';
-renderDf19Evidence();
 };
-window.df19RefreshLang = refreshDf19Lang;
-var hideBtn = document.getElementById('df19-hide-support');
-if (hideBtn) {
-hideBtn.addEventListener('click', function () {
-var bar = document.getElementById('df19-support-bar');
-if (bar) bar.classList.add('df19-hidden');
-});
-}
-function bootGraph() {
-var container = document.getElementById('fgContainer');
-var rotBtn = document.getElementById('fgToggleRot');
-var resetBtn = document.getElementById('fgReset');
-if (!container || container.dataset.df19Booted === '1') return;
-container.dataset.df19Booted = '1';
-if (typeof window.ForceGraph3D === 'function') {
-var Graph = window.ForceGraph3D()(container)
-.width(container.clientWidth || 680)
-.height(container.clientHeight || 430)
-.backgroundColor('#111111')
-.graphData({ nodes: DF19_NODES, links: DF19_LINKS })
-.nodeLabel('id')
-.nodeAutoColorBy(null)
-.nodeColor(function (n) { return n.color; })
-.nodeVal(function (n) { return n.val; })
-.nodeOpacity(0.95)
-.linkColor(function () { return 'rgba(255,255,255,0.28)'; })
-.linkWidth(1.6)
-.linkDirectionalParticles(2)
-.linkDirectionalParticleSpeed(0.005)
-.onNodeClick(function (node) {
-df19SelectedNodeId = node.id;
-updateDf19GraphText();
-var dist = 110;
-var ratio = 1 + dist / Math.hypot(node.x || 1, node.y || 1, node.z || 1);
-Graph.cameraPosition({ x: node.x * ratio, y: node.y * ratio, z: node.z * ratio }, node, 900);
-});
-var angle = 0;
-var distance = 260;
-setInterval(function () {
-if (!df19AutoRotate) return;
-angle += 0.004;
-Graph.cameraPosition({ x: distance * Math.sin(angle), z: distance * Math.cos(angle), y: 40 });
-}, 20);
-if (rotBtn) rotBtn.addEventListener('click', function () { df19AutoRotate = !df19AutoRotate; updateDf19GraphText(); });
-if (resetBtn) resetBtn.addEventListener('click', function () { df19AutoRotate = true; df19SelectedNodeId = null; updateDf19GraphText(); Graph.zoomToFit(600, 40); });
-window.addEventListener('resize', function () {
-if (container.clientWidth) Graph.width(container.clientWidth).height(container.clientHeight || 430);
-});
-} else {
-var canvas = document.getElementById('fgFallback');
-if (!canvas) return;
-canvas.style.display = 'block';
-var ctx = canvas.getContext('2d');
-var resize = function () {
-var r = container.getBoundingClientRect();
-var dpr = window.devicePixelRatio || 1;
-canvas.width = Math.max(240, r.width) * dpr;
-canvas.height = Math.max(240, r.height) * dpr;
-ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-};
-resize();
-window.addEventListener('resize', resize);
-var pts = DF19_NODES.map(function (n, i) {
-var phi = Math.acos(1 - 2 * (i + 0.5) / DF19_NODES.length);
-var theta = Math.PI * (1 + Math.sqrt(5)) * i;
-return Object.assign({}, n, {
-x: Math.cos(theta) * Math.sin(phi) * 120,
-y: Math.sin(theta) * Math.sin(phi) * 90,
-z: Math.cos(phi) * 120
-});
-});
-var map = {};
-pts.forEach(function (p) { map[p.id] = p; });
-var rx = 0.25, ry = 0.3, drag = false, lx = 0, ly = 0;
-canvas.addEventListener('pointerdown', function (e) { drag = true; lx = e.clientX; ly = e.clientY; });
-window.addEventListener('pointerup', function () { drag = false; });
-canvas.addEventListener('pointermove', function (e) {
-if (!drag) return;
-ry += (e.clientX - lx) * 0.008;
-rx += (e.clientY - ly) * 0.008;
-lx = e.clientX; ly = e.clientY;
-});
-canvas.addEventListener('click', function (e) {
-var rect = canvas.getBoundingClientRect();
-var mx = e.clientX - rect.left, my = e.clientY - rect.top;
-var hit = null, best = 24;
-pts.forEach(function (p) {
-if (!p._sx) return;
-var d = Math.hypot(mx - p._sx, my - p._sy);
-if (d < best) { best = d; hit = p; }
-});
-if (hit) {
-df19SelectedNodeId = hit.id;
-updateDf19GraphText();
-}
-});
-if (rotBtn) rotBtn.addEventListener('click', function () { df19AutoRotate = !df19AutoRotate; updateDf19GraphText(); });
-if (resetBtn) resetBtn.addEventListener('click', function () { rx = 0.25; ry = 0.3; df19AutoRotate = true; df19SelectedNodeId = null; updateDf19GraphText(); });
-function draw() {
-var w = container.clientWidth || 640, h = container.clientHeight || 430;
-ctx.clearRect(0, 0, w, h);
-if (df19AutoRotate && !drag) ry += 0.004;
-var cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
-pts.forEach(function (p) {
-var x1 = p.x * cy - p.z * sy, z1 = p.z * cy + p.x * sy;
-var y2 = p.y * cx - z1 * sx, z2 = z1 * cx + p.y * sx;
-var scale = 340 / (340 + z2 + 120);
-p._sx = w / 2 + x1 * scale; p._sy = h / 2 + y2 * scale; p._s = scale; p._z = z2;
-});
-ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1.4;
-DF19_LINKS.forEach(function (l) {
-var a = map[l.source], b = map[l.target];
-if (!a || !b) return;
-ctx.beginPath(); ctx.moveTo(a._sx, a._sy); ctx.lineTo(b._sx, b._sy); ctx.stroke();
-});
-pts.slice().sort(function (a, b) { return b._z - a._z; }).forEach(function (p) {
-var r = Math.max(6, (p.val * 0.85) * p._s);
-ctx.beginPath(); ctx.arc(p._sx, p._sy, r, 0, Math.PI * 2);
-ctx.fillStyle = p.color; ctx.fill();
-ctx.strokeStyle = 'rgba(255,255,255,0.72)'; ctx.lineWidth = 1.2; ctx.stroke();
-ctx.fillStyle = '#f8fafc'; ctx.font = '700 11px sans-serif'; ctx.textAlign = 'center';
-ctx.fillText(p.id, p._sx, p._sy - r - 6);
-});
-requestAnimationFrame(draw);
-}
-draw();
-}
-}
-refreshDf19Lang();
-if (document.readyState === 'loading') {
-document.addEventListener('DOMContentLoaded', bootGraph);
-} else {
-bootGraph();
-}
+window.df20RefreshLang();
 })();</script>
 </body>
 </html>
