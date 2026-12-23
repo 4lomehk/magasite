@@ -925,7 +925,7 @@ aria-label="Hong Kong and Taiwan Real Food Provisions 2D Route Map"
 <span class="font-mono-num" style="font-size: 11px; color: var(--ink-muted)" id="map-dock-hint">
 2D ROUTE MAP · 點選路線標記或展開小店清單同步定位
 </span>
-<button type="button" class="map-ctrl-btn" id="map-dock-toggle">▾ 收起詳細定位</button>
+<button type="button" class="map-ctrl-btn" id="map-dock-toggle">▾ 收起詳細</button>
 </div>
 <div class="map-dock-body">
 <div>
@@ -3374,8 +3374,8 @@ if (dockToggleBtn && dockEl) {
 dockToggleBtn.addEventListener('click', function () {
 var collapsed = dockEl.classList.toggle('collapsed');
 dockToggleBtn.textContent = collapsed
-? (getLang() === 'zh' ? '▴ 展開詳細定位' : '▴ Show Spot Info')
-: (getLang() === 'zh' ? '▾ 收起詳細定位' : '▾ Hide Spot Info');
+? (getLang() === 'zh' ? '▴ 展開詳細' : '▴ Show Spot Info')
+: (getLang() === 'zh' ? '▾ 收起詳細' : '▾ Hide Spot Info');
 });
 }
 window.df18RefreshMapLang = function () { selectPin(activePinId); };
