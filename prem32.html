@@ -1,0 +1,1862 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PREM 32 · @df｜癌細胞第二個糧食 × 體質運動管理完整雙語版</title>
+<meta name="description" content="PREM 32 完整 /df 雙語版：雙燃料模型（葡萄糖 + 谷氨酰胺）、5 大天然截糧食物、三大大學運動實證、4 幅純向量 SVG 實戰拆解圖、互動 3D 因果圖、208−(0.7×年齡) 心率計數機、4-7-8 呼吸節拍器與 45 分鐘防久坐計時。" />
+<link rel="icon" type="image/jpeg" href="/assets/images/df22-hero.jpg" />
+<meta property="og:title" content="PREM 32 · 癌細胞第二個糧食 × 體質運動管理全圖" />
+<meta property="og:description" content="Starve the fuels, don't starve the body! 專餓葡萄糖同谷氨酰胺，唔使 US$300K 儀器，用 4 幅向量圖、運動、呼吸同天然食物撐起體質環境。" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="/assets/images/df22-hero.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="675" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="/assets/images/df22-hero.jpg" />
+<style>
+:root{
+  --bg-a:#f6f2ed;
+  --bg-b:#eceff9;
+  --surface:#ffffff;
+  --surface-soft:#f7f6fb;
+  --ink:#0f1115;
+  --muted:#6d7584;
+  --line:rgba(15,17,21,0.08);
+  --line-strong:rgba(15,17,21,0.16);
+  --lav:#b9b5f7;
+  --lav-soft:#efedfd;
+  --amber:#c97a10;
+  --amber-soft:#fdf2e3;
+  --teal:#0e706e;
+  --teal-soft:#e6f4f3;
+  --red:#c0392b;
+  --red-soft:#fdecec;
+  --gold:#c99726;
+  --gold-a:#fff8e4;
+  --gold-b:#edd078;
+  --r-xl:26px;
+  --r-lg:20px;
+  --r-md:14px;
+  --r-pill:999px;
+  --shadow:0 12px 34px rgba(15,17,21,0.06);
+  --shadow-sm:0 4px 16px rgba(15,17,21,0.045);
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans TC","Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --serif:Georgia,"Times New Roman","Noto Serif TC",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(960px 620px at 14% 0%, #f9f3eb 0%, rgba(246,242,237,0) 70%),
+    radial-gradient(960px 620px at 88% 8%, #e5e8fa 0%, rgba(236,239,249,0) 72%),
+    linear-gradient(180deg, var(--bg-a) 0%, var(--bg-b) 100%);
+  min-height:100vh;
+  line-height:1.62;
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:104px;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* 1. Sticky Glass Navigation */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,242,237,0.82);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1040px;margin:0 auto;padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0}
+.brand-mark{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:5px 10px;border-radius:var(--r-pill);
+  background:var(--ink);color:#fff;font-family:var(--mono);
+  font-size:11px;font-weight:700;letter-spacing:0.06em;
+}
+.brand-title{font-weight:800;font-size:14.5px;letter-spacing:-0.01em}
+.nav-links{
+  display:flex;align-items:center;gap:16px;font-size:12.5px;font-weight:600;color:#4a5160;
+  overflow-x:auto;scrollbar-width:none;
+}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{white-space:nowrap;padding:4px 0;transition:color 160ms ease}
+.nav-links a:hover{color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.top-chip{
+  border:1px solid var(--line-strong);background:var(--surface-soft);color:var(--ink);
+  border-radius:var(--r-pill);padding:6px 12px;font-family:var(--mono);font-size:11px;font-weight:700;
+  white-space:nowrap;transition:all 160ms ease;
+}
+.top-chip:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lang-btn{
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+  border-radius:var(--r-pill);padding:6px 14px;font-size:12px;font-weight:700;
+  white-space:nowrap;transition:all 160ms ease;box-shadow:var(--shadow-sm);
+}
+.lang-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* Cookie Resume Banner */
+.cookie-bar{
+  display:none;
+  margin:14px auto 0;max-width:1000px;
+  padding:10px 16px;border-radius:var(--r-md);
+  background:rgba(255,255,255,0.92);border:1px solid var(--line-strong);
+  box-shadow:var(--shadow-sm);
+  align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:12.5px;color:#3d4452;
+}
+.cookie-bar.show{display:flex}
+.cookie-actions{display:flex;gap:8px}
+.btn-xs{
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+  border-radius:var(--r-pill);padding:5px 12px;font-size:11.5px;font-weight:700;
+}
+.btn-xs.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* 2. Editorial Hero */
+.hero{padding:44px 0 18px;text-align:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11.5px;font-weight:600;
+  letter-spacing:0.08em;color:#5a6272;margin-bottom:16px;
+}
+.hero h1{
+  margin:0 auto;max-width:880px;
+  font-size:clamp(2rem,5vw,3.45rem);line-height:1.14;
+  font-weight:900;letter-spacing:-0.03em;text-wrap:balance;
+}
+.wavy-line{position:relative;display:inline-block;padding-bottom:6px}
+.wavy-line::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:10px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10' viewBox='0 0 28 10'%3E%3Cpath d='M0 6 Q7 0 14 6 T28 6' fill='none' stroke='%23b9b5f7' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x bottom left;
+  background-size:28px 10px;
+}
+.punch-pill{
+  display:inline-block;margin-top:12px;padding:6px 22px;
+  border-radius:var(--r-lg);background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  color:var(--ink);font-size:0.74em;letter-spacing:-0.02em;
+}
+.hero-lead{
+  margin:20px auto 0;max-width:67ch;
+  color:#414856;font-size:15.5px;line-height:1.72;
+}
+
+/* 3. 16:9 Hero Visual Card */
+.hero-visual{
+  margin:28px auto 0;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--r-xl);
+  padding:12px;
+  box-shadow:var(--shadow);
+}
+.hero-media-frame{
+  width:100%;aspect-ratio:16/9;
+  border-radius:calc(var(--r-xl) - 8px);
+  overflow:hidden;background:#f3efe9;
+}
+.hero-media-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-media-cap{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:11px 10px 3px;font-size:11.5px;color:var(--muted);
+}
+
+/* 4. Dark Featured KPI Card */
+.kpi-dark{
+  margin-top:20px;
+  background:var(--ink);color:#fff;
+  border-radius:var(--r-xl);
+  padding:28px 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  box-shadow:0 18px 42px rgba(15,17,21,0.16);
+}
+.kpi-left{max-width:560px}
+.kpi-tag{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.1em;
+  color:rgba(255,255,255,0.62);margin-bottom:8px;
+}
+.kpi-left h2{margin:0 0 6px;font-size:clamp(1.25rem,2.4vw,1.65rem);font-weight:800;letter-spacing:-0.02em}
+.kpi-left p{margin:0;color:rgba(255,255,255,0.74);font-size:14px}
+.kpi-right{text-align:right}
+.kpi-num{
+  font-size:clamp(2.3rem,5vw,3.6rem);font-weight:900;line-height:1;
+  letter-spacing:-0.04em;color:#fff;
+}
+.kpi-sub{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.58);margin-top:6px}
+
+/* 5. Grounded Support Block */
+.support-card{
+  margin-top:16px;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:16px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  box-shadow:var(--shadow-sm);
+}
+.support-card.hidden{display:none}
+.support-copy strong{display:block;font-size:14px;margin-bottom:2px}
+.support-copy span{font-size:13px;color:var(--muted)}
+.support-btns{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.btn-dark{
+  border:1px solid var(--ink);background:var(--ink);color:#fff;
+  border-radius:var(--r-pill);padding:9px 18px;font-size:12.5px;font-weight:700;
+  white-space:nowrap;
+}
+.btn-teal{
+  border:1px solid var(--teal);background:var(--teal);color:#fff;
+  border-radius:var(--r-pill);padding:9px 18px;font-size:12.5px;font-weight:700;
+  white-space:nowrap;
+}
+.btn-ghost{
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+  border-radius:var(--r-pill);padding:9px 16px;font-size:12.5px;font-weight:700;
+  white-space:nowrap;
+}
+
+/* Section Card Shell */
+.sec{margin-top:34px;scroll-margin-top:76px}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--r-xl);
+  padding:28px 30px;
+  box-shadow:var(--shadow);
+}
+.sec-kicker{
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  letter-spacing:0.1em;color:var(--muted);margin-bottom:6px;
+}
+.sec-title{
+  margin:0;font-size:clamp(1.35rem,2.7vw,1.9rem);
+  font-weight:900;letter-spacing:-0.025em;line-height:1.22;
+}
+.sec-desc{margin:8px 0 0;font-size:14.5px;color:#515968;max-width:70ch}
+
+/* 6. Segmented Pill Switcher & Folder-Tab List */
+.seg-bar{
+  display:flex;flex-wrap:wrap;gap:6px;
+  margin-top:20px;padding:5px;
+  background:#f1f0f5;border-radius:var(--r-pill);
+  border:1px solid var(--line);
+  width:fit-content;max-width:100%;
+}
+.seg-pill{
+  border:0;background:transparent;color:#4f5766;
+  border-radius:var(--r-pill);padding:8px 16px;
+  font-size:12.5px;font-weight:700;white-space:nowrap;
+  transition:all 160ms ease;
+}
+.seg-pill.active{background:var(--ink);color:#fff;box-shadow:0 3px 10px rgba(15,17,21,0.16)}
+.two-col{
+  margin-top:18px;display:grid;grid-template-columns:1.25fr 0.75fr;gap:22px;align-items:start;
+}
+.folder-list{
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);overflow:hidden;
+}
+.folder-row{
+  display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;
+  padding:15px 16px;background:var(--surface);
+  border-bottom:1px solid var(--line);
+}
+.folder-row:last-child{border-bottom:0}
+.folder-idx{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted)}
+.folder-t{font-size:14.5px;font-weight:800;color:var(--ink)}
+.folder-s{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.52}
+.tag-pill{
+  display:inline-flex;align-items:center;
+  border-radius:var(--r-pill);padding:4px 11px;
+  font-family:var(--mono);font-size:11px;font-weight:700;white-space:nowrap;
+  background:var(--surface-soft);color:var(--ink);border:1px solid var(--line);
+}
+.tag-pill.t-red{background:var(--red-soft);color:var(--red);border-color:rgba(192,57,43,0.2)}
+.tag-pill.t-amber{background:var(--amber-soft);color:var(--amber);border-color:rgba(201,122,16,0.22)}
+.tag-pill.t-teal{background:var(--teal-soft);color:var(--teal);border-color:rgba(14,112,110,0.22)}
+.tag-pill.t-lav{background:var(--lav-soft);color:#4f46a5;border-color:rgba(124,114,224,0.25)}
+.tag-pill.t-dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.bars-panel{
+  background:var(--surface-soft);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:18px;
+}
+.bars-box{margin-top:10px;display:grid;gap:12px}
+.bar-top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px;gap:10px}
+.bar-track{height:10px;border-radius:var(--r-pill);background:#e8e6f0;overflow:hidden}
+.bar-fill{height:100%;border-radius:var(--r-pill);transition:width 360ms cubic-bezier(0.16,1,0.3,1)}
+.bf-red{background:#cf4a3d}
+.bf-amber{background:#c97a10}
+.bf-teal{background:#0e706e}
+.bf-lav{background:#8c84e8}
+.bf-dark{background:#0f1115}
+
+.formula-pill{
+  margin-top:16px;padding:14px 16px;border-radius:var(--r-md);
+  background:var(--surface);border:1px solid var(--line);
+  font-family:var(--serif);font-size:15px;text-align:center;color:var(--ink);
+}
+.formula-pill .frac{
+  display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;
+  margin:0 4px;line-height:1.15;font-size:0.86em;
+}
+.formula-pill .frac span:first-child{border-bottom:1.5px solid var(--ink);padding:0 5px}
+.formula-pill span.fn{font-family:var(--sans);font-size:12px;color:#525a69;display:block;margin-top:7px;line-height:1.5}
+
+/* 7. Interactive 3D Force Graph */
+.graph-controls{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:16px;margin-bottom:10px;
+}
+.graph-btns{display:flex;gap:8px}
+.g-btn{
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+  border-radius:var(--r-pill);padding:6px 14px;font-size:12px;font-weight:700;
+}
+.g-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.graph-stage{
+  position:relative;width:100%;height:440px;
+  border-radius:var(--r-lg);overflow:hidden;
+  background:radial-gradient(circle at 50% 42%, #1d2230 0%, #0f1115 100%);
+  border:1px solid rgba(15,17,21,0.2);
+}
+#graph3d-mount,#graphCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#graphCanvas.is-hidden{display:none}
+.graph-hint{
+  position:absolute;top:12px;left:14px;z-index:4;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:0.06em;
+  color:rgba(255,255,255,0.75);background:rgba(15,17,21,0.62);
+  padding:4px 10px;border-radius:var(--r-pill);backdrop-filter:blur(6px);
+  pointer-events:none;
+}
+.fact-bar{
+  margin-top:12px;padding:12px 16px;border-radius:var(--r-md);
+  background:var(--surface-soft);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:13.5px;
+}
+.fact-tag{
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  padding:3px 10px;border-radius:var(--r-pill);
+  background:var(--ink);color:#fff;
+}
+
+/* 8. Receipt Summary Card */
+.receipt-card{
+  max-width:580px;margin:0 auto;
+  background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:var(--r-xl);padding:28px 30px;
+  box-shadow:var(--shadow);
+}
+.receipt-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  padding-bottom:14px;border-bottom:1.5px dashed rgba(15,17,21,0.16);
+}
+.receipt-title{margin:14px 0 8px;font-size:21px;font-weight:900;text-align:center;letter-spacing:-0.02em}
+.receipt-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px;
+}
+.receipt-row:last-of-type{border-bottom:0}
+.receipt-left{display:flex;align-items:center;gap:10px}
+.chk-circle{
+  width:20px;height:20px;border-radius:50%;
+  background:var(--ink);color:#fff;font-size:11px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.receipt-quote{
+  margin-top:16px;padding-top:16px;border-top:1.5px dashed rgba(15,17,21,0.16);
+  text-align:center;font-size:15.5px;font-weight:800;line-height:1.55;
+}
+.barcode{
+  height:32px;width:72%;margin:16px auto 8px;
+  background:repeating-linear-gradient(
+    90deg,
+    #0f1115 0 2px, transparent 2px 5px,
+    #0f1115 5px 8px, transparent 8px 10px,
+    #0f1115 10px 11px, transparent 11px 14px,
+    #0f1115 14px 17px, transparent 17px 21px
+  );
+  opacity:0.86;
+}
+.receipt-src{text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:0.06em;color:var(--muted)}
+
+/* 9. Pyramid + Metric Strip + Mindset + Gold CTA */
+.pyr-grid{
+  margin-top:20px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+}
+.pyr-col{
+  background:var(--surface-soft);border:1px solid var(--line);
+  border-top:4px solid var(--ink);border-radius:var(--r-lg);
+  padding:20px 18px;
+}
+.pyr-col.is-teal{border-top-color:var(--teal);background:#f3faf9}
+.pyr-col.is-amber{border-top-color:var(--amber);background:#fef8ef}
+.pyr-col.is-red{border-top-color:var(--red);background:#fdf4f4}
+.pyr-badge{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:0.06em;color:var(--muted)}
+.pyr-col h3{margin:8px 0 8px;font-size:16px;font-weight:900;line-height:1.3}
+.pyr-col p{margin:0;font-size:13px;color:#4a5260;line-height:1.6}
+
+.metric-strip{
+  margin-top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+}
+.m-tile{
+  background:var(--surface-soft);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:14px 12px;text-align:center;
+}
+.m-val{font-family:var(--mono);font-size:26px;font-weight:900;color:var(--ink);line-height:1.1}
+.m-lbl{font-size:12px;color:var(--muted);margin-top:4px}
+
+.mindset-pair{
+  margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+}
+.mind-card{
+  padding:16px 18px;border-radius:var(--r-md);
+  border:1px solid var(--line);background:var(--surface-soft);
+}
+.mind-card.new{background:var(--teal-soft);border-color:rgba(14,112,110,0.25)}
+.mind-card strong{display:block;font-size:11.5px;font-family:var(--mono);letter-spacing:0.06em;margin-bottom:4px;color:var(--muted)}
+.mind-card.new strong{color:var(--teal)}
+.mind-card p{margin:0;font-size:14px;font-weight:700}
+
+.nuance-box{
+  margin-top:14px;padding:14px 16px;border-radius:var(--r-md);
+  background:#f7f5fc;border:1px solid rgba(15,17,21,0.08);
+  font-size:12.5px;color:#4a5260;line-height:1.62;
+}
+
+.gold-cta{
+  margin-top:18px;
+  border-radius:var(--r-xl);
+  border:1.5px solid var(--gold);
+  background:linear-gradient(135deg, var(--gold-a) 0%, #faebc0 55%, var(--gold-b) 100%);
+  padding:22px 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  box-shadow:0 10px 28px rgba(201,151,38,0.16);
+}
+.gold-cta h3{margin:0 0 4px;font-size:17.5px;font-weight:900;color:#2b2106}
+.gold-cta p{margin:0;font-size:13px;color:#544214;max-width:58ch}
+.gold-btn{
+  border:1.5px solid #2b2106;background:#0f1115;color:#fff;
+  border-radius:var(--r-pill);padding:10px 20px;font-size:13px;font-weight:800;
+  white-space:nowrap;
+}
+
+/* 10. Signature PREM32 4-Visual Vector SVG Teardown */
+.ev-grid{
+  margin-top:20px;display:grid;grid-template-columns:1.08fr 0.92fr;gap:22px;align-items:start;
+}
+.ev-svg-stage{
+  position:relative;border-radius:var(--r-lg);border:1px solid var(--line-strong);
+  background:#fbfafd;padding:10px;cursor:zoom-in;overflow:hidden;
+  transition:box-shadow 180ms ease;
+}
+.ev-svg-stage:hover{box-shadow:0 10px 26px rgba(15,17,21,0.09)}
+.ev-svg-stage svg{width:100%;height:auto;display:block;border-radius:12px}
+.zoom-badge{
+  position:absolute;right:16px;bottom:16px;
+  background:rgba(15,17,21,0.84);color:#fff;font-family:var(--mono);
+  font-size:10.5px;font-weight:700;padding:5px 10px;border-radius:var(--r-pill);
+  pointer-events:none;
+}
+.stacked-bar{
+  margin-top:14px;height:14px;border-radius:var(--r-pill);overflow:hidden;
+  display:flex;background:#eceaf2;border:1px solid var(--line);
+}
+.stacked-seg{height:100%;transition:width 260ms ease}
+.legend-grid{
+  margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+}
+.legend-item{
+  padding:9px 11px;border-radius:var(--r-md);background:var(--surface-soft);
+  border:1px solid var(--line);display:flex;align-items:center;gap:8px;font-size:12px;
+}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.calc-box{
+  margin-top:14px;padding:14px 16px;border-radius:var(--r-md);
+  background:var(--lav-soft);border:1px solid rgba(124,114,224,0.22);
+}
+.calc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700}
+.calc-row input{flex:1;accent-color:var(--ink)}
+.calc-res{margin-top:8px;font-size:12.5px;color:#2f3542;line-height:1.5}
+.thumb-strip{
+  margin-top:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+}
+.thumb-btn{
+  border:1.5px solid var(--line);background:var(--surface-soft);border-radius:var(--r-md);
+  padding:10px 11px;text-align:left;transition:all 160ms ease;
+}
+.thumb-btn:hover{border-color:var(--line-strong)}
+.thumb-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.thumb-btn .ti{font-family:var(--mono);font-size:10.5px;opacity:0.68}
+.thumb-btn .tt{font-size:12.5px;font-weight:800;margin-top:2px;line-height:1.3}
+
+/* 11. Accessible Daily Toolkit */
+.tool-grid{
+  margin-top:20px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:18px;align-items:stretch;
+}
+.tool-box{
+  background:var(--surface-soft);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.tool-box h3{margin:0 0 6px;font-size:16.5px;font-weight:900}
+.tool-box p.sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.hr-slider-row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.hr-slider{width:100%;accent-color:var(--ink)}
+.hr-zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.hz-tile{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:12px;text-align:center;
+}
+.hz-tile.mod{background:var(--teal-soft);border-color:rgba(14,112,110,0.22)}
+.hz-tile.vig{background:var(--amber-soft);border-color:rgba(201,122,16,0.24)}
+.hz-tile .lbl{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--muted)}
+.hz-tile .bpm{font-family:var(--mono);font-size:20px;font-weight:900;margin:4px 0 2px}
+.hz-tile .hint{font-size:11px;color:#4f5766;line-height:1.35}
+
+.stand-bar{
+  margin-top:16px;padding:12px 14px;border-radius:var(--r-md);
+  background:var(--surface);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.stand-left strong{display:block;font-size:13px}
+.stand-left span{font-size:11.5px;color:var(--muted)}
+.stand-right{display:flex;align-items:center;gap:8px}
+.stand-clock{font-family:var(--mono);font-size:18px;font-weight:900;color:var(--ink);min-width:58px;text-align:center}
+
+.breath-wrap{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px 0;
+}
+.breath-orb{
+  width:136px;height:136px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #dcd8fc 0%, #b9b5f7 58%, #8e87df 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#0f1115;font-weight:900;
+  box-shadow:0 12px 28px rgba(142,135,223,0.34);
+  transition:transform 1s cubic-bezier(0.37,0,0.63,1);
+}
+.breath-orb.inhale,.breath-orb.hold{transform:scale(1.18)}
+.breath-orb.exhale{transform:scale(0.86)}
+.breath-phase{font-size:13px;letter-spacing:0.04em}
+.breath-sec{font-family:var(--mono);font-size:28px;line-height:1.1}
+.breath-ctrl{display:flex;gap:8px}
+
+/* 12. 6-Step Self-Audit Checklist */
+.audit-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:18px;margin-bottom:10px;
+}
+.audit-track{height:9px;border-radius:var(--r-pill);background:#eceaf2;overflow:hidden;margin-bottom:14px}
+.audit-fill{height:100%;background:var(--teal);width:0;transition:width 240ms ease}
+.audit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.audit-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:13px 14px;border-radius:var(--r-md);
+  border:1px solid var(--line);background:var(--surface-soft);cursor:pointer;
+  transition:all 140ms ease;
+}
+.audit-item.checked{background:var(--teal-soft);border-color:rgba(14,112,110,0.3)}
+.audit-item input{margin-top:3px;width:16px;height:16px;accent-color:var(--teal)}
+.audit-t{font-size:13.5px;font-weight:800;color:var(--ink)}
+.audit-s{font-size:12px;color:#555e6e;margin-top:2px}
+
+/* Floating Bottom Dock */
+.dock{
+  position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:60;
+  display:flex;align-items:center;gap:4px;padding:6px;
+  border-radius:var(--r-pill);
+  background:rgba(15,17,21,0.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 16px 36px rgba(15,17,21,0.28);
+}
+.dock a{
+  color:rgba(255,255,255,0.72);
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:0.05em;
+  padding:8px 13px;border-radius:var(--r-pill);white-space:nowrap;
+  transition:all 150ms ease;
+}
+.dock a:hover,.dock a.active{background:#fff;color:var(--ink)}
+
+/* Lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:90;display:none;
+  background:rgba(15,17,21,0.82);backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;padding:24px;
+}
+.lightbox.show{display:flex}
+.lb-inner{
+  width:min(920px,100%);background:#fff;border-radius:var(--r-xl);
+  padding:16px;box-shadow:0 24px 64px rgba(0,0,0,0.35);
+}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.lb-cap{font-size:13px;font-weight:700;color:var(--ink)}
+.lb-close{
+  border:1px solid var(--line-strong);background:var(--ink);color:#fff;
+  border-radius:var(--r-pill);padding:6px 14px;font-size:12px;font-weight:700;
+}
+.lb-svg-mount svg{width:100%;height:auto;display:block;border-radius:12px}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(10px);
+  background:var(--ink);color:#fff;padding:8px 16px;border-radius:var(--r-pill);
+  font-size:12px;font-weight:700;opacity:0;pointer-events:none;z-index:80;
+  transition:all 180ms ease;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{
+  margin-top:42px;text-align:center;color:var(--muted);
+  font-size:12px;padding:14px 20px 26px;line-height:1.7;
+}
+.src-line{
+  font-family:var(--mono);font-size:11px;color:#5f6776;
+  display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;
+}
+
+@media (max-width:860px){
+  .two-col,.ev-grid,.tool-grid{grid-template-columns:1fr}
+  .thumb-strip,.metric-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .nav-links,.top-chip{display:none}
+  .hero{padding-top:28px}
+  .card{padding:20px 18px;border-radius:20px}
+  .kpi-dark{padding:22px 20px}
+  .kpi-right{text-align:left}
+  .pyr-grid,.mindset-pair,.audit-grid,.hr-zones,.legend-grid{grid-template-columns:1fr}
+  .folder-row{grid-template-columns:30px 1fr;gap:8px}
+  .folder-row .tag-pill{grid-column:2;justify-self:start}
+  .graph-stage{height:360px}
+  .dock a{padding:7px 9px;font-size:10px}
+}
+@media print{.topbar,.dock,.cookie-bar,.no-print{display:none !important}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<!-- 1. Sticky Glass Navigation -->
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">PREM32</span>
+      <span class="brand-title" data-i18n="brandTitle">谷氨酰胺 × 體質運動全圖</span>
+    </a>
+    <nav class="nav-links" aria-label="Section Navigation">
+      <a href="#numbers" data-i18n="navData">數據拆解</a>
+      <a href="#graph3d" data-i18n="navGraph">3D 關係圖</a>
+      <a href="#receipt" data-i18n="navReceipt">重點收據</a>
+      <a href="#pyramid" data-i18n="navPyramid">三層架構</a>
+      <a href="#evidence" data-i18n="navEv">4 圖拆解</a>
+      <a href="#toolkit" data-i18n="navTool">心率與呼吸</a>
+      <a href="#audit" data-i18n="navAudit">執行清單</a>
+    </nav>
+    <div class="top-actions">
+      <a href="/df22.html" class="top-chip" id="df22BackLink">DF22 ↗</a>
+      <button type="button" class="lang-btn" id="langToggle">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- Cookie Resume Banner -->
+  <div class="cookie-bar no-print" id="cookieBar">
+    <span id="cookieMsg"></span>
+    <div class="cookie-actions">
+      <button type="button" class="btn-xs primary" id="cookieJump" data-i18n="resumeBtn">返回上次</button>
+      <button type="button" class="btn-xs" id="cookieSkip" data-i18n="skipBtn">略過</button>
+    </div>
+  </div>
+
+  <!-- 2. Editorial Hero + 3. 16:9 Hero Visual Card -->
+  <section class="hero" id="top">
+    <div class="eyebrow" data-i18n="eyebrow">PREM 32 · /df EDITION · TERRAIN THEORY · GLUTAMINE · MOVEMENT &amp; OXYGEN</div>
+    <h1>
+      <span class="wavy-line" data-i18n="heroLine1">癌細胞第二個糧食</span>
+      <br />
+      <span class="punch-pill" data-i18n="heroLine2">斷谷氨酰胺 · 改個場</span>
+    </h1>
+    <p class="hero-lead" data-i18n="heroLead">
+      限糖之後，癌細胞會醒目到轉頭搶食<strong>谷氨酰胺（Glutamine）</strong>，仲用佢養大癌幹細胞——但對酮體利用效率極低。呢套平民打法唔係夾硬毒死腫瘤，而係靠飲食斷糧、5 種多酚食材截路、呼吸放氧同規律運動，令成個污糟缺氧嘅「地獄茶餐廳」冇咗俾佢發癲嘅理由。
+    </p>
+
+    <div class="hero-visual">
+      <div class="hero-media-frame">
+        <img
+          src="/assets/images/df22-hero.jpg"
+          alt="椰菜芽、抹茶、大蒜、藥用菇、檸檬皮同跑鞋組成嘅體質運動管理主視覺"
+          loading="eager"
+          decoding="sync"
+        />
+      </div>
+      <div class="hero-media-cap mono">
+        <span data-i18n="heroCapL">椰菜芽 · 抹茶 · 大蒜 · 藥用菇 · 檸檬皮 · 跑鞋</span>
+        <span data-i18n="heroCapR">STARVE THE FUELS, DON'T STARVE THE BODY</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Dark Featured KPI Card -->
+  <section class="kpi-dark" aria-label="Core Target Heart Rate">
+    <div class="kpi-left">
+      <div class="kpi-tag" data-i18n="dkTag">GLUTAMINE + OXYGEN PROTOCOL · PREM 32</div>
+      <h2 data-i18n="dkTitle">唔使 US$300K 儀器，一雙跑鞋一樣拉高勝算</h2>
+      <p data-i18n="dkSub">目標心率 208 − (0.7 × 年齡)：60%–70% 長微血管清缺氧死角，70%–85% 叫醒 NK 細胞同粒線體開工。</p>
+    </div>
+    <div class="kpi-right">
+      <div class="kpi-num mono">60%–85%</div>
+      <div class="kpi-sub" data-i18n="dkRightSub">HRmax TARGET ZONE · DAILY +1%</div>
+    </div>
+  </section>
+
+  <!-- 5. Grounded Support Block -->
+  <section class="support-card no-print" id="supportBox">
+    <div class="support-copy">
+      <strong data-i18n="supportTitle">教育資訊，任何飲食、斷食或運動改動必先問醫生</strong>
+      <span data-i18n="supportText">PREM 32 喺 DF22 基礎上加齊 4 幅互動向量拆解圖、防久坐 45 分鐘計時同 6 步體質自查表。</span>
+    </div>
+    <div class="support-btns">
+      <button type="button" class="btn-teal" id="btnJumpEvidence" data-i18n="btnJump">開 4 幅向量拆解圖</button>
+      <button type="button" class="btn-ghost" id="btnHideSupport" data-i18n="btnHide">收埋提示</button>
+    </div>
+  </section>
+
+  <!-- 6. Section 01: Segmented Pill Switcher + Folder-Tab List -->
+  <section class="sec" id="numbers">
+    <div class="card">
+      <div class="sec-kicker" data-i18n="sec1Kicker">01 · TERRAIN, GLUTAMINE &amp; EXERCISE EVIDENCE</div>
+      <h2 class="sec-title" data-i18n="sec1Title">專餓癌糧食，唔餓自己身：四組實戰拆解</h2>
+      <p class="sec-desc" data-i18n="sec1Desc">將整套體質與運動邏輯分成四個清單，由天然截糧食材、斷糧基本功，講到三大大學實證同體質四條柱。</p>
+
+      <div class="seg-bar" id="infoTabs" role="tablist">
+        <button type="button" class="seg-pill active" data-tab="foods" data-i18n="tabFoods">5 大截糧食物</button>
+        <button type="button" class="seg-pill" data-tab="moves" data-i18n="tabMoves">斷糧 4 招</button>
+        <button type="button" class="seg-pill" data-tab="studies" data-i18n="tabStudies">三大大學實證</button>
+        <button type="button" class="seg-pill" data-tab="terrain" data-i18n="tabTerrain">體質四條柱</button>
+      </div>
+
+      <div class="two-col">
+        <div class="folder-list" id="folderList"></div>
+        <div class="bars-panel">
+          <div class="sec-kicker" data-i18n="barTitle">PROPORTIONAL VIEW</div>
+          <div class="bars-box" id="barStack"></div>
+          <div class="formula-pill">
+            <i>HR</i><sub>max</sub> = <strong>208 − (0.7 × Age)</strong><br />
+            <span style="font-size:0.9em">Zone = </span>
+            <span class="frac"><span>60%–70%</span><span>Moderate</span></span>
+            <span>/</span>
+            <span class="frac"><span>70%–85%</span><span>Vigorous</span></span>
+            <span class="fn" data-i18n="mathNote">中度 60%–70%：基礎心肺耐力（治療中可由 3–5 分鐘微出汗起手）｜中強度 70%–85%：康復後 30 分鐘（唔計回氣休息），每日加多 1%。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Section 02: Interactive 3D Force Graph (#graph3d) -->
+  <section class="sec" id="graph3d">
+    <div class="card">
+      <div class="sec-kicker" data-i18n="gKicker">02 · INTERACTIVE 3D NETWORK</div>
+      <h2 class="sec-title" data-i18n="gTitle">3D 關係圖：體質場 · 谷氨酰胺 · 運動免疫</h2>
+      <p class="sec-desc" data-i18n="gDesc">14 個核心節點串起雙燃料、5 大多酚食材、三大大學機制同呼吸放氧。拖曳旋轉，撳任何節點睇實戰重點（支援離線 Canvas 備援）。</p>
+
+      <div class="graph-controls">
+        <div class="graph-btns">
+          <button type="button" class="g-btn active" id="gAutoBtn" data-i18n="gAuto">自動轉動</button>
+          <button type="button" class="g-btn" id="gResetBtn" data-i18n="gReset">重設視角</button>
+        </div>
+        <span class="mono" style="font-size:11px;color:var(--muted)" id="gEngineTag">3D ENGINE · READY</span>
+      </div>
+
+      <div class="graph-stage">
+        <div id="graph3d-mount"></div>
+        <canvas id="graphCanvas"></canvas>
+        <div class="graph-hint" data-i18n="gHint">拖曳旋轉 · 點擊節點睇料</div>
+      </div>
+
+      <div class="fact-bar">
+        <span id="gFactText"></span>
+        <span class="fact-tag" id="gFactTag">TERRAIN</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Section 03: Receipt Summary Card -->
+  <section class="sec" id="receipt">
+    <div class="receipt-card">
+      <div class="receipt-head">
+        <span>PREM32 // TERRAIN DIGEST</span>
+        <span data-i18n="rDate">GLUTAMINE · OXYGEN · MOVEMENT</span>
+      </div>
+      <div class="receipt-title" data-i18n="rTitle">一頁過行動收據</div>
+      <div id="receiptRows"></div>
+      <div class="receipt-quote" data-i18n="rQuote">「記住：氧氣唔係直接毒死腫瘤，而係令佢『失去咗變壞嘅理由』。」</div>
+      <div class="barcode" aria-hidden="true"></div>
+      <div class="receipt-src">FRONT CELL DEV BIOL · KAROLINSKA · TEL AVIV · DUKE · TERRAIN</div>
+    </div>
+  </section>
+
+  <!-- 9. Section 04: 3-Column Strategy Pyramid + Metrics + Mindset + Gold CTA -->
+  <section class="sec" id="pyramid">
+    <div class="card">
+      <div class="sec-kicker" data-i18n="pKicker">04 · STRATEGY PYRAMID</div>
+      <h2 class="sec-title" data-i18n="pTitle">體質改造三層架構：斷糧 · 撐場 · 飛走壞習慣</h2>
+      <p class="sec-desc" data-i18n="pDesc">腫瘤似一間污糟缺氧嘅「地獄茶餐廳」；將個場執乾淨、打滿氧，佢自然發唔到癲。</p>
+
+      <div class="pyr-grid">
+        <div class="pyr-col is-teal">
+          <div class="pyr-badge" data-i18n="p1Badge">底層主角 · STARVE FUELS</div>
+          <h3 data-i18n="p1Title">斷葡萄糖 + 谷氨酰胺</h3>
+          <p data-i18n="p1Desc">生酮／低升糖、蛋白質啱啱好、間歇性斷食（23:1 / 16:8），加椰菜芽、抹茶、大蒜、藥用菇同檸檬皮搞亂代謝訊號。</p>
+        </div>
+        <div class="pyr-col is-amber">
+          <div class="pyr-badge" data-i18n="p2Badge">中層日常 · BUILD TERRAIN</div>
+          <h3 data-i18n="p2Title">運動導航 + 呼吸放氧</h3>
+          <p data-i18n="p2Desc">慢跑／快走長出微血管清缺氧死角；短衝／跳繩靠腎上腺素叫醒 NK 細胞；每日 10 分鐘 4-7-8 深呼吸；每 45 分鐘企起身郁下。</p>
+        </div>
+        <div class="pyr-col is-red">
+          <div class="pyr-badge" data-i18n="p3Badge">即刻避開 · ELIMINATE</div>
+          <h3 data-i18n="p3Title">久坐 · 壓力 · 爆蛋白 · 毒素</h3>
+          <p data-i18n="p3Desc">避開長期久坐受壓缺氧、長期高壓（推高谷氨酰胺需求）、暴食過量蛋白、塑膠同重金屬環境污染。</p>
+        </div>
+      </div>
+
+      <div class="metric-strip">
+        <div class="m-tile"><div class="m-val">2</div><div class="m-lbl" data-i18n="m1Lbl">雙燃料目標（糖 + 谷氨酰胺）</div></div>
+        <div class="m-tile"><div class="m-val">5</div><div class="m-lbl" data-i18n="m2Lbl">種天然多酚截糧食物</div></div>
+        <div class="m-tile"><div class="m-val">3</div><div class="m-lbl" data-i18n="m3Lbl">間大學證實運動改場</div></div>
+        <div class="m-tile"><div class="m-val">45m</div><div class="m-lbl" data-i18n="m4Lbl">久坐必企起身間隔</div></div>
+      </div>
+
+      <div class="mindset-pair">
+        <div class="mind-card">
+          <strong data-i18n="oldLbl">舊思維</strong>
+          <p data-i18n="oldTxt">有事淨係坐喺度等醫生藥物救命。</p>
+        </div>
+        <div class="mind-card new">
+          <strong data-i18n="newLbl">新思維</strong>
+          <p data-i18n="newTxt">主動斷癌糧食 + 撐好體質，幫免疫自己打贏！</p>
+        </div>
+      </div>
+
+      <div class="nuance-box" data-i18n="nuanceBox">
+        <strong>講句公道話：</strong>運動員有足運動量有時都中招，名人花 US$300K 做間歇低氧／高氧訓練都冇人寫包單——因為飲食、睡眠、壓力背後人人一套，冇辦法預測晒。呢份資料純屬教育參考，任何調整必先問你嘅醫生；但我哋控制到嘅，係今日做好多 1%。
+      </div>
+
+      <div class="gold-cta">
+        <div>
+          <h3 data-i18n="goldTitle">Starve the fuels, don't starve the body!</h3>
+          <p data-i18n="goldDesc">下面 4 幅純向量 SVG 實戰圖幫你一眼睇通雙燃料、供應鏈截路、三大大學運動機制同平民氧氣路線。</p>
+        </div>
+        <button type="button" class="gold-btn" id="goldCtaBtn" data-i18n="goldBtn">即睇 4 幅向量拆解圖 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Section 05: Full 4-Visual Interactive Vector SVG Teardown -->
+  <section class="sec" id="evidence">
+    <div class="card">
+      <div class="sec-kicker" data-i18n="eKicker">05 · INTERACTIVE VECTOR TEARDOWN</div>
+      <h2 class="sec-title" data-i18n="eTitle">睇清成條供應鏈：4 幅純向量 SVG 實戰圖</h2>
+      <p class="sec-desc" data-i18n="eDesc">零臃腫點陣圖，全部用高清向量圖（SVG）重繪；切換任何一張圖卡、拉動滑桿模擬唔同負荷，點擊大圖即可放大檢視。</p>
+
+      <div class="ev-grid">
+        <div class="ev-svg-stage" id="evSvgStage" role="button" tabindex="0" aria-label="Zoom diagram">
+          <div id="evSvgMount"></div>
+          <div class="zoom-badge" data-i18n="zoomHint">點擊放大檢視</div>
+        </div>
+        <div>
+          <span class="tag-pill t-lav" id="evBadge"></span>
+          <h3 id="evTitle" style="margin:10px 0 6px;font-size:1.25rem;font-weight:900;"></h3>
+          <p id="evDesc" style="margin:0;color:var(--muted);font-size:0.9rem;line-height:1.6;"></p>
+
+          <div class="stacked-bar" id="evStackedBar"></div>
+          <div class="legend-grid" id="evLegend"></div>
+
+          <div class="calc-box">
+            <div class="calc-row">
+              <label for="evSlider" id="evSliderLbl"></label>
+              <input id="evSlider" type="range" min="10" max="100" step="5" value="70" />
+              <span id="evSliderVal" class="mono">70%</span>
+            </div>
+            <div class="calc-res" id="evCalcRes"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="thumb-strip" id="thumbStrip"></div>
+    </div>
+  </section>
+
+  <!-- 11. Section 06: Accessible Daily Toolkit -->
+  <section class="sec" id="toolkit">
+    <div class="card">
+      <div class="sec-kicker" data-i18n="tKicker">06 · ZERO-$300K DAILY TOOLKIT</div>
+      <h2 class="sec-title" data-i18n="tTitle">平民版體質工具：心率區間 + 4-7-8 呼吸 + 防久坐倒數</h2>
+      <p class="sec-desc" data-i18n="tDesc">拉年齡即出目標心率區間；隔離跟住 4 秒吸、7 秒閉、8 秒呼做 10 分鐘；下面順手開 45 分鐘防久坐提示。</p>
+
+      <div class="tool-grid">
+        <div class="tool-box">
+          <div>
+            <h3 data-i18n="hrTitle">目標心率區間計數機</h3>
+            <p class="sub" data-i18n="hrSub">公式：208 − (0.7 × 年齡)｜唔使買貴錶都知自己做到幾盡。</p>
+            <div class="hr-slider-row">
+              <span data-i18n="ageLbl">你嘅年齡</span>
+              <span class="mono" id="ageVal">45 歲</span>
+            </div>
+            <input type="range" min="18" max="85" value="45" class="hr-slider" id="ageSlider" />
+          </div>
+
+          <div class="hr-zones">
+            <div class="hz-tile">
+              <div class="lbl">HRmax</div>
+              <div class="bpm" id="hrMaxVal">177</div>
+              <div class="hint" data-i18n="hrMaxHint">估算最高心率</div>
+            </div>
+            <div class="hz-tile mod">
+              <div class="lbl">60%–70%</div>
+              <div class="bpm" id="hrModVal">106–124</div>
+              <div class="hint" data-i18n="hrModHint">中度｜治療中 3–5 分鐘微出汗</div>
+            </div>
+            <div class="hz-tile vig">
+              <div class="lbl">70%–85%</div>
+              <div class="bpm" id="hrVigVal">124–150</div>
+              <div class="hint" data-i18n="hrVigHint">中強度｜康復後 30 分鐘</div>
+            </div>
+          </div>
+
+          <div class="stand-bar">
+            <div class="stand-left">
+              <strong data-i18n="standTitle">防久坐 45 分鐘倒數</strong>
+              <span data-i18n="standSub">避免長期坐住焗住局部組織缺氧。</span>
+            </div>
+            <div class="stand-right">
+              <span class="stand-clock" id="standClock">45:00</span>
+              <button type="button" class="btn-xs primary" id="standToggle" data-i18n="standStart">開始</button>
+              <button type="button" class="btn-xs" id="standReset" data-i18n="brReset">重設</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-box">
+          <div>
+            <h3 data-i18n="brTitle">4-7-8 深呼吸練習器</h3>
+            <p class="sub" data-i18n="brSub">每日 10 分鐘訓練紅血球放氧順便減壓，1 輪約 19 秒（約 32 輪 ≈ 10 分鐘）。</p>
+          </div>
+          <div class="breath-wrap">
+            <div class="breath-orb" id="breathOrb">
+              <span class="breath-phase" id="breathPhase">READY</span>
+              <span class="breath-sec" id="breathSec">4-7-8</span>
+            </div>
+            <div class="breath-ctrl">
+              <button type="button" class="btn-dark" id="breathToggle" data-i18n="brStart">開始 4-7-8</button>
+              <button type="button" class="btn-ghost" id="breathReset" data-i18n="brReset">重設</button>
+            </div>
+            <span class="mono" style="font-size:11px;color:var(--muted)" id="breathCycles">CYCLES: 0 / 32 (≈ 0.0 MIN)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Section 07: 6-Step Terrain Self-Audit Checklist -->
+  <section class="sec" id="audit">
+    <div class="card">
+      <div class="sec-kicker" data-i18n="aKicker">07 · DAILY TERRAIN SELF-AUDIT</div>
+      <h2 class="sec-title" data-i18n="aTitle">6 步每日體質清淤核對清單</h2>
+      <p class="sec-desc" data-i18n="aDesc">一剔即計你今日「斷糧 + 放氧 + 守場」分數，進度自動保存喺瀏覽器 Cookie 同本機儲存。</p>
+
+      <div class="audit-head">
+        <div>
+          <strong data-i18n="auditScore">今日體質執行分</strong>：
+          <span class="mono" id="auditScoreTxt" style="font-weight:800">0 / 6</span>
+        </div>
+        <button type="button" class="btn-xs" id="auditResetBtn" data-i18n="auditReset">重設清單</button>
+      </div>
+      <div class="audit-track"><div class="audit-fill" id="auditScoreFill"></div></div>
+      <div class="audit-grid" id="auditList"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="src-line">
+      <span>Front Cell Dev Biol</span>
+      <span>Karolinska Institute</span>
+      <span>Tel Aviv University</span>
+      <span>Duke University</span>
+      <span>Terrain Theory</span>
+    </div>
+    <div data-i18n="footerNote">免責聲明：本頁為體質與代謝知識整理，純屬教育資訊，唔構成醫療診斷；任何飲食、斷食或運動調整前請先諮詢主診醫生。</div>
+    <div class="mono" style="margin-top:6px;opacity:0.7">PREM 32 · /df Light-Mode Full Edition · Don't Regard , Do the Best</div>
+  </footer>
+</div>
+
+<!-- Floating Bottom Dock -->
+<nav class="dock no-print" aria-label="Quick Dock">
+  <a href="#top" class="active">HOME</a>
+  <a href="#numbers">DATA</a>
+  <a href="#graph3d">3D GRAPH</a>
+  <a href="#evidence">EVIDENCE</a>
+  <a href="#toolkit">TOOLKIT</a>
+</nav>
+
+<!-- Lightbox for Vector SVG Diagrams -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded Diagram">
+  <div class="lb-inner">
+    <div class="lb-top">
+      <div class="lb-cap" id="lbCap"></div>
+      <button type="button" class="lb-close" id="lbClose">✕ Close</button>
+    </div>
+    <div class="lb-svg-mount" id="lbSvgMount"></div>
+  </div>
+</div>
+
+<div class="toast no-print" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/3d-force-graph" async></script>
+<script>
+(() => {
+  let lang = "zh";
+  let activeTab = "foods";
+  let activeEv = 0;
+  let checkedAudit = {};
+  const COOKIE_KEY = "prem32_df_v1_state";
+
+  function saveState(section, action) {
+    const data = { ts: new Date().toISOString(), section: section || "top", action: action || "visit", lang, checkedAudit, activeEv };
+    try { document.cookie = COOKIE_KEY + "=" + encodeURIComponent(JSON.stringify(data)) + "; path=/; max-age=604800; SameSite=Lax"; } catch (_) {}
+    try { localStorage.setItem(COOKIE_KEY, JSON.stringify(data)); } catch (_) {}
+  }
+  function loadState() {
+    try {
+      const m = document.cookie.match(new RegExp("(?:^|; )" + COOKIE_KEY + "=([^;]*)"));
+      if (m) return JSON.parse(decodeURIComponent(m[1]));
+    } catch (_) {}
+    try {
+      const r = localStorage.getItem(COOKIE_KEY);
+      if (r) return JSON.parse(r);
+    } catch (_) {}
+    return null;
+  }
+
+  const I18N = {
+    zh: {
+      brandTitle: "谷氨酰胺 × 體質運動全圖",
+      navData: "數據拆解", navGraph: "3D 關係圖", navReceipt: "重點收據", navPyramid: "三層架構", navEv: "4 圖拆解", navTool: "心率與呼吸", navAudit: "執行清單",
+      resumeBtn: "返回上次", skipBtn: "略過",
+      eyebrow: "PREM 32 · /df EDITION · TERRAIN THEORY · GLUTAMINE · MOVEMENT & OXYGEN",
+      heroLine1: "癌細胞第二個糧食", heroLine2: "斷谷氨酰胺 · 改個場",
+      heroLead: "限糖之後，癌細胞會醒目到轉頭搶食<strong>谷氨酰胺（Glutamine）</strong>，仲用佢養大癌幹細胞——但對酮體利用效率極低。呢套平民打法唔係夾硬毒死腫瘤，而係靠飲食斷糧、5 種多酚食材截路、呼吸放氧同規律運動，令成個污糟缺氧嘅「地獄茶餐廳」冇咗俾佢發癲嘅理由。",
+      heroCapL: "椰菜芽 · 抹茶 · 大蒜 · 藥用菇 · 檸檬皮 · 跑鞋",
+      heroCapR: "STARVE THE FUELS, DON'T STARVE THE BODY",
+      dkTag: "GLUTAMINE + OXYGEN PROTOCOL · PREM 32",
+      dkTitle: "唔使 US$300K 儀器，一雙跑鞋一樣拉高勝算",
+      dkSub: "目標心率 208 − (0.7 × 年齡)：60%–70% 長微血管清缺氧死角，70%–85% 叫醒 NK 細胞同粒線體開工。",
+      dkRightSub: "HRmax TARGET ZONE · DAILY +1%",
+      supportTitle: "教育資訊，任何飲食、斷食或運動改動必先問醫生",
+      supportText: "PREM 32 喺 DF22 基礎上加齊 4 幅互動向量拆解圖、防久坐 45 分鐘計時同 6 步體質自查表。",
+      btnJump: "開 4 幅向量拆解圖", btnHide: "收埋提示",
+      sec1Kicker: "01 · TERRAIN, GLUTAMINE & EXERCISE EVIDENCE",
+      sec1Title: "專餓癌糧食，唔餓自己身：四組實戰拆解",
+      sec1Desc: "將整套體質與運動邏輯分成四個清單，由天然截糧食材、斷糧基本功，講到三大大學實證同體質四條柱。",
+      tabFoods: "5 大截糧食物", tabMoves: "斷糧 4 招", tabStudies: "三大大學實證", tabTerrain: "體質四條柱",
+      barTitle: "比例檢視 PROPORTIONAL VIEW",
+      mathNote: "中度 60%–70%：基礎心肺耐力（治療中可由 3–5 分鐘微出汗起手）｜中強度 70%–85%：康復後 30 分鐘（唔計回氣休息），每日加多 1%。",
+      gKicker: "02 · INTERACTIVE 3D NETWORK",
+      gTitle: "3D 關係圖：體質場 · 谷氨酰胺 · 運動免疫",
+      gDesc: "14 個核心節點串起雙燃料、5 大多酚食材、三大大學機制同呼吸放氧。拖曳旋轉，撳任何節點睇實戰重點（支援離線 Canvas 備援）。",
+      gHint: "拖曳旋轉 · 點擊節點睇料", gAuto: "自動轉動", gReset: "重設視角",
+      rTitle: "一頁過行動收據", rDate: "GLUTAMINE · OXYGEN · MOVEMENT",
+      rQuote: "「記住：氧氣唔係直接毒死腫瘤，而係令佢『失去咗變壞嘅理由』。」",
+      pKicker: "04 · STRATEGY PYRAMID",
+      pTitle: "體質改造三層架構：斷糧 · 撐場 · 飛走壞習慣",
+      pDesc: "腫瘤似一間污糟缺氧嘅「地獄茶餐廳」；將個場執乾淨、打滿氧，佢自然發唔到癲。",
+      p1Badge: "底層主角 · STARVE FUELS", p1Title: "斷葡萄糖 + 谷氨酰胺", p1Desc: "生酮／低升糖、蛋白質啱啱好、間歇性斷食（23:1 / 16:8），加椰菜芽、抹茶、大蒜、藥用菇同檸檬皮搞亂代謝訊號。",
+      p2Badge: "中層日常 · BUILD TERRAIN", p2Title: "運動導航 + 呼吸放氧", p2Desc: "慢跑／快走長出微血管清缺氧死角；短衝／跳繩靠腎上腺素叫醒 NK 細胞；每日 10 分鐘 4-7-8 深呼吸；每 45 分鐘企起身郁下。",
+      p3Badge: "即刻避開 · ELIMINATE", p3Title: "久坐 · 壓力 · 爆蛋白 · 毒素", p3Desc: "避開長期久坐受壓缺氧、長期高壓（推高谷氨酰胺需求）、暴食過量蛋白、塑膠同重金屬環境污染。",
+      m1Lbl: "雙燃料目標（糖 + 谷氨酰胺）", m2Lbl: "種天然多酚截糧食物", m3Lbl: "間大學證實運動改場", m4Lbl: "久坐必企起身間隔",
+      oldLbl: "舊思維", oldTxt: "有事淨係坐喺度等醫生藥物救命。",
+      newLbl: "新思維", newTxt: "主動斷癌糧食 + 撐好體質，幫免疫自己打贏！",
+      nuanceBox: "<strong>講句公道話：</strong>運動員有足運動量有時都中招，名人花 US$300K 做間歇低氧／高氧訓練都冇人寫包單——因為飲食、睡眠、壓力背後人人一套，冇辦法預測晒。呢份資料純屬教育參考，任何調整必先問你嘅醫生；但我哋控制到嘅，係今日做好多 1%。",
+      goldTitle: "Starve the fuels, don't starve the body!",
+      goldDesc: "下面 4 幅純向量 SVG 實戰圖幫你一眼睇通雙燃料、供應鏈截路、三大大學運動機制同平民氧氣路線。",
+      goldBtn: "即睇 4 幅向量拆解圖 →",
+      eKicker: "05 · INTERACTIVE VECTOR TEARDOWN",
+      eTitle: "睇清成條供應鏈：4 幅純向量 SVG 實戰圖",
+      eDesc: "零臃腫點陣圖，全部用高清向量圖（SVG）重繪；切換任何一張圖卡、拉動滑桿模擬唔同負荷，點擊大圖即可放大檢視。",
+      zoomHint: "點擊放大檢視",
+      tKicker: "06 · ZERO-$300K DAILY TOOLKIT",
+      tTitle: "平民版體質工具：心率區間 + 4-7-8 呼吸 + 防久坐倒數",
+      tDesc: "拉年齡即出目標心率區間；隔離跟住 4 秒吸、7 秒閉、8 秒呼做 10 分鐘；下面順手開 45 分鐘防久坐提示。",
+      hrTitle: "目標心率區間計數機", hrSub: "公式：208 − (0.7 × 年齡)｜唔使買貴錶都知自己做到幾盡。",
+      ageLbl: "你嘅年齡", hrMaxHint: "估算最高心率", hrModHint: "中度｜治療中 3–5 分鐘微出汗", hrVigHint: "中強度｜康復後 30 分鐘",
+      standTitle: "防久坐 45 分鐘倒數", standSub: "避免長期坐住焗住局部組織缺氧。", standStart: "開始", standPause: "暫停",
+      brTitle: "4-7-8 深呼吸練習器", brSub: "每日 10 分鐘訓練紅血球放氧順便減壓，1 輪約 19 秒（約 32 輪 ≈ 10 分鐘）。",
+      brStart: "開始 4-7-8", brPause: "暫停", brReset: "重設",
+      aKicker: "07 · DAILY TERRAIN SELF-AUDIT",
+      aTitle: "6 步每日體質清淤核對清單",
+      aDesc: "一剔即計你今日「斷糧 + 放氧 + 守場」分數，進度自動保存喺瀏覽器 Cookie 同本機儲存。",
+      auditScore: "今日體質執行分", auditReset: "重設清單",
+      footerNote: "免責聲明：本頁為體質與代謝知識整理，純屬教育資訊，唔構成醫療診斷；任何飲食、斷食或運動調整前請先諮詢主診醫生。"
+    },
+    en: {
+      brandTitle: "Glutamine × Terrain Full Edition",
+      navData: "Data", navGraph: "3D Graph", navReceipt: "Receipt", navPyramid: "Pyramid", navEv: "4 Diagrams", navTool: "Toolkit", navAudit: "Audit",
+      resumeBtn: "Resume", skipBtn: "Skip",
+      eyebrow: "PREM 32 · /df EDITION · TERRAIN THEORY · GLUTAMINE · MOVEMENT & OXYGEN",
+      heroLine1: "Cancer's Second Fuel", heroLine2: "Cut Glutamine · Reset the Terrain",
+      heroLead: "Once glucose drops, tumors pivot fast to <strong>glutamine</strong> and feed cancer stem cells — yet barely utilize ketones. This grounded strategy isn't about poisoning the body; it's about cutting fuel lines, stacking 5 polyphenol foods, oxygenating tissue, and moving daily so that hypoxic diner loses its reason to thrive.",
+      heroCapL: "Broccoli Sprouts · Matcha · Garlic · Shiitake · Lemon Peel · Running Shoes",
+      heroCapR: "STARVE THE FUELS, DON'T STARVE THE BODY",
+      dkTag: "GLUTAMINE + OXYGEN PROTOCOL · PREM 32",
+      dkTitle: "No $300K chamber needed — running shoes shift the odds",
+      dkSub: "Target HR = 208 − (0.7 × Age): 60%–70% builds microvessels against hypoxia; 70%–85% wakes NK cells & mitochondria.",
+      dkRightSub: "HRmax TARGET ZONE · DAILY +1%",
+      supportTitle: "Educational info only — consult your doctor before making changes",
+      supportText: "PREM 32 expands DF22 with 4 interactive vector SVG teardowns, a 45-min anti-sitting timer, and a 6-step daily terrain checklist.",
+      btnJump: "Open 4 Vector Diagrams", btnHide: "Hide",
+      sec1Kicker: "01 · TERRAIN, GLUTAMINE & EXERCISE EVIDENCE",
+      sec1Title: "Starve the Fuels, Support the Body: Four Core Sets",
+      sec1Desc: "Four scannable breakdowns covering natural disruptors, fuel-cutting basics, 3 university studies, and the 4 terrain pillars.",
+      tabFoods: "5 Anti-Glutamine Foods", tabMoves: "4 Fuel-Cut Moves", tabStudies: "3 University Studies", tabTerrain: "4 Terrain Pillars",
+      barTitle: "PROPORTIONAL VIEW",
+      mathNote: "Moderate 60%–70%: base aerobic endurance (3–5 min light sweat in treatment) | Vigorous 70%–85%: 30 min post-recovery (excluding rest). Add +1% daily.",
+      gKicker: "02 · INTERACTIVE 3D NETWORK",
+      gTitle: "3D Graph: Terrain · Glutamine · Immune Movement",
+      gDesc: "14 linked nodes connect dual fuels, 5 polyphenol foods, 3 university mechanisms, and oxygenation. Drag to rotate and click any node (offline Canvas fallback included).",
+      gHint: "Drag to rotate · Click node", gAuto: "Auto-Rotate", gReset: "Reset View",
+      rTitle: "One-Page Action Receipt", rDate: "GLUTAMINE · OXYGEN · MOVEMENT",
+      rQuote: "“Oxygen doesn't poison the tumor — it takes away the reason it turned hostile.”",
+      pKicker: "04 · STRATEGY PYRAMID",
+      pTitle: "3-Tier Terrain Architecture: Cut · Build · Eliminate",
+      pDesc: "Think of a tumor as a dirty, hypoxic diner. Clean the room and raise the oxygen, and it loses its turf.",
+      p1Badge: "BASE · STARVE FUELS", p1Title: "Cut Glucose + Glutamine", p1Desc: "Low-glycemic/keto meals, measured protein, intermittent fasting (23:1 / 16:8), plus sprouts, matcha, garlic, mushrooms, and lemon peel.",
+      p2Badge: "MIDDLE · BUILD TERRAIN", p2Title: "Movement + Oxygenation", p2Desc: "Jogging/brisk walking grows microvessels; sprints/jump rope mobilize NK cells; 10 min daily 4-7-8 breathing; stand every 45 min.",
+      p3Badge: "ELIMINATE · AVOID", p3Title: "Sitting · Stress · Excess Protein · Toxins", p3Desc: "Avoid prolonged sitting hypoxia, chronic stress (raises glutamine demand), overeating protein, and plastics/heavy metals.",
+      m1Lbl: "Dual-fuel targets (Glucose + Gln)", m2Lbl: "Natural polyphenol foods", m3Lbl: "University exercise studies", m4Lbl: "Anti-sitting stand interval",
+      oldLbl: "OLD MINDSET", oldTxt: "Wait passively for medication to rescue the body.",
+      newLbl: "NEW MINDSET", newTxt: "Cut fuel lines + strengthen terrain so immunity fights back!",
+      nuanceBox: "<strong>Fair caveat:</strong> Even athletes and celebrities spending US$300K on intermittent hypoxia/hyperoxia chambers face unpredictable biology — habits, sleep, and stress differ for everyone. Always consult your physician. What you can control is getting +1% better today.",
+      goldTitle: "Starve the fuels, don't starve the body!",
+      goldDesc: "Explore 4 crisp inline vector SVG diagrams dissecting dual fuels, supply-chain disruption, university exercise pathways, and everyday oxygen habits.",
+      goldBtn: "Open 4 Vector Diagrams →",
+      eKicker: "05 · INTERACTIVE VECTOR TEARDOWN",
+      eTitle: "See the Full Supply Chain: 4 Vector SVG Diagrams",
+      eDesc: "Zero bloated raster images — pure crisp SVGs. Switch cards, drag the scenario slider, and click any visual to zoom full-screen.",
+      zoomHint: "Click to zoom",
+      tKicker: "06 · ZERO-$300K DAILY TOOLKIT",
+      tTitle: "Accessible Toolkit: Target HR + 4-7-8 Breath + Anti-Sitting Timer",
+      tDesc: "Slide your age for live HR zones, follow the 4s/7s/8s breathing orb, and start a 45-min stand reminder.",
+      hrTitle: "Target Heart-Rate Calculator", hrSub: "Formula: 208 − (0.7 × Age) — no pricey wearable required.",
+      ageLbl: "Your age", hrMaxHint: "Est. max HR", hrModHint: "Moderate | 3–5 min in treatment", hrVigHint: "Vigorous | 30 min post-recovery",
+      standTitle: "45-Min Anti-Sitting Timer", standSub: "Break up prolonged sitting hypoxia.", standStart: "Start", standPause: "Pause",
+      brTitle: "4-7-8 Breathing Pacer", brSub: "10 min daily to train oxygen delivery & calm stress (1 cycle = 19s; ~32 cycles ≈ 10 min).",
+      brStart: "Start 4-7-8", brPause: "Pause", brReset: "Reset",
+      aKicker: "07 · DAILY TERRAIN SELF-AUDIT",
+      aTitle: "6-Step Daily Terrain Checklist",
+      aDesc: "Track your daily fuel-cut and oxygenation habits. Saved automatically in Cookie and localStorage.",
+      auditScore: "Daily Terrain Score", auditReset: "Reset Checklist",
+      footerNote: "Disclaimer: Educational summary only, not medical advice. Always consult your doctor before changing diet, fasting, or exercise."
+    }
+  };
+
+  const TABS = {
+    foods: {
+      zh: {
+        rows: [
+          ["01","椰菜芽（青花椰苗）","蘿蔔硫素（Sulforaphane）比成熟西蘭花高出數十倍，阻住谷氨酰胺「入屋」（截斷運輸）。","Sulforaphane","t-teal"],
+          ["02","綠茶 / 抹茶","EGCG 封死谷氨酰胺代謝條路（阻斷途徑）。","EGCG","t-teal"],
+          ["03","大蒜","硫化合物搞亂谷氨酰胺訊號傳遞。","Sulfur","t-amber"],
+          ["04","藥用菇類","減低癌幹細胞對谷氨酰胺嘅依賴。","Mushrooms","t-lav"],
+          ["05","檸檬皮（+ 茶 / 藍莓）","天然多酚（Polyphenols）亂晒代謝訊號，陰斷糧食供應鏈。","Polyphenols","t-amber"]
+        ],
+        bars: [["葡萄糖 / 谷氨酰胺依賴（腫瘤）",92,"bf-red"],["酮體利用效率（腫瘤）",12,"bf-teal"],["天然多酚截斷目標：供應鏈而非毒殺",80,"bf-lav"]]
+      },
+      en: {
+        rows: [
+          ["01","Broccoli Sprouts","Sulforaphane is dozens of times higher than mature broccoli — blocks glutamine transport.","Sulforaphane","t-teal"],
+          ["02","Green Tea / Matcha","EGCG shuts down key glutamine metabolic pathways.","EGCG","t-teal"],
+          ["03","Garlic","Sulfur compounds scramble glutamine signaling.","Sulfur","t-amber"],
+          ["04","Medicinal Mushrooms","Reduces cancer stem cell dependence on glutamine.","Mushrooms","t-lav"],
+          ["05","Lemon Peel (+ Tea / Berries)","Natural polyphenols disrupt signaling across the supply chain.","Polyphenols","t-amber"]
+        ],
+        bars: [["Glucose / Glutamine tumor reliance",92,"bf-red"],["Tumor ketone utilization",12,"bf-teal"],["Polyphenol mode: disrupt supply line",80,"bf-lav"]]
+      }
+    },
+    moves: {
+      zh: {
+        rows: [
+          ["01","蛋白質食得啱啱好","千祈唔好食到爆，免得過量氨基酸幫倒忙。","Moderate","t-amber"],
+          ["02","生酮 / 低升糖飲食","先收起葡萄糖主糧，逼身體轉燒酮體（腫瘤難食落）。","Low-GI / Keto","t-teal"],
+          ["03","間歇性斷食（IF）","筆記示範 23:1 或 16:8，縮短進食窗口穩定胰島素。","23:1 / 16:8","t-lav"],
+          ["04","減壓","長期壓力爆燈會直接推高谷氨酰胺需求。","Stress Down","t-red"]
+        ],
+        bars: [["治療期中度快走（3–5 分鐘起）",35,"bf-teal"],["康復後中強度訓練（30 分鐘）",78,"bf-amber"],["目標心率區間上限",85,"bf-dark"]]
+      },
+      en: {
+        rows: [
+          ["01","Measured protein intake","Never overeat protein — avoid excess amino acid fuel.","Moderate","t-amber"],
+          ["02","Keto / low-glycemic eating","Cut glucose spikes while fueling healthy cells with ketones.","Low-GI / Keto","t-teal"],
+          ["03","Intermittent Fasting (IF)","Examples noted: 23:1 or 16:8 eating windows.","23:1 / 16:8","t-lav"],
+          ["04","Lower chronic stress","High stress directly raises glutamine demand.","Stress Down","t-red"]
+        ],
+        bars: [["In-treatment light session (3–5 min)",35,"bf-teal"],["Post-recovery vigorous (30 min)",78,"bf-amber"],["Target HRmax ceiling",85,"bf-dark"]]
+      }
+    },
+    studies: {
+      zh: {
+        rows: [
+          ["01","免疫導航（卡羅林斯卡 Karolinska）","短時間 HIIT / 衝刺 / 跳繩釋放腎上腺素，叫醒喺血管漂浮嘅 NK 細胞精準滲入腫瘤。","NK Cells","t-red"],
+          ["02","能量掠奪（特拉維夫 Tel Aviv）","長期規律運動練出高代謝體質；粒線體開工帶來代謝壓力，迫腫瘤凋亡（Self-destruct）。","Mitochondria","t-amber"],
+          ["03","血管正常化（杜克大學 Duke）","中低強度有氧（慢跑 / 快走）長出新微血管，打通深層「缺氧死角」。","Oxygen","t-teal"]
+        ],
+        bars: [["中強度心率區間（70–85%）",85,"bf-red"],["中度有氧基礎區（60–70%）",70,"bf-teal"],["久坐提醒間隔：45 分鐘",45,"bf-lav"]]
+      },
+      en: {
+        rows: [
+          ["01","Immune Navigation (Karolinska)","Short HIIT / sprints / jump rope spike adrenaline to guide NK cells into tumors.","NK Cells","t-red"],
+          ["02","Energy Competition (Tel Aviv)","Consistent training raises metabolic demand — stressing tumor cells into apoptosis.","Mitochondria","t-amber"],
+          ["03","Vessel Normalization (Duke)","Low-to-moderate cardio (jog/brisk walk) grows microvessels to clear hypoxic zones.","Oxygen","t-teal"]
+        ],
+        bars: [["Vigorous HR zone (70–85%)",85,"bf-red"],["Moderate aerobic base (60–70%)",70,"bf-teal"],["Anti-sitting interval (45 min)",45,"bf-lav"]]
+      }
+    },
+    terrain: {
+      zh: {
+        rows: [
+          ["01","均衡營養","穩定血糖同胰島素，減少慢炎滋長空間。","Nutrition","t-teal"],
+          ["02","生活調理","充足睡眠、運動同減壓，守住免疫「大後方」。","Lifestyle","t-amber"],
+          ["03","腸道健康","養好腸道益生菌，建立體內天然屏障。","Gut Barrier","t-lav"],
+          ["04","避開毒素","減少接觸塑膠與重金屬，唔好亂啟動壞基因。","Low Toxin","t-red"]
+        ],
+        bars: [["營養穩血糖",82,"bf-teal"],["睡眠與運動",85,"bf-amber"],["腸道屏障 + 低毒素",76,"bf-lav"]]
+      },
+      en: {
+        rows: [
+          ["01","Balanced nutrition","Steady blood sugar and insulin curb chronic inflammation.","Nutrition","t-teal"],
+          ["02","Daily recovery","Quality sleep, movement, and stress control guard immunity.","Lifestyle","t-amber"],
+          ["03","Gut microbiome","Healthy gut flora acts as an internal barrier.","Gut Barrier","t-lav"],
+          ["04","Avoid toxins","Limit plastics and heavy metals that trigger bad genes.","Low Toxin","t-red"]
+        ],
+        bars: [["Glucose & insulin stability",82,"bf-teal"],["Sleep & daily exercise",85,"bf-amber"],["Gut barrier + low toxin load",76,"bf-lav"]]
+      }
+    }
+  };
+
+  /* 4 Pure-Vector SVG Visual Teardowns */
+  function svgDualFuel(z) {
+    return `<svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual fuel model diagram">
+      <rect width="640" height="380" rx="18" fill="#f7f6fb"/>
+      <text x="32" y="42" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#6d7584">01 / DUAL-FUEL MODEL · FRONT CELL DEV BIOL</text>
+      <text x="32" y="70" font-family="-apple-system,PingFang HK,sans-serif" font-size="22" font-weight="900" fill="#0f1115">${z?"雙燃料鎖：截糖之後轉搶谷氨酰胺":"Dual-Fuel Lock: Glucose + Glutamine vs Ketones"}</text>
+      <!-- Left: Glucose -->
+      <rect x="32" y="102" width="180" height="190" rx="18" fill="#fff3e6" stroke="#c97a10" stroke-width="2"/>
+      <circle cx="122" cy="156" r="34" fill="#c97a10" opacity="0.18"/>
+      <text x="122" y="162" text-anchor="middle" font-family="ui-monospace,monospace" font-size="16" font-weight="900" fill="#a86408">FUEL #1</text>
+      <text x="122" y="218" text-anchor="middle" font-family="-apple-system,PingFang HK,sans-serif" font-size="18" font-weight="900" fill="#0f1115">${z?"葡萄糖 Glucose":"Glucose"}</text>
+      <text x="122" y="242" text-anchor="middle" font-family="-apple-system,PingFang HK,sans-serif" font-size="12" fill="#5e5446">${z?"低升糖／斷食截斷":"Cut via Low-GI / IF"}</text>
+      <rect x="64" y="258" width="116" height="14" rx="7" fill="#efe2d0"/>
+      <rect x="64" y="258" width="102" height="14" rx="7" fill="#c97a10"/>
+      <!-- Center: Glutamine -->
+      <rect x="230" y="92" width="180" height="210" rx="18" fill="#fdecec" stroke="#c0392b" stroke-width="2.5"/>
+      <circle cx="320" cy="154" r="38" fill="#c0392b" opacity="0.18"/>
+      <text x="320" y="160" text-anchor="middle" font-family="ui-monospace,monospace" font-size="16" font-weight="900" fill="#b03226">FUEL #2</text>
+      <text x="320" y="218" text-anchor="middle" font-family="-apple-system,PingFang HK,sans-serif" font-size="18" font-weight="900" fill="#0f1115">${z?"谷氨酰胺 Glutamine":"Glutamine"}</text>
+      <text x="320" y="242" text-anchor="middle" font-family="-apple-system,PingFang HK,sans-serif" font-size="12" fill="#6b3c3c">${z?"養大癌幹細胞 · 壓力推高":"Feeds CSCs · Stress Spike"}</text>
+      <rect x="262" y="260" width="116" height="14" rx="7" fill="#f3d4d4"/>
+      <rect x="262" y="260" width="108" height="14" rx="7" fill="#c0392b"/>
+      <!-- Right: Ketones -->
+      <rect x="428" y="102" width="180" height="190" rx="18" fill="#e6f4f3" stroke="#0e706e" stroke-width="2"/>
+      <circle cx="518" cy="156" r="34" fill="#0e706e" opacity="0.18"/>
+      <text x="518" y="162" text-anchor="middle" font-family="ui-monospace,monospace" font-size="15" font-weight="900" fill="#0e706e">SAFE FUEL</text>
+      <text x="518" y="218" text-anchor="middle" font-family="-apple-system,PingFang HK,sans-serif" font-size="18" font-weight="900" fill="#0f1115">${z?"酮體 Ketones":"Ketones"}</text>
+      <text x="518" y="242" text-anchor="middle" font-family="-apple-system,PingFang HK,sans-serif" font-size="12" fill="#2c5857">${z?"腫瘤利用效率極低":"Tumors use poorly"}</text>
+      <rect x="460" y="258" width="116" height="14" rx="7" fill="#cde5e4"/>
+      <rect x="460" y="258" width="18" height="14" rx="7" fill="#0e706e"/>
+      <!-- Connectors -->
+      <path d="M212 195 L228 195" stroke="#0f1115" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <path d="M410 195 L426 195" stroke="#0e706e" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <rect x="32" y="320" width="576" height="38" rx="12" fill="#0f1115"/>
+      <text x="320" y="344" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#fff">STARVE THE FUELS, DON'T STARVE THE BODY · 23:1 / 16:8 · MODERATE PROTEIN</text>
+    </svg>`;
+  }
+
+  function svgFiveFoods(z) {
+    const items = [
+      [z?"椰菜芽":"Sprouts", z?"蘿蔔硫素截運輸":"Blocks entry", "#0e706e", 84],
+      [z?"綠茶抹茶":"Matcha", z?"EGCG 封條路":"Blocks path", "#0e706e", 184],
+      [z?"大蒜":"Garlic", z?"硫化合物亂訊號":"Scrambles signal", "#c97a10", 284],
+      [z?"藥用菇":"Mushrooms", z?"降癌幹依賴":"Lowers CSC need", "#6c63c9", 384],
+      [z?"檸檬皮":"Lemon Peel", z?"多酚斷供應鏈":"Chain disrupt", "#c97a10", 484]
+    ];
+    return `<svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five anti-glutamine foods diagram">
+      <rect width="640" height="380" rx="18" fill="#f7f6fb"/>
+      <text x="32" y="42" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#6d7584">02 / NATURAL SUPPLY-CHAIN DISRUPTORS</text>
+      <text x="32" y="70" font-family="-apple-system,PingFang HK,sans-serif" font-size="22" font-weight="900" fill="#0f1115">${z?"5 種天然食物圍堵谷氨酰胺供應鏈":"5 Natural Foods Blocking Glutamine Supply"}</text>
+      <!-- Pipeline -->
+      <rect x="44" y="246" width="552" height="34" rx="17" fill="#fdecec" stroke="#c0392b" stroke-width="2"/>
+      <text x="320" y="268" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="#b03226">${z?"GLUTAMINE METABOLIC PIPELINE（多酚聯手截路）":"GLUTAMINE METABOLIC PIPELINE (POLYPHENOL BLOCKADE)"}</text>
+      ${items.map((it, idx) => `
+        <g>
+          <rect x="${it[3]-38}" y="106" width="90" height="100" rx="14" fill="#ffffff" stroke="${it[2]}" stroke-width="2"/>
+          <circle cx="${it[3]+7}" cy="136" r="14" fill="${it[2]}" opacity="0.16"/>
+          <text x="${it[3]+7}" y="141" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="900" fill="${it[2]}">0${idx+1}</text>
+          <text x="${it[3]+7}" y="169" text-anchor="middle" font-family="-apple-system,PingFang HK,sans-serif" font-size="13.5" font-weight="900" fill="#0f1115">${it[0]}</text>
+          <text x="${it[3]+7}" y="189" text-anchor="middle" font-family="-apple-system,PingFang HK,sans-serif" font-size="10.5" fill="#5b6472">${it[1]}</text>
+          <line x1="${it[3]+7}" y1="206" x2="${it[3]+7}" y2="244" stroke="${it[2]}" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <circle cx="${it[3]+7}" cy="246" r="5" fill="${it[2]}"/>
+        </g>
+      `).join("")}
+      <rect x="32" y="308" width="576" height="48" rx="14" fill="#efedfd" stroke="#b9b5f7" stroke-width="1.5"/>
+      <text x="320" y="330" text-anchor="middle" font-family="-apple-system,PingFang HK,sans-serif" font-size="12.5" font-weight="800" fill="#2c2863">${z?"重點：唔係夾硬毒死細胞，係截斷運輸 + 條路 + 訊號，令供應鏈斷水斷糧":"Key: Disrupt transport, pathway, and signaling across the chain — not brute-force toxicity"}</text>
+      <text x="320" y="346" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#5c5699">SULFORAPHANE · EGCG · SULFUR · MUSHROOMS · LEMON PEEL / TEA / BLUEBERRIES</text>
+    </svg>`;
+  }
+
+  function svgUniversities(z) {
+    return `<svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three university exercise studies diagram">
+      <rect width="640" height="380" rx="18" fill="#f7f6fb"/>
+      <text x="32" y="42" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#6d7584">03 / KAROLINSKA · TEL AVIV · DUKE MECHANISMS</text>
+      <text x="32" y="70" font-family="-apple-system,PingFang HK,sans-serif" font-size="22" font-weight="900" fill="#0f1115">${z?"三大大學實證：點解「郁動」直接改寫個場":"3 University Mechanisms: How Movement Resets Terrain"}</text>
+      <!-- Karolinska -->
+      <rect x="32" y="100" width="180" height="196" rx="16" fill="#fdecec" stroke="#c0392b" stroke-width="2"/>
+      <text x="50" y="128" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#b03226">KAROLINSKA</text>
+      <text x="50" y="156" font-family="-apple-system,PingFang HK,sans-serif" font-size="17" font-weight="900" fill="#0f1115">${z?"免疫導航":"Immune Homing"}</text>
+      <text x="50" y="182" font-family="-apple-system,PingFang HK,sans-serif" font-size="12" fill="#4f3636">${z?"短衝 / HIIT / 跳繩":"HIIT / Sprints / Rope"}</text>
+      <text x="50" y="202" font-family="-apple-system,PingFang HK,sans-serif" font-size="12" fill="#4f3636">${z?"釋放腎上腺素":"Adrenaline surge"}</text>
+      <rect x="50" y="226" width="144" height="50" rx="10" fill="#ffffff"/>
+      <text x="122" y="248" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="900" fill="#b03226">NK CELLS ↑</text>
+      <text x="122" y="266" text-anchor="middle" font-family="-apple-system,PingFang HK,sans-serif" font-size="10.5" fill="#5b6472">${z?"叫醒並滲入腫瘤":"Guided into tumors"}</text>
+      <!-- Tel Aviv -->
+      <rect x="230" y="100" width="180" height="196" rx="16" fill="#fdf2e3" stroke="#c97a10" stroke-width="2"/>
+      <text x="248" y="128" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#a86408">TEL AVIV</text>
+      <text x="248" y="156" font-family="-apple-system,PingFang HK,sans-serif" font-size="17" font-weight="900" fill="#0f1115">${z?"能量掠奪":"Energy Shield"}</text>
+      <text x="248" y="182" font-family="-apple-system,PingFang HK,sans-serif" font-size="12" fill="#594a34">${z?"長期規律高代謝":"Consistent cardio"}</text>
+      <text x="248" y="202" font-family="-apple-system,PingFang HK,sans-serif" font-size="12" fill="#594a34">${z?"粒線體全速開工":"Mitochondria demand"}</text>
+      <rect x="248" y="226" width="144" height="50" rx="10" fill="#ffffff"/>
+      <text x="320" y="248" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="900" fill="#a86408">APOPTOSIS</text>
+      <text x="320" y="266" text-anchor="middle" font-family="-apple-system,PingFang HK,sans-serif" font-size="10.5" fill="#5b6472">${z?"迫腫瘤代謝受壓凋亡":"Metabolic pressure"}</text>
+      <!-- Duke -->
+      <rect x="428" y="100" width="180" height="196" rx="16" fill="#e6f4f3" stroke="#0e706e" stroke-width="2"/>
+      <text x="446" y="128" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0e706e">DUKE UNIV.</text>
+      <text x="446" y="156" font-family="-apple-system,PingFang HK,sans-serif" font-size="17" font-weight="900" fill="#0f1115">${z?"血管正常化":"Microvessels"}</text>
+      <text x="446" y="182" font-family="-apple-system,PingFang HK,sans-serif" font-size="12" fill="#2c5857">${z?"慢跑 / 快走有氧":"Jog / brisk walk"}</text>
+      <text x="446" y="202" font-family="-apple-system,PingFang HK,sans-serif" font-size="12" fill="#2c5857">${z?"打通缺氧死角":"Clear hypoxic zones"}</text>
+      <rect x="446" y="226" width="144" height="50" rx="10" fill="#ffffff"/>
+      <text x="518" y="248" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="900" fill="#0e706e">OXYGEN ↑</text>
+      <text x="518" y="266" text-anchor="middle" font-family="-apple-system,PingFang HK,sans-serif" font-size="10.5" fill="#5b6472">${z?"令腫瘤冇理由變壞":"Normalizes terrain"}</text>
+      <rect x="32" y="316" width="576" height="40" rx="12" fill="#0f1115"/>
+      <text x="320" y="341" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700" fill="#fff">HRmax = 208 − (0.7 × Age) · 60%–70% BASE · 70%–85% 30 MIN POST-RECOVERY</text>
+    </svg>`;
+  }
+
+  function svgChamberVsEveryday(z) {
+    return `<svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="300K chamber vs everyday terrain protocol">
+      <rect width="640" height="380" rx="18" fill="#f7f6fb"/>
+      <text x="32" y="42" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#6d7584">04 / ACCESSIBLE OXYGEN REALITY CHECK</text>
+      <text x="32" y="70" font-family="-apple-system,PingFang HK,sans-serif" font-size="22" font-weight="900" fill="#0f1115">${z?"US$300K 氧艙 vs 平民零成本日常路線":"US$300K Chamber vs Everyday Zero-Cost Protocol"}</text>
+      <!-- Left: Expensive -->
+      <rect x="32" y="102" width="272" height="202" rx="18" fill="#ffffff" stroke="#d4d4cf" stroke-width="2"/>
+      <text x="54" y="132" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#6d7584">US$300,000 SETUP</text>
+      <text x="54" y="162" font-family="-apple-system,PingFang HK,sans-serif" font-size="18" font-weight="900" fill="#0f1115">${z?"間歇低氧／高氧儀器":"Intermittent O2 Chamber"}</text>
+      <text x="54" y="194" font-family="-apple-system,PingFang HK,sans-serif" font-size="12.5" fill="#5b6472">• ${z?"成本極高，一般人難以日日用":"Very expensive for daily home use"}</text>
+      <text x="54" y="218" font-family="-apple-system,PingFang HK,sans-serif" font-size="12.5" fill="#5b6472">• ${z?"一樣冇辦法保證百分百結果":"Still cannot guarantee outcomes"}</text>
+      <text x="54" y="242" font-family="-apple-system,PingFang HK,sans-serif" font-size="12.5" fill="#5b6472">• ${z?"飲食、睡眠、壓力背後人人一套":"Sleep, diet & stress still drive biology"}</text>
+      <rect x="54" y="260" width="130" height="26" rx="13" fill="#eceaf2"/>
+      <text x="119" y="277" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#4a5160">NO GUARANTEE</text>
+      <!-- Right: Everyday -->
+      <rect x="336" y="102" width="272" height="202" rx="18" fill="#e6f4f3" stroke="#0e706e" stroke-width="2.5"/>
+      <text x="358" y="132" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#0e706e">ZERO-$300K PROTOCOL</text>
+      <text x="358" y="162" font-family="-apple-system,PingFang HK,sans-serif" font-size="18" font-weight="900" fill="#0f1115">${z?"每日做得到嘅平民版":"Daily Accessible Stack"}</text>
+      <text x="358" y="194" font-family="-apple-system,PingFang HK,sans-serif" font-size="12.5" fill="#1e4443">✓ ${z?"每日 10 分鐘 4-7-8 深呼吸放氧":"10 min daily 4-7-8 breathing"}</text>
+      <text x="358" y="218" font-family="-apple-system,PingFang HK,sans-serif" font-size="12.5" fill="#1e4443">✓ ${z?"每 45 分鐘企起身郁下":"Stand up every 45 min"}</text>
+      <text x="358" y="242" font-family="-apple-system,PingFang HK,sans-serif" font-size="12.5" fill="#1e4443">✓ ${z?"快走／微出汗每日加多 1%":"Brisk walk / sweat, +1% daily"}</text>
+      <rect x="358" y="260" width="142" height="26" rx="13" fill="#0e706e"/>
+      <text x="429" y="277" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="800" fill="#fff">DAILY +1% ODDS</text>
+      <rect x="32" y="322" width="576" height="36" rx="12" fill="#fff8e4" stroke="#c99726" stroke-width="1.5"/>
+      <text x="320" y="345" text-anchor="middle" font-family="-apple-system,PingFang HK,sans-serif" font-size="12.5" font-weight="800" fill="#544214">${z?"教育參考，任何調整必先問主診醫生 · 做好自己控制到嘅今日 1%":"Educational info — always ask your doctor first · Control today's +1%"}</text>
+    </svg>`;
+  }
+
+  const EV_ITEMS = [
+    {
+      badgeZh:"雙燃料模型", badgeEn:"DUAL-FUEL LOCK",
+      titleZh:"01 · 葡萄糖 + 谷氨酰胺 vs 酮體", titleEn:"01 · Glucose + Glutamine vs Ketones",
+      descZh:"限糖之後唔可以鬆懈，仲要截埋第二個糧食谷氨酰胺，但酮體對腫瘤效率極低，健康細胞反而用得爽。",
+      descEn:"Cutting glucose alone leaves tumors with glutamine. Healthy cells run cleanly on ketones while tumors barely use them.",
+      thumbZh:"雙燃料代謝鎖", thumbEn:"Dual-Fuel Lock",
+      sliderLblZh:"谷氨酰胺／糖控制力度", sliderLblEn:"Fuel-cut adherence",
+      renderSvg: svgDualFuel,
+      calc: (val, z) => {
+        const fuel = Math.max(12, 100 - Math.round(val * 0.78));
+        const ket = Math.min(82, Math.round(val * 0.8));
+        const rest = Math.max(6, 100 - fuel - Math.min(ket, 94 - fuel));
+        return {
+          segs: [[fuel,"#c0392b"],[Math.min(ket,94-fuel),"#0e706e"],[rest,"#b9b5f7"]],
+          legend: z
+            ? [[`殘留糖/谷氨酰胺壓力`,fuel+"%","#c0392b"],[`健康酮體適應度`,ket+"%","#0e706e"],[`壓力減壓緩衝`,rest+"%","#b9b5f7"],[`目標原則`,`唔餓自己身`,"#0f1115"]]
+            : [[`Residual fuel pressure`,fuel+"%","#c0392b"],[`Healthy ketone shift`,ket+"%","#0e706e"],[`Stress buffer`,rest+"%","#b9b5f7"],[`Core rule`,`Don't starve body`,"#0f1115"]],
+          res: z ? `模擬執行度 ${val}%：腫瘤雙燃料壓力回落至約 ${fuel}%（教育示意，實際配合醫生建議）。` : `At ${val}% adherence: illustrative dual-fuel pressure drops toward ~${fuel}%. Always coordinate with your doctor.`
+        };
+      }
+    },
+    {
+      badgeZh:"5 大天然多酚", badgeEn:"5 POLYPHENOLS",
+      titleZh:"02 · 5 種天然截糧供應鏈圖", titleEn:"02 · 5 Anti-Glutamine Supply-Chain Disruptors",
+      descZh:"由椰菜芽截運輸、抹茶封條路、大蒜亂訊號、藥用菇減癌幹依賴，到檸檬皮多酚斷供應鏈。",
+      descEn:"Sprouts block transport, matcha blocks pathways, garlic scrambles signals, mushrooms reduce CSC reliance, lemon peel disrupts the chain.",
+      thumbZh:"5 大截糧食物", thumbEn:"5 Disruptor Foods",
+      sliderLblZh:"每日疊加食材數", sliderLblEn:"Daily foods stacked",
+      renderSvg: svgFiveFoods,
+      calc: (val, z) => {
+        const count = Math.max(1, Math.min(5, Math.ceil(val / 20)));
+        const cov = count * 20;
+        const gap = 100 - cov;
+        return {
+          segs: [[Math.round(cov*0.5),"#0e706e"],[Math.round(cov*0.5),"#c97a10"],[gap,"#dcd8e6"]],
+          legend: z
+            ? [[`每日疊加食材`,`${count} / 5 種`,"#0e706e"],[`截路覆蓋面`,cov+"%","#c97a10"],[`未覆蓋空位`,gap+"%","#dcd8e6"],[`重點食材`,`芽/茶/蒜/菇/皮`,"#6c63c9"]]
+            : [[`Foods stacked`,`${count} / 5`,"#0e706e"],[`Pathway coverage`,cov+"%","#c97a10"],[`Open gap`,gap+"%","#dcd8e6"],[`Core set`,`Sprouts–Peel`,"#6c63c9"]],
+          res: z ? `今日疊加 ${count} 種天然截糧食材（示意覆蓋 ${cov}% 供應鏈環節）；目標配搭唔同多酚來源。` : `Stacking ${count} of 5 foods gives ~${cov}% illustrative coverage across transport, pathway, and signaling.`
+        };
+      }
+    },
+    {
+      badgeZh:"三大大學實證", badgeEn:"3 UNIVERSITIES",
+      titleZh:"03 · 卡羅林斯卡 × 特拉維夫 × 杜克運動圖", titleEn:"03 · Karolinska × Tel Aviv × Duke Exercise Map",
+      descZh:"短衝叫醒 NK 細胞、規律運動搶走腫瘤能量、快走慢跑長微血管打通缺氧死角。",
+      descEn:"Sprints mobilize NK cells, regular exercise adds mitochondrial pressure, and steady cardio clears hypoxic dead zones.",
+      thumbZh:"三大大學運動圖", thumbEn:"3 Study Pathways",
+      sliderLblZh:"目標心率強度（%HRmax）", sliderLblEn:"Target HR intensity (%HRmax)",
+      renderSvg: svgUniversities,
+      calc: (val, z) => {
+        const clamped = Math.max(50, Math.min(90, val));
+        const mode = clamped < 70
+          ? (z ? "中度有氧（杜克：微血管正常化）" : "Moderate cardio (Duke: microvessels)")
+          : (z ? "中強度／短衝（卡羅林斯卡 + 特拉維夫）" : "Vigorous / HIIT (Karolinska + Tel Aviv)");
+        return {
+          segs: [[Math.round(clamped*0.45),"#0e706e"],[Math.round(clamped*0.45),"#c0392b"],[Math.max(10,100-Math.round(clamped*0.9)),"#eceaf2"]],
+          legend: z
+            ? [[`目前區間`,clamped+"% HRmax","#c0392b"],[`血管放氧`,`60–70%`,"#0e706e"],[`免疫導航`,`70–85%`,"#c97a10"],[`進度節奏`,`每日 +1%`,"#0f1115"]]
+            : [[`Selected zone`,clamped+"% HRmax","#c0392b"],[`Oxygen base`,`60–70%`,"#0e706e"],[`NK cell surge`,`70–85%`,"#c97a10"],[`Pace`,`+1% daily`,"#0f1115"]],
+          res: z ? `${clamped}% HRmax 對應：${mode}。治療中請先由 3–5 分鐘微出汗起手。` : `At ${clamped}% HRmax: ${mode}. Start with 3–5 min light sweat during treatment.`
+        };
+      }
+    },
+    {
+      badgeZh:"平民氧氣路線", badgeEn:"ZERO-$300K PLAN",
+      titleZh:"04 · US$300K 氧艙 vs 每日平民實戰", titleEn:"04 · US$300K Chamber vs Everyday Protocol",
+      descZh:"唔使迷信天價設備——用 4-7-8 深呼吸、45 分鐘防久坐同規律微出汗，一樣可以日日穩守個場。",
+      descEn:"Skip the $300K chamber hype: daily 4-7-8 breathing, standing every 45 min, and consistent walking shift the terrain daily.",
+      thumbZh:"氧艙 vs 平民版", thumbEn:"$300K vs Daily",
+      sliderLblZh:"每日呼吸 + 企起身執行度", sliderLblEn:"Daily oxygen habit consistency",
+      renderSvg: svgChamberVsEveryday,
+      calc: (val, z) => {
+        const mins = Math.round(val / 10);
+        const stands = Math.max(1, Math.round(val / 12));
+        return {
+          segs: [[Math.min(80,val),"#0e706e"],[Math.max(10,100-val),"#edd078"],[10,"#0f1115"]],
+          legend: z
+            ? [[`每日深呼吸`,`${mins} / 10 分鐘`,"#0e706e"],[`企起身次數`,`約 ${stands} 次/日`,"#c99726"],[`器材費用`,`HK$0`,"#0f1115"],[`安全底線`,`先問醫生`,"#b9b5f7"]]
+            : [[`4-7-8 breathing`,`${mins} / 10 min`,"#0e706e"],[`Stand breaks`,`~${stands} / day`,"#c99726"],[`Gear cost`,`$0`,"#0f1115"],[`Safety rule`,`Ask doctor`,"#b9b5f7"]],
+          res: z ? `今日目標：${mins} 分鐘 4-7-8 呼吸 + 約 ${stands} 次企起身郁下，零器材照樣做到！` : `Target today: ${mins} min 4-7-8 breathing + ~${stands} stand breaks — zero equipment needed.`
+        };
+      }
+    }
+  ];
+
+  const RECEIPT = {
+    zh: [
+      ["雙燃料模型（Front Cell Dev Biol）","Glucose + Glutamine"],
+      ["酮體對癌細胞效率","極低"],
+      ["椰菜芽蘿蔔硫素","阻住入屋"],
+      ["綠茶 / 抹茶 EGCG","封死條路"],
+      ["大蒜 + 檸檬皮多酚","搞亂訊號"],
+      ["目標心率公式","208 − 0.7 × Age"],
+      ["平民呼吸法（每日 10 分鐘）","4-7-8"],
+      ["久坐企起身提醒","每 45 分鐘"],
+      ["安全原則","先問醫生"]
+    ],
+    en: [
+      ["Dual-fuel finding (Front Cell Dev Biol)","Glucose + Glutamine"],
+      ["Tumor ketone efficiency","Very Low"],
+      ["Broccoli sprouts (Sulforaphane)","Blocks entry"],
+      ["Matcha / Green tea (EGCG)","Blocks pathway"],
+      ["Garlic + lemon peel polyphenols","Scramble signals"],
+      ["Target HR formula","208 − 0.7 × Age"],
+      ["Daily breathing (10 min)","4-7-8"],
+      ["Stand & move interval","Every 45 min"],
+      ["Safety rule","Ask your doctor"]
+    ]
+  };
+
+  const AUDIT = [
+    { id:"d1", zhT:"椰菜芽 / 綠茶 / 大蒜 / 菇類 / 檸檬皮", zhS:"今日食齊最少 2 種天然截糧食物。", enT:"2+ anti-glutamine foods", enS:"Sprouts, matcha, garlic, mushrooms, or lemon peel." },
+    { id:"d2", zhT:"穩定血糖 · 蛋白啱啱好", zhS:"避免高糖急升，蛋白質適量唔爆表。", enT:"Steady glucose & measured protein", enS:"Skip sugar spikes; keep protein moderate." },
+    { id:"d3", zhT:"慢跑 / 快走（微出汗）", zhS:"幫深層組織長出新微血管，清缺氧死角。", enT:"Brisk walk / light jog", enS:"Support microvessel oxygenation." },
+    { id:"d4", zhT:"10 分鐘 4-7-8 深呼吸", zhS:"訓練紅血球放氧順便減壓。", enT:"10 min 4-7-8 breathing", enS:"Train oxygen release and lower stress." },
+    { id:"d5", zhT:"每 45 分鐘企起身郁下", zhS:"唔好久坐焗住局部組織缺氧。", enT:"Stand every 45 min", enS:"Break up sitting hypoxia." },
+    { id:"d6", zhT:"顧好睡眠同避開塑膠重金屬", zhS:"守住腸道同免疫大後方。", enT:"Sleep + cut toxin exposure", enS:"Protect gut barrier & avoid plastics." }
+  ];
+
+  const NODES = [
+    { id:"terrain", name:"Terrain Theory", tag:"CORE", color:"#b9b5f7", val:11, x:0, y:0, z:0, zh:"唔係硬毒死腫瘤，係改咗佢生存嘅體內環境。", en:"Reset the internal terrain instead of relying only on brute force." },
+    { id:"glut", name:"Glutamine", tag:"FUEL #2", color:"#ef4444", val:9, x:-118, y:-46, z:28, zh:"糖限制後癌細胞第二個糧食，仲養大癌幹細胞。", en:"Second major tumor fuel after glucose; feeds cancer stem cells." },
+    { id:"gluc", name:"Glucose", tag:"FUEL #1", color:"#f97316", val:7, x:-138, y:32, z:-34, zh:"Front Cell Dev Biol：腫瘤極靠葡萄糖 + 谷氨酰胺。", en:"Primary tumor fuel paired with glutamine (Front Cell Dev Biol)." },
+    { id:"csc", name:"Cancer Stem Cells", tag:"CSC", color:"#f472b6", val:6, x:-70, y:-106, z:84, zh:"癌幹細胞依賴谷氨酰胺續命，係復發根源之一。", en:"Cancer stem cells heavily depend on glutamine signaling." },
+    { id:"ket", name:"Ketones", tag:"LOW EFF.", color:"#14b8a6", val:6, x:-36, y:98, z:56, zh:"酮體癌細胞好難食落，利用效率極低。", en:"Healthy cells thrive on ketones; tumors use them poorly." },
+    { id:"sprout", name:"Sprouts (SFN)", tag:"BLOCK", color:"#4ade80", val:6, x:-38, y:-112, z:-52, zh:"椰菜芽蘿蔔硫素阻住谷氨酰胺入屋（運輸）。", en:"Sulforaphane blocks glutamine transport." },
+    { id:"egcg", name:"Matcha (EGCG)", tag:"BLOCK", color:"#4ade80", val:6, x:-130, y:-98, z:62, zh:"綠茶／抹茶 EGCG 封死谷氨酰胺條路。", en:"EGCG disrupts glutamine metabolic pathways." },
+    { id:"garlic", name:"Garlic (Sulfur)", tag:"DISRUPT", color:"#facc15", val:5, x:-86, y:64, z:-96, zh:"大蒜硫化合物搞亂谷氨酰胺訊號。", en:"Sulfur compounds scramble glutamine signaling." },
+    { id:"peel", name:"Lemon Peel", tag:"POLYPHENOL", color:"#fde047", val:5, x:-14, y:44, z:-114, zh:"檸檬皮多酚陰斷整條糧食供應鏈。", en:"Lemon peel polyphenols disrupt supply-chain signaling." },
+    { id:"mush", name:"Mushrooms", tag:"CSC CUT", color:"#d8b4fe", val:5, x:18, y:-92, z:98, zh:"藥用菇減低癌幹細胞對谷氨酰胺嘅依賴。", en:"Lowers cancer stem cell glutamine dependence." },
+    { id:"nk", name:"NK Cells (KI)", tag:"HIIT", color:"#60a5fa", val:7, x:118, y:-48, z:-25, zh:"卡羅林斯卡：短衝／跳繩腎上腺素導航 NK 細胞。", en:"Karolinska: adrenaline guides NK cells into tumors." },
+    { id:"mito", name:"Mitochondria", tag:"TEL AVIV", color:"#fbbf24", val:7, x:122, y:52, z:62, zh:"特拉維夫：高代謝運動搶能量迫腫瘤凋亡。", en:"Tel Aviv: exercise metabolism pressures tumor cells." },
+    { id:"duke", name:"Microvessels", tag:"DUKE", color:"#38bdf8", val:6, x:88, y:92, z:-60, zh:"杜克：慢跑／快走長微血管打通缺氧死角。", en:"Duke: cardio normalizes vessels against hypoxia." },
+    { id:"breath", name:"4-7-8 Breath", tag:"OXYGEN", color:"#99f6e4", val:5, x:98, y:-102, z:48, zh:"每日 10 分鐘深呼吸練放氧 + 減壓。", en:"10 min daily breathing trains oxygen release & calms stress." }
+  ];
+  const EDGES = [
+    ["terrain","glut"],["terrain","gluc"],["terrain","ket"],["terrain","nk"],["terrain","mito"],["terrain","duke"],["terrain","breath"],
+    ["glut","gluc"],["glut","csc"],["glut","sprout"],["glut","egcg"],["glut","garlic"],["glut","peel"],["glut","mush"],
+    ["csc","mush"],["ket","gluc"],["nk","mito"],["duke","breath"],["garlic","peel"]
+  ];
+
+  let selectedId = "terrain", autoRot = true, fgInstance = null;
+
+  function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(window.__tt);
+    window.__tt = setTimeout(() => t.classList.remove("show"), 1800);
+  }
+  function applyI18n() {
+    const d = I18N[lang];
+    document.documentElement.lang = lang === "zh" ? "zh-HK" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (d[k] !== undefined) el.innerHTML = d[k];
+    });
+    document.getElementById("langToggle").textContent = lang === "zh" ? "EN" : "廣東話";
+    document.getElementById("df22BackLink").href = lang === "zh" ? "/df22.html" : "/df22-en.html";
+  }
+  function renderTabs() {
+    const d = TABS[activeTab][lang];
+    document.getElementById("folderList").innerHTML = d.rows.map(r => `
+      <div class="folder-row">
+        <div class="folder-idx">${r[0]}</div>
+        <div><div class="folder-t">${r[1]}</div><div class="folder-s">${r[2]}</div></div>
+        <span class="tag-pill ${r[4]}">${r[3]}</span>
+      </div>`).join("");
+    document.getElementById("barStack").innerHTML = d.bars.map(b => `
+      <div><div class="bar-top"><strong>${b[0]}</strong><span class="mono">${b[1]}%</span></div>
+      <div class="bar-track"><div class="bar-fill ${b[2]}" style="width:${Math.min(100,b[1])}%"></div></div></div>`).join("");
+    document.querySelectorAll("#infoTabs .seg-pill").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === activeTab));
+  }
+  function renderReceipt() {
+    document.getElementById("receiptRows").innerHTML = RECEIPT[lang].map(r => `
+      <div class="receipt-row"><div class="receipt-left"><span class="chk-circle">✓</span><span>${r[0]}</span></div><strong class="mono">${r[1]}</strong></div>`).join("");
+  }
+  function renderEvidence() {
+    const item = EV_ITEMS[activeEv];
+    const z = lang === "zh";
+    const val = Number(document.getElementById("evSlider").value) || 70;
+    document.getElementById("evSvgMount").innerHTML = item.renderSvg(z);
+    document.getElementById("evBadge").textContent = z ? item.badgeZh : item.badgeEn;
+    document.getElementById("evTitle").textContent = z ? item.titleZh : item.titleEn;
+    document.getElementById("evDesc").textContent = z ? item.descZh : item.descEn;
+    document.getElementById("evSliderLbl").textContent = z ? item.sliderLblZh : item.sliderLblEn;
+    document.getElementById("evSliderVal").textContent = activeEv === 2 ? `${val}%` : activeEv === 1 ? `${Math.max(1,Math.min(5,Math.ceil(val/20)))}/5` : `${val}%`;
+    const c = item.calc(val, z);
+    document.getElementById("evStackedBar").innerHTML = c.segs.map(s => `<div class="stacked-seg" style="width:${Math.max(0,s[0])}%;background:${s[1]}"></div>`).join("");
+    document.getElementById("evLegend").innerHTML = c.legend.map(l => `
+      <div class="legend-item"><span class="legend-dot" style="background:${l[2]}"></span><div><div style="font-size:11px;color:var(--muted)">${l[0]}</div><strong class="mono">${l[1]}</strong></div></div>`).join("");
+    document.getElementById("evCalcRes").textContent = c.res;
+
+    document.getElementById("thumbStrip").innerHTML = EV_ITEMS.map((ev, idx) => `
+      <button type="button" class="thumb-btn ${idx===activeEv?"active":""}" data-ev="${idx}">
+        <div class="ti">0${idx+1} · ${z?ev.badgeZh:ev.badgeEn}</div>
+        <div class="tt">${z?ev.thumbZh:ev.thumbEn}</div>
+      </button>`).join("");
+    document.querySelectorAll("#thumbStrip .thumb-btn").forEach(btn => btn.addEventListener("click", () => {
+      activeEv = Number(btn.dataset.ev); renderEvidence(); saveState("evidence", "ev:"+activeEv);
+    }));
+  }
+  function renderAudit() {
+    document.getElementById("auditList").innerHTML = AUDIT.map(i => {
+      const ok = !!checkedAudit[i.id];
+      return `<label class="audit-item ${ok ? "checked" : ""}"><input type="checkbox" data-aid="${i.id}" ${ok ? "checked" : ""}/><div><div class="audit-t">${lang==="zh"?i.zhT:i.enT}</div><div class="audit-s">${lang==="zh"?i.zhS:i.enS}</div></div></label>`;
+    }).join("");
+    const sc = AUDIT.filter(i => checkedAudit[i.id]).length;
+    document.getElementById("auditScoreTxt").textContent = `${sc} / ${AUDIT.length}`;
+    document.getElementById("auditScoreFill").style.width = `${Math.round(sc/AUDIT.length*100)}%`;
+    document.querySelectorAll("#auditList input").forEach(cb => cb.addEventListener("change", () => {
+      checkedAudit[cb.dataset.aid] = cb.checked; renderAudit(); saveState("audit", "check");
+    }));
+  }
+  function updateHR() {
+    const age = Number(document.getElementById("ageSlider").value) || 45;
+    const hrmax = Math.round(208 - 0.7 * age);
+    document.getElementById("ageVal").textContent = lang === "zh" ? `${age} 歲` : `${age} yrs`;
+    document.getElementById("hrMaxVal").textContent = hrmax;
+    document.getElementById("hrModVal").textContent = `${Math.round(hrmax*0.6)}–${Math.round(hrmax*0.7)}`;
+    document.getElementById("hrVigVal").textContent = `${Math.round(hrmax*0.7)}–${Math.round(hrmax*0.85)}`;
+  }
+  function setFact(node) {
+    document.getElementById("gFactText").innerHTML = `<strong>${node.name}</strong> — ${node[lang]}`;
+    document.getElementById("gFactTag").textContent = node.tag;
+  }
+
+  /* 45-min Anti-Sitting Countdown */
+  let standSec = 45 * 60, standTimer = null, standRunning = false;
+  function paintStand() {
+    const m = String(Math.floor(standSec / 60)).padStart(2, "0");
+    const s = String(standSec % 60).padStart(2, "0");
+    document.getElementById("standClock").textContent = `${m}:${s}`;
+    document.getElementById("standToggle").textContent = standRunning ? I18N[lang].standPause : I18N[lang].standStart;
+  }
+  document.getElementById("standToggle").addEventListener("click", () => {
+    if (standRunning) { clearInterval(standTimer); standRunning = false; paintStand(); return; }
+    standRunning = true; paintStand();
+    standTimer = setInterval(() => {
+      standSec--;
+      if (standSec <= 0) {
+        clearInterval(standTimer); standRunning = false; standSec = 45 * 60;
+        toast(lang === "zh" ? "45 分鐘夠鐘，企起身郁下！" : "45 min up — stand up and move!");
+      }
+      paintStand();
+    }, 1000);
+  });
+  document.getElementById("standReset").addEventListener("click", () => {
+    clearInterval(standTimer); standRunning = false; standSec = 45 * 60; paintStand();
+  });
+
+  /* 4-7-8 Interactive Breathing Pacer */
+  let brTimer = null, brRunning = false, brCycles = 0, brPhaseIdx = 0, brRemain = 4;
+  const PHASES = [
+    { key: "inhale", sec: 4, zh: "吸氣", en: "INHALE" },
+    { key: "hold", sec: 7, zh: "閉氣", en: "HOLD" },
+    { key: "exhale", sec: 8, zh: "呼氣", en: "EXHALE" }
+  ];
+  function paintBreath() {
+    const orb = document.getElementById("breathOrb");
+    const p = PHASES[brPhaseIdx];
+    orb.className = "breath-orb " + (brRunning ? p.key : "");
+    document.getElementById("breathPhase").textContent = brRunning ? (lang==="zh"?p.zh:p.en) : "READY";
+    document.getElementById("breathSec").textContent = brRunning ? brRemain + "s" : "4-7-8";
+    document.getElementById("breathToggle").textContent = brRunning ? I18N[lang].brPause : I18N[lang].brStart;
+    const mins = (brCycles * 19 / 60).toFixed(1);
+    document.getElementById("breathCycles").textContent = `CYCLES: ${brCycles} / 32 (≈ ${mins} MIN)`;
+  }
+  document.getElementById("breathToggle").addEventListener("click", () => {
+    if (brRunning) { clearInterval(brTimer); brRunning = false; paintBreath(); return; }
+    brRunning = true; paintBreath();
+    brTimer = setInterval(() => {
+      brRemain--;
+      if (brRemain <= 0) {
+        brPhaseIdx = (brPhaseIdx + 1) % PHASES.length;
+        if (brPhaseIdx === 0) brCycles++;
+        brRemain = PHASES[brPhaseIdx].sec;
+      }
+      paintBreath();
+    }, 1000);
+  });
+  document.getElementById("breathReset").addEventListener("click", () => {
+    clearInterval(brTimer); brRunning = false; brCycles = 0; brPhaseIdx = 0; brRemain = 4; paintBreath();
+  });
+
+  /* Lightbox for Vector SVGs */
+  function openLightbox() {
+    const item = EV_ITEMS[activeEv];
+    const z = lang === "zh";
+    document.getElementById("lbCap").textContent = z ? item.titleZh : item.titleEn;
+    document.getElementById("lbSvgMount").innerHTML = item.renderSvg(z);
+    document.getElementById("lightbox").classList.add("show");
+  }
+  document.getElementById("evSvgStage").addEventListener("click", openLightbox);
+  document.getElementById("evSvgStage").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(); } });
+  document.getElementById("lbClose").addEventListener("click", () => document.getElementById("lightbox").classList.remove("show"));
+  document.getElementById("lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") e.currentTarget.classList.remove("show"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("lightbox").classList.remove("show"); });
+
+  /* Fallback pure Vanilla JS 3D-projected Canvas */
+  const canvas = document.getElementById("graphCanvas");
+  const ctx = canvas.getContext("2d");
+  let rotX = 0.24, rotY = 0.45, dragging = false, lastX = 0, lastY = 0, projected = [], fallbackActive = true;
+  function resizeCanvas() {
+    if (!canvas.parentElement) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, rect.width) * dpr;
+    canvas.height = Math.max(1, rect.height) * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function drawFallback() {
+    if (!fallbackActive) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const w = rect.width, h = rect.height;
+    ctx.clearRect(0, 0, w, h);
+    if (autoRot && !dragging) rotY += 0.0052;
+    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+    const fov = 380;
+    projected = NODES.map(n => {
+      const x1 = n.x * cosY - n.z * sinY;
+      const z1 = n.x * sinY + n.z * cosY;
+      const y2 = n.y * cosX - z1 * sinX;
+      const z2 = n.y * sinX + z1 * cosX;
+      const s = fov / (fov + z2 + 120);
+      return { ...n, px: w/2 + x1*s, py: h/2 + y2*s, s, z2 };
+    });
+    const byId = Object.fromEntries(projected.map(p => [p.id, p]));
+    ctx.lineWidth = 1.3;
+    EDGES.forEach(([a,b]) => {
+      const p1 = byId[a], p2 = byId[b];
+      ctx.strokeStyle = (a===selectedId||b===selectedId) ? "rgba(185,181,247,0.82)" : "rgba(255,255,255,0.16)";
+      ctx.beginPath(); ctx.moveTo(p1.px,p1.py); ctx.lineTo(p2.px,p2.py); ctx.stroke();
+    });
+    projected.sort((a,b) => b.z2 - a.z2).forEach(p => {
+      const r = (p.val + 5) * p.s;
+      ctx.beginPath(); ctx.arc(p.px, p.py, r, 0, Math.PI*2);
+      ctx.fillStyle = p.color; ctx.fill();
+      if (p.id === selectedId) { ctx.lineWidth = 2.5; ctx.strokeStyle = "#fff"; ctx.stroke(); }
+      ctx.font = `700 ${Math.max(10, Math.round(11*p.s))}px -apple-system, sans-serif`;
+      ctx.fillStyle = "rgba(255,255,255,0.92)"; ctx.textAlign = "center";
+      ctx.fillText(p.name, p.px, p.py + r + 13);
+    });
+    requestAnimationFrame(drawFallback);
+  }
+  canvas.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+  window.addEventListener("pointerup", () => dragging = false);
+  window.addEventListener("pointermove", e => {
+    if (!dragging || !fallbackActive) return;
+    rotY += (e.clientX - lastX) * 0.008; rotX += (e.clientY - lastY) * 0.006;
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  canvas.addEventListener("click", e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const hit = projected.find(p => Math.hypot(p.px-mx, p.py-my) < (p.val+5)*p.s + 10);
+    if (hit) { selectedId = hit.id; setFact(hit); saveState("graph3d", "node:"+hit.id); }
+  });
+
+  function tryInitForceGraph3D() {
+    if (typeof window.ForceGraph3D !== "function") {
+      document.getElementById("gEngineTag").textContent = "3D CANVAS · OFFLINE READY";
+      return;
+    }
+    try {
+      const mount = document.getElementById("graph3d-mount");
+      const rect = mount.parentElement.getBoundingClientRect();
+      const fg = window.ForceGraph3D()(mount)
+        .width(Math.max(260, rect.width))
+        .height(Math.max(300, rect.height))
+        .backgroundColor("rgba(0,0,0,0)")
+        .graphData({
+          nodes: NODES.map(n => ({ ...n })),
+          links: EDGES.map(([source, target]) => ({ source, target }))
+        })
+        .nodeColor(n => n.color)
+        .nodeVal(n => n.val * 0.85)
+        .nodeLabel(n => `${n.name} (${n.tag})`)
+        .linkColor(() => "rgba(185,181,247,0.42)")
+        .linkWidth(1.2)
+        .onNodeClick(n => {
+          selectedId = n.id; setFact(n); saveState("graph3d", "node:"+n.id);
+          const dist = 120, ratio = 1 + dist / Math.hypot(n.x||1, n.y||1, n.z||1);
+          fg.cameraPosition({ x:(n.x||1)*ratio, y:(n.y||1)*ratio, z:(n.z||1)*ratio }, n, 900);
+        });
+      const ctrls = fg.controls();
+      if (ctrls) { ctrls.autoRotate = autoRot; ctrls.autoRotateSpeed = 0.8; }
+      fgInstance = fg;
+      fallbackActive = false;
+      canvas.classList.add("is-hidden");
+      document.getElementById("gEngineTag").textContent = "3D FORCE GRAPH · LIVE";
+    } catch (_) {
+      fallbackActive = true;
+      document.getElementById("gEngineTag").textContent = "3D CANVAS · FALLBACK";
+    }
+  }
+
+  document.getElementById("gAutoBtn").addEventListener("click", e => {
+    autoRot = !autoRot;
+    e.currentTarget.classList.toggle("active", autoRot);
+    if (fgInstance && fgInstance.controls()) fgInstance.controls().autoRotate = autoRot;
+  });
+  document.getElementById("gResetBtn").addEventListener("click", () => {
+    rotX = 0.24; rotY = 0.45; selectedId = "terrain"; setFact(NODES[0]);
+    if (fgInstance) fgInstance.zoomToFit(600, 40);
+  });
+
+  function renderAll() {
+    applyI18n(); renderTabs(); renderReceipt(); renderEvidence(); renderAudit(); updateHR(); paintBreath(); paintStand();
+    setFact(NODES.find(n => n.id === selectedId) || NODES[0]);
+  }
+  document.getElementById("langToggle").addEventListener("click", () => {
+    lang = lang === "zh" ? "en" : "zh"; renderAll(); saveState("top", "lang:"+lang);
+    toast(lang === "zh" ? "已切換廣東話" : "Switched to English");
+  });
+  document.querySelectorAll("#infoTabs .seg-pill").forEach(btn => btn.addEventListener("click", () => {
+    activeTab = btn.dataset.tab; renderTabs(); saveState("numbers", activeTab);
+  }));
+  document.getElementById("evSlider").addEventListener("input", renderEvidence);
+  document.getElementById("ageSlider").addEventListener("input", updateHR);
+  document.getElementById("btnJumpEvidence").addEventListener("click", () => document.getElementById("evidence").scrollIntoView({ behavior:"smooth" }));
+  document.getElementById("btnHideSupport").addEventListener("click", () => {
+    document.getElementById("supportBox").classList.add("hidden"); toast(lang==="zh"?"已收埋":"Hidden");
+  });
+  document.getElementById("goldCtaBtn").addEventListener("click", () => document.getElementById("evidence").scrollIntoView({ behavior:"smooth" }));
+  document.getElementById("auditResetBtn").addEventListener("click", () => {
+    checkedAudit = {}; renderAudit(); saveState("audit","reset"); toast(lang==="zh"?"已重設":"Reset");
+  });
+  document.querySelectorAll(".dock a").forEach(a => a.addEventListener("click", () => {
+    document.querySelectorAll(".dock a").forEach(x => x.classList.remove("active"));
+    a.classList.add("active");
+  }));
+
+  const prev = loadState();
+  if (prev) {
+    if (prev.lang === "en" || prev.lang === "zh") lang = prev.lang;
+    if (prev.checkedAudit) checkedAudit = prev.checkedAudit;
+    if (typeof prev.activeEv === "number" && prev.activeEv >= 0 && prev.activeEv < EV_ITEMS.length) activeEv = prev.activeEv;
+    const bar = document.getElementById("cookieBar");
+    document.getElementById("cookieMsg").textContent = lang === "zh"
+      ? `上次紀錄：${new Date(prev.ts).toLocaleString()} (#${prev.section})`
+      : `Last visit: ${new Date(prev.ts).toLocaleString()} (#${prev.section})`;
+    bar.classList.add("show");
+    document.getElementById("cookieJump").addEventListener("click", () => {
+      const t = document.getElementById(prev.section); if (t) t.scrollIntoView({ behavior:"smooth" });
+      bar.classList.remove("show");
+    });
+    document.getElementById("cookieSkip").addEventListener("click", () => bar.classList.remove("show"));
+  }
+
+  window.addEventListener("resize", () => {
+    resizeCanvas();
+    if (fgInstance) {
+      const r = document.getElementById("graph3d-mount").parentElement.getBoundingClientRect();
+      fgInstance.width(r.width).height(r.height);
+    }
+  });
+  renderAll();
+  resizeCanvas();
+  requestAnimationFrame(drawFallback);
+  setTimeout(tryInitForceGraph3D, 900);
+  saveState("top", "loaded");
+})();
+</script>
+</body>
+</html>
